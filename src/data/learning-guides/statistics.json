@@ -1,0 +1,500 @@
+{
+  "random-variables": {
+    "essential": [
+      {
+        "id": "probability",
+        "reason": "Use an event probability to say how often the numerical variable lands in a specified set of values.",
+        "zh": "用事件的概率描述这个数值变量落在指定取值集合里的机会。",
+        "sourceIds": [
+          "l22-prob"
+        ]
+      }
+    ]
+  },
+  "expectation-variance": {
+    "essential": [
+      {
+        "id": "random-variables",
+        "reason": "Choose the numerical outcome and its distribution before averaging values or squared distances from the mean.",
+        "zh": "先确定数值结果及其分布，再对取值或它们与均值的距离平方加权平均。",
+        "sourceIds": [
+          "l22-prob"
+        ]
+      }
+    ]
+  },
+  "conditional-probability": {
+    "essential": [
+      {
+        "id": "probability",
+        "reason": "Compute probabilities for events and their intersection before restricting attention to outcomes in the conditioning event.",
+        "zh": "先算出事件及其交集的概率，再把范围限定在条件事件发生的结果中。",
+        "sourceIds": [
+          "l22-prob"
+        ]
+      }
+    ]
+  },
+  "covariance-correlation": {
+    "essential": [
+      {
+        "id": "expectation-variance",
+        "reason": "Subtract each variable’s mean and use its standard deviation to express paired changes on comparable scales.",
+        "zh": "先减去各变量的均值，再利用标准差把成对变化放到可比较的尺度上。",
+        "sourceIds": [
+          "l22-prob"
+        ]
+      }
+    ]
+  },
+  "multivariable-calculus": {
+    "essential": [
+      {
+        "id": "calculus",
+        "reason": "A partial derivative applies an ordinary one-variable derivative while holding the other inputs fixed.",
+        "zh": "求偏导数时固定其他输入，只对剩下的一个变量求通常的一元导数。",
+        "sourceIds": [
+          "l22-calc"
+        ]
+      },
+      {
+        "id": "vectors",
+        "reason": "Organize several coordinates into an input vector and several partial derivatives into a gradient.",
+        "zh": "将多个坐标组织成输入向量，再将各偏导数组成梯度。",
+        "sourceIds": [
+          "l22-calc"
+        ]
+      }
+    ]
+  },
+  "convex-optimization": {
+    "essential": [
+      {
+        "id": "optimization",
+        "reason": "Name the objective, constraints and feasible points before asking whether their shape guarantees global optimality.",
+        "zh": "先指出目标、约束和可行点，再判断它们的形状能否保证全局最优。",
+        "sourceIds": [
+          "l22-convex"
+        ]
+      },
+      {
+        "id": "vectors",
+        "reason": "Form the point between two candidate vectors to test the line-segment condition for convexity.",
+        "zh": "构造两个候选向量之间的点，借此检验定义凸性所用的线段条件。",
+        "sourceIds": [
+          "l22-convex"
+        ]
+      }
+    ]
+  },
+  "vector-norms": {
+    "essential": [
+      {
+        "id": "vectors",
+        "reason": "Subtract two coordinate vectors to obtain the displacement whose length a norm measures.",
+        "zh": "将两个坐标向量相减，得到要用范数测量其长度的位移。",
+        "sourceIds": [
+          "l22-convex"
+        ]
+      }
+    ]
+  },
+  "bayesian-inference": {
+    "essential": [
+      {
+        "id": "bayes-theorem",
+        "reason": "Use Bayes’ rule to convert a likelihood and a prior into a posterior after evidence is observed.",
+        "zh": "观测到证据后，用贝叶斯定理把似然和先验转化为后验。",
+        "sourceIds": [
+          "l22-bda"
+        ]
+      },
+      {
+        "id": "random-variables",
+        "reason": "Represent uncertainty about a parameter and about future observations using distributions.",
+        "zh": "用分布表示参数以及未来观测值的不确定性。",
+        "sourceIds": [
+          "l22-bda"
+        ]
+      }
+    ]
+  },
+  "linear-regression": {
+    "essential": [
+      {
+        "id": "algebra",
+        "reason": "Read the intercept and slope of a line and use a predictor value to calculate a fitted response.",
+        "zh": "读出直线的截距和斜率，再代入预测变量值计算拟合响应。",
+        "sourceIds": [
+          "l22-isl"
+        ]
+      },
+      {
+        "id": "statistics",
+        "reason": "Distinguish the observed scatter of responses from the trend the model is intended to describe.",
+        "zh": "区分实测响应值的离散与模型要描述的整体趋势。",
+        "sourceIds": [
+          "l22-isl"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "least-squares",
+        "reason": "Compare candidate lines by summing their squared residuals.",
+        "zh": "用残差平方和比较多条候选直线。",
+        "sourceIds": [
+          "l22-isl"
+        ],
+        "goal": "Fit the coefficients",
+        "goalZh": "拟合回归系数"
+      }
+    ]
+  },
+  "statistical-classification": {
+    "essential": [
+      {
+        "id": "supervised-learning",
+        "reason": "Identify the features and the known category in a labeled example, then predict the category of an unseen example.",
+        "zh": "先在有标签样本中辨认特征与已知类别，再为新样本预测类别。",
+        "sourceIds": [
+          "l22-isl"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "bayesian-inference",
+        "reason": "Combine prior class frequencies with the evidence supplied by a new observation to interpret posterior class probabilities.",
+        "zh": "结合类别先验频率与新观测提供的证据，解释各类别的后验概率。",
+        "sourceIds": [
+          "l22-bda",
+          "l22-cs229"
+        ],
+        "goal": "Interpret class probabilities",
+        "goalZh": "解释类别概率"
+      },
+      {
+        "id": "multivariable-calculus",
+        "reason": "Differentiate a training loss with respect to each classifier coefficient to form its gradient.",
+        "zh": "对分类器的各项系数分别求训练损失的偏导数，以得到梯度。",
+        "sourceIds": [
+          "l22-cs229"
+        ],
+        "goal": "Fit a classifier by gradient descent",
+        "goalZh": "用梯度下降拟合分类器"
+      },
+      {
+        "id": "optimization",
+        "reason": "Specify which training loss is to be minimized and which parameter choices are allowed.",
+        "zh": "指明要最小化的训练损失，以及参数允许取哪些值。",
+        "sourceIds": [
+          "l22-cs229"
+        ],
+        "goal": "Fit a classifier by gradient descent",
+        "goalZh": "用梯度下降拟合分类器"
+      },
+      {
+        "id": "gradient-descent",
+        "reason": "Use the gradient to update a classifier’s coefficients, as when fitting a logistic model with a differentiable loss.",
+        "zh": "利用梯度更新分类器系数，例如使用可微损失拟合逻辑回归模型。",
+        "sourceIds": [
+          "l22-cs229"
+        ],
+        "goal": "Fit a classifier by gradient descent",
+        "goalZh": "用梯度下降拟合分类器"
+      }
+    ]
+  },
+  "logistic-regression": {
+    "essential": [
+      {
+        "id": "statistical-classification",
+        "reason": "Decide what the two possible class labels mean before converting a fitted probability into a class prediction.",
+        "zh": "先确定两个可能的类别标签各自代表什么，再将拟合概率转化为类别预测。",
+        "sourceIds": [
+          "l22-isl"
+        ]
+      },
+      {
+        "id": "conditional-probability",
+        "reason": "Interpret the model output as the chance of class 1 for a specified set of predictor values.",
+        "zh": "将模型输出解释为给定一组预测变量取值时属于类别1的概率。",
+        "sourceIds": [
+          "l22-isl"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "maximum-likelihood",
+        "reason": "Write down how likely the observed labels are for a particular set of logistic coefficients.",
+        "zh": "给定一组逻辑回归系数，写出实际观测标签的似然。",
+        "sourceIds": [
+          "l22-cs229"
+        ],
+        "goal": "Fit the coefficients",
+        "goalZh": "拟合回归系数"
+      },
+      {
+        "id": "gradient-descent",
+        "reason": "Use the gradient of negative log likelihood to update the coefficients numerically.",
+        "zh": "用负对数似然的梯度迭代更新系数。",
+        "sourceIds": [
+          "l22-cs229"
+        ],
+        "goal": "Fit the coefficients",
+        "goalZh": "拟合回归系数"
+      }
+    ]
+  },
+  "classification-metrics": {
+    "essential": [
+      {
+        "id": "statistical-classification",
+        "reason": "Compare predicted categories with known categories to decide which cases belong in each confusion-matrix cell.",
+        "zh": "把预测类别与已知类别对照，判断各样本应计入混淆矩阵的哪一格。",
+        "sourceIds": [
+          "l22-eval"
+        ]
+      },
+      {
+        "id": "fractions",
+        "reason": "Read each error rate as a fraction with a particular denominator, such as all positive predictions.",
+        "zh": "按指标规定的分母理解错误比例，例如将所有预测正例作为分母。",
+        "sourceIds": [
+          "l22-eval"
+        ]
+      }
+    ]
+  },
+  "cross-validation": {
+    "essential": [
+      {
+        "id": "supervised-learning",
+        "reason": "Separate fitting a prediction rule on labeled examples from judging its errors on held-out examples.",
+        "zh": "先区分利用有标签样本拟合规则与利用留出样本判断其误差这两个过程。",
+        "sourceIds": [
+          "l22-isl"
+        ]
+      }
+    ]
+  },
+  "probability-calibration": {
+    "essential": [
+      {
+        "id": "conditional-probability",
+        "reason": "Compare the event frequency within a group of similar predicted probabilities to the probabilities themselves.",
+        "zh": "在预测概率相近的组内，比较实际事件频率与所报概率。",
+        "sourceIds": [
+          "l22-guo"
+        ]
+      }
+    ]
+  },
+  "roc-analysis": {
+    "essential": [
+      {
+        "id": "classification-metrics",
+        "reason": "Calculate the true-positive and false-positive rates at a single threshold before tracking both as the threshold changes.",
+        "zh": "先算出一个阈值下的真正率与假正率，再观察改变阈值时二者如何变化。",
+        "sourceIds": [
+          "l22-eval"
+        ]
+      }
+    ]
+  },
+  "bias-variance": {
+    "essential": [
+      {
+        "id": "expectation-variance",
+        "reason": "Average across repeated fits, then measure the spread of those fits around their average prediction.",
+        "zh": "对重复拟合取平均，再衡量各次拟合相对平均预测的离散程度。",
+        "sourceIds": [
+          "l22-geman",
+          "l22-cs229"
+        ]
+      },
+      {
+        "id": "supervised-learning",
+        "reason": "Distinguish variation due to the training sample from noise in a new target outcome.",
+        "zh": "区分由训练样本造成的变化与新目标结果本身的噪声。",
+        "sourceIds": [
+          "l22-isl"
+        ]
+      }
+    ]
+  },
+  "supervised-learning": {
+    "essential": [
+      {
+        "id": "machine-learning",
+        "reason": "First distinguish training from prediction. In supervised learning, each training example includes a known answer that the predictor can learn from.",
+        "zh": "先区分训练和预测。在监督学习中，每个训练样本都带有已知答案，预测器可以据此学习。",
+        "sourceIds": [
+          "l22-isl"
+        ]
+      }
+    ]
+  },
+  "empirical-risk-minimization": {
+    "essential": [
+      {
+        "id": "supervised-learning",
+        "reason": "Use each labeled example to compare the model’s output with its target and assign a loss.",
+        "zh": "用每一对输入与已知目标比较模型输出并赋予损失。",
+        "sourceIds": [
+          "l22-vap",
+          "l22-cs229"
+        ]
+      },
+      {
+        "id": "optimization",
+        "reason": "Search the candidate prediction rules for one that minimizes the chosen average training loss.",
+        "zh": "在候选预测规则中寻找使给定平均训练损失最小的规则。",
+        "sourceIds": [
+          "l22-vap"
+        ]
+      }
+    ]
+  },
+  "naive-bayes": {
+    "essential": [
+      {
+        "id": "statistical-classification",
+        "reason": "Identify which class labels must be compared for the same observed feature values.",
+        "zh": "确定面对同一组观测特征时要比较哪些类别标签。",
+        "sourceIds": [
+          "l22-nb"
+        ]
+      },
+      {
+        "id": "bayes-theorem",
+        "reason": "Multiply the prior class probability by a class-conditional feature likelihood to compare posterior class scores.",
+        "zh": "用类别先验概率乘以类别条件下的特征似然，从而比较各类别的后验分数。",
+        "sourceIds": [
+          "l22-nb"
+        ]
+      }
+    ]
+  },
+  "nearest-neighbor-classification": {
+    "essential": [
+      {
+        "id": "statistical-classification",
+        "reason": "Use known labels from nearby examples to choose a categorical answer for a new example.",
+        "zh": "利用附近样本的已知标签，为新样本选出一个类别。",
+        "sourceIds": [
+          "l22-isl"
+        ]
+      },
+      {
+        "id": "vector-norms",
+        "reason": "Measure the distance between two feature vectors and rank the training examples before voting.",
+        "zh": "先度量两个特征向量的距离并对训练样本排序，再进行投票。",
+        "sourceIds": [
+          "l22-isl"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "feature-scaling",
+        "reason": "Put coordinates on comparable scales before deciding which cases are close.",
+        "zh": "在判断哪些样本接近前，先把各坐标变换到可比较的尺度。",
+        "sourceIds": [
+          "l22-knn-scaling"
+        ],
+        "goal": "Compare features in different units",
+        "goalZh": "比较单位不同的特征"
+      }
+    ]
+  },
+  "linear-discriminant-analysis": {
+    "essential": [
+      {
+        "id": "statistical-classification",
+        "reason": "Use known classes to decide which separation is useful when projecting the features.",
+        "zh": "根据已知类别判断特征投影应当保留哪一种分离。",
+        "sourceIds": [
+          "l22-fisher",
+          "l22-isl"
+        ]
+      },
+      {
+        "id": "covariance-correlation",
+        "reason": "Assess within-class scatter relative to differences between the class means.",
+        "zh": "将各类内部的离散与类均值之间的差异作比较。",
+        "sourceIds": [
+          "l22-isl"
+        ]
+      },
+      {
+        "id": "linear-algebra",
+        "reason": "Project several features onto one direction with a weighted sum and express their scatter using a matrix.",
+        "zh": "用加权和将多个特征投影到同一方向，并用矩阵表示它们的离散程度。",
+        "sourceIds": [
+          "l22-fisher",
+          "l22-cs229"
+        ]
+      }
+    ]
+  },
+  "regularization": {
+    "essential": [
+      {
+        "id": "empirical-risk-minimization",
+        "reason": "Recognize the training-loss objective before adding a penalty for complex or large-coefficient solutions.",
+        "zh": "先辨认训练损失目标，再对过于复杂或系数过大的解施加惩罚。",
+        "sourceIds": [
+          "l22-cs229"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "vector-norms",
+        "reason": "Read the size of a coefficient vector to see how a ridge penalty discourages large coefficients.",
+        "zh": "读出系数向量的大小，理解岭惩罚怎样抑制大系数。",
+        "sourceIds": [
+          "l22-ridge",
+          "l22-cs229"
+        ],
+        "goal": "Understand the ridge penalty",
+        "goalZh": "理解岭惩罚"
+      }
+    ]
+  },
+  "feature-scaling": {
+    "essential": [
+      {
+        "id": "expectation-variance",
+        "reason": "Calculate a feature’s mean and standard deviation on the training data to express new values in standard-deviation units.",
+        "zh": "利用训练数据计算特征的均值和标准差，再把新观测值表示为若干个标准差。",
+        "sourceIds": [
+          "l22-scale"
+        ]
+      }
+    ]
+  },
+  "stochastic-gradient-descent": {
+    "essential": [
+      {
+        "id": "gradient-descent",
+        "reason": "Start with the full-gradient update so you can identify the quantity approximated by a single example or a batch.",
+        "zh": "先理解完整梯度更新，才能指出单个样本或一个小批量近似的是哪个量。",
+        "sourceIds": [
+          "l22-bottou"
+        ]
+      },
+      {
+        "id": "empirical-risk-minimization",
+        "reason": "Express training loss as an average over examples before using a sampled subset to estimate its gradient.",
+        "zh": "先把训练损失写成各样本损失的平均值，再用抽取的子集估计梯度。",
+        "sourceIds": [
+          "l22-bottou"
+        ]
+      }
+    ]
+  }
+}

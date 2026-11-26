@@ -1,0 +1,794 @@
+{
+  "concepts": {
+    "free-body-diagrams": {
+      "title": "受力图",
+      "aliases": [
+        "自由体图",
+        "FBD"
+      ],
+      "tags": [
+        "受力分析"
+      ],
+      "date": {
+        "label": "1687年",
+        "note": "牛顿在《自然哲学的数学原理》中发表运动定律，此处以受力分析的理论基础为时间标志。"
+      },
+      "summary": "单独选取一个物体，用箭头表示它受到的每个外力。由此可以判断运动方程中应包含哪些相互作用。",
+      "problem": "人拉着拴在箱子上的绳子时，哪些力实际作用在箱子上？",
+      "development": "选定系统边界便能区分内力与外力。把箭头沿坐标轴分解，就能分别列出各方向的运动方程。",
+      "limitations": "图中记录力的方向；接触力与摩擦力的大小可能还需借助接触模型或测量确定。",
+      "contributors": [
+        {
+          "name": "艾萨克·牛顿",
+          "role": "提出了解读受力图所用的运动定律。"
+        }
+      ],
+      "example": "书静置在水平桌面上时，重力向下，桌面的支持力向上。",
+      "representation": {
+        "explanation": "F 表示各个外力矢量，m 是恒定质量，a 是惯性参考系中测得的加速度。"
+      },
+      "sourceDigest": "5d4efa1efaabd0159659d072fd8f1fce9b0d87af8710222101b1d626da5fc2ea"
+    },
+    "control-volume-mass-balance": {
+      "title": "控制体质量衡算",
+      "aliases": [
+        "质量流量衡算",
+        "控制体分析"
+      ],
+      "tags": [
+        "连续性方程"
+      ],
+      "date": {
+        "label": "1757年",
+        "note": "欧拉发表的流体运动方程包含局部连续性方程。"
+      },
+      "summary": "围绕一个区域划定边界。在一段时间内，其内部质量的变化等于流入质量减去流出质量。",
+      "problem": "一个与多条管道相连的储槽中积存了多少流体？",
+      "development": "在整个区域上汇总局部连续性关系，可将各点变化合成一个储存项及各边界流量。",
+      "limitations": "密度变化时，仅知道体积流量并不够。对于移动边界，应使用相对于边界的通量。",
+      "contributors": [
+        {
+          "name": "莱昂哈德·欧拉",
+          "role": "以微分形式表述流体连续性。"
+        }
+      ],
+      "example": "储槽每秒流入 3 千克、流出 2 千克，每秒便积存 1 千克。",
+      "representation": {
+        "explanation": "M 是区域内的质量，各 ṁ 为穿过边界的非负质量流率。"
+      },
+      "sourceDigest": "ee297048915f56bcafeb67c50232e056ca45435f77b570466608831021450774"
+    },
+    "signal-convolution": {
+      "title": "信号卷积",
+      "aliases": [
+        "离散卷积",
+        "卷积和"
+      ],
+      "tags": [
+        "冲激响应"
+      ],
+      "date": {
+        "label": "1983年",
+        "note": "《信号与系统》第一版是这一早已存在的运算在教学应用上的里程碑。"
+      },
+      "summary": "把系统对冲激的响应平移并加权相加，即可组成输出。每个输入样本决定其中一份响应的权重。",
+      "problem": "怎样根据短促声音的回声预测一整段音乐产生的回声？",
+      "development": "线性使多个响应可以相加，时不变性保证延迟的冲激会产生相应延迟的同形响应。",
+      "limitations": "固定的冲激响应适用于线性时不变系统。反射物的移动或非线性失真会破坏这些假设。",
+      "contributors": [
+        {
+          "name": "艾伦·奥本海姆、艾伦·威尔斯基、伊恩·杨",
+          "role": "用卷积统一讲解连续与离散系统。"
+        }
+      ],
+      "example": "两点滑动平均的两个权重都是 ½，每个输出都是当前样本与前一样本的平均值。",
+      "representation": {
+        "explanation": "x 是离散输入，h 是冲激响应，y 是输出。对所有有贡献的整数采样位置求和。"
+      },
+      "sourceDigest": "28bf20f46735f9683ca07764f5691ea51da489d4bf7b0bed11e15f582c2dd861"
+    },
+    "normal-modes": {
+      "title": "简正模式",
+      "aliases": [
+        "简正振动",
+        "本征模式"
+      ],
+      "tags": [
+        "振动"
+      ],
+      "date": {
+        "label": "1753年",
+        "note": "伯努利在 1753 年的论文中用模式叠加讨论弦的振动。"
+      },
+      "summary": "在线性振动系统的某一简正模式中，各部分以同一频率振动，相对振幅保持固定的空间分布。",
+      "problem": "为什么拨动一根弦会同时产生几个不同的音高？",
+      "development": "边界条件限制了允许的振型。叠加这些振型可描述更一般的小幅振动。",
+      "limitations": "大幅位移可通过非线性力使模式耦合，强阻尼也可改变模式结构。",
+      "contributors": [
+        {
+          "name": "丹尼尔·伯努利",
+          "role": "提出弦的振动可由不同谐波的驻波叠加而成。"
+        }
+      ],
+      "example": "两端固定的弦在基频振动时，弦的中点是唯一的波腹。",
+      "representation": {
+        "explanation": "对于两端固定的理想均匀弦，L 是弦长，v 是波速，n 是正整数。"
+      },
+      "sourceDigest": "a43be0db992be4c8ebea4b235c74721e9400f19d04fa829af3dc1d79f1deb211"
+    },
+    "angular-momentum": {
+      "title": "角动量",
+      "aliases": [
+        "轨道角动量"
+      ],
+      "tags": [
+        "力矩"
+      ],
+      "date": {
+        "label": "1609年",
+        "note": "开普勒在《新天文学》中描述了等时间扫过等面积的规律，后来可用角动量守恒来解释。"
+      },
+      "summary": "角动量衡量物体相对于所选点的转动状态。角动量的变化反映物体相对于该点所受的力矩。",
+      "problem": "为什么行星速度虽变，单位时间扫过的面积却保持不变？",
+      "development": "在牛顿力学中，中心力对力心的力矩为零。守恒的角动量因此决定向径扫过面积的速率。",
+      "limitations": "角动量取决于参考点。相对于所选惯性原点的合外力矩为零时，角动量才守恒。",
+      "contributors": [
+        {
+          "name": "约翰内斯·开普勒",
+          "role": "表述了行星轨道的等面积规律。"
+        }
+      ],
+      "example": "外力矩可忽略时，滑冰者收拢手臂便会转得更快。",
+      "representation": {
+        "explanation": "对质点而言，r 是从原点指向质点的位置矢量，p 是动量，叉积确定角动量的大小和方向。"
+      },
+      "sourceDigest": "0890a21daa7f52ab660d8ec887084af8ae4179bd7eace50ea1b14acc4a9ad8ba"
+    },
+    "work-energy-theorem": {
+      "title": "动能定理",
+      "aliases": [
+        "功-能原理"
+      ],
+      "tags": [
+        "机械功"
+      ],
+      "date": {
+        "label": "1829年",
+        "note": "科里奥利在 1829 年的机械学著作中阐述了功与动能的定量联系。"
+      },
+      "summary": "作用于质点的合力所做的功等于其动能变化。计算功时取沿各段位移方向的力分量。",
+      "problem": "小车在阻力作用下还能前进多远才会停下？",
+      "development": "沿轨迹累积牛顿运动定律，就能把沿途各段推力或拉力与两端的速度联系起来。",
+      "limitations": "刚体的平动和转动动能都可能改变。物体发生形变时还需仔细处理内力做功。",
+      "contributors": [
+        {
+          "name": "加斯帕尔-古斯塔夫·科里奥利",
+          "role": "把机械功与正比于速度平方的动能量联系起来。"
+        }
+      ],
+      "example": "水平恒力 2 牛沿位移方向作用 3 米，若其他力不做功，物体的动能增加 6 焦。",
+      "representation": {
+        "explanation": "m 是恒定质量，v₁、v₂ 是在同一惯性参考系中测得的初速率和末速率。"
+      },
+      "sourceDigest": "89263f6d850df6149c6891dabb8282404a49d796500a45a49578d30121ff19de"
+    },
+    "mole": {
+      "title": "摩尔与物质的量",
+      "aliases": [
+        "摩尔数",
+        "阿伏伽德罗常数"
+      ],
+      "tags": [
+        "物质的量"
+      ],
+      "date": {
+        "label": "1971年",
+        "note": "第十四届国际计量大会于 1971 年采纳摩尔，现行定义于 2019 年生效。"
+      },
+      "summary": "一摩尔代表固定数目的指定基本单元。用摩尔可以在实验室尺度上比较分子、原子或离子的数目。",
+      "problem": "怎样用可测量的样品表示无法逐一清点的大量粒子？",
+      "development": "最初的国际单位制定义以碳-12 为参照。现行定义固定阿伏伽德罗常数的数值，使每摩尔所含单元数成为精确值。",
+      "limitations": "必须说明所指的基本单元。一摩尔氧原子的原子总数是一摩尔氧分子中原子总数的一半。",
+      "contributors": [
+        {
+          "name": "国际计量大会",
+          "role": "将摩尔确定为国际单位制基本单位。"
+        }
+      ],
+      "example": "一摩尔水分子含有两摩尔氢原子和一摩尔氧原子。",
+      "representation": {
+        "explanation": "N 是基本单元数，n 是以摩尔计的物质的量，Nₐ 精确等于 6.02214076 × 10²³ mol⁻¹。"
+      },
+      "sourceDigest": "ff0fd41d56b9b06a674cb2e16aeb04e37bd069a2720df39d50d703485d549d14"
+    },
+    "reaction-quotient": {
+      "title": "反应商",
+      "aliases": [
+        "反应活度商"
+      ],
+      "tags": [
+        "化学活度"
+      ],
+      "date": {
+        "label": "1864年",
+        "note": "古尔贝格和瓦格于 1864 年提出质量作用定律，现代的反应商则采用活度。"
+      },
+      "summary": "反应商比较当前状态下产物和反应物的活度。将其与平衡常数比较可以判断净反应方向。",
+      "problem": "给定初始混合物，其组成在趋近平衡时会如何变化？",
+      "development": "配平反应式的化学计量系数成为反应商中的指数。达到平衡时，反应商等于该温度下该反应的平衡常数。",
+      "limitations": "在适当条件下，浓度或分压可用于近似活度。反应商判断方向，动力学决定快慢。",
+      "contributors": [
+        {
+          "name": "卡托·古尔贝格、彼得·瓦格",
+          "role": "提出质量作用定律。"
+        }
+      ],
+      "example": "在 A ⇌ B 反应中，如果产物与反应物的初始活度比低于平衡值，此比值将增大。",
+      "representation": {
+        "explanation": "对于系数均为一的 A ⇌ B 反应，a(B) 和 a(A) 分别表示所考察时刻 B 与 A 的无量纲活度。"
+      },
+      "sourceDigest": "17f788058255e49585f1144c3a7eb2decc6dee4c1ff3e591311558c28981dc61"
+    },
+    "gibbs-free-energy": {
+      "title": "吉布斯自由能",
+      "aliases": [
+        "吉布斯能",
+        "吉布斯函数"
+      ],
+      "tags": [
+        "相平衡"
+      ],
+      "date": {
+        "label": "1876年",
+        "note": "吉布斯关于多相平衡的著作第一部分于 1876 年发表。"
+      },
+      "summary": "吉布斯自由能结合了焓和熵。对只做体积功的封闭系统，它给出恒温恒压下自发变化的方向。",
+      "problem": "热量释放与能量分布的变化怎样共同影响相平衡或化学平衡？",
+      "development": "在这些条件下，G 降低的过程能自发进行。比较各相的自由能可以解释稳定相为何会随温度改变。",
+      "limitations": "热力学上有利的转变可能极慢，活化势垒属于动力学问题。",
+      "contributors": [
+        {
+          "name": "约西亚·威拉德·吉布斯",
+          "role": "将恒温恒压下的平衡与热力学势联系起来。"
+        }
+      ],
+      "example": "在给定压力下的熔点，纯冰与液态水具有相等的摩尔吉布斯自由能。",
+      "representation": {
+        "explanation": "H 是焓，T 是绝对温度，S 是熵。G、H 及乘积 TS 的单位均为能量单位。"
+      },
+      "sourceDigest": "a3d9af5df224e08dabc550df06eaf0d95151a190233a16771e53275a7399c076"
+    },
+    "stress-strain": {
+      "title": "应力与应变",
+      "aliases": [
+        "工程应力",
+        "工程应变"
+      ],
+      "tags": [
+        "拉伸试验"
+      ],
+      "date": {
+        "label": "1678年",
+        "note": "胡克于 1678 年发表弹簧定律，这一早期力与伸长关系先于现代连续介质中的应力与应变概念。"
+      },
+      "summary": "应力衡量内力在截面上的分布强度，应变衡量相对形变。两者使不同尺寸的试样能够相互比较。",
+      "problem": "拉伸试验中，怎样比较长度和粗细均不同的两根金属丝？",
+      "development": "将拉力除以初始截面积、伸长量除以原长，便得到工程应力与工程应变。曲线初始线性段的斜率可用于测定杨氏模量。",
+      "limitations": "大应变会显著改变截面积。处理一般载荷时需要用张量描述应力和应变。",
+      "contributors": [
+        {
+          "name": "罗伯特·胡克",
+          "role": "发表了弹力与伸长量成正比的关系。"
+        }
+      ],
+      "example": "一根原长 1 米的金属丝伸长 1 毫米，工程拉应变为 0.001。",
+      "representation": {
+        "explanation": "对于单轴载荷，F 为轴向力，A₀ 为原截面积，ΔL 为伸长量，L₀ 为原长。"
+      },
+      "sourceDigest": "604de0472a0535a5244a34ff85b82093f29d281d395acd9594e24e3bedb5b1a7"
+    },
+    "yield-strength": {
+      "title": "屈服强度",
+      "aliases": [
+        "规定塑性延伸强度",
+        "屈服应力"
+      ],
+      "tags": [
+        "塑性变形"
+      ],
+      "date": {
+        "label": "1949年",
+        "note": "科特雷尔和比尔比于 1949 年从微观角度解释铁的屈服，当时机械屈服试验已得到应用。"
+      },
+      "summary": "屈服强度指按指定判据检测到塑性变形时的应力。超过这一区间后，试样卸载仍可残留形变。",
+      "problem": "金属能够承受多大拉应力，才会出现规定量的永久伸长？",
+      "development": "部分合金有清晰的屈服点。对平滑曲线，可用平行于弹性段的偏移直线确定规定塑性延伸强度。",
+      "limitations": "温度、应变速率和加载历史都会影响结果。许多延性金属先屈服，之后才达到抗拉强度。",
+      "contributors": [
+        {
+          "name": "艾伦·科特雷尔、布鲁斯·比尔比",
+          "role": "用位错钉扎解释铁中的屈服点现象。"
+        }
+      ],
+      "example": "取应力应变曲线与偏移 0.2% 的弹性平行线的交点，即可读出相应的规定塑性延伸强度。",
+      "representation": {
+        "explanation": "此直线与应力应变曲线的交点定义 0.2% 偏移屈服强度；E 是弹性模量，ε 是总工程应变。"
+      },
+      "sourceDigest": "cd9dc97619fa8bcb991f8343cf6608b4a6a6d3fe44fd1d22ff9d4fee462cfcda"
+    },
+    "miller-indices": {
+      "title": "米勒指数",
+      "aliases": [
+        "晶面指数",
+        "密勒指数"
+      ],
+      "tags": [
+        "晶面"
+      ],
+      "date": {
+        "label": "1839年",
+        "note": "米勒在 1839 年的《结晶学论》中介绍了这种记法。"
+      },
+      "summary": "三个整数组成的指标标记晶格中一组平行晶面的取向，坐标轴由晶格给定。",
+      "problem": "如何在不同比例尺的图中识别取向相同的晶面？",
+      "development": "先用晶格单位表示晶面截距，再取倒数并化为整数。晶面与某轴平行时，该轴对应的指数为零。",
+      "limitations": "指数取决于所选晶格基底。在非立方晶体中，[hkl] 方向未必垂直于 (hkl) 晶面。",
+      "contributors": [
+        {
+          "name": "威廉·哈洛斯·米勒",
+          "role": "系统整理了晶面的简明标记法。"
+        }
+      ],
+      "example": "在立方晶胞中，某平面在前两轴上的截距各为一个晶格间距，且平行于第三轴，其指数为 (110)。",
+      "representation": {
+        "explanation": "u、v、w 是不经过原点的晶面以晶格单位表示的截距，按约定将其倒数化为表示取向的整数指数。"
+      },
+      "sourceDigest": "bebb92922d4960260136573f56afbd4315a8a6db14448f9910955b91c77d18b7"
+    },
+    "atmospheric-lapse-rate": {
+      "title": "大气温度直减率",
+      "aliases": [
+        "环境温度直减率",
+        "气温垂直递减率"
+      ],
+      "tags": [
+        "垂直温度剖面"
+      ],
+      "date": {
+        "label": "1976年",
+        "note": "1976 年《美国标准大气》给出了参考温度剖面，各大气层的温度直减率不同。"
+      },
+      "summary": "环境温度直减率描述观测气柱中气温随高度下降的快慢。出现逆温时，其符号反转。",
+      "problem": "探空测量怎样揭示谷底与高空气温的差异？",
+      "development": "比较两个高度的温度可求得层平均值。将实测直减率与上升气块的冷却率比较，可以判断浮力变化。",
+      "limitations": "标准剖面提供参考。真实梯度取决于天气、湿度和高度；某些层中气温会随高度升高。",
+      "contributors": [
+        {
+          "name": "标准大气扩展委员会",
+          "role": "编制美国标准大气的参考剖面。"
+        }
+      ],
+      "example": "气球在 1 千米处测得 18°C，在 2 千米处测得 12°C，该层平均温度直减率为每千米 6 开尔文。",
+      "representation": {
+        "explanation": "T 是环境气温，z 是高度。Γ 为正表示气温随高度降低。"
+      },
+      "sourceDigest": "3d4977edb2809b274fc008d8f814e18552b5645a3fe6c38ec9af9a9b418e3030"
+    },
+    "potential-temperature": {
+      "title": "位温",
+      "aliases": [
+        "干位温"
+      ],
+      "tags": [
+        "绝热过程"
+      ],
+      "date": {
+        "label": "1888年",
+        "note": "1888 年的气象文献描述了将空气绝热移至同一参考气压时所达的温度。"
+      },
+      "summary": "位温是气块经可逆绝热压缩或膨胀到参考气压时所达到的温度。这样便能比较处于不同气压的气块。",
+      "problem": "两个海拔不同、温度计读数不同的干气块，是否可能位于同一条绝热线上？",
+      "development": "对热容近似恒定的理想干空气，修正气压即可把实测气温换算为位温。干气块做可逆绝热运动时保持此值。",
+      "limitations": "凝结放热会改变通常所说的干位温。在很宽的温度范围内，定热容近似的准确度会降低。",
+      "contributors": [
+        {
+          "name": "弗拉迪米尔·柯本、威廉·冯·贝佐尔德",
+          "role": "在气象学中使用位温概念。"
+        }
+      ],
+      "example": "干空气可逆绝热上升时会膨胀冷却，而位温保持不变。",
+      "representation": {
+        "explanation": "T 是绝对温度，p 是气块气压，p₀ 是固定参考气压，R 是干空气比气体常数，cₚ 是定压比热容。"
+      },
+      "sourceDigest": "bcd44009a3a6f76d8d231127506d5b60c6facf684f95184e5b214c43c8ec03b8"
+    },
+    "radiative-forcing": {
+      "title": "辐射强迫",
+      "aliases": [
+        "有效辐射强迫",
+        "ERF"
+      ],
+      "tags": [
+        "行星能量收支"
+      ],
+      "date": {
+        "label": "2021年",
+        "note": "2021 年的评估在历次报告基础上综合了多种因子的有效辐射强迫估计。"
+      },
+      "summary": "辐射强迫衡量指定扰动造成的地球净辐射收支变化。有效辐射强迫计入大气和地表的快速调整，排除全球地表增暖引起的响应。",
+      "problem": "怎样用同一种单位比较温室气体增加与反射阳光变化所带来的初始能量影响？",
+      "development": "计算大气顶向下与向上辐射之差的变化，可得到统一的能量通量度量。随后，反馈过程共同决定温度响应。",
+      "limitations": "相同的全球平均强迫可能产生不同的区域效应，必须说明参照基准以及采用的调整约定。",
+      "contributors": [
+        {
+          "name": "政府间气候变化专门委员会第一工作组",
+          "role": "在第六次评估中评估有效辐射强迫。"
+        }
+      ],
+      "example": "增加二氧化碳起初会减少向外的红外辐射通量，按净向下为正的约定产生正强迫。",
+      "representation": {
+        "explanation": "F↓、F↑ 是以瓦每平方米计的向下与向上辐射通量。计算有效强迫时，在规定地表温度约束下待快速调整后再求 ΔN。"
+      },
+      "sourceDigest": "ddf9fea16eca1866d349a96be4686e5ea45c67afaff23ee2fc8cf478bebaf349"
+    },
+    "membrane-potential": {
+      "title": "膜电位",
+      "aliases": [
+        "跨膜电压",
+        "静息膜电位"
+      ],
+      "tags": [
+        "电生理"
+      ],
+      "date": {
+        "label": "1902年",
+        "note": "伯恩施坦于 1902 年提出了关于静息生物电的膜学说。"
+      },
+      "summary": "细胞膜隔开含带电离子的溶液。离子的选择性移动与维持的浓度差在膜内外产生电压。",
+      "problem": "为什么静息神经元内部的电位可以低于外部？",
+      "development": "通道的通透性决定各种离子对电压的影响程度。离子泵参与维持浓度差，使这种电状态得以持续。",
+      "limitations": "静息电位因细胞和时间而变。仅在特定条件下，一种离子的平衡电位才可代表实际膜电位。",
+      "contributors": [
+        {
+          "name": "尤利乌斯·伯恩施坦",
+          "role": "把静息细胞两侧的电位差与选择性离子通透性联系起来。"
+        }
+      ],
+      "example": "读数为 −70 毫伏，表示测得的细胞内电位比细胞外参考电位低 70 毫伏。",
+      "representation": {
+        "explanation": "此处 Vₘ 定义为细胞内电势减去细胞外电势。"
+      },
+      "sourceDigest": "79095577794cc872fc33b68cc024121c395c67cf8c5dd68a7191cacdc8eff3fc"
+    },
+    "active-transport": {
+      "title": "主动运输",
+      "aliases": [
+        "原发性主动运输",
+        "继发性主动运输"
+      ],
+      "tags": [
+        "膜泵"
+      ],
+      "date": {
+        "label": "1957年",
+        "note": "斯科于 1957 年报道一种依赖阳离子的 ATP 酶，这是发现钠钾泵的重要一步。"
+      },
+      "summary": "主动运输将释放能量的过程与溶质逆电化学梯度的移动耦联。",
+      "problem": "离子会顺梯度泄漏，细胞如何在膜两侧维持不同的浓度？",
+      "development": "有些泵直接利用 ATP。另一些转运体则把一种物质的逆梯度移动与另一种物质的顺梯度移动耦联。",
+      "limitations": "运输方向取决于浓度梯度、电压梯度及可用能量。介导顺梯度被动流动的膜蛋白承担不同功能。",
+      "contributors": [
+        {
+          "name": "延斯·克里斯蒂安·斯科",
+          "role": "发现了与主动离子泵送相关的阳离子依赖性酶。"
+        }
+      ],
+      "example": "钠钾泵将钠离子运出动物细胞，同时将钾离子运入细胞。",
+      "representation": {
+        "explanation": "钠钾泵每完成一次典型循环，水解一个 ATP，输出三个钠离子并输入两个钾离子。"
+      },
+      "sourceDigest": "abf00046ba198a95c244b046d39d8865c16288b9e6de7f92cddd74a771195968"
+    },
+    "ecological-succession": {
+      "title": "生态演替",
+      "aliases": [
+        "初生演替",
+        "次生演替"
+      ],
+      "tags": [
+        "群落生态学"
+      ],
+      "date": {
+        "label": "1899年",
+        "note": "考尔斯于 1899 年通过比较不同年龄沙丘的景观来研究植被变化。"
+      },
+      "summary": "生态演替是干扰之后或新生境形成后，生物定居、相互作用并改变局地条件所伴随的群落组成变化。",
+      "problem": "一处裸露沙丘怎样逐步生长出草本、灌木，乃至一些树木？",
+      "development": "定殖、竞争、土壤形成及后续干扰共同影响哪些物种能留下来。比较不同年龄的样地可提出演替轨迹，再用长期观测检验。",
+      "limitations": "不同地点的演替路径可能不同。以邻近样地推断时间变化，需要它们的历史和环境具有足够可比性。",
+      "contributors": [
+        {
+          "name": "亨利·钱德勒·考尔斯",
+          "role": "比较了密歇根湖畔不同年龄沙丘上的植被。"
+        }
+      ],
+      "example": "农田弃耕后，草本植物起初可能占优势，后来灌木可能逐渐增多。",
+      "representation": {
+        "explanation": "一种描述方式是记录 S 个物种在各时刻 t 的相对丰度 p。此定义没有规定物种出现的顺序。"
+      },
+      "sourceDigest": "d7390aaa7864c39341b06db0c500e5d2ff3d817d9437b5144c4f013139b2bb04"
+    },
+    "stellar-magnitudes": {
+      "title": "恒星星等",
+      "aliases": [
+        "视星等",
+        "绝对星等"
+      ],
+      "tags": [
+        "测光尺度"
+      ],
+      "date": {
+        "label": "1856年",
+        "note": "波格森在 1856 年的论文中为古老的天文星等尺度采用了定量比值。"
+      },
+      "summary": "视星等是天体在指定波段内被接收到的辐射通量的对数度量。天体越亮，星等数值越小。",
+      "problem": "面对观测通量相差许多个数量级的恒星，如何采用同一种尺度比较亮度？",
+      "development": "相差五个星等对应通量相差 100 倍。绝对星等指无消光时将天体置于 10 秒差距处所得的视星等。",
+      "limitations": "比较时需使用一致的波段和零点。距离增加和星际尘埃都会使天体显得更暗。",
+      "contributors": [
+        {
+          "name": "诺曼·罗伯特·波格森",
+          "role": "规定了相差五个星等所对应的光通量比。"
+        }
+      ],
+      "example": "同一波段中，一颗 2 等星的接收通量是一颗 7 等星的 100 倍。",
+      "representation": {
+        "explanation": "m 为视星等，F 为接收波段通量，两者使用同一零点。"
+      },
+      "sourceDigest": "0dbf45d184684372937652493d3b61a516a78cf4fd58fc35dea44122cb221be9"
+    },
+    "transit-photometry": {
+      "title": "凌星测光法",
+      "aliases": [
+        "凌星法",
+        "凌星光变"
+      ],
+      "tags": [
+        "系外行星探测"
+      ],
+      "date": {
+        "label": "1999年",
+        "note": "研究团队于 1999 年公开 HD 209458 的观测结果，期刊论文发表于 2000 年。另一团队也独立观测到了该凌星。"
+      },
+      "summary": "监测恒星亮度，寻找行星从星面前方经过时反复出现的变暗。由变暗的深度和时序可约束相对大小和公转周期。",
+      "problem": "当行星的光淹没在明亮母星的光中时，怎样测量行星？",
+      "development": "重复的光变曲线提供轨道周期信息。模拟横越星面的路径以及星面亮度分布，可改进行星与恒星半径比的估计。",
+      "limitations": "只有取向合适的轨道才会发生凌星。食双星、星斑及邻近天体的光可能仿冒或冲淡亮度下降。",
+      "contributors": [
+        {
+          "name": "戴维·沙博诺及合作者",
+          "role": "报告了系外行星 HD 209458 b 的凌星测光观测。"
+        }
+      ],
+      "example": "若一颗不发光的小行星半径为亮度均匀的母星的十分之一，完全进入星面范围时约遮挡百分之一的星光。",
+      "representation": {
+        "explanation": "δ 是亮度下降的比例，Rₚ、R★ 分别为行星与恒星半径。这一面积近似假设发生非擦边凌星且临边昏暗可忽略。"
+      },
+      "sourceDigest": "ff487c89f34b95516044628bc1f2995e5ca11d2a278225a776802c64617eb0a3"
+    },
+    "incidence-prevalence": {
+      "title": "发病与患病频率",
+      "aliases": [
+        "发病密度",
+        "时点患病率"
+      ],
+      "tags": [
+        "疾病发生频率"
+      ],
+      "date": {
+        "label": "2006年",
+        "note": "2006 年第三版《流行病学原理》是这些早已沿用的度量方法的教学里程碑。"
+      },
+      "summary": "发病指标反映风险人群在一段时间内出现的新病例。患病指标描述在某一时点或期间内，人群中已有该病的比例。",
+      "problem": "如何区分因病程长而常见的疾病与新发风险高的疾病？",
+      "development": "累积发病风险以期初风险人群为分母，发病密度以人时为分母。时点患病率包括指定日期仍患病的新旧病例。",
+      "limitations": "病例定义、随访和分母都会影响解释。即使发病频率不变，病程与生存时间仍会影响患病率。",
+      "contributors": [
+        {
+          "name": "美国疾控中心流行病学教育团队",
+          "role": "在公共卫生课程中区分新发病例与现患病例的度量。"
+        }
+      ],
+      "example": "在 100 名期初无病且完整随访一年的封闭人群中，若有四个新病例，一年累积发病风险为 4%。",
+      "representation": {
+        "explanation": "对时点患病率，C(t) 是当时的患病人数，N(t) 是同一日期 t 的总人数。"
+      },
+      "sourceDigest": "d5cce8c940bac0e87c5ae60db42d9b0c899be1c1adc88fbca5523a4a8f1a0509"
+    },
+    "blood-pressure-resistance": {
+      "title": "血压与血管阻力",
+      "aliases": [
+        "血管阻力",
+        "血流压差"
+      ],
+      "tags": [
+        "血流动力学"
+      ],
+      "date": {
+        "label": "1733年",
+        "note": "黑尔斯在 1733 年的《血液静力学》中记载了动脉血压测量，后来的血流模型对血管阻力作出了定量描述。"
+      },
+      "summary": "通过某一血管床的血流量取决于两端压差和血管阻力。阻力反映产生一定流量需要多大的压差。",
+      "problem": "为什么上游动脉压力维持不变，小动脉变窄仍可能使灌注流量下降？",
+      "development": "对多个心搏取平均后，压降与平均流量相关。血管口径、长度和血液黏度都会影响阻力。",
+      "limitations": "真实动脉有顺应性，血流有搏动，口径也会变化。单个平均阻力无法描述脉搏波形。",
+      "contributors": [
+        {
+          "name": "斯蒂芬·黑尔斯",
+          "role": "发表了直接测量动脉血压的结果。"
+        }
+      ],
+      "example": "在压差不变时，有效阻力加倍会使该血管床中的平均流量减半。",
+      "representation": {
+        "explanation": "Q 是平均体积流量，两个 P 分别为上游和下游压力，R 是同一时段内的有效阻力。"
+      },
+      "sourceDigest": "7a3fd95465cb125d24b0695cbc6e37dba03c90617e2dc4e56531184cb9eac010"
+    },
+    "price-elasticity-demand": {
+      "title": "需求价格弹性",
+      "aliases": [
+        "需求的自身价格弹性",
+        "价格敏感度"
+      ],
+      "tags": [
+        "消费者需求"
+      ],
+      "date": {
+        "label": "1890年",
+        "note": "马歇尔的《经济学原理》于 1890 年出版，其中用弹性描述需求的敏感程度。"
+      },
+      "summary": "需求价格弹性衡量在需求的其他决定因素不变时，商品自身价格按比例变化所对应的需求量相对变化。",
+      "problem": "为什么相同百分比的涨价对某种商品销量影响甚微，却可能大幅减少另一种商品的销量？",
+      "development": "百分比变化消除了价格与数量单位的影响。点弹性描述微小变化，中点百分比可用来比较两个相距有限的观测值。",
+      "limitations": "需求或供给曲线移动时，观测到的销量与价格都可能变化。单凭价格与数量的相关性无法识别需求弹性。",
+      "contributors": [
+        {
+          "name": "阿尔弗雷德·马歇尔",
+          "role": "在《经济学原理》中系统论述需求弹性。"
+        }
+      ],
+      "example": "在某一价格附近，沿同一需求曲线涨价 1% 若对应需求量下降 2%，带符号点弹性约为 −2。",
+      "representation": {
+        "explanation": "P 是价格，Q 是可微需求曲线上的需求量。此处采用保留正负号的约定。"
+      },
+      "sourceDigest": "120cdc65dbc7b189430f102d2b55ce9ff8d85749250dbba0d94d0d4c66fc6b41"
+    },
+    "budget-constraints": {
+      "title": "预算约束",
+      "aliases": [
+        "预算线",
+        "预算集"
+      ],
+      "tags": [
+        "消费者选择"
+      ],
+      "date": {
+        "label": "1915年",
+        "note": "斯卢茨基 1915 年关于消费者预算的研究，是这一长期存在的概念在数学分析上的里程碑。"
+      },
+      "summary": "预算约束描述在给定价格和可用收入下消费者能负担的商品组合。预算边界显示资金用尽时商品之间的取舍。",
+      "problem": "每周预算固定时，两种商品有哪些可行的数量组合？",
+      "development": "将可负担的组合画出即可得到可行集。两种商品可连续分割且价格固定时，其边界斜率等于价格比的相反数。",
+      "limitations": "商品不可分、阶梯定价、信贷限制或多期决策都会改变可行集的形状。偏好决定最终选取哪种可负担组合。",
+      "contributors": [
+        {
+          "name": "叶夫根尼·斯卢茨基",
+          "role": "分析了支出约束下的消费者选择。"
+        }
+      ],
+      "example": "收入为 12 个货币单位时，可买三张单价为 4 的票，也可买两张票和两份单价为 2 的零食，两种组合都恰好用完预算。",
+      "representation": {
+        "explanation": "p 为固定正价格，q 为非负数量，I 为可用收入。等式成立时得到两种商品的预算线。"
+      },
+      "sourceDigest": "7596b0771f7019dfd979f11bf5c4324274dab1cca7cb059d2071e7391902f4f4"
+    }
+  },
+  "relationships": {
+    "inertia--free-body-diagrams": {
+      "explanation": "惯性说明了所选物体所受外力平衡时的运动情况。",
+      "sourceDigest": "0c8b6083075a563c050cd335abf285956dc691c461e73dbb195690b2b4c76222"
+    },
+    "fluid-dynamics--control-volume-mass-balance": {
+      "explanation": "流体动力学给出密度场和速度场，利用边界处的这两个量可计算质量通量。",
+      "sourceDigest": "299f7e8181037f18e9f381b89dd28803f1187ac7e3061ea2ae82bfc703b4d5ee"
+    },
+    "fourier-analysis--signal-convolution": {
+      "explanation": "满足变换条件时，傅里叶分析将时域卷积表示为频域乘法。",
+      "sourceDigest": "30c944beb60ad6322f9e7260ddd7cb711776a4c34f22c553b54d57c85e74e4e3"
+    },
+    "oscillations--normal-modes": {
+      "explanation": "即使整个系统有许多运动部件，每个简正模式仍表现为单个振子。",
+      "sourceDigest": "01a349e392267ffb6ab4547445237714ff83c7fb45d6f025cae21298df2d3b2a"
+    },
+    "geometry--angular-momentum": {
+      "explanation": "向径所扫面积的变化提供了单位质量轨道角动量的几何度量。",
+      "sourceDigest": "72ada42b35bcb4e1387a34440bbf64222097a1518dac3e8ef773e52a30bb07b5"
+    },
+    "classical-mechanics--work-energy-theorem": {
+      "explanation": "沿运动路径对牛顿第二定律积分，可得到质点的动能定理。",
+      "sourceDigest": "1b357f7db0ad181bc5f87d3d268690ae4d6df00ebb0713e9c4eca93b8191cc58"
+    },
+    "avogadro-hypothesis--mole": {
+      "explanation": "阿伏伽德罗比较气体中分子数目的假说，为联系可测的物质的量与粒子数提供了背景。",
+      "sourceDigest": "1c07e7243e528b27ede7b1171a8d25f0d327c2d6890353620e9c4dfd8174cbe8"
+    },
+    "chemical-equilibrium--reaction-quotient": {
+      "explanation": "平衡状态提供了参照，可据此判断当前反应商的大小。",
+      "sourceDigest": "27943b887409d5567ca49f0fa5a364db6fec9b0d6138bb33fda4fa6c5f83fc2a"
+    },
+    "entropy--gibbs-free-energy": {
+      "explanation": "熵项以过程发生时的温度为权重，反映能量的分散程度。",
+      "sourceDigest": "234551080682b647f5eea826d078b2f76682bd92c916c643461f15e457d8907c"
+    },
+    "measurement--stress-strain": {
+      "explanation": "测量载荷、长度和面积，便能区分试样几何尺寸与材料响应的作用。",
+      "sourceDigest": "587ff5433630424b73afd6a6b9925c2bd251b0a8f39263b421ef7e177cb728f6"
+    },
+    "dislocations--yield-strength": {
+      "explanation": "阻碍位错运动的因素有助于解释相似金属为何具有不同的屈服强度。",
+      "sourceDigest": "db9efef141d971b707a60af09efcbd73d913359707228007c92c924219cc47d3"
+    },
+    "geometry--miller-indices": {
+      "explanation": "坐标轴上的截距可以从几何角度表征晶面取向。",
+      "sourceDigest": "26c5c11ce55759107ac21efb432d7cebdafccb77c0f7f4b55960171430b53637"
+    },
+    "gas-laws--atmospheric-lapse-rate": {
+      "explanation": "解读大气垂直剖面时，气体定律给出气压、气温与密度之间的联系。",
+      "sourceDigest": "320442690d706f145e03823679b276bb075b3903a184430de719c56bfa032168"
+    },
+    "thermodynamics--potential-temperature": {
+      "explanation": "可逆绝热压缩的热力学关系决定位温所用的气压修正。",
+      "sourceDigest": "dcbe6ec3620f7239ef0476249bc07f301cf5573b166a2bbbc48332fab34c7998"
+    },
+    "greenhouse-effect--radiative-forcing": {
+      "explanation": "改变红外吸收会改变向外辐射，从而将温室效应与辐射强迫联系起来。",
+      "sourceDigest": "80d84d3bcd76932d2406b556488cc2b1ccc7a6f454e2956c9bc92825701a7c7a"
+    },
+    "electric-charge--membrane-potential": {
+      "explanation": "在膜两侧分隔少量异号净电荷即可产生电位差。",
+      "sourceDigest": "daef12a36760f5352724742796fd578a1b95a73d38d98abec9bb89de82ff2586"
+    },
+    "atp-energy-coupling--active-transport": {
+      "explanation": "ATP 水解可以驱动单独发生时在能量上不利的离子移动。",
+      "sourceDigest": "423d481d638293d2081051b1c1f0255a9c3cc1dbcbf250cf16459c5f396533bb"
+    },
+    "ecology--ecological-succession": {
+      "explanation": "生态学研究生物与环境之间的相互作用，演替关注这些作用怎样随时间改变群落组成。",
+      "sourceDigest": "32c87f4ccc77e9764599ab99d4b659a225bb372f6bbdb179bea28006675e08f7"
+    },
+    "logarithms--stellar-magnitudes": {
+      "explanation": "对数把亮度的倍数关系转化为星等之间的加法差值。",
+      "sourceDigest": "9e92f301a60197cc36c7986212c37ec40f9b0937405c2a4105b74df1961405c4"
+    },
+    "exoplanets--transit-photometry": {
+      "explanation": "HD 209458 的行星已有光谱轨道，据此预测的合相时刻可用于寻找凌星。",
+      "sourceDigest": "e0c4a186b91947bcfbbbc3dcac774733db40a2a5a5e1fd7607b80dd63eb7a987"
+    },
+    "epidemiology--incidence-prevalence": {
+      "explanation": "流行病学比较首先要说明病例计数所对应的人群和时间范围。",
+      "sourceDigest": "6cf663b954cb0745cfad3835dacc9bbeda6225625c805c6df959c72c1c4ac63f"
+    },
+    "blood-circulation--blood-pressure-resistance": {
+      "explanation": "封闭循环提供了确定的通路，可沿途比较压力和流量。",
+      "sourceDigest": "0e4036b8d1b462dc521b705f795b7745ccd38e5b5dc32eaa076adec0e18f8a6d"
+    },
+    "marginal-utility--price-elasticity-demand": {
+      "explanation": "边际评价有助于解释商品价格变化时购买选择为何会变化。",
+      "sourceDigest": "8491be12f720db920ba36ab48984e889d93dfa2631d1cd6929bf5240a4f546c4"
+    },
+    "marginal-utility--budget-constraints": {
+      "explanation": "根据边际评价预测消费者的选择，还需要知道其所能负担的商品组合。",
+      "sourceDigest": "c1fc37d5cf7cf1eea34132839e0eb538c60d5f4f5b864e595eeafb52ca03b1c6"
+    }
+  }
+}

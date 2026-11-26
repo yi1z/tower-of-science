@@ -1,0 +1,1675 @@
+{
+  "concepts": [
+    {
+      "id": "random-variables",
+      "title": "Random variables",
+      "aliases": [
+        "Random variable"
+      ],
+      "discipline": "mathematics",
+      "branchId": "math-probability",
+      "tags": [],
+      "kind": "mathematics",
+      "date": {
+        "year": 1933,
+        "label": "1933",
+        "precision": "exact",
+        "note": "Kolmogorov's 1933 foundations gave random variables a precise place in probability theory."
+      },
+      "summary": "A random variable assigns a numerical value to each possible outcome. Its distribution tells us which values it takes and with what probabilities.",
+      "problem": "How can the same probability model describe both the result of a toss and the total from several tosses?",
+      "development": "The underlying outcome can be a sequence or an object. A numerical function of it has a distribution induced by the probabilities of the original events.",
+      "limitations": "Different variables can have the same distribution while responding differently to the very same outcome.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Andrey Kolmogorov",
+          "role": "Formalized numerical functions of outcomes in a measure-based framework."
+        }
+      ],
+      "sourceIds": [
+        "l22-kol",
+        "l22-prob"
+      ],
+      "claimSources": {
+        "summary": [
+          "l22-prob"
+        ],
+        "history": [
+          "l22-kol"
+        ]
+      },
+      "example": "Flip two fair independent coins. The number of heads is one on either HT or TH, giving probability one half.",
+      "representation": {
+        "kind": "formula",
+        "expression": "X(ω) ∈ ℝ",
+        "explanation": "X maps outcome ω to a real number. Sets such as {ω : X(ω) ≤ x} must be events to which a probability can be assigned.",
+        "sourceIds": [
+          "l22-prob"
+        ]
+      }
+    },
+    {
+      "id": "expectation-variance",
+      "title": "Expectation and variance",
+      "aliases": [
+        "Expected value and variance"
+      ],
+      "discipline": "mathematics",
+      "branchId": "math-probability",
+      "tags": [],
+      "kind": "mathematics",
+      "date": {
+        "year": 1657,
+        "label": "1657",
+        "precision": "exact",
+        "note": "Huygens published his analysis of the fair value of chances in 1657."
+      },
+      "summary": "Expectation locates the probability-weighted center of a numerical outcome. Variance measures its average squared distance from that center.",
+      "problem": "Two games have the same average payout. How can we distinguish a steady payment from one that fluctuates wildly?",
+      "development": "Fair valuations of uncertain payments supplied an early model of expectation. Modern probability also describes spread by averaging squared deviations.",
+      "limitations": "A heavy-tailed distribution can lack a finite variance or even a finite mean. The two moments alone rarely specify a distribution.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Christiaan Huygens",
+          "role": "Calculated fair stakes in games with uncertain outcomes."
+        }
+      ],
+      "sourceIds": [
+        "l22-huy",
+        "l22-prob"
+      ],
+      "claimSources": {
+        "summary": [
+          "l22-prob"
+        ],
+        "history": [
+          "l22-huy"
+        ]
+      },
+      "example": "A fixed payout of 5 and an equal chance of 0 or 10 both average 5. Their variances are 0 and 25 respectively.",
+      "representation": {
+        "kind": "formula",
+        "expression": "μ = Σᵢ pᵢxᵢ,   Var(X) = Σᵢ pᵢ(xᵢ − μ)²",
+        "explanation": "For discrete values xᵢ with probabilities pᵢ summing to one, μ is the mean. The variance has the square of the original units, assuming the sums converge.",
+        "sourceIds": [
+          "l22-prob"
+        ]
+      }
+    },
+    {
+      "id": "conditional-probability",
+      "title": "Conditional probability",
+      "aliases": [
+        "Probability given an event"
+      ],
+      "discipline": "mathematics",
+      "branchId": "math-probability",
+      "tags": [],
+      "kind": "mathematics",
+      "date": {
+        "year": 1933,
+        "label": "1933",
+        "precision": "exact",
+        "note": "Kolmogorov's 1933 treatise presented conditional probabilities within an axiomatic theory."
+      },
+      "summary": "Learning that one event occurred changes which outcomes are still possible. Conditional probability measures the share of their probability that also satisfies a second event.",
+      "problem": "Among draws known to be red, what fraction are hearts?",
+      "development": "The elementary event ratio long predates the axioms. It underlies Bayes' theorem, which relates probabilities conditioned in opposite directions.",
+      "limitations": "The elementary ratio requires a conditioning event of positive probability. Conditioning on an exact continuous value requires other machinery.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Andrey Kolmogorov",
+          "role": "Placed conditioning in the general theory of probability."
+        }
+      ],
+      "sourceIds": [
+        "l22-kol",
+        "l22-prob"
+      ],
+      "claimSources": {
+        "summary": [
+          "l22-prob"
+        ],
+        "history": [
+          "l22-kol"
+        ]
+      },
+      "example": "In a standard shuffled deck, 13 of the 26 red cards are hearts. The probability of a heart given red is one half.",
+      "representation": {
+        "kind": "formula",
+        "expression": "P(A ∣ B) = P(A ∩ B) / P(B)",
+        "explanation": "A and B are events and P(B) > 0. The numerator keeps outcomes satisfying both events while the denominator rescales to the restricted population.",
+        "sourceIds": [
+          "l22-prob"
+        ]
+      }
+    },
+    {
+      "id": "covariance-correlation",
+      "title": "Covariance and correlation",
+      "aliases": [
+        "Pearson correlation"
+      ],
+      "discipline": "mathematics",
+      "branchId": "math-probability",
+      "tags": [],
+      "kind": "mathematics",
+      "date": {
+        "year": 1896,
+        "label": "1896",
+        "precision": "exact",
+        "note": "Pearson's 1896 paper treated regression and correlation mathematically in the study of heredity."
+      },
+      "summary": "Covariance records whether two quantities tend to move together above and below their means. Pearson correlation rescales this linear association to a unitless measure.",
+      "problem": "Can we compare the strength of a linear association after changing centimeters to meters?",
+      "development": "Covariance averages paired deviations. Dividing by both standard deviations removes units and connects probabilistic variation to regression and principal components.",
+      "limitations": "Zero correlation need not mean independence. Outliers and mixtures of groups can change a correlation substantially.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Karl Pearson",
+          "role": "Developed a quantitative treatment of correlation and regression."
+        }
+      ],
+      "sourceIds": [
+        "l22-pear",
+        "l22-prob"
+      ],
+      "claimSources": {
+        "summary": [
+          "l22-prob"
+        ],
+        "history": [
+          "l22-pear"
+        ]
+      },
+      "example": "Convert all paired temperature readings from Celsius to Fahrenheit on one instrument. Covariance changes but correlation stays the same.",
+      "representation": {
+        "kind": "formula",
+        "expression": "ρ = E[(X − μₓ)(Y − μᵧ)] / (σₓσᵧ)",
+        "explanation": "The numerator is covariance. X and Y need finite, positive standard deviations σₓ and σᵧ. Their means are μₓ and μᵧ.",
+        "sourceIds": [
+          "l22-prob"
+        ]
+      }
+    },
+    {
+      "id": "multivariable-calculus",
+      "title": "Multivariable calculus",
+      "aliases": [
+        "Partial differentiation",
+        "multi variable calculus"
+      ],
+      "discipline": "mathematics",
+      "branchId": "math-analysis",
+      "tags": [],
+      "kind": "mathematics",
+      "date": {
+        "year": 1755,
+        "label": "1755",
+        "precision": "exact",
+        "note": "Euler's 1755 differential calculus treated differentiation of functions with several variables."
+      },
+      "summary": "Multivariable calculus follows change when a quantity depends on several inputs. Partial derivatives isolate one input, and the gradient combines them into a local direction of change.",
+      "problem": "On a hillside, what does the eastward slope tell us about the slope along a diagonal trail?",
+      "development": "Single-variable calculus follows a curve. Partial derivatives, directional derivatives and multiple integrals extend this reasoning to surfaces and higher dimensions.",
+      "limitations": "Partial derivatives alone do not guarantee a differentiable surface. A gradient supplies only local information.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Leonhard Euler",
+          "role": "Systematized differential calculations for functions of several variables."
+        }
+      ],
+      "sourceIds": [
+        "l22-euler",
+        "l22-calc"
+      ],
+      "claimSources": {
+        "summary": [
+          "l22-calc"
+        ],
+        "history": [
+          "l22-euler"
+        ]
+      },
+      "example": "For height h = x² + 3y, the northward slope is 3 everywhere while the eastward slope changes with x.",
+      "representation": {
+        "kind": "formula",
+        "expression": "Dᵤf = ∇f · u",
+        "explanation": "At a differentiable point of f, the dot product of its gradient with a unit vector u gives the rate of change per unit distance in that direction.",
+        "sourceIds": [
+          "l22-calc"
+        ]
+      }
+    },
+    {
+      "id": "convex-optimization",
+      "title": "Convex optimization",
+      "aliases": [
+        "Convex programming"
+      ],
+      "discipline": "mathematics",
+      "branchId": "math-analysis",
+      "tags": [],
+      "kind": "method",
+      "date": {
+        "year": 1951,
+        "label": "1951",
+        "precision": "exact",
+        "note": "Kuhn and Tucker's 1951 nonlinear programming paper developed optimality conditions for constrained problems."
+      },
+      "summary": "Convex optimization minimizes a bowl-shaped objective over a set that contains the straight line between any two of its points. Every local minimum is then global.",
+      "problem": "When does improving a nearby solution suffice to find the best achievable objective value?",
+      "development": "Convexity gives general optimization an especially tractable case. Under suitable regularity assumptions, multipliers describe how constraints shape the optimum.",
+      "limitations": "Convexity alone does not imply a unique minimizer or guarantee that a minimum is attained.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Harold Kuhn",
+          "role": "Developed multiplier conditions for constrained nonlinear optimization."
+        },
+        {
+          "name": "Albert Tucker",
+          "role": "Developed multiplier conditions for constrained nonlinear optimization."
+        }
+      ],
+      "sourceIds": [
+        "l22-kuhn",
+        "l22-convex"
+      ],
+      "claimSources": {
+        "summary": [
+          "l22-convex"
+        ],
+        "history": [
+          "l22-kuhn"
+        ]
+      },
+      "example": "Fit a line by minimizing a sum of squared residuals. Any locally optimal coefficient vector is globally optimal.",
+      "representation": {
+        "kind": "formula",
+        "expression": "f(tx + (1 − t)y) ≤ tf(x) + (1 − t)f(y)",
+        "explanation": "For feasible x and y and 0 ≤ t ≤ 1, the segment must remain feasible and the objective f must satisfy this inequality.",
+        "sourceIds": [
+          "l22-convex"
+        ]
+      }
+    },
+    {
+      "id": "vector-norms",
+      "title": "Vector norms",
+      "aliases": [
+        "Vector length"
+      ],
+      "discipline": "mathematics",
+      "branchId": "math-geometry",
+      "tags": [],
+      "kind": "mathematics",
+      "date": {
+        "year": 1922,
+        "label": "1922",
+        "precision": "exact",
+        "note": "Banach's 1922 paper studied abstract spaces equipped with a norm and a completeness condition."
+      },
+      "summary": "A norm assigns a length to a vector. Applying it to the difference between two vectors measures how far apart their points are.",
+      "problem": "How can a search procedure decide which pair of feature vectors is closest?",
+      "development": "The familiar Euclidean length extends to other lengths satisfying positivity, absolute scaling and the triangle inequality. Different norms can change which examples count as neighbors.",
+      "limitations": "Features measured on different scales may dominate a distance. Choosing a norm requires a judgment about which differences matter.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Stefan Banach",
+          "role": "Axiomatized a class of complete normed vector spaces."
+        }
+      ],
+      "sourceIds": [
+        "l22-banach",
+        "l22-convex"
+      ],
+      "claimSources": {
+        "summary": [
+          "l22-convex"
+        ],
+        "history": [
+          "l22-banach"
+        ]
+      },
+      "example": "A displacement of three blocks east and four north has Euclidean length five, but length seven if movement is restricted to the grid.",
+      "representation": {
+        "kind": "formula",
+        "expression": "‖x‖₂ = √(Σᵢ xᵢ²)",
+        "explanation": "This Euclidean norm sums squared real coordinates xᵢ and takes a square root. The distance between u and v is ‖u − v‖₂.",
+        "sourceIds": [
+          "l22-convex"
+        ]
+      }
+    },
+    {
+      "id": "bayesian-inference",
+      "title": "Bayesian inference",
+      "aliases": [
+        "Bayesian statistics"
+      ],
+      "discipline": "methods",
+      "branchId": "methods-inference",
+      "tags": [],
+      "kind": "method",
+      "date": {
+        "year": 1774,
+        "label": "1774",
+        "precision": "exact",
+        "note": "Laplace's 1774 memoir investigated the probabilities of causes given observed events."
+      },
+      "summary": "Bayesian inference combines prior uncertainty about a quantity with a model of how observations arise. The result is a posterior distribution describing what the data support under those assumptions.",
+      "problem": "After several tosses of a possibly biased coin, which values of its chance of heads remain plausible?",
+      "development": "Bayes' theorem supplies an identity. An inference requires additional choices about the prior, likelihood and observations. Posterior prediction averages possible outcomes over the remaining uncertainty.",
+      "limitations": "A precise posterior can still mislead when the data model is poor. With little information, changing the prior can noticeably change conclusions.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Pierre-Simon Laplace",
+          "role": "Analyzed inference from observed events to uncertain causes."
+        }
+      ],
+      "sourceIds": [
+        "l22-lap",
+        "l22-bda"
+      ],
+      "claimSources": {
+        "summary": [
+          "l22-bda"
+        ],
+        "history": [
+          "l22-lap"
+        ]
+      },
+      "example": "Start with a uniform prior on a coin's chance of heads. Three independent heads and one tail produce a Beta(4, 2) posterior.",
+      "representation": {
+        "kind": "formula",
+        "expression": "p(θ ∣ y) ∝ p(y ∣ θ)p(θ)",
+        "explanation": "For observed y and unknown θ, the posterior is proportional to likelihood times prior. A finite, positive normalizing constant makes the posterior integrate or sum to one.",
+        "sourceIds": [
+          "l22-bda"
+        ]
+      }
+    },
+    {
+      "id": "linear-regression",
+      "title": "Linear regression",
+      "aliases": [
+        "Linear regression model"
+      ],
+      "discipline": "methods",
+      "branchId": "methods-inference",
+      "tags": [],
+      "kind": "method",
+      "date": {
+        "year": 1886,
+        "label": "1886",
+        "precision": "exact",
+        "note": "Galton's 1886 paper on family heights described regression toward the population average."
+      },
+      "summary": "Linear regression models the average numerical response as a weighted combination of predictors. Residuals measure how far individual observations depart from their fitted values.",
+      "problem": "How much does expected travel time change for each additional kilometer?",
+      "development": "Regression became a general approach to conditional averages. Least squares supplies one fitting rule, minimizing squared residuals over the coefficients.",
+      "limitations": "A fitted slope need not be causal. Extreme extrapolation or unmodeled curvature can make a good-looking line unreliable.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Francis Galton",
+          "role": "Analyzed regression toward the mean in paired stature measurements."
+        }
+      ],
+      "sourceIds": [
+        "l22-gal",
+        "l22-isl"
+      ],
+      "claimSources": {
+        "summary": [
+          "l22-isl"
+        ],
+        "history": [
+          "l22-gal"
+        ]
+      },
+      "example": "A fitted trip time of 4 + 2d minutes has a four-minute intercept and adds two minutes per kilometer d.",
+      "representation": {
+        "kind": "formula",
+        "expression": "E[Y ∣ X = x] = β₀ + Σⱼ βⱼxⱼ",
+        "explanation": "The conditional mean of numerical response Y is modeled as an intercept β₀ plus coefficients βⱼ times predictor values xⱼ. Linearity is in the coefficients.",
+        "sourceIds": [
+          "l22-isl"
+        ]
+      }
+    },
+    {
+      "id": "statistical-classification",
+      "title": "Statistical classification",
+      "aliases": [
+        "Classification"
+      ],
+      "discipline": "methods",
+      "branchId": "methods-inference",
+      "tags": [],
+      "kind": "method",
+      "date": {
+        "year": 1936,
+        "label": "1936",
+        "precision": "exact",
+        "note": "Fisher's 1936 taxonomic study used multiple flower measurements to distinguish groups."
+      },
+      "summary": "A classifier uses observed features to predict a category. Labeled examples let a learner discover which feature patterns distinguish classes and test its predictions on new cases.",
+      "problem": "Can we identify the species of a new flower given measurements and a collection of previously identified flowers?",
+      "development": "Discriminant analysis supplies one early rule. A nearest-neighbor rule instead votes among similar labeled cases, while logistic models estimate class probabilities before a decision is made.",
+      "limitations": "A category prediction depends on the labels, population and costs of errors. Accuracy on training examples alone tells little about new cases.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Ronald A. Fisher",
+          "role": "Demonstrated a multivariate discriminant rule on measurements of flowers."
+        }
+      ],
+      "sourceIds": [
+        "l22-fisher",
+        "l22-isl"
+      ],
+      "claimSources": {
+        "summary": [
+          "l22-isl"
+        ],
+        "history": [
+          "l22-fisher"
+        ]
+      },
+      "example": "Three nearby labeled flowers include two of species A and one of species B. A three-neighbor majority rule predicts A for the new flower.",
+      "representation": {
+        "kind": "formula",
+        "expression": "ŷ = g(x),   ŷ ∈ {1, …, K}",
+        "explanation": "Decision rule g maps features x to one of K category labels. A rule can compare probabilities, follow a tree or vote among neighbors.",
+        "sourceIds": [
+          "l22-isl"
+        ]
+      }
+    },
+    {
+      "id": "logistic-regression",
+      "title": "Logistic regression",
+      "aliases": [
+        "Logit model"
+      ],
+      "discipline": "methods",
+      "branchId": "methods-inference",
+      "tags": [],
+      "kind": "method",
+      "date": {
+        "year": 1958,
+        "label": "1958",
+        "precision": "exact",
+        "note": "Cox's 1958 paper studied regression models for binary sequences using logistic probabilities."
+      },
+      "summary": "Logistic regression models the probability of a binary outcome through a linear predictor for its log odds. A separate threshold turns the probability into a class decision.",
+      "problem": "How can features predict a probability while keeping it between zero and one for every input?",
+      "development": "Maximum likelihood fits the coefficients. Unlike ordinary linear regression on a numerical response, the inverse logit bends the fitted value into a probability.",
+      "limitations": "A linear log-odds relation can miss interactions. Perfect separation can send unpenalized estimates toward infinity.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "David R. Cox",
+          "role": "Analyzed logistic regression for binary responses."
+        }
+      ],
+      "sourceIds": [
+        "l22-cox",
+        "l22-isl"
+      ],
+      "claimSources": {
+        "summary": [
+          "l22-isl"
+        ],
+        "history": [
+          "l22-cox"
+        ]
+      },
+      "example": "A one-unit increase with coefficient ln 2 doubles the odds, taking probability from one half to two thirds when other inputs are fixed.",
+      "representation": {
+        "kind": "formula",
+        "expression": "ln[p/(1 − p)] = β₀ + βᵀx",
+        "explanation": "Here p is the conditional probability of class 1 given features x, with 0 < p < 1. Coefficients β describe additive changes in log odds.",
+        "sourceIds": [
+          "l22-isl"
+        ]
+      }
+    },
+    {
+      "id": "classification-metrics",
+      "title": "Classification metrics",
+      "aliases": [
+        "Precision and recall"
+      ],
+      "discipline": "methods",
+      "branchId": "methods-inference",
+      "tags": [],
+      "kind": "method",
+      "date": {
+        "year": 1971,
+        "label": "1971",
+        "precision": "exact",
+        "note": "Townsend's 1971 analysis of an alphabetic confusion matrix studied patterns in letter-identification errors."
+      },
+      "summary": "A confusion matrix counts actual and predicted categories together. Metrics such as precision and recall use different denominators to answer different questions about the errors.",
+      "problem": "Of all flagged messages, how many deserved a flag? Of all messages that deserved one, how many were found?",
+      "development": "A binary table groups predictions into true and false positives and negatives. These counts support many metrics, including measures that emphasize rare positive cases.",
+      "limitations": "A metric depends on the positive class and chosen threshold. A denominator of zero requires an explicit reporting convention.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "James T. Townsend",
+          "role": "Used a confusion matrix to analyze experimental identification errors."
+        }
+      ],
+      "sourceIds": [
+        "l22-town",
+        "l22-eval"
+      ],
+      "claimSources": {
+        "summary": [
+          "l22-eval"
+        ],
+        "history": [
+          "l22-town"
+        ]
+      },
+      "example": "Eight true flags, four false flags and two missed positives give precision 8/12 and recall 8/10.",
+      "representation": {
+        "kind": "formula",
+        "expression": "Precision = TP/(TP + FP),   Recall = TP/(TP + FN)",
+        "explanation": "TP counts true positives, FP false positives and FN false negatives for a specified positive class. Both denominators are assumed nonzero.",
+        "sourceIds": [
+          "l22-eval"
+        ]
+      }
+    },
+    {
+      "id": "cross-validation",
+      "title": "Cross-validation",
+      "aliases": [
+        "K-fold cross-validation"
+      ],
+      "discipline": "methods",
+      "branchId": "methods-inference",
+      "tags": [],
+      "kind": "method",
+      "date": {
+        "year": 1974,
+        "label": "1974",
+        "precision": "exact",
+        "note": "Stone's 1974 paper analyzed cross-validation for selecting and assessing statistical predictions."
+      },
+      "summary": "Cross-validation rotates the role of held-out examples so each fold can test a model trained on other folds. The combined errors estimate performance under that splitting scheme.",
+      "problem": "With a limited dataset, how can we assess a model on examples it did not use for fitting?",
+      "development": "Refitting on several partitions reduces dependence on a single train-test split. Every fitted preprocessing step belongs inside each training fold.",
+      "limitations": "Random folds can leak information across time or across repeated observations of one subject. Reusing scores for model selection can make reported performance optimistic.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Mervyn Stone",
+          "role": "Analyzed held-out prediction for assessment and model choice."
+        }
+      ],
+      "sourceIds": [
+        "l22-stone",
+        "l22-isl"
+      ],
+      "claimSources": {
+        "summary": [
+          "l22-isl"
+        ],
+        "history": [
+          "l22-stone"
+        ]
+      },
+      "example": "For 100 independent labeled samples, five equal folds give five tests on 20 samples. Each test uses a model fitted on the other 80.",
+      "representation": {
+        "kind": "formula",
+        "expression": "CV = (1/n) Σᵢ L(yᵢ, f₋ₖ₍ᵢ₎(xᵢ))",
+        "explanation": "Each of n observations contributes loss L using the model f fitted without the fold k(i) containing observation i. The split must match the intended prediction setting.",
+        "sourceIds": [
+          "l22-isl"
+        ]
+      }
+    },
+    {
+      "id": "probability-calibration",
+      "title": "Probability calibration",
+      "aliases": [
+        "Classifier calibration"
+      ],
+      "discipline": "methods",
+      "branchId": "methods-inference",
+      "tags": [],
+      "kind": "method",
+      "date": {
+        "year": 1973,
+        "label": "1973",
+        "precision": "exact",
+        "note": "Murphy's 1973 decomposition of a probability score separated reliability from other aspects of forecast quality."
+      },
+      "summary": "A probability forecast is calibrated when events happen about as often as the probabilities it assigns to them. Calibration examines numerical confidence, including among forecasts that lead to the same decision.",
+      "problem": "When a forecaster repeatedly says 70 percent, how often should the event occur?",
+      "development": "Reliability diagrams compare predicted probabilities with observed frequencies in groups of forecasts. Calibration methods use separate data to adjust a model's scores.",
+      "limitations": "Small groups give noisy estimates. A constant base-rate forecast can be calibrated while giving no individual discrimination.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Allan H. Murphy",
+          "role": "Separated the reliability component of probabilistic forecasts from resolution and uncertainty."
+        }
+      ],
+      "sourceIds": [
+        "l22-murphy",
+        "l22-guo"
+      ],
+      "claimSources": {
+        "summary": [
+          "l22-guo"
+        ],
+        "history": [
+          "l22-murphy"
+        ]
+      },
+      "example": "If it rains on about 70 out of 100 days assigned 70 percent rain probability, that group is consistent with calibration.",
+      "representation": {
+        "kind": "formula",
+        "expression": "E[Y ∣ S] = S",
+        "explanation": "With binary outcome Y in {0,1} and predicted probability S, perfect calibration makes the conditional event frequency equal the reported probability.",
+        "sourceIds": [
+          "l22-guo"
+        ]
+      }
+    },
+    {
+      "id": "roc-analysis",
+      "title": "ROC analysis",
+      "aliases": [
+        "Receiver operating characteristic"
+      ],
+      "discipline": "methods",
+      "branchId": "methods-inference",
+      "tags": [],
+      "kind": "method",
+      "date": {
+        "year": 1988,
+        "label": "1988",
+        "precision": "exact",
+        "note": "Swets' 1988 review illustrated the use of ROC analysis across diagnostic and detection systems."
+      },
+      "summary": "A receiver operating characteristic curve follows a binary score as its decision threshold changes. Each point trades the fraction of positives found against the fraction of negatives falsely flagged.",
+      "problem": "Which thresholds find more events, and what false-alarm rate comes with each gain?",
+      "development": "Signal-detection reasoning helped separate score discrimination from the choice of one threshold. Sweeping a threshold now lets classifiers with different score scales be compared.",
+      "limitations": "An ROC curve does not specify which errors are most costly. A low false-positive rate may still yield many false alarms in a large negative population.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "John A. Swets",
+          "role": "Compared the accuracy of diagnostic systems using signal-detection measures."
+        }
+      ],
+      "sourceIds": [
+        "l22-swets",
+        "l22-eval"
+      ],
+      "claimSources": {
+        "summary": [
+          "l22-eval"
+        ],
+        "history": [
+          "l22-swets"
+        ]
+      },
+      "example": "Lower a screening threshold and flag 90 of 100 positives and 20 of 200 negatives. The plot gains the point (0.10, 0.90).",
+      "representation": {
+        "kind": "formula",
+        "expression": "(FPR(t), TPR(t)) = (P(S ≥ t ∣ Y = 0), P(S ≥ t ∣ Y = 1))",
+        "explanation": "For binary label Y, score S and threshold t, higher scores indicate stronger evidence for the positive class. Varying t traces the curve.",
+        "sourceIds": [
+          "l22-eval"
+        ]
+      }
+    },
+    {
+      "id": "bias-variance",
+      "title": "Bias–variance decomposition",
+      "aliases": [
+        "Bias-variance tradeoff"
+      ],
+      "discipline": "methods",
+      "branchId": "methods-inference",
+      "tags": [],
+      "kind": "concept",
+      "date": {
+        "year": 1992,
+        "label": "1992",
+        "precision": "exact",
+        "note": "Geman, Bienenstock and Doursat analyzed the bias/variance dilemma for neural networks in 1992."
+      },
+      "summary": "A prediction can miss because a fitting procedure is systematically off target or because it changes too much from one training sample to the next. Squared prediction error separates these effects from outcome noise.",
+      "problem": "Why can a more flexible curve fit today's data better and predict tomorrow's data worse?",
+      "development": "Repeatedly imagining new training samples reveals how the mean fitted prediction differs from the truth and how far individual fits fluctuate around that mean.",
+      "limitations": "The standard additive formula concerns squared error. The same three terms do not automatically decompose classification error.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Stuart Geman",
+          "role": "Studied the consequences of estimator bias and variance in neural-network learning."
+        },
+        {
+          "name": "Elie Bienenstock",
+          "role": "Studied the consequences of estimator bias and variance in neural-network learning."
+        },
+        {
+          "name": "René Doursat",
+          "role": "Studied the consequences of estimator bias and variance in neural-network learning."
+        }
+      ],
+      "sourceIds": [
+        "l22-geman",
+        "l22-isl"
+      ],
+      "claimSources": {
+        "summary": [
+          "l22-isl"
+        ],
+        "history": [
+          "l22-geman"
+        ]
+      },
+      "example": "Fit a straight line and a very flexible curve to repeated noisy samples from a curved trend. The line may consistently miss the bend while the flexible fits vary more.",
+      "representation": {
+        "kind": "formula",
+        "expression": "E[(Y − f̂(x))² ∣ x] = Bias(x)² + Var(f̂(x)) + Var(Y ∣ x)",
+        "explanation": "At a fixed input x, average over repeated training samples and an independent test response Y. Bias is the mean prediction minus the true conditional mean.",
+        "sourceIds": [
+          "l22-isl"
+        ]
+      }
+    },
+    {
+      "id": "supervised-learning",
+      "title": "Supervised learning",
+      "aliases": [
+        "Learning from labeled data"
+      ],
+      "discipline": "computing",
+      "branchId": "computing-learning",
+      "tags": [],
+      "kind": "method",
+      "date": {
+        "year": 1958,
+        "label": "1958",
+        "precision": "exact",
+        "note": "Rosenblatt's 1958 perceptron paper analyzed a trainable recognition model."
+      },
+      "summary": "Supervised learning fits an input-to-output rule from examples that include a target answer. The goal is to predict the answer for new inputs drawn from the setting of interest.",
+      "problem": "How can examples of completed trips with known travel times teach a system to predict another trip?",
+      "development": "Early pattern recognizers adjusted their responses through training. Modern supervised methods use input-target pairs for both numerical regression and categorical classification.",
+      "limitations": "Training labels may be inaccurate or may describe a population different from the one encountered after deployment.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Frank Rosenblatt",
+          "role": "Analyzed trainable pattern recognition in the perceptron."
+        }
+      ],
+      "sourceIds": [
+        "l22-ros",
+        "l22-isl"
+      ],
+      "claimSources": {
+        "summary": [
+          "l22-isl"
+        ],
+        "history": [
+          "l22-ros"
+        ]
+      },
+      "example": "Use labeled examples of handwritten digits to learn which image belongs to each number. Set aside other labeled images to check predictions.",
+      "representation": {
+        "kind": "formula",
+        "expression": "D = {(xᵢ, yᵢ)}ᵢ₌₁ⁿ,   ŷ = f(x)",
+        "explanation": "Each of n examples pairs features xᵢ with a known target yᵢ. The fitted function f predicts a target ŷ for a new input x.",
+        "sourceIds": [
+          "l22-isl"
+        ]
+      }
+    },
+    {
+      "id": "empirical-risk-minimization",
+      "title": "Empirical risk minimization",
+      "aliases": [
+        "ERM"
+      ],
+      "discipline": "computing",
+      "branchId": "computing-learning",
+      "tags": [],
+      "kind": "method",
+      "date": {
+        "year": 1991,
+        "label": "1991",
+        "precision": "exact",
+        "note": "Vapnik's 1991 paper examined risk minimization principles in statistical learning theory."
+      },
+      "summary": "Empirical risk minimization chooses a prediction rule that gives the smallest average loss on the observed training examples. The loss states what a mistake costs.",
+      "problem": "If the true distribution of future examples is unknown, what objective can a learner calculate from current examples?",
+      "development": "Population risk is an expectation. Its empirical counterpart replaces that expectation with a sample average and searches a specified family of rules.",
+      "limitations": "A large family can fit accidental features of a sample. Low empirical risk then gives a poor estimate of performance on new cases.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Vladimir Vapnik",
+          "role": "Analyzed when minimizing sample risk supports generalization."
+        }
+      ],
+      "sourceIds": [
+        "l22-vap",
+        "l22-isl"
+      ],
+      "claimSources": {
+        "summary": [
+          "l22-isl"
+        ],
+        "history": [
+          "l22-vap"
+        ]
+      },
+      "example": "For four labeled examples, a classifier that misses one has empirical zero-one loss 1/4. A second rule that misses two has loss 1/2.",
+      "representation": {
+        "kind": "formula",
+        "expression": "f̂ ∈ argmin_f (1/n) Σᵢ L(yᵢ, f(xᵢ))",
+        "explanation": "Among the candidate functions f, select a minimizer of average loss L over n input-target pairs (xᵢ, yᵢ), if a minimum is attained.",
+        "sourceIds": [
+          "l22-isl"
+        ]
+      }
+    },
+    {
+      "id": "naive-bayes",
+      "title": "Naive Bayes classification",
+      "aliases": [
+        "Naive Bayes"
+      ],
+      "discipline": "computing",
+      "branchId": "computing-learning",
+      "tags": [],
+      "kind": "method",
+      "date": {
+        "year": 1961,
+        "label": "1961",
+        "precision": "exact",
+        "note": "Maron's 1961 paper demonstrated a probabilistic approach to automatic document indexing."
+      },
+      "summary": "Naive Bayes predicts a class by combining its prior probability with the likelihoods of the observed features. It simplifies the calculation by assuming that features are independent within each class.",
+      "problem": "Can word frequencies learned from labeled documents help sort a new document into a topic?",
+      "development": "Bayes' theorem turns class-conditioned evidence into class probabilities. The factorization reduces the number of feature combinations whose frequencies have to be estimated.",
+      "limitations": "Correlated features may count the same evidence several times. Without smoothing, an unseen feature value can make a whole class score zero.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "M. E. Maron",
+          "role": "Investigated probabilistic automatic indexing of documents."
+        }
+      ],
+      "sourceIds": [
+        "l22-mar",
+        "l22-nb"
+      ],
+      "claimSources": {
+        "summary": [
+          "l22-nb"
+        ],
+        "history": [
+          "l22-mar"
+        ]
+      },
+      "example": "Estimate how often words such as “goal” appear in sports and travel articles, then combine those rates to score a new article.",
+      "representation": {
+        "kind": "formula",
+        "expression": "ŷ = argmax_c P(c) ∏ⱼ P(xⱼ ∣ c)",
+        "explanation": "For candidate class c, multiply its prior by the class-conditional likelihood for each feature xⱼ. The product assumes conditional independence given c.",
+        "sourceIds": [
+          "l22-nb"
+        ]
+      }
+    },
+    {
+      "id": "nearest-neighbor-classification",
+      "title": "Nearest-neighbor classification",
+      "aliases": [
+        "K-nearest neighbors"
+      ],
+      "discipline": "computing",
+      "branchId": "computing-learning",
+      "tags": [],
+      "kind": "method",
+      "date": {
+        "year": 1967,
+        "label": "1967",
+        "precision": "exact",
+        "note": "Cover and Hart's 1967 analysis studied the error rate of nearest-neighbor pattern classification."
+      },
+      "summary": "A nearest-neighbor classifier predicts a label by looking up the most similar labeled examples. The distance rule and the number of neighbors determine whose votes count.",
+      "problem": "Can we make a classification decision directly from past examples, without first fitting coefficients?",
+      "development": "A one-neighbor rule copies a label. Voting among several neighbors smooths local variation. Unlike gradient-based fitting, prediction can proceed entirely by comparison and counting.",
+      "limitations": "Irrelevant or differently scaled features can swamp meaningful distances. Ties require a convention, and searching many stored examples can be costly.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Thomas Cover",
+          "role": "Analyzed classification error of the nearest-neighbor rule."
+        },
+        {
+          "name": "Peter Hart",
+          "role": "Analyzed classification error of the nearest-neighbor rule."
+        }
+      ],
+      "sourceIds": [
+        "l22-cover",
+        "l22-isl"
+      ],
+      "claimSources": {
+        "summary": [
+          "l22-isl"
+        ],
+        "history": [
+          "l22-cover"
+        ]
+      },
+      "example": "Three nearest fruit samples contain two labeled pear and one labeled apple. Majority vote assigns pear to the new sample.",
+      "representation": {
+        "kind": "formula",
+        "expression": "ŷ = argmax_c Σᵢ∈Nₖ₍ₓ₎ 𝟙(yᵢ = c)",
+        "explanation": "Nₖ(x) contains the k closest training examples by the chosen distance. The indicator contributes one when neighbor i has label c.",
+        "sourceIds": [
+          "l22-isl"
+        ]
+      }
+    },
+    {
+      "id": "linear-discriminant-analysis",
+      "title": "Linear discriminant analysis",
+      "aliases": [
+        "Fisher discriminant"
+      ],
+      "discipline": "computing",
+      "branchId": "computing-learning",
+      "tags": [],
+      "kind": "method",
+      "date": {
+        "year": 1936,
+        "label": "1936",
+        "precision": "exact",
+        "note": "Fisher's 1936 paper developed a linear discriminant for taxonomic measurements."
+      },
+      "summary": "Linear discriminant analysis seeks combinations of measurements that separate labeled groups. In Fisher's two-group formulation a good projection spreads the group means apart relative to variation within each group.",
+      "problem": "Two species overlap when petals are measured by length or width alone. Can a weighted sum distinguish them better?",
+      "development": "Fisher used class labels to choose a projection. A related probabilistic classifier obtains linear boundaries from Gaussian class models that share a covariance matrix.",
+      "limitations": "Overlapping groups can remain inseparable after projection. The common-covariance Gaussian model may misrepresent classes with very different shapes.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Ronald A. Fisher",
+          "role": "Formulated a linear projection to discriminate between measured groups."
+        }
+      ],
+      "sourceIds": [
+        "l22-fisher",
+        "l22-isl"
+      ],
+      "claimSources": {
+        "summary": [
+          "l22-isl"
+        ],
+        "history": [
+          "l22-fisher"
+        ]
+      },
+      "example": "Give petal length and width separate weights. Compare the gap between species' mean scores with the spread of scores within species.",
+      "representation": {
+        "kind": "formula",
+        "expression": "J(w) = [wᵀ(μ₁ − μ₂)]² / (wᵀS𝑤w)",
+        "explanation": "For projection direction w, μ₁ and μ₂ are group means and S𝑤 is the within-group scatter matrix. The denominator must be positive.",
+        "sourceIds": [
+          "l22-isl"
+        ]
+      }
+    },
+    {
+      "id": "regularization",
+      "title": "Regularization",
+      "aliases": [
+        "Penalized estimation"
+      ],
+      "discipline": "computing",
+      "branchId": "computing-learning",
+      "tags": [],
+      "kind": "method",
+      "date": {
+        "year": 1970,
+        "label": "1970",
+        "precision": "exact",
+        "note": "Hoerl and Kennard's 1970 paper studied ridge regression for predictors that were not orthogonal."
+      },
+      "summary": "Regularization controls how freely a model can fit observations. A penalty or constraint favors some solutions over others, often trading a little training fit for more stable predictions.",
+      "problem": "If many coefficient combinations fit nearly equally well, how can we keep them from changing wildly with small changes in the data?",
+      "development": "Ridge adds a squared-coefficient penalty to least squares. Other penalties encourage different properties, such as exact zeros or smooth variation.",
+      "limitations": "An excessive penalty hides real structure. Penalty strength and feature scales both affect which coefficients are shrunk.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Arthur Hoerl",
+          "role": "Developed ridge estimation for regression with correlated predictors."
+        },
+        {
+          "name": "Robert Kennard",
+          "role": "Developed ridge estimation for regression with correlated predictors."
+        }
+      ],
+      "sourceIds": [
+        "l22-ridge",
+        "l22-isl"
+      ],
+      "claimSources": {
+        "summary": [
+          "l22-isl"
+        ],
+        "history": [
+          "l22-ridge"
+        ]
+      },
+      "example": "With two nearly identical predictors, a ridge penalty discourages large positive and negative coefficients that cancel one another.",
+      "representation": {
+        "kind": "formula",
+        "expression": "(β̂₀, β̂) = argmin₍β₀, β₎ [Σᵢ(yᵢ − β₀ − xᵢᵀβ)² + λ‖β‖₂²]",
+        "explanation": "For numerical targets yᵢ and features xᵢ, fit intercept β₀ and coefficients β with penalty weight λ ≥ 0. The intercept is conventionally fitted without penalty.",
+        "sourceIds": [
+          "l22-isl"
+        ]
+      }
+    },
+    {
+      "id": "feature-scaling",
+      "title": "Feature scaling",
+      "aliases": [
+        "Feature standardization"
+      ],
+      "discipline": "computing",
+      "branchId": "computing-learning",
+      "tags": [],
+      "kind": "method",
+      "date": {
+        "year": 1970,
+        "label": "1970",
+        "precision": "exact",
+        "note": "Hoerl and Kennard's 1970 ridge analysis used the correlation form of the predictor cross-product matrix."
+      },
+      "summary": "Feature scaling transforms the numerical coordinates used by a model. Centering and dividing by a training-set standard deviation makes a one-unit change represent one training standard deviation.",
+      "problem": "If distance combines heights in centimeters with weights in kilograms, how strongly should a change in either coordinate count?",
+      "development": "Standardized predictors make a common coefficient penalty interpretable across units. In distance-based methods the choice of scaling changes which observations are closest.",
+      "limitations": "Outliers influence means and standard deviations. Estimate them on training data and reuse them on new inputs. Constant features have zero standard deviation.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Arthur Hoerl",
+          "role": "Used standardized predictor geometry in the analysis of ridge estimation."
+        },
+        {
+          "name": "Robert Kennard",
+          "role": "Used standardized predictor geometry in the analysis of ridge estimation."
+        }
+      ],
+      "sourceIds": [
+        "l22-ridge",
+        "l22-scale"
+      ],
+      "claimSources": {
+        "summary": [
+          "l22-scale"
+        ],
+        "history": [
+          "l22-ridge"
+        ]
+      },
+      "example": "With training mean 170 cm and standard deviation 10 cm, a height of 185 cm transforms to 1.5.",
+      "representation": {
+        "kind": "formula",
+        "expression": "zⱼ = (xⱼ − μⱼ) / sⱼ",
+        "explanation": "Subtract the training mean μⱼ of feature j and divide by its positive training standard deviation sⱼ. Other scaling conventions use different denominators.",
+        "sourceIds": [
+          "l22-scale"
+        ]
+      }
+    },
+    {
+      "id": "stochastic-gradient-descent",
+      "title": "Stochastic gradient descent",
+      "aliases": [
+        "SGD"
+      ],
+      "discipline": "computing",
+      "branchId": "computing-learning",
+      "tags": [],
+      "kind": "method",
+      "date": {
+        "year": 1951,
+        "label": "1951",
+        "precision": "exact",
+        "note": "Robbins and Monro's 1951 stochastic approximation paper analyzed iterative updates based on noisy observations."
+      },
+      "summary": "Stochastic gradient descent updates a parameter using a gradient estimated from one example or a small batch. Each update is cheap enough to repeat even when a full pass through the data is expensive.",
+      "problem": "Must we evaluate the loss on a million examples before taking a single downhill step?",
+      "development": "Stochastic approximation targeted roots of unknown mean functions. Taking the gradient of expected loss as that function connects the approach to modern stochastic gradient methods.",
+      "limitations": "A noisy update can increase the loss. Sampling bias or an unsuitable step size can prevent convergence.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Herbert Robbins",
+          "role": "Developed a stochastic approximation scheme using noisy observations."
+        },
+        {
+          "name": "Sutton Monro",
+          "role": "Developed a stochastic approximation scheme using noisy observations."
+        }
+      ],
+      "sourceIds": [
+        "l22-robbins",
+        "l22-bottou"
+      ],
+      "claimSources": {
+        "summary": [
+          "l22-bottou"
+        ],
+        "history": [
+          "l22-robbins"
+        ]
+      },
+      "example": "For each batch of 32 training trips, average the gradients of their prediction losses and update the travel-time model once.",
+      "representation": {
+        "kind": "formula",
+        "expression": "θₜ₊₁ = θₜ − ηₜgₜ",
+        "explanation": "θₜ is the current parameter vector, ηₜ > 0 a step size and gₜ a sampled gradient estimate. Uniform sampling gives an unbiased estimate for a finite average of differentiable losses.",
+        "sourceIds": [
+          "l22-bottou"
+        ]
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "probability--random-variables",
+      "source": "probability",
+      "target": "random-variables",
+      "type": "foundation",
+      "explanation": "Probability assigns weights to events. A random variable groups outcomes into events by the values they produce.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "l22-prob"
+      ]
+    },
+    {
+      "id": "probability--expectation-variance",
+      "source": "probability",
+      "target": "expectation-variance",
+      "type": "foundation",
+      "explanation": "Probabilities provide the weights in a fair valuation and in the modern calculation of moments.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "l22-prob"
+      ]
+    },
+    {
+      "id": "probability--conditional-probability",
+      "source": "probability",
+      "target": "conditional-probability",
+      "type": "foundation",
+      "explanation": "Conditioning restricts an event model to the outcomes consistent with observed information and rescales their probability.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "l22-prob"
+      ]
+    },
+    {
+      "id": "expectation-variance--covariance-correlation",
+      "source": "expectation-variance",
+      "target": "covariance-correlation",
+      "type": "foundation",
+      "explanation": "Covariance extends the idea of variance by pairing a deviation in one quantity with a deviation in another.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "l22-prob"
+      ]
+    },
+    {
+      "id": "calculus--multivariable-calculus",
+      "source": "calculus",
+      "target": "multivariable-calculus",
+      "type": "foundation",
+      "explanation": "Differentiation with one input provides the operation applied while holding the other coordinates fixed in a partial derivative.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "l22-calc"
+      ]
+    },
+    {
+      "id": "optimization--convex-optimization",
+      "source": "optimization",
+      "target": "convex-optimization",
+      "type": "foundation",
+      "explanation": "Convex optimization adds shape conditions to the general task of minimizing an objective subject to constraints.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "l22-convex"
+      ]
+    },
+    {
+      "id": "vectors--vector-norms",
+      "source": "vectors",
+      "target": "vector-norms",
+      "type": "foundation",
+      "explanation": "A norm attaches a length to the displacement a vector represents.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "l22-convex"
+      ]
+    },
+    {
+      "id": "bayes-theorem--bayesian-inference",
+      "source": "bayes-theorem",
+      "target": "bayesian-inference",
+      "type": "foundation",
+      "explanation": "The conditional-probability identity becomes an inference procedure when a prior and a sampling model are specified.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "l22-bda"
+      ]
+    },
+    {
+      "id": "least-squares--linear-regression",
+      "source": "least-squares",
+      "target": "linear-regression",
+      "type": "foundation",
+      "explanation": "Least squares chooses a fitted regression line by minimizing the sum of squared vertical residuals.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "l22-isl"
+      ]
+    },
+    {
+      "id": "statistics--statistical-classification",
+      "source": "statistics",
+      "target": "statistical-classification",
+      "type": "foundation",
+      "explanation": "A classification rule uses variation observed within and between labeled groups to predict the group of a new observation.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "l22-isl"
+      ]
+    },
+    {
+      "id": "statistical-classification--logistic-regression",
+      "source": "statistical-classification",
+      "target": "logistic-regression",
+      "type": "foundation",
+      "explanation": "A logistic probability estimate gives a classification rule after the decision threshold is chosen.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "l22-isl"
+      ]
+    },
+    {
+      "id": "statistical-classification--classification-metrics",
+      "source": "statistical-classification",
+      "target": "classification-metrics",
+      "type": "foundation",
+      "explanation": "Comparing predicted categories against known labels turns a classifier's decisions into measurable success and error counts.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "l22-eval"
+      ]
+    },
+    {
+      "id": "statistics--cross-validation",
+      "source": "statistics",
+      "target": "cross-validation",
+      "type": "foundation",
+      "explanation": "Cross-validation uses repeated fits on different subsets to estimate prediction error on observations excluded from fitting.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "l22-isl"
+      ]
+    },
+    {
+      "id": "conditional-probability--probability-calibration",
+      "source": "conditional-probability",
+      "target": "probability-calibration",
+      "type": "foundation",
+      "explanation": "A reliability comparison asks for the frequency of an event conditional on its reported probability.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "l22-guo"
+      ]
+    },
+    {
+      "id": "classification-metrics--roc-analysis",
+      "source": "classification-metrics",
+      "target": "roc-analysis",
+      "type": "foundation",
+      "explanation": "The ROC curve repeats a pair of confusion-matrix rates over many thresholds.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "l22-eval"
+      ]
+    },
+    {
+      "id": "expectation-variance--bias-variance",
+      "source": "expectation-variance",
+      "target": "bias-variance",
+      "type": "foundation",
+      "explanation": "Taking expectations and variances across training samples separates systematic and sample-dependent errors.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "l22-isl"
+      ]
+    },
+    {
+      "id": "measurement--supervised-learning",
+      "source": "measurement",
+      "target": "supervised-learning",
+      "type": "foundation",
+      "explanation": "A supervised dataset pairs measured features with recorded target values or categories.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "l22-isl"
+      ]
+    },
+    {
+      "id": "supervised-learning--empirical-risk-minimization",
+      "source": "supervised-learning",
+      "target": "empirical-risk-minimization",
+      "type": "foundation",
+      "explanation": "A loss on labeled examples turns supervised prediction into an objective that can be minimized over candidate rules.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "l22-isl"
+      ]
+    },
+    {
+      "id": "bayes-theorem--naive-bayes",
+      "source": "bayes-theorem",
+      "target": "naive-bayes",
+      "type": "foundation",
+      "explanation": "Applying Bayes' theorem with a factorized class-conditional likelihood yields the naive Bayes decision rule.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "l22-nb"
+      ]
+    },
+    {
+      "id": "vector-norms--nearest-neighbor-classification",
+      "source": "vector-norms",
+      "target": "nearest-neighbor-classification",
+      "type": "foundation",
+      "explanation": "Taking a norm of the difference between feature vectors supplies one common way to rank their distances for neighbor lookup.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "l22-isl"
+      ]
+    },
+    {
+      "id": "covariance-correlation--linear-discriminant-analysis",
+      "source": "covariance-correlation",
+      "target": "linear-discriminant-analysis",
+      "type": "foundation",
+      "explanation": "Within-group covariation determines which directions have low scatter relative to the separation of group means.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "l22-isl"
+      ]
+    },
+    {
+      "id": "linear-regression--regularization",
+      "source": "linear-regression",
+      "target": "regularization",
+      "type": "foundation",
+      "explanation": "Ridge regularization augments the fitting objective of a linear regression with a penalty on coefficient size.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "l22-isl"
+      ]
+    },
+    {
+      "id": "expectation-variance--feature-scaling",
+      "source": "expectation-variance",
+      "target": "feature-scaling",
+      "type": "foundation",
+      "explanation": "Centering and standardizing a feature use sample versions of its mean and standard deviation.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "l22-scale"
+      ]
+    },
+    {
+      "id": "gradient-descent--stochastic-gradient-descent",
+      "source": "gradient-descent",
+      "target": "stochastic-gradient-descent",
+      "type": "foundation",
+      "explanation": "Replacing a full gradient with a sampled estimate preserves the downhill update form while introducing sampling noise.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "l22-bottou"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "l22-cs229",
+      "title": "CS229 Lecture Notes — Supervised Learning and Generalization",
+      "url": "https://cs229.stanford.edu/main_notes.pdf",
+      "publisher": "Stanford University"
+    },
+    {
+      "id": "l22-kol",
+      "title": "Foundations of the Theory of Probability — A. N. Kolmogorov",
+      "url": "https://www.york.ac.uk/depts/maths/histstat/kolmogorov_foundations.pdf",
+      "publisher": "University of York"
+    },
+    {
+      "id": "l22-prob",
+      "title": "Statistics 110: Probability",
+      "url": "https://stat110.hsites.harvard.edu/",
+      "publisher": "Harvard University"
+    },
+    {
+      "id": "l22-huy",
+      "title": "The Value of All Chances in Games of Fortune — Christiaan Huygens",
+      "url": "https://math.dartmouth.edu/~doyle/docs/huygens/huygens.pdf",
+      "publisher": "Dartmouth College"
+    },
+    {
+      "id": "l22-pear",
+      "title": "Mathematical Contributions to the Theory of Evolution. III. Regression, Heredity, and Panmixia",
+      "url": "https://doi.org/10.1098/rsta.1896.0007",
+      "publisher": "Royal Society"
+    },
+    {
+      "id": "l22-euler",
+      "title": "Institutiones calculi differentialis",
+      "url": "https://scholarlycommons.pacific.edu/euler-works/212/",
+      "publisher": "Euler Archive, University of the Pacific"
+    },
+    {
+      "id": "l22-calc",
+      "title": "Multivariable Calculus, 18.02SC",
+      "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/",
+      "publisher": "MIT OpenCourseWare"
+    },
+    {
+      "id": "l22-kuhn",
+      "title": "Nonlinear Programming — H. W. Kuhn and A. W. Tucker",
+      "url": "https://digicoll.lib.berkeley.edu/record/112776",
+      "publisher": "University of California, Berkeley"
+    },
+    {
+      "id": "l22-convex",
+      "title": "Convex Optimization — Stephen Boyd and Lieven Vandenberghe",
+      "url": "https://web.stanford.edu/~boyd/cvxbook/",
+      "publisher": "Stanford University"
+    },
+    {
+      "id": "l22-banach",
+      "title": "Sur les opérations dans les ensembles abstraits et leur application aux équations intégrales",
+      "url": "https://doi.org/10.4064/fm-3-1-133-181",
+      "publisher": "Fundamenta Mathematicae"
+    },
+    {
+      "id": "l22-lap",
+      "title": "Memoir on the Probability of the Causes of Events — Pierre-Simon Laplace",
+      "url": "https://www.york.ac.uk/depts/maths/histstat/memoir1774.pdf",
+      "publisher": "University of York"
+    },
+    {
+      "id": "l22-bda",
+      "title": "Bayesian Data Analysis — Gelman et al.",
+      "url": "https://sites.stat.columbia.edu/gelman/book/",
+      "publisher": "Columbia University"
+    },
+    {
+      "id": "l22-gal",
+      "title": "Regression Towards Mediocrity in Hereditary Stature",
+      "url": "https://utstat.toronto.edu/reid/sta2212s/2021/Galton85.pdf",
+      "publisher": "University of Toronto"
+    },
+    {
+      "id": "l22-isl",
+      "title": "An Introduction to Statistical Learning — James, Witten, Hastie and Tibshirani",
+      "url": "https://www.statlearning.com/s/ISLRSeventhPrinting.pdf",
+      "publisher": "Authors' companion site"
+    },
+    {
+      "id": "l22-fisher",
+      "title": "The Use of Multiple Measurements in Taxonomic Problems",
+      "url": "https://doi.org/10.1111/j.1469-1809.1936.tb02137.x",
+      "publisher": "Annals of Eugenics"
+    },
+    {
+      "id": "l22-cox",
+      "title": "The Regression Analysis of Binary Sequences",
+      "url": "https://academic.oup.com/jrsssb/article/20/2/215/7027376",
+      "publisher": "Journal of the Royal Statistical Society, Series B"
+    },
+    {
+      "id": "l22-town",
+      "title": "Theoretical Analysis of an Alphabetic Confusion Matrix",
+      "url": "https://doi.org/10.3758/BF03213026",
+      "publisher": "Perception & Psychophysics"
+    },
+    {
+      "id": "l22-eval",
+      "title": "Metrics and Scoring: Quantifying the Quality of Predictions",
+      "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+      "publisher": "scikit-learn developers"
+    },
+    {
+      "id": "l22-stone",
+      "title": "Cross-Validatory Choice and Assessment of Statistical Predictions",
+      "url": "https://doi.org/10.1111/j.2517-6161.1974.tb00994.x",
+      "publisher": "Journal of the Royal Statistical Society, Series B"
+    },
+    {
+      "id": "l22-murphy",
+      "title": "A New Vector Partition of the Probability Score",
+      "url": "https://journals.ametsoc.org/view/journals/apme/12/4/1520-0450_1973_012_0595_anvpot_2_0_co_2.xml",
+      "publisher": "American Meteorological Society"
+    },
+    {
+      "id": "l22-guo",
+      "title": "On Calibration of Modern Neural Networks",
+      "url": "https://proceedings.mlr.press/v70/guo17a.html",
+      "publisher": "Proceedings of Machine Learning Research"
+    },
+    {
+      "id": "l22-swets",
+      "title": "Measuring the Accuracy of Diagnostic Systems",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3287615/",
+      "publisher": "Science"
+    },
+    {
+      "id": "l22-geman",
+      "title": "Neural Networks and the Bias/Variance Dilemma",
+      "url": "https://www.dam.brown.edu/people/documents/bias-variance.pdf",
+      "publisher": "Brown University"
+    },
+    {
+      "id": "l22-ros",
+      "title": "The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/13602029/",
+      "publisher": "Psychological Review"
+    },
+    {
+      "id": "l22-vap",
+      "title": "Principles of Risk Minimization for Learning Theory",
+      "url": "https://proceedings.neurips.cc/paper/1991/file/ff4d5fbbafdf976cfdc032e3bde78de5-Paper.pdf",
+      "publisher": "Advances in Neural Information Processing Systems"
+    },
+    {
+      "id": "l22-mar",
+      "title": "Automatic Indexing: An Experimental Inquiry",
+      "url": "https://doi.org/10.1145/321075.321084",
+      "publisher": "Association for Computing Machinery"
+    },
+    {
+      "id": "l22-nb",
+      "title": "Naive Bayes Text Classification",
+      "url": "https://nlp.stanford.edu/IR-book/html/htmledition/naive-bayes-text-classification-1.html",
+      "publisher": "Stanford University"
+    },
+    {
+      "id": "l22-cover",
+      "title": "Nearest Neighbor Pattern Classification",
+      "url": "https://doi.org/10.1109/TIT.1967.1053964",
+      "publisher": "IEEE Transactions on Information Theory"
+    },
+    {
+      "id": "l22-ridge",
+      "title": "Ridge Regression: Biased Estimation for Nonorthogonal Problems",
+      "url": "https://doi.org/10.1080/00401706.1970.10488634",
+      "publisher": "Technometrics"
+    },
+    {
+      "id": "l22-scale",
+      "title": "StandardScaler",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html",
+      "publisher": "scikit-learn developers"
+    },
+    {
+      "id": "l22-robbins",
+      "title": "A Stochastic Approximation Method",
+      "url": "https://doi.org/10.1214/aoms/1177729586",
+      "publisher": "Annals of Mathematical Statistics"
+    },
+    {
+      "id": "l22-bottou",
+      "title": "Large-Scale Machine Learning with Stochastic Gradient Descent",
+      "url": "https://leon.bottou.org/publications/pdf/compstat-2010.pdf",
+      "publisher": "Léon Bottou, COMPSTAT"
+    },
+    {
+      "id": "l22-knn-scaling",
+      "title": "Importance of Feature Scaling: Effect of Rescaling on a k-Neighbors Model",
+      "url": "https://scikit-learn.org/stable/auto_examples/preprocessing/plot_scaling_importance.html",
+      "publisher": "scikit-learn developers"
+    }
+  ]
+}

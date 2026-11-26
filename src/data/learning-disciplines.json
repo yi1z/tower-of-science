@@ -1,0 +1,1789 @@
+{
+  "concepts": [
+    {
+      "id": "free-body-diagrams",
+      "title": "Free-body diagrams",
+      "aliases": [
+        "free body diagram",
+        "FBD"
+      ],
+      "discipline": "engineering",
+      "branchId": "engineering-mechanical",
+      "tags": [
+        "force balance"
+      ],
+      "kind": "method",
+      "date": {
+        "year": 1687,
+        "label": "1687",
+        "precision": "exact",
+        "note": "Newton published the laws of motion in the Principia. This dates the mechanical foundation of the diagram."
+      },
+      "summary": "Isolate one body and draw an arrow for each external force acting on it. The arrows identify which interactions enter its equation of motion.",
+      "problem": "Which forces actually accelerate the box when someone pulls a rope attached to it?",
+      "development": "Choosing a system boundary makes the distinction between internal and external interactions explicit. Resolving arrows into components then gives separate equations along chosen axes.",
+      "limitations": "A diagram records directions. Contact forces and friction may still require contact models or measurements to determine their sizes.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Isaac Newton",
+          "role": "Formulated the laws used to interpret the diagram."
+        }
+      ],
+      "sourceIds": [
+        "ph-newton",
+        "ld22-forces"
+      ],
+      "claimSources": {
+        "summary": [
+          "ld22-forces"
+        ],
+        "history": [
+          "ph-newton"
+        ]
+      },
+      "example": "For a book resting on a level table, the weight points down and the table's normal force points up.",
+      "representation": {
+        "kind": "formula",
+        "expression": "ΣF = ma",
+        "explanation": "F denotes the external force vectors, m the constant mass and a the acceleration in an inertial frame.",
+        "sourceIds": [
+          "ld22-forces"
+        ]
+      }
+    },
+    {
+      "id": "control-volume-mass-balance",
+      "title": "Control-volume mass balance",
+      "aliases": [
+        "mass flow balance",
+        "control volume analysis"
+      ],
+      "discipline": "engineering",
+      "branchId": "engineering-mechanical",
+      "tags": [
+        "continuity equation"
+      ],
+      "kind": "method",
+      "date": {
+        "year": 1757,
+        "label": "1757",
+        "precision": "exact",
+        "note": "Euler's published equations of fluid motion included a local continuity equation."
+      },
+      "summary": "Draw a boundary around a region. Its stored mass changes by the mass entering minus the mass leaving in the same time.",
+      "problem": "How much fluid accumulates in a tank with several pipes connected to it?",
+      "development": "Summing local continuity over a region converts changes at many points into one storage term and flows across the boundary.",
+      "limitations": "Volume flow alone is insufficient when density changes. A moving boundary requires flux measured relative to that boundary.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Leonhard Euler",
+          "role": "Formulated fluid continuity in differential form."
+        }
+      ],
+      "sourceIds": [
+        "ld22-euler",
+        "ld22-flow"
+      ],
+      "claimSources": {
+        "summary": [
+          "ld22-flow"
+        ],
+        "history": [
+          "ld22-euler"
+        ]
+      },
+      "example": "A tank receiving 3 kg per second and draining 2 gains 1 kg each second.",
+      "representation": {
+        "kind": "formula",
+        "expression": "dM/dt = Σṁᵢₙ − Σṁₒᵤₜ",
+        "explanation": "M is mass inside the region and each ṁ is a nonnegative mass flow rate through its boundary.",
+        "sourceIds": [
+          "ld22-flow"
+        ]
+      }
+    },
+    {
+      "id": "signal-convolution",
+      "title": "Signal convolution",
+      "aliases": [
+        "discrete convolution",
+        "convolution sum"
+      ],
+      "discipline": "engineering",
+      "branchId": "engineering-electrical",
+      "tags": [
+        "impulse response"
+      ],
+      "kind": "method",
+      "date": {
+        "year": 1983,
+        "label": "1983",
+        "precision": "exact",
+        "note": "The first edition of Signals and Systems provides a teaching milestone for a much older operation."
+      },
+      "summary": "Build a system's output by adding shifted copies of its response to an impulse. Each input sample sets the weight of one copy.",
+      "problem": "How can a short echo pattern predict the sound returned by an entire passage of music?",
+      "development": "Linearity allows responses to add. Time invariance makes the response to a delayed impulse a delayed copy of the original response.",
+      "limitations": "One fixed impulse response describes a linear time-invariant system. Moving reflectors or nonlinear distortion can violate those assumptions.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Alan Oppenheim, Alan Willsky and Ian Young",
+          "role": "Presented convolution as a common language for continuous and discrete systems."
+        }
+      ],
+      "sourceIds": [
+        "ld22-oppenheim",
+        "ld22-signals"
+      ],
+      "claimSources": {
+        "summary": [
+          "ld22-signals"
+        ],
+        "history": [
+          "ld22-oppenheim"
+        ]
+      },
+      "example": "A two-tap moving average has weights ½ and ½, so each output averages the current and previous samples.",
+      "representation": {
+        "kind": "formula",
+        "expression": "y[n] = Σₖ x[k] h[n−k]",
+        "explanation": "x is a discrete input, h the impulse response and y the output. The sum runs over contributing integer delays.",
+        "sourceIds": [
+          "ld22-signals"
+        ]
+      }
+    },
+    {
+      "id": "normal-modes",
+      "title": "Normal modes",
+      "aliases": [
+        "normal mode",
+        "eigenmode"
+      ],
+      "discipline": "physics",
+      "branchId": "physics-mechanics",
+      "tags": [
+        "vibrations"
+      ],
+      "kind": "concept",
+      "date": {
+        "year": 1753,
+        "label": "1753",
+        "precision": "exact",
+        "note": "Bernoulli's 1753 memoir treated the vibration of a string through superposed modes."
+      },
+      "summary": "In a normal mode all parts of a linear oscillating system share one frequency and keep a fixed pattern of relative amplitudes.",
+      "problem": "Why can one plucked string produce several distinct pitches at once?",
+      "development": "Boundaries restrict which vibration patterns fit. Superposing the allowed patterns describes more general small oscillations.",
+      "limitations": "A large displacement can couple modes through nonlinear forces. Strong damping can also change the mode structure.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Daniel Bernoulli",
+          "role": "Argued that string motions can combine harmonic standing waves."
+        }
+      ],
+      "sourceIds": [
+        "ld22-strings",
+        "ld22-modes"
+      ],
+      "claimSources": {
+        "summary": [
+          "ld22-modes"
+        ],
+        "history": [
+          "ld22-strings"
+        ]
+      },
+      "example": "The fundamental of a string fixed at both ends has a single antinode halfway along it.",
+      "representation": {
+        "kind": "formula",
+        "expression": "fₙ = nv/(2L)",
+        "explanation": "For a uniform ideal string fixed at both ends, L is length, v wave speed, and n a positive integer.",
+        "sourceIds": [
+          "ld22-modes"
+        ]
+      }
+    },
+    {
+      "id": "angular-momentum",
+      "title": "Angular momentum",
+      "aliases": [
+        "orbital angular momentum"
+      ],
+      "discipline": "physics",
+      "branchId": "physics-mechanics",
+      "tags": [
+        "torque"
+      ],
+      "kind": "concept",
+      "date": {
+        "year": 1609,
+        "label": "1609",
+        "precision": "exact",
+        "note": "Kepler's Astronomia nova described equal areas swept in equal times, an orbital example later explained by angular momentum conservation."
+      },
+      "summary": "Angular momentum measures motion around a chosen point. Its change records the torque exerted about that point.",
+      "problem": "Why does a planet sweep out area at a steady rate even as its speed changes?",
+      "development": "In Newtonian mechanics a central force has zero torque about its center. The conserved angular momentum then fixes the rate at which the radius sweeps area.",
+      "limitations": "Angular momentum depends on the reference point. Conservation requires zero net external torque about the chosen inertial origin.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Johannes Kepler",
+          "role": "Expressed the equal-area regularity of planetary orbits."
+        }
+      ],
+      "sourceIds": [
+        "sc-kepler",
+        "ld22-angular"
+      ],
+      "claimSources": {
+        "summary": [
+          "ld22-angular"
+        ],
+        "history": [
+          "sc-kepler"
+        ]
+      },
+      "example": "For a skater with negligible external torque, pulling the arms inward increases the rate of rotation.",
+      "representation": {
+        "kind": "formula",
+        "expression": "L = r × p",
+        "explanation": "For a particle, r runs from origin to particle and p is linear momentum. The cross product sets magnitude and direction.",
+        "sourceIds": [
+          "ld22-angular"
+        ]
+      }
+    },
+    {
+      "id": "work-energy-theorem",
+      "title": "Work–energy theorem",
+      "aliases": [
+        "work-energy principle"
+      ],
+      "discipline": "physics",
+      "branchId": "physics-mechanics",
+      "tags": [
+        "mechanical work"
+      ],
+      "kind": "concept",
+      "date": {
+        "year": 1829,
+        "label": "1829",
+        "precision": "exact",
+        "note": "Coriolis's 1829 treatise on machines developed the quantitative relation between work and kinetic energy."
+      },
+      "summary": "The net work done on a particle equals its change in kinetic energy. Work counts the component of force along each displacement.",
+      "problem": "How far can a cart move against a resisting force before it stops?",
+      "development": "Accumulating Newton's force law along a trajectory connects a history of pushes and pulls to the speeds at just two endpoints.",
+      "limitations": "A rigid body can gain rotational as well as translational kinetic energy. Deformation requires careful treatment of internal work.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Gaspard-Gustave de Coriolis",
+          "role": "Connected machine work with a kinetic quantity proportional to speed squared."
+        }
+      ],
+      "sourceIds": [
+        "ld22-coriolis",
+        "ld22-work"
+      ],
+      "claimSources": {
+        "summary": [
+          "ld22-work"
+        ],
+        "history": [
+          "ld22-coriolis"
+        ]
+      },
+      "example": "A horizontal constant force of 2 N acting along 3 m of travel adds 6 J of kinetic energy when other forces do no work.",
+      "representation": {
+        "kind": "formula",
+        "expression": "Wₙₑₜ = ½mv₂² − ½mv₁²",
+        "explanation": "m is constant mass and v₁ and v₂ are initial and final speeds in one inertial frame.",
+        "sourceIds": [
+          "ld22-work"
+        ]
+      }
+    },
+    {
+      "id": "mole",
+      "title": "The mole and amount of substance",
+      "aliases": [
+        "mol",
+        "Avogadro constant"
+      ],
+      "discipline": "chemistry",
+      "branchId": "chemistry-reactions",
+      "tags": [
+        "amount of substance"
+      ],
+      "kind": "concept",
+      "date": {
+        "year": 1971,
+        "label": "1971",
+        "precision": "exact",
+        "note": "The 14th CGPM adopted the mole in 1971. Its current definition took effect in 2019."
+      },
+      "summary": "A mole counts a fixed number of specified entities. It lets a chemist compare populations of molecules, atoms or ions at laboratory scales.",
+      "problem": "How can a measured sample stand for a count of particles too numerous to enumerate individually?",
+      "development": "The original SI definition referred to carbon-12. Fixing the numerical value of the Avogadro constant now makes the count exact.",
+      "limitations": "The entity must be named. A mole of oxygen atoms contains half as many atoms as a mole of O₂ molecules contains.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "General Conference on Weights and Measures",
+          "role": "Adopted the mole as an SI base unit."
+        }
+      ],
+      "sourceIds": [
+        "ld22-mole1971",
+        "ld22-moleunit"
+      ],
+      "claimSources": {
+        "summary": [
+          "ld22-moleunit"
+        ],
+        "history": [
+          "ld22-mole1971"
+        ]
+      },
+      "example": "One mole of water molecules contains two moles of hydrogen atoms and one mole of oxygen atoms.",
+      "representation": {
+        "kind": "formula",
+        "expression": "N = nNₐ",
+        "explanation": "N is the entity count, n is amount in moles, and Nₐ is exactly 6.02214076 × 10²³ mol⁻¹.",
+        "sourceIds": [
+          "ld22-moleunit"
+        ]
+      }
+    },
+    {
+      "id": "reaction-quotient",
+      "title": "Reaction quotient",
+      "aliases": [
+        "mass-action quotient"
+      ],
+      "discipline": "chemistry",
+      "branchId": "chemistry-reactions",
+      "tags": [
+        "chemical activity"
+      ],
+      "kind": "concept",
+      "date": {
+        "year": 1864,
+        "label": "1864",
+        "precision": "exact",
+        "note": "Guldberg and Waage presented their mass-action work in 1864. The modern quotient uses activities."
+      },
+      "summary": "A reaction quotient compares product and reactant activities at the current composition. Comparing it with the equilibrium constant predicts the direction of net reaction.",
+      "problem": "Given an initial mixture, which way will its composition move on approaching equilibrium?",
+      "development": "The coefficients of a balanced reaction become powers in the quotient. At equilibrium the quotient equals the constant for that reaction and temperature.",
+      "limitations": "Concentration and partial pressure approximate activities under suitable conditions. The quotient gives direction, while kinetics determines speed.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Cato Guldberg and Peter Waage",
+          "role": "Developed the law of mass action."
+        }
+      ],
+      "sourceIds": [
+        "ph-mass-action",
+        "ld22-quotient"
+      ],
+      "claimSources": {
+        "summary": [
+          "ld22-quotient"
+        ],
+        "history": [
+          "ph-mass-action"
+        ]
+      },
+      "example": "For A ⇌ B, an initially small product-to-reactant activity ratio increases if it lies below the equilibrium value.",
+      "representation": {
+        "kind": "formula",
+        "expression": "Q = a(B)/a(A)",
+        "explanation": "For A ⇌ B with unit coefficients, a(B) and a(A) denote the dimensionless activities of B and A at the time of interest.",
+        "sourceIds": [
+          "ld22-quotient"
+        ]
+      }
+    },
+    {
+      "id": "gibbs-free-energy",
+      "title": "Gibbs free energy",
+      "aliases": [
+        "Gibbs energy",
+        "Gibbs function"
+      ],
+      "discipline": "chemistry",
+      "branchId": "chemistry-reactions",
+      "tags": [
+        "phase equilibrium"
+      ],
+      "kind": "concept",
+      "date": {
+        "year": 1876,
+        "label": "1876",
+        "precision": "exact",
+        "note": "The first installment of Gibbs's work on heterogeneous equilibrium appeared in 1876."
+      },
+      "summary": "Gibbs free energy combines enthalpy and entropy. At fixed temperature and pressure it provides a direction of spontaneous change for a closed system doing only pressure–volume work.",
+      "problem": "How do a release of heat and a change in the distribution of energy together affect phase or chemical equilibrium?",
+      "development": "A decrease in G favors change under these conditions. Comparing the free energies of possible phases explains how a stable phase changes with temperature.",
+      "limitations": "A thermodynamically favorable transition may be extremely slow. An activation barrier is a separate kinetic question.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Josiah Willard Gibbs",
+          "role": "Related equilibrium at fixed temperature and pressure to a thermodynamic potential."
+        }
+      ],
+      "sourceIds": [
+        "ph-gibbs-history",
+        "ld22-gibbs"
+      ],
+      "claimSources": {
+        "summary": [
+          "ld22-gibbs"
+        ],
+        "history": [
+          "ph-gibbs-history"
+        ]
+      },
+      "example": "At the melting point of pure ice under its equilibrium pressure, ice and liquid water have equal molar Gibbs free energy.",
+      "representation": {
+        "kind": "formula",
+        "expression": "G = H − TS",
+        "explanation": "H is enthalpy, T absolute temperature, and S entropy. All three terms in the energy balance have units consistent with joules.",
+        "sourceIds": [
+          "ld22-gibbs"
+        ]
+      }
+    },
+    {
+      "id": "stress-strain",
+      "title": "Stress and strain",
+      "aliases": [
+        "engineering stress",
+        "engineering strain"
+      ],
+      "discipline": "materials",
+      "branchId": "materials-structure",
+      "tags": [
+        "tensile testing"
+      ],
+      "kind": "concept",
+      "date": {
+        "year": 1678,
+        "label": "1678",
+        "precision": "exact",
+        "note": "Hooke published his spring law in 1678, an early force–extension result preceding modern continuum stress and strain."
+      },
+      "summary": "Stress measures internal force intensity. Strain measures relative deformation. Together they allow comparisons between specimens of different sizes.",
+      "problem": "How can two wires of different lengths and thicknesses be compared in a tension test?",
+      "development": "Dividing tensile force by original cross-sectional area and extension by original length gives an engineering stress–strain curve. Its initial slope can measure Young's modulus.",
+      "limitations": "Large strains change the cross section substantially. General loading calls for tensor descriptions of stress and strain.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Robert Hooke",
+          "role": "Published the proportionality of elastic force and extension."
+        }
+      ],
+      "sourceIds": [
+        "xp-Hooke",
+        "ld22-stress"
+      ],
+      "claimSources": {
+        "summary": [
+          "ld22-stress"
+        ],
+        "history": [
+          "xp-Hooke"
+        ]
+      },
+      "example": "Stretching a 1 m wire by 1 mm gives an engineering tensile strain of 0.001.",
+      "representation": {
+        "kind": "formula",
+        "expression": "σ = F/A₀, ε = ΔL/L₀",
+        "explanation": "For uniaxial loading F is axial force, A₀ initial area, ΔL extension and L₀ initial length.",
+        "sourceIds": [
+          "ld22-stress"
+        ]
+      }
+    },
+    {
+      "id": "yield-strength",
+      "title": "Yield strength",
+      "aliases": [
+        "proof stress",
+        "yield stress"
+      ],
+      "discipline": "materials",
+      "branchId": "materials-structure",
+      "tags": [
+        "plastic deformation"
+      ],
+      "kind": "concept",
+      "date": {
+        "year": 1949,
+        "label": "1949",
+        "precision": "exact",
+        "note": "Cottrell and Bilby's 1949 paper supplied a microscopic explanation of yielding in iron; mechanical yield tests were already in use."
+      },
+      "summary": "Yield strength marks the stress at which a stated criterion detects plastic deformation. Above this range, a specimen can keep a changed shape after unloading.",
+      "problem": "How much tensile stress can a metal sustain before a specified permanent extension appears?",
+      "development": "Some alloys show a sharp yield point. For smooth curves an offset line parallel to the elastic slope defines a conventional proof stress.",
+      "limitations": "Temperature, strain rate and loading history influence the result. Yield begins before ultimate tensile strength in many ductile metals.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Alan Cottrell and Bruce Bilby",
+          "role": "Explained a yield-point effect in iron through dislocation pinning."
+        }
+      ],
+      "sourceIds": [
+        "ld22-cottrell",
+        "ld22-yield"
+      ],
+      "claimSources": {
+        "summary": [
+          "ld22-yield"
+        ],
+        "history": [
+          "ld22-cottrell"
+        ]
+      },
+      "example": "A 0.2% offset proof stress is read where the stress–strain curve crosses the offset elastic line.",
+      "representation": {
+        "kind": "formula",
+        "expression": "σ = E(ε − 0.002)",
+        "explanation": "The intersection with this line defines 0.2% offset yield strength; E is elastic modulus and ε total engineering strain.",
+        "sourceIds": [
+          "ld22-yield"
+        ]
+      }
+    },
+    {
+      "id": "miller-indices",
+      "title": "Miller indices",
+      "aliases": [
+        "lattice plane indices",
+        "crystallographic plane indices"
+      ],
+      "discipline": "materials",
+      "branchId": "materials-structure",
+      "tags": [
+        "crystal planes"
+      ],
+      "kind": "method",
+      "date": {
+        "year": 1839,
+        "label": "1839",
+        "precision": "exact",
+        "note": "Miller presented his notation in A Treatise on Crystallography in 1839."
+      },
+      "summary": "A triplet of integers labels the orientation of regularly spaced planes in a crystal lattice. The lattice axes supply the coordinate system.",
+      "problem": "How can the same crystal face be identified in drawings made at different scales?",
+      "development": "Express a plane's intercepts in lattice units, take reciprocals and clear fractions. An axis parallel to the plane gives a zero index.",
+      "limitations": "The indices depend on the chosen lattice basis. In a noncubic crystal the direction [hkl] need not be perpendicular to plane (hkl).",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "William Hallowes Miller",
+          "role": "Systematized a compact notation for crystal faces."
+        }
+      ],
+      "sourceIds": [
+        "ld22-millerbook",
+        "ld22-miller"
+      ],
+      "claimSources": {
+        "summary": [
+          "ld22-miller"
+        ],
+        "history": [
+          "ld22-millerbook"
+        ]
+      },
+      "example": "In a cubic cell a plane cutting the first two axes at one lattice spacing and parallel to the third has indices (110).",
+      "representation": {
+        "kind": "formula",
+        "expression": "(h k l) ∝ (1/u, 1/v, 1/w)",
+        "explanation": "u, v and w are intercepts in lattice units for a plane away from the origin; choose the conventional integer indices for its orientation.",
+        "sourceIds": [
+          "ld22-miller"
+        ]
+      }
+    },
+    {
+      "id": "atmospheric-lapse-rate",
+      "title": "Atmospheric lapse rate",
+      "aliases": [
+        "environmental lapse rate",
+        "temperature lapse rate"
+      ],
+      "discipline": "earth",
+      "branchId": "earth-climate",
+      "tags": [
+        "vertical temperature profile"
+      ],
+      "kind": "concept",
+      "date": {
+        "year": 1976,
+        "label": "1976",
+        "precision": "exact",
+        "note": "The 1976 US Standard Atmosphere tabulated a reference profile with different lapse rates across layers."
+      },
+      "summary": "The environmental lapse rate describes how quickly air temperature decreases with height in an observed atmospheric column. Its sign reverses in a temperature inversion.",
+      "problem": "What does a sounding tell us about the difference in temperature between air at the valley floor and air overhead?",
+      "development": "Compare temperatures at two heights for a layer mean. Comparing the observed gradient with a rising parcel's cooling rate helps assess buoyancy.",
+      "limitations": "A standard profile is a reference. Actual gradients vary with weather, moisture and height, including layers where temperature increases upward.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Committee on Extension to the Standard Atmosphere",
+          "role": "Compiled a reference profile for the US Standard Atmosphere."
+        }
+      ],
+      "sourceIds": [
+        "ld22-lapse",
+        "ld22-theta"
+      ],
+      "claimSources": {
+        "summary": [
+          "ld22-theta"
+        ],
+        "history": [
+          "ld22-lapse"
+        ]
+      },
+      "example": "A balloon records 18 °C at 1 km and 12 °C at 2 km. The layer-average lapse rate is 6 K/km.",
+      "representation": {
+        "kind": "formula",
+        "expression": "Γ = −dT/dz",
+        "explanation": "T is environmental temperature and z is height. A positive Γ means the air gets colder upward.",
+        "sourceIds": [
+          "ld22-theta"
+        ]
+      }
+    },
+    {
+      "id": "potential-temperature",
+      "title": "Potential temperature",
+      "aliases": [
+        "dry potential temperature"
+      ],
+      "discipline": "earth",
+      "branchId": "earth-climate",
+      "tags": [
+        "adiabatic process"
+      ],
+      "kind": "concept",
+      "date": {
+        "year": 1888,
+        "label": "1888",
+        "precision": "exact",
+        "note": "Meteorological publications in 1888 described temperature reduced adiabatically to a common reference pressure."
+      },
+      "summary": "Potential temperature is the temperature a parcel would reach after reversible adiabatic compression or expansion to a reference pressure. It puts parcels observed at different pressures on comparable terms.",
+      "problem": "Can two dry air parcels at different altitudes belong to the same adiabat even though their thermometers read differently?",
+      "development": "For ideal dry air with nearly constant heat capacity, a pressure correction converts measured temperature to potential temperature. A dry parcel preserves this value during reversible adiabatic motion.",
+      "limitations": "Condensation releases heat and changes ordinary dry potential temperature. The constant-heat-capacity approximation becomes less accurate over wide temperature ranges.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Wladimir Köppen and Wilhelm von Bezold",
+          "role": "Used the potential-temperature concept in meteorology."
+        }
+      ],
+      "sourceIds": [
+        "ld22-theta"
+      ],
+      "claimSources": {
+        "summary": [
+          "ld22-theta"
+        ],
+        "history": [
+          "ld22-theta"
+        ]
+      },
+      "example": "Dry air moved upward reversibly cools as it expands while retaining the same potential temperature.",
+      "representation": {
+        "kind": "formula",
+        "expression": "θ = T(p₀/p)^(R/cₚ)",
+        "explanation": "T is absolute temperature, p parcel pressure, p₀ a fixed reference pressure, R the dry-air gas constant and cₚ its constant-pressure specific heat.",
+        "sourceIds": [
+          "ld22-theta"
+        ]
+      }
+    },
+    {
+      "id": "radiative-forcing",
+      "title": "Radiative forcing",
+      "aliases": [
+        "effective radiative forcing",
+        "ERF"
+      ],
+      "discipline": "earth",
+      "branchId": "earth-climate",
+      "tags": [
+        "planetary energy budget"
+      ],
+      "kind": "concept",
+      "date": {
+        "year": 2021,
+        "label": "2021",
+        "precision": "exact",
+        "note": "The 2021 assessment synthesized estimates of effective radiative forcing for multiple agents, building on earlier assessments."
+      },
+      "summary": "Radiative forcing measures a change in Earth's net radiation budget caused by a specified perturbation. Effective radiative forcing includes rapid atmospheric and surface adjustments while excluding the response to global surface warming.",
+      "problem": "How can the initial energy effects of extra greenhouse gas and changes in reflected sunlight be compared in the same units?",
+      "development": "Computing changes in downward minus upward radiation at the top of the atmosphere gives a common energy-flux measure. Feedbacks then help determine the temperature response.",
+      "limitations": "The same global mean forcing can have different regional effects. The forcing must be specified with its baseline and adjustment convention.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "IPCC Working Group I",
+          "role": "Assessed effective radiative forcing in its sixth assessment."
+        }
+      ],
+      "sourceIds": [
+        "ld22-forcing"
+      ],
+      "claimSources": {
+        "summary": [
+          "ld22-forcing"
+        ],
+        "history": [
+          "ld22-forcing"
+        ]
+      },
+      "example": "Adding CO₂ reduces outgoing infrared flux initially, giving a positive forcing under the net-downward convention.",
+      "representation": {
+        "kind": "formula",
+        "expression": "ΔN = Δ(F↓ − F↑)",
+        "explanation": "F↓ and F↑ are downward and upward radiative fluxes in W/m². For effective forcing, evaluate ΔN after rapid adjustments under the specified surface-temperature constraint.",
+        "sourceIds": [
+          "ld22-forcing"
+        ]
+      }
+    },
+    {
+      "id": "membrane-potential",
+      "title": "Membrane potential",
+      "aliases": [
+        "transmembrane voltage",
+        "resting membrane potential"
+      ],
+      "discipline": "biology",
+      "branchId": "biology-physiology",
+      "tags": [
+        "electrophysiology"
+      ],
+      "kind": "concept",
+      "date": {
+        "year": 1902,
+        "label": "1902",
+        "precision": "exact",
+        "note": "Bernstein proposed his membrane theory of resting bioelectricity in 1902."
+      },
+      "summary": "A cell membrane separates solutions containing charged ions. Selective ion movement and maintained concentration differences produce a voltage between inside and outside.",
+      "problem": "Why can a neuron at rest have an interior electrically negative relative to its surroundings?",
+      "development": "Channel permeability determines how strongly each ion influences the voltage. Pumps help maintain the concentration differences that allow this electrical state to persist.",
+      "limitations": "The resting value varies across cells and over time. A single ion's equilibrium potential describes the voltage only under restricted conditions.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Julius Bernstein",
+          "role": "Linked electrical differences across resting cells to selective ion permeability."
+        }
+      ],
+      "sourceIds": [
+        "ld22-bernstein",
+        "ld22-membrane"
+      ],
+      "claimSources": {
+        "summary": [
+          "ld22-membrane"
+        ],
+        "history": [
+          "ld22-bernstein"
+        ]
+      },
+      "example": "A reading of −70 mV means the measured cell interior lies 70 mV below the extracellular reference.",
+      "representation": {
+        "kind": "formula",
+        "expression": "Vₘ = Vᵢₙ − Vₒᵤₜ",
+        "explanation": "Vₘ is defined here as the electric potential inside minus the potential outside the cell.",
+        "sourceIds": [
+          "ld22-membrane"
+        ]
+      }
+    },
+    {
+      "id": "active-transport",
+      "title": "Active transport",
+      "aliases": [
+        "primary active transport",
+        "secondary active transport"
+      ],
+      "discipline": "biology",
+      "branchId": "biology-cells",
+      "tags": [
+        "membrane pumps"
+      ],
+      "kind": "concept",
+      "date": {
+        "year": 1957,
+        "label": "1957",
+        "precision": "exact",
+        "note": "Skou reported a cation-dependent ATPase in 1957, a milestone in identifying the sodium–potassium pump."
+      },
+      "summary": "Active transport couples an energy-releasing process to movement of a solute against its electrochemical gradient.",
+      "problem": "How can a cell sustain different concentrations on either side of a membrane while ions tend to leak down their gradients?",
+      "development": "Some pumps use ATP directly. Other transporters couple uphill movement of one substance to downhill movement of another.",
+      "limitations": "Direction depends on the combined concentration and voltage gradients and the available energy. Membrane proteins with passive downhill flow serve different roles.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Jens Christian Skou",
+          "role": "Identified the cation-dependent enzyme associated with active ion pumping."
+        }
+      ],
+      "sourceIds": [
+        "ld22-pump",
+        "ld22-transport"
+      ],
+      "claimSources": {
+        "summary": [
+          "ld22-transport"
+        ],
+        "history": [
+          "ld22-pump"
+        ]
+      },
+      "example": "The sodium–potassium pump moves sodium out of an animal cell while moving potassium in.",
+      "representation": {
+        "kind": "formula",
+        "expression": "3 Na⁺ᵢₙ + 2 K⁺ₒᵤₜ + ATP → 3 Na⁺ₒᵤₜ + 2 K⁺ᵢₙ + ADP + Pᵢ",
+        "explanation": "One typical sodium–potassium pump cycle exports three sodium ions and imports two potassium ions per ATP hydrolyzed.",
+        "sourceIds": [
+          "ld22-transport"
+        ]
+      }
+    },
+    {
+      "id": "ecological-succession",
+      "title": "Ecological succession",
+      "aliases": [
+        "primary succession",
+        "secondary succession"
+      ],
+      "discipline": "biology",
+      "branchId": "biology-evolution",
+      "tags": [
+        "community ecology"
+      ],
+      "kind": "concept",
+      "date": {
+        "year": 1899,
+        "label": "1899",
+        "precision": "exact",
+        "note": "Cowles's 1899 dune study used landscapes of different ages to investigate vegetation change."
+      },
+      "summary": "Ecological succession is change in the composition of a community as organisms establish, interact and alter local conditions following disturbance or formation of new habitat.",
+      "problem": "How does a bare dune come to support a mixture of grasses, shrubs and eventually some trees?",
+      "development": "Colonization, competition, soil formation and renewed disturbances affect which species persist. Comparing sites of different ages can suggest a trajectory to test by long-term observation.",
+      "limitations": "Sites can follow different paths. Inferring time from neighboring sites assumes that their histories and environments are sufficiently comparable.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Henry Chandler Cowles",
+          "role": "Compared vegetation on Lake Michigan dunes of different ages."
+        }
+      ],
+      "sourceIds": [
+        "ld22-succession",
+        "ld22-community"
+      ],
+      "claimSources": {
+        "summary": [
+          "ld22-community"
+        ],
+        "history": [
+          "ld22-succession"
+        ]
+      },
+      "example": "After a field is abandoned, grasses can dominate early and shrubs can become more abundant later.",
+      "representation": {
+        "kind": "formula",
+        "expression": "C(t) = (p₁(t), …, pₛ(t))",
+        "explanation": "One description tracks relative abundances p of S species at successive times t. The definition does not prescribe their order of arrival.",
+        "sourceIds": [
+          "ld22-community"
+        ]
+      }
+    },
+    {
+      "id": "stellar-magnitudes",
+      "title": "Stellar magnitudes",
+      "aliases": [
+        "apparent magnitude",
+        "absolute magnitude"
+      ],
+      "discipline": "astronomy",
+      "branchId": "astronomy-observation",
+      "tags": [
+        "photometric scale"
+      ],
+      "kind": "method",
+      "date": {
+        "year": 1856,
+        "label": "1856",
+        "precision": "exact",
+        "note": "Pogson's 1856 paper adopted a quantitative ratio for the older astronomical magnitude scale."
+      },
+      "summary": "Apparent magnitude is a logarithmic measure of received light in a specified wavelength band. Brighter objects have smaller magnitudes.",
+      "problem": "How can one scale compare stars whose observed fluxes span many orders of magnitude?",
+      "development": "A difference of five magnitudes corresponds to a factor of 100 in flux. Absolute magnitude describes the apparent magnitude an object would have at 10 parsecs in the absence of extinction.",
+      "limitations": "Comparisons need consistent passbands and zero points. Distance and interstellar dust can both make an object appear fainter.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Norman Robert Pogson",
+          "role": "Formalized the flux ratio corresponding to five magnitudes."
+        }
+      ],
+      "sourceIds": [
+        "ld22-pogson",
+        "ld22-mag"
+      ],
+      "claimSources": {
+        "summary": [
+          "ld22-mag"
+        ],
+        "history": [
+          "ld22-pogson"
+        ]
+      },
+      "example": "Two stars of magnitudes 2 and 7 in one band differ in received flux by a factor of 100.",
+      "representation": {
+        "kind": "formula",
+        "expression": "m₁ − m₂ = −2.5 log₁₀(F₁/F₂)",
+        "explanation": "m denotes apparent magnitude and F the received band flux, measured with a common zero point.",
+        "sourceIds": [
+          "ld22-mag"
+        ]
+      }
+    },
+    {
+      "id": "transit-photometry",
+      "title": "Transit photometry",
+      "aliases": [
+        "transit method",
+        "planetary transits"
+      ],
+      "discipline": "astronomy",
+      "branchId": "astronomy-observation",
+      "tags": [
+        "exoplanet detection"
+      ],
+      "kind": "method",
+      "date": {
+        "year": 1999,
+        "label": "1999",
+        "precision": "exact",
+        "note": "The team circulated its HD 209458 observations in 1999 before journal publication in 2000. An independent team also observed this transit."
+      },
+      "summary": "Monitor stellar brightness for a recurring dip when an orbiting planet crosses the stellar disk. The depth and timing constrain size relative to the star and orbital period.",
+      "problem": "How can a planet be measured when its light is blended with that of its much brighter host star?",
+      "development": "Repeating light curves establish an orbital clock. Modeling the chord across the star and its brightness profile refines the estimated planet-to-star radius ratio.",
+      "limitations": "Only suitably aligned orbits transit. Eclipsing stars, starspots and light from neighboring objects can mimic or dilute a dip.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "David Charbonneau and collaborators",
+          "role": "Reported photometric transits of the exoplanet HD 209458 b."
+        }
+      ],
+      "sourceIds": [
+        "ld22-transit",
+        "ld22-planet"
+      ],
+      "claimSources": {
+        "summary": [
+          "ld22-planet"
+        ],
+        "history": [
+          "ld22-transit"
+        ]
+      },
+      "example": "A small dark planet with one-tenth of a uniformly bright star's radius blocks about one percent of its light during a full transit.",
+      "representation": {
+        "kind": "formula",
+        "expression": "δ ≈ (Rₚ/R★)²",
+        "explanation": "δ is fractional light loss and Rₚ and R★ are planet and stellar radii. This area estimate assumes a full transit and negligible limb darkening.",
+        "sourceIds": [
+          "ld22-planet"
+        ]
+      }
+    },
+    {
+      "id": "incidence-prevalence",
+      "title": "Incidence and prevalence",
+      "aliases": [
+        "incidence rate",
+        "point prevalence"
+      ],
+      "discipline": "medicine",
+      "branchId": "medicine-disease",
+      "tags": [
+        "disease frequency"
+      ],
+      "kind": "method",
+      "date": {
+        "year": 2006,
+        "label": "2006",
+        "precision": "exact",
+        "note": "The 2006 third edition of Principles of Epidemiology provides a teaching milestone for these longstanding measures."
+      },
+      "summary": "Incidence counts new cases among people at risk over time. Prevalence describes what fraction of a population has a condition at a point or during a stated period.",
+      "problem": "How can one distinguish a common long-lasting condition from a high chance of newly developing it?",
+      "development": "Incidence proportion uses an initial at-risk population, while an incidence rate uses person-time. Point prevalence includes old and new cases still present on the index date.",
+      "limitations": "Case definitions, follow-up and the denominator matter. Duration and survival affect prevalence even when incidence remains constant.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "CDC epidemiology educators",
+          "role": "Distinguished measures of new cases and existing cases in a public-health course."
+        }
+      ],
+      "sourceIds": [
+        "ld22-freq"
+      ],
+      "claimSources": {
+        "summary": [
+          "ld22-freq"
+        ],
+        "history": [
+          "ld22-freq"
+        ]
+      },
+      "example": "In a closed group of 100 initially unaffected people, four new cases during complete one-year follow-up give a one-year incidence proportion of 4%.",
+      "representation": {
+        "kind": "formula",
+        "expression": "P(t) = C(t)/N(t)",
+        "explanation": "For point prevalence, C(t) is the number currently affected and N(t) is the population on the same date t.",
+        "sourceIds": [
+          "ld22-freq"
+        ]
+      }
+    },
+    {
+      "id": "blood-pressure-resistance",
+      "title": "Blood pressure and vascular resistance",
+      "aliases": [
+        "vascular resistance",
+        "pressure gradient"
+      ],
+      "discipline": "medicine",
+      "branchId": "medicine-disease",
+      "tags": [
+        "hemodynamics"
+      ],
+      "kind": "concept",
+      "date": {
+        "year": 1733,
+        "label": "1733",
+        "precision": "exact",
+        "note": "Hales's Haemastaticks documented arterial pressure measurements in 1733. Later flow models quantified vascular resistance."
+      },
+      "summary": "Blood flow through a vascular bed depends on the pressure difference across it and the resistance it offers. Resistance summarizes how much pressure difference is needed for a given flow.",
+      "problem": "Why can narrowing small arteries reduce flow even when upstream arterial pressure stays the same?",
+      "development": "For a circulation averaged over heartbeats, the pressure drop is related to mean flow. Vessel caliber, length and blood viscosity all contribute to resistance.",
+      "limitations": "Real arteries stretch, blood is pulsatile and vessel caliber changes. A single averaged resistance omits the pulse waveform.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Stephen Hales",
+          "role": "Published direct measurements of arterial pressure."
+        }
+      ],
+      "sourceIds": [
+        "ld22-hales",
+        "ld22-pressure"
+      ],
+      "claimSources": {
+        "summary": [
+          "ld22-pressure"
+        ],
+        "history": [
+          "ld22-hales"
+        ]
+      },
+      "example": "At a fixed pressure difference, doubling the effective resistance halves the mean flow through the bed.",
+      "representation": {
+        "kind": "formula",
+        "expression": "Q = (Pᵢₙ − Pₒᵤₜ)/R",
+        "explanation": "Q is mean volumetric flow, P are upstream and downstream pressures, and R is effective resistance over the same interval.",
+        "sourceIds": [
+          "ld22-pressure"
+        ]
+      }
+    },
+    {
+      "id": "price-elasticity-demand",
+      "title": "Price elasticity of demand",
+      "aliases": [
+        "own-price elasticity of demand",
+        "price sensitivity"
+      ],
+      "discipline": "society",
+      "branchId": "society-economics",
+      "tags": [
+        "consumer demand"
+      ],
+      "kind": "concept",
+      "date": {
+        "year": 1890,
+        "label": "1890",
+        "precision": "exact",
+        "note": "Marshall's Principles of Economics appeared in 1890 and treated demand responsiveness through elasticity."
+      },
+      "summary": "Price elasticity of demand measures the proportional change in quantity demanded associated with a proportional change in a good's own price, holding other demand determinants fixed.",
+      "problem": "Why can the same percentage price rise barely affect sales of one good but sharply reduce sales of another?",
+      "development": "Percentage changes remove the choice of price and quantity units. A point elasticity describes a small change, while midpoint percentages compare two finite observations.",
+      "limitations": "Observed sales and prices can both move when demand or supply shifts. A price–quantity correlation alone cannot identify a demand elasticity.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Alfred Marshall",
+          "role": "Developed the elasticity of demand in Principles of Economics."
+        }
+      ],
+      "sourceIds": [
+        "ld22-marshall",
+        "ld22-elasticd"
+      ],
+      "claimSources": {
+        "summary": [
+          "ld22-elasticd"
+        ],
+        "history": [
+          "ld22-marshall"
+        ]
+      },
+      "example": "Near a particular price, a 1% price increase followed by a 2% quantity decrease along the same demand curve gives a signed elasticity near −2.",
+      "representation": {
+        "kind": "formula",
+        "expression": "ε = (dQ/dP)(P/Q)",
+        "explanation": "P is price and Q is quantity demanded on a differentiable demand curve. The signed convention is used here.",
+        "sourceIds": [
+          "ld22-elasticd"
+        ]
+      }
+    },
+    {
+      "id": "budget-constraints",
+      "title": "Budget constraints",
+      "aliases": [
+        "budget line",
+        "budget set"
+      ],
+      "discipline": "society",
+      "branchId": "society-economics",
+      "tags": [
+        "consumer choice"
+      ],
+      "kind": "concept",
+      "date": {
+        "year": 1915,
+        "label": "1915",
+        "precision": "exact",
+        "note": "Slutsky's 1915 study of the consumer's budget is a milestone in the mathematical analysis of this longstanding idea."
+      },
+      "summary": "A budget constraint describes which bundles a consumer can afford given prices and available income. Its boundary shows the trade between goods when all funds are spent.",
+      "problem": "With a fixed weekly allowance, which combinations of two goods are possible?",
+      "development": "Plotting affordable bundles yields a set whose boundary has slope equal to the negative price ratio for two continuously divisible goods at fixed prices.",
+      "limitations": "Discrete goods, tiered prices, credit limits or multiple periods can change the shape of the set. Preferences determine which affordable bundle is chosen.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Eugen Slutsky",
+          "role": "Analyzed consumer choices subject to an expenditure constraint."
+        }
+      ],
+      "sourceIds": [
+        "ld22-slutsky",
+        "ld22-budget"
+      ],
+      "claimSources": {
+        "summary": [
+          "ld22-budget"
+        ],
+        "history": [
+          "ld22-slutsky"
+        ]
+      },
+      "example": "With 12 units of income, three tickets priced at 4 each exhaust the budget, as do two tickets and two snacks priced at 2 each.",
+      "representation": {
+        "kind": "formula",
+        "expression": "p₁q₁ + p₂q₂ ≤ I",
+        "explanation": "p denotes positive fixed prices, q nonnegative quantities and I available income; equality defines the two-good budget line.",
+        "sourceIds": [
+          "ld22-budget"
+        ]
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "inertia--free-body-diagrams",
+      "source": "inertia",
+      "target": "free-body-diagrams",
+      "type": "foundation",
+      "explanation": "Inertia describes what happens when the forces on the isolated body balance.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "ld22-forces"
+      ]
+    },
+    {
+      "id": "fluid-dynamics--control-volume-mass-balance",
+      "source": "fluid-dynamics",
+      "target": "control-volume-mass-balance",
+      "type": "foundation",
+      "explanation": "Fluid dynamics supplies the density and velocity fields whose boundary fluxes determine the balance.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "ld22-flow"
+      ]
+    },
+    {
+      "id": "fourier-analysis--signal-convolution",
+      "source": "fourier-analysis",
+      "target": "signal-convolution",
+      "type": "foundation",
+      "explanation": "Fourier analysis represents convolution in time as multiplication in frequency under the usual transform conditions.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "ld22-signals"
+      ]
+    },
+    {
+      "id": "oscillations--normal-modes",
+      "source": "oscillations",
+      "target": "normal-modes",
+      "type": "foundation",
+      "explanation": "A normal mode behaves as one oscillator even when the entire system has many moving parts.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "ld22-modes"
+      ]
+    },
+    {
+      "id": "geometry--angular-momentum",
+      "source": "geometry",
+      "target": "angular-momentum",
+      "type": "foundation",
+      "explanation": "The area swept by a radius provides a geometric measure of orbital angular momentum per unit mass.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "ld22-angular"
+      ]
+    },
+    {
+      "id": "classical-mechanics--work-energy-theorem",
+      "source": "classical-mechanics",
+      "target": "work-energy-theorem",
+      "type": "foundation",
+      "explanation": "Newton's second law integrated along the path gives the work–energy relation for a particle.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "ld22-work"
+      ]
+    },
+    {
+      "id": "avogadro-hypothesis--mole",
+      "source": "avogadro-hypothesis",
+      "target": "mole",
+      "type": "foundation",
+      "explanation": "Avogadro's comparison of molecular populations in gases provides a setting for linking measurable amounts to particle counts.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "ld22-moleunit"
+      ]
+    },
+    {
+      "id": "chemical-equilibrium--reaction-quotient",
+      "source": "chemical-equilibrium",
+      "target": "reaction-quotient",
+      "type": "foundation",
+      "explanation": "Equilibrium supplies the reference composition against which the current reaction quotient is compared.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "ld22-quotient"
+      ]
+    },
+    {
+      "id": "entropy--gibbs-free-energy",
+      "source": "entropy",
+      "target": "gibbs-free-energy",
+      "type": "foundation",
+      "explanation": "The entropy term weights the dispersal of energy by the temperature at which the process occurs.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "ld22-gibbs"
+      ]
+    },
+    {
+      "id": "measurement--stress-strain",
+      "source": "measurement",
+      "target": "stress-strain",
+      "type": "foundation",
+      "explanation": "Measuring load, length and area makes it possible to distinguish specimen geometry from material response.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "ld22-stress"
+      ]
+    },
+    {
+      "id": "dislocations--yield-strength",
+      "source": "dislocations",
+      "target": "yield-strength",
+      "type": "foundation",
+      "explanation": "Obstacles to dislocation motion help explain why otherwise similar metals can have different yield strengths.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "ld22-yield"
+      ]
+    },
+    {
+      "id": "geometry--miller-indices",
+      "source": "geometry",
+      "target": "miller-indices",
+      "type": "foundation",
+      "explanation": "Intercepts along coordinate axes encode plane orientation geometrically.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "ld22-miller"
+      ]
+    },
+    {
+      "id": "gas-laws--atmospheric-lapse-rate",
+      "source": "gas-laws",
+      "target": "atmospheric-lapse-rate",
+      "type": "foundation",
+      "explanation": "Gas laws relate pressure, temperature and density when interpreting vertical atmospheric profiles.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "ld22-theta"
+      ]
+    },
+    {
+      "id": "thermodynamics--potential-temperature",
+      "source": "thermodynamics",
+      "target": "potential-temperature",
+      "type": "foundation",
+      "explanation": "The thermodynamics of reversible adiabatic compression sets the pressure correction used in potential temperature.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "ld22-theta"
+      ]
+    },
+    {
+      "id": "greenhouse-effect--radiative-forcing",
+      "source": "greenhouse-effect",
+      "target": "radiative-forcing",
+      "type": "foundation",
+      "explanation": "Changing infrared absorption modifies outgoing radiation, linking the greenhouse effect to radiative forcing.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "ld22-forcing"
+      ]
+    },
+    {
+      "id": "electric-charge--membrane-potential",
+      "source": "electric-charge",
+      "target": "membrane-potential",
+      "type": "foundation",
+      "explanation": "Separating a small excess of opposite charges on either side of a membrane creates a voltage.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "ld22-membrane"
+      ]
+    },
+    {
+      "id": "atp-energy-coupling--active-transport",
+      "source": "atp-energy-coupling",
+      "target": "active-transport",
+      "type": "foundation",
+      "explanation": "ATP hydrolysis can power ion movement that is energetically unfavorable on its own.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "ld22-transport"
+      ]
+    },
+    {
+      "id": "ecology--ecological-succession",
+      "source": "ecology",
+      "target": "ecological-succession",
+      "type": "foundation",
+      "explanation": "Ecology studies interactions between organisms and surroundings; succession asks how those interactions change community composition over time.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "ld22-community"
+      ]
+    },
+    {
+      "id": "logarithms--stellar-magnitudes",
+      "source": "logarithms",
+      "target": "stellar-magnitudes",
+      "type": "foundation",
+      "explanation": "Logarithms turn multiplicative brightness ratios into additive differences on the magnitude scale.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "ld22-mag"
+      ]
+    },
+    {
+      "id": "exoplanets--transit-photometry",
+      "source": "exoplanets",
+      "target": "transit-photometry",
+      "type": "foundation",
+      "explanation": "The HD 209458 planet had a spectroscopic orbit whose predicted conjunction allowed a search for a transit.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "ld22-planet"
+      ]
+    },
+    {
+      "id": "epidemiology--incidence-prevalence",
+      "source": "epidemiology",
+      "target": "incidence-prevalence",
+      "type": "foundation",
+      "explanation": "Epidemiological comparisons begin by specifying which people and time window their case counts represent.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "ld22-freq"
+      ]
+    },
+    {
+      "id": "blood-circulation--blood-pressure-resistance",
+      "source": "blood-circulation",
+      "target": "blood-pressure-resistance",
+      "type": "foundation",
+      "explanation": "A closed circulation offers a defined path along which one can compare pressures and flows.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "ld22-pressure"
+      ]
+    },
+    {
+      "id": "marginal-utility--price-elasticity-demand",
+      "source": "marginal-utility",
+      "target": "price-elasticity-demand",
+      "type": "foundation",
+      "explanation": "Marginal valuations help explain changes in purchasing choices when a good's price changes.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "ld22-elasticd"
+      ]
+    },
+    {
+      "id": "marginal-utility--budget-constraints",
+      "source": "marginal-utility",
+      "target": "budget-constraints",
+      "type": "foundation",
+      "explanation": "To predict a choice from marginal valuations, the consumer also needs the set of bundles they can afford.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "ld22-budget"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ld22-forces",
+      "title": "Drawing Free-Body Diagrams, University Physics 1 §5.7",
+      "publisher": "OpenStax, Rice University",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/5-7-drawing-free-body-diagrams"
+    },
+    {
+      "id": "ld22-flow",
+      "title": "Fluid Dynamics, University Physics 1 §14.5",
+      "publisher": "OpenStax, Rice University",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/14-5-fluid-dynamics"
+    },
+    {
+      "id": "ld22-euler",
+      "title": "Principes généraux du mouvement des fluides (E226)",
+      "publisher": "Euler Archive, University of the Pacific",
+      "url": "https://scholarlycommons.pacific.edu/euler-works/226/"
+    },
+    {
+      "id": "ld22-signals",
+      "title": "Signals and Systems, Lecture 4: Convolution",
+      "publisher": "MIT OpenCourseWare",
+      "url": "https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-4-convolution/"
+    },
+    {
+      "id": "ld22-oppenheim",
+      "title": "Signals and Systems (1983), Oppenheim, Willsky and Young",
+      "publisher": "Prentice-Hall",
+      "url": "https://books.google.com/books/about/Signals_and_Systems.html?id=UQJRAAAAMAAJ"
+    },
+    {
+      "id": "ld22-modes",
+      "title": "Standing Waves and Resonance, University Physics 1 §16.6",
+      "publisher": "OpenStax, Rice University",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/16-6-standing-waves-and-resonance"
+    },
+    {
+      "id": "ld22-strings",
+      "title": "The vibrating string, A First Course in Mathematical Physics",
+      "publisher": "Russell Herman, University of North Carolina Wilmington",
+      "url": "https://people.uncw.edu/hermanr/phy311/mathphysbook/strings.pdf"
+    },
+    {
+      "id": "ld22-angular",
+      "title": "Conservation of Angular Momentum, University Physics 1 §11.3",
+      "publisher": "OpenStax, Rice University",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/11-3-conservation-of-angular-momentum"
+    },
+    {
+      "id": "ld22-work",
+      "title": "Work-Energy Theorem, University Physics 1 §7.3",
+      "publisher": "OpenStax, Rice University",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/7-3-work-energy-theorem"
+    },
+    {
+      "id": "ld22-coriolis",
+      "title": "Gaspard-Gustave de Coriolis",
+      "publisher": "MacTutor, University of St Andrews",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Coriolis/"
+    },
+    {
+      "id": "ld22-mole1971",
+      "title": "Resolution 3 of the 14th CGPM (1971)",
+      "publisher": "BIPM",
+      "url": "https://www.bipm.org/en/committees/cg/cgpm/14-1971/resolution-3"
+    },
+    {
+      "id": "ld22-moleunit",
+      "title": "The mole, symbol mol",
+      "publisher": "BIPM",
+      "url": "https://www.bipm.org/en/measurement-units/si-base-units/mole"
+    },
+    {
+      "id": "ld22-quotient",
+      "title": "Equilibrium Constants, Chemistry 2e §13.2",
+      "publisher": "OpenStax, Rice University",
+      "url": "https://openstax.org/books/chemistry-2e/pages/13-2-equilibrium-constants"
+    },
+    {
+      "id": "ld22-gibbs",
+      "title": "Free Energy, Chemistry 2e §16.4",
+      "publisher": "OpenStax, Rice University",
+      "url": "https://openstax.org/books/chemistry-2e/pages/16-4-free-energy"
+    },
+    {
+      "id": "ld22-stress",
+      "title": "Stress, Strain, and Elastic Modulus, University Physics 1 §12.3",
+      "publisher": "OpenStax, Rice University",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/12-3-stress-strain-and-elastic-modulus"
+    },
+    {
+      "id": "ld22-yield",
+      "title": "Elasticity and Plasticity, University Physics 1 §12.4",
+      "publisher": "OpenStax, Rice University",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/12-4-elasticity-and-plasticity"
+    },
+    {
+      "id": "ld22-cottrell",
+      "title": "Dislocation theory of yielding and strain ageing of iron (1949)",
+      "publisher": "Proceedings of the Physical Society A",
+      "url": "https://doi.org/10.1088/0370-1298/62/1/308"
+    },
+    {
+      "id": "ld22-millerbook",
+      "title": "William Hallowes Miller, A Treatise on Crystallography (1839)",
+      "publisher": "University of Illinois at Urbana-Champaign",
+      "url": "https://xray-exhibit.scs.illinois.edu/books/miller.php"
+    },
+    {
+      "id": "ld22-miller",
+      "title": "Miller indices",
+      "publisher": "International Union of Crystallography",
+      "url": "https://dictionary.iucr.org/Miller_indices"
+    },
+    {
+      "id": "ld22-lapse",
+      "title": "U.S. Standard Atmosphere, 1976",
+      "publisher": "NOAA, NASA and U.S. Air Force",
+      "url": "https://ntrs.nasa.gov/citations/19770009539"
+    },
+    {
+      "id": "ld22-theta",
+      "title": "Reappraising the appropriate calculation of a common meteorological quantity: potential temperature",
+      "publisher": "Atmospheric Chemistry and Physics",
+      "url": "https://acp.copernicus.org/articles/20/15585/2020/"
+    },
+    {
+      "id": "ld22-forcing",
+      "title": "Earth's energy budget, climate feedbacks, and climate sensitivity, AR6 Working Group I chapter 7",
+      "publisher": "IPCC",
+      "url": "https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-7/"
+    },
+    {
+      "id": "ld22-membrane",
+      "title": "The Action Potential, Anatomy and Physiology 2e §12.4",
+      "publisher": "OpenStax, Rice University",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential"
+    },
+    {
+      "id": "ld22-bernstein",
+      "title": "A conservative revolution: Julius Bernstein and his trip toward a membrane theory",
+      "publisher": "Archives Italiennes de Biologie",
+      "url": "https://architalbiol.org/index.php/aib/article/view/14947"
+    },
+    {
+      "id": "ld22-pump",
+      "title": "The Identification of the Sodium Pump, Nobel Lecture",
+      "publisher": "Jens C. Skou, Nobel Foundation",
+      "url": "https://www.nobelprize.org/uploads/2018/06/skou-lecture.pdf"
+    },
+    {
+      "id": "ld22-transport",
+      "title": "Active Transport, Biology 2e §5.3",
+      "publisher": "OpenStax, Rice University",
+      "url": "https://openstax.org/books/biology-2e/pages/5-3-active-transport"
+    },
+    {
+      "id": "ld22-succession",
+      "title": "What is ecological succession?",
+      "publisher": "University of Chicago",
+      "url": "https://news.uchicago.edu/explainer/what-is-ecological-succession"
+    },
+    {
+      "id": "ld22-community",
+      "title": "Community Ecology, Biology 2e §45.6",
+      "publisher": "OpenStax, Rice University",
+      "url": "https://openstax.org/books/biology-2e/pages/45-6-community-ecology"
+    },
+    {
+      "id": "ld22-pogson",
+      "title": "Magnitudes of Thirty-six of the Minor Planets for the First Day of Each Month of the Year 1857",
+      "publisher": "Royal Astronomical Society",
+      "url": "https://articles.adsabs.harvard.edu/pdf/1856MNRAS..17...12P"
+    },
+    {
+      "id": "ld22-mag",
+      "title": "The Brightness of Stars, Astronomy 2e §17.1",
+      "publisher": "OpenStax, Rice University",
+      "url": "https://openstax.org/books/astronomy-2e/pages/17-1-the-brightness-of-stars"
+    },
+    {
+      "id": "ld22-transit",
+      "title": "Detection of Planetary Transits Across a Sun-like Star",
+      "publisher": "Charbonneau, Brown, Latham and Mayor",
+      "url": "https://arxiv.org/abs/astro-ph/9911436"
+    },
+    {
+      "id": "ld22-planet",
+      "title": "Planets beyond the Solar System: Search and Discovery, Astronomy 2e §21.4",
+      "publisher": "OpenStax, Rice University",
+      "url": "https://openstax.org/books/astronomy-2e/pages/21-4-planets-beyond-the-solar-system-search-and-discovery"
+    },
+    {
+      "id": "ld22-freq",
+      "title": "Principles of Epidemiology, third edition, lesson 3: Morbidity Frequency Measures",
+      "publisher": "US Centers for Disease Control and Prevention",
+      "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section2.html"
+    },
+    {
+      "id": "ld22-pressure",
+      "title": "Blood Flow, Blood Pressure, and Resistance, Anatomy and Physiology 2e §20.2",
+      "publisher": "OpenStax, Rice University",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-2-blood-flow-blood-pressure-and-resistance"
+    },
+    {
+      "id": "ld22-marshall",
+      "title": "Principles of Economics, Book III, chapter IV",
+      "publisher": "Alfred Marshall, Library of Economics and Liberty",
+      "url": "https://www.econlib.org/library/Marshall/marP.html"
+    },
+    {
+      "id": "ld22-elasticd",
+      "title": "Price Elasticity of Demand and Price Elasticity of Supply, Principles of Economics 3e §5.1",
+      "publisher": "OpenStax, Rice University",
+      "url": "https://openstax.org/books/principles-economics-3e/pages/5-1-price-elasticity-of-demand-and-price-elasticity-of-supply"
+    },
+    {
+      "id": "ld22-slutsky",
+      "title": "The mechanics of demand",
+      "publisher": "Federal Reserve Bank of Minneapolis",
+      "url": "https://www.minneapolisfed.org/article/2009/the-mechanics-of-demand"
+    },
+    {
+      "id": "ld22-budget",
+      "title": "How Individuals Make Choices Based on Their Budget Constraint, Principles of Economics 3e §2.1",
+      "publisher": "OpenStax, Rice University",
+      "url": "https://openstax.org/books/principles-economics-3e/pages/2-1-how-individuals-make-choices-based-on-their-budget-constraint"
+    },
+    {
+      "id": "ld22-bio",
+      "title": "Biology 2e, contents and chapters",
+      "publisher": "OpenStax, Rice University",
+      "url": "https://openstax.org/books/biology-2e/pages/1-introduction"
+    },
+    {
+      "id": "ld22-anatomy",
+      "title": "Anatomy and Physiology 2e, contents and chapters",
+      "publisher": "OpenStax, Rice University",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction"
+    },
+    {
+      "id": "ld22-micro",
+      "title": "Microbiology, contents and chapters",
+      "publisher": "OpenStax, Rice University",
+      "url": "https://openstax.org/books/microbiology/pages/1-introduction"
+    },
+    {
+      "id": "ld22-astro",
+      "title": "Astronomy 2e, contents and chapters",
+      "publisher": "OpenStax, Rice University",
+      "url": "https://openstax.org/books/astronomy-2e/pages/1-introduction"
+    },
+    {
+      "id": "ld22-geology",
+      "title": "Physical Geology, second edition",
+      "publisher": "Steven Earle, BCcampus",
+      "url": "https://opentextbc.ca/physicalgeology2ed/"
+    },
+    {
+      "id": "ld22-ocean",
+      "title": "Introduction to Oceanography",
+      "publisher": "Paul Webb, Roger Williams University",
+      "url": "https://rwu.pressbooks.pub/webboceanography/"
+    },
+    {
+      "id": "ld22-climate",
+      "title": "Climate Change 2021: The Physical Science Basis",
+      "publisher": "IPCC",
+      "url": "https://www.ipcc.ch/report/ar6/wg1/"
+    },
+    {
+      "id": "ld22-hales",
+      "title": "Statical Essays, containing Haemastaticks (1733)",
+      "publisher": "Stephen Hales, Biodiversity Heritage Library",
+      "url": "https://www.biodiversitylibrary.org/item/188045"
+    }
+  ]
+}

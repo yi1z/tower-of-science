@@ -1,5 +1,28 @@
 # Edition 2 verification
 
+## Version 2.2.0 learning guides · 2026-11-26
+
+The 48 new concepts bring the atlas to **621 concepts across 12 disciplines and 43 branches**. Every concept has a bilingual learning guide. The guides contain 658 essential recommendations and 41 method-specific recommendations. There are 45 starting points. The historical atlas contains 1,067 relationships, 810 source records, 454 formulas or definitions, 67 pillars, and ten narrated journeys.
+
+Content validation checked source IDs, chronology, graph cycles, card placement, guide coverage and translation digests. All 70 tests passed. These include prerequisite cycles across essential and optional links, shared foundations appearing once in an order, all 48 bilingual search results, URL round trips, and geometry for 1,067 historical routes. The production build passed with `VITE_BASE_PATH=/tower-of-science/`.
+
+In Chromium at 1440 × 900 and 390 × 760, both languages passed keyboard and pointer checks for the classification guide. Browser Back restored the checklist, expanded method, detail scroll position and focused prerequisite link. Reload cleared the checks. Separate checks covered the Bayesian and gradient routes, the calculus-free nearest-neighbor route, signal convolution from matched filtering, starting points, and a shared materials journey.
+
+The desktop overview retained all nine horizontal era tags. English and Chinese checks covered sidebar persistence, camera centering, pillar tooltip timing and dismissal, the diffusion connection and its hit path. A 900 × 420 viewport allowed the crowded ruler to scroll. The phone drawer and a shared journey in formula mode also passed.
+
+GPU-accelerated Chrome 158 on the same Windows machine with an NVIDIA RTX 4090 recorded the following sidebar frame intervals at 1440 × 850. Measurements began after the overview settled. The dense scene selected diffusion generative models, traced ancestors, and displayed all connections.
+
+| Scene | Input | 2.1.1 p95 | 2.2.0 p95 |
+| --- | --- | ---: | ---: |
+| Overview | Wheel | 6.2 ms | 6.2 ms |
+| Overview | Trackpad-style burst | 6.2 ms | 6.1 ms |
+| Overview | Scrollbar drag | 6.1 ms | 6.1 ms |
+| All connections and ancestry | Wheel | 6.1 ms | 6.1 ms |
+| All connections and ancestry | Trackpad-style burst | 6.2 ms | 6.1 ms |
+| All connections and ancestry | Scrollbar drag | 12.1 ms | 6.2 ms |
+
+The menu scrolled in all six 2.2.0 traces. Each recorded a constant camera transform, zero graph DOM mutations, zero React commits, and zero tasks over 50 ms.
+
 ## Version 2.1.1 interface checks · 2026-11-04
 
 Sidebar lag reproduced in desktop Chrome 156 on Windows using the NVIDIA RTX 4090 through Direct3D 11. Both production builds ran at 1440 × 850 with GPU compositing enabled. Each trace started after fitting the entire tower and letting the camera settle. The second scene selected diffusion generative models, traced their ancestors, and enabled **All connections**. The trackpad case used short bursts of fractional wheel input.

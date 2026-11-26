@@ -1,0 +1,224 @@
+[
+  {
+    "id": "learn-num",
+    "title": "Prealgebra 2e",
+    "publisher": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/prealgebra-2e/pages/index"
+  },
+  {
+    "id": "learn-modern",
+    "title": "Contemporary Mathematics",
+    "publisher": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/contemporary-mathematics/pages/1-introduction"
+  },
+  {
+    "id": "learn-calc",
+    "title": "Calculus, Volume 1",
+    "publisher": "Gilbert Strang and Edwin Herman / OpenStax",
+    "url": "https://openstax.org/books/calculus-volume-1/pages/1-introduction"
+  },
+  {
+    "id": "learn-proof",
+    "title": "Mathematics for Computer Science",
+    "publisher": "MIT OpenCourseWare, 6.042J",
+    "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/"
+  },
+  {
+    "id": "learn-linear",
+    "title": "Linear Algebra",
+    "publisher": "Gilbert Strang / MIT OpenCourseWare, 18.06",
+    "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+  },
+  {
+    "id": "learn-analysis",
+    "title": "Basic Analysis: Introduction to Real Analysis",
+    "publisher": "Jiří Lebl",
+    "url": "https://www.jirka.org/ra/"
+  },
+  {
+    "id": "learn-top",
+    "title": "Algebraic Topology",
+    "publisher": "Allen Hatcher / Cornell University",
+    "url": "https://pi.math.cornell.edu/~hatcher/AT/ATpage.html"
+  },
+  {
+    "id": "learn-cse",
+    "title": "Computational Science and Engineering I",
+    "publisher": "Gilbert Strang / MIT OpenCourseWare, 18.085",
+    "url": "https://ocw.mit.edu/courses/18-085-computational-science-and-engineering-i-fall-2008/"
+  },
+  {
+    "id": "learn-stat",
+    "title": "Introductory Statistics 2e",
+    "publisher": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/1-introduction"
+  },
+  {
+    "id": "learn-isl",
+    "title": "An Introduction to Statistical Learning",
+    "publisher": "James, Witten, Hastie and Tibshirani / Springer",
+    "url": "https://www.statlearning.com/"
+  },
+  {
+    "id": "learn-d2l",
+    "title": "Dive into Deep Learning",
+    "publisher": "Zhang, Lipton, Li and Smola / Cambridge University Press",
+    "url": "https://d2l.ai/"
+  },
+  {
+    "id": "learn-tcs",
+    "title": "Introduction to Theoretical Computer Science",
+    "publisher": "Boaz Barak / Harvard University",
+    "url": "https://introtcs.org/public/index.html"
+  },
+  {
+    "id": "learn-code",
+    "title": "Practical Foundations for Programming Languages",
+    "publisher": "Robert Harper / Cambridge University Press",
+    "url": "https://www.cs.cmu.edu/~rwh/pfpl/"
+  },
+  {
+    "id": "learn-circuits",
+    "title": "Computation Structures",
+    "publisher": "MIT OpenCourseWare, 6.004",
+    "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/"
+  },
+  {
+    "id": "learn-q",
+    "title": "The Feynman Lectures on Physics, Volume III",
+    "publisher": "California Institute of Technology",
+    "url": "https://www.feynmanlectures.caltech.edu/III_toc.html"
+  },
+  {
+    "id": "learn-optics",
+    "title": "University Physics, Volume 3",
+    "publisher": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/university-physics-volume-3/pages/1-introduction"
+  },
+  {
+    "id": "learn-met",
+    "title": "Guidelines for Evaluating and Expressing the Uncertainty of NIST Measurement Results",
+    "publisher": "NIST Technical Note 1297",
+    "url": "https://www.nist.gov/pml/nist-technical-note-1297"
+  },
+  {
+    "id": "learn-cells",
+    "title": "Biology 2e, §4.1: Studying Cells",
+    "publisher": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/biology-2e/pages/4-1-studying-cells"
+  },
+  {
+    "id": "learn-dist",
+    "title": "Distributed Systems",
+    "publisher": "MIT, 6.824 course materials",
+    "url": "https://pdos.csail.mit.edu/6.824/"
+  },
+  {
+    "id": "learn-clinical",
+    "title": "Design and Analysis of Clinical Trials",
+    "publisher": "Penn State, STAT 509",
+    "url": "https://online.stat.psu.edu/stat509/"
+  },
+  {
+    "id": "learn-algebra",
+    "title": "Abstract Algebra: Theory and Applications",
+    "publisher": "Thomas W. Judson / Stephen F. Austin State University",
+    "url": "https://abstract.ups.edu/"
+  },
+  {
+    "id": "learn-feedback",
+    "title": "Feedback Systems: An Introduction for Scientists and Engineers",
+    "publisher": "Karl J. Åström and Richard M. Murray / Princeton University Press",
+    "url": "https://fbsbook.org/"
+  },
+  {
+    "id": "learn-info",
+    "title": "Information Theory, Inference, and Learning Algorithms",
+    "publisher": "David J. C. MacKay / Cambridge University Press",
+    "url": "https://www.inference.org.uk/mackay/itila/book.html"
+  },
+  {
+    "id": "learn-repro",
+    "title": "The Turing Way: Guide for Reproducible Research",
+    "publisher": "The Turing Way community / The Alan Turing Institute",
+    "url": "https://book.the-turing-way.org/reproducible-research/"
+  },
+  {
+    "id": "learn-phil",
+    "title": "Understanding Science: How science works",
+    "publisher": "University of California Museum of Paleontology",
+    "url": "https://undsci.berkeley.edu/understanding-science-101/how-science-works/"
+  },
+  {
+    "id": "learn-geom",
+    "title": "Differential Geometry, 18.950 — Lecture Notes",
+    "publisher": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/pages/lecture-notes/"
+  },
+  {
+    "id": "learn-tensors",
+    "title": "Lie Groups and Lie Algebras I, Lecture 5: Tensor Fields",
+    "publisher": "MIT OpenCourseWare",
+    "url": "https://live.ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/mit18_745_f20_lec05.pdf"
+  },
+  {
+    "id": "learn-cat",
+    "title": "Category Theory in Context, Chapter 1: Categories, Functors and Natural Transformations",
+    "publisher": "Emily Riehl / Johns Hopkins University",
+    "url": "https://math.jhu.edu/~eriehl/context.pdf"
+  },
+  {
+    "id": "learn-series",
+    "title": "Calculus Volume 2, §6.3: Taylor and Maclaurin Series",
+    "publisher": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/calculus-volume-2/pages/6-3-taylor-and-maclaurin-series"
+  },
+  {
+    "id": "learn-complex",
+    "title": "Complex Variables with Applications, 18.04",
+    "publisher": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/"
+  },
+  {
+    "id": "learn-stoch",
+    "title": "Discrete Stochastic Processes, 6.262",
+    "publisher": "Robert Gallager / MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/"
+  },
+  {
+    "id": "learn-func",
+    "title": "Introduction to Functional Analysis — Lecture Notes",
+    "publisher": "MIT OpenCourseWare",
+    "url": "https://www.ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2009/pages/lecture-notes/"
+  },
+  {
+    "id": "learn-distributions",
+    "title": "Preliminaries: Distributions, the Fourier Transform and Operators",
+    "publisher": "Richard Melrose / MIT",
+    "url": "https://math.mit.edu/~rbm/18.157Sp22/iml.pdf"
+  },
+  {
+    "id": "learn-meta",
+    "title": "Cochrane Handbook, Chapter 10: Analysing Data and Undertaking Meta-Analyses",
+    "publisher": "Cochrane",
+    "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10"
+  },
+  {
+    "id": "learn-atomic-clock",
+    "title": "How Do Atomic Clocks Work?",
+    "publisher": "National Institute of Standards and Technology",
+    "url": "https://www.nist.gov/atomic-clocks/how-do-atomic-clocks-work"
+  },
+  {
+    "id": "learn-quantum",
+    "title": "Quantum Computation, 18.435J",
+    "publisher": "Peter Shor / MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/18-435j-quantum-computation-fall-2003/"
+  },
+  {
+    "id": "learn-rsa",
+    "title": "A Method for Obtaining Digital Signatures and Public-Key Cryptosystems",
+    "publisher": "Ronald Rivest, Adi Shamir and Leonard Adleman / MIT",
+    "url": "https://people.csail.mit.edu/rivest/pubs/RSA83a.pdf"
+  }
+]

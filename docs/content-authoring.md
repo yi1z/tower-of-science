@@ -4,7 +4,7 @@ The source of truth is the JSON in `src/data/`. Edit it directly. There is no ru
 
 ## Add a concept
 
-Choose the most appropriate collection: `foundations.json`, `physical.json`, `life-earth.json`, `space-computing.json`, or one of the three `expansion-*.json` collections. Add a unique kebab-case ID that will remain stable if the title changes. The complete interface is `Concept` in `src/types.ts`.
+Choose the most appropriate collection among the four original collections, the three `expansion-*.json` files, and the two `learning-*.json` files. Add a unique kebab-case ID that will remain stable if the title changes. The complete interface is `Concept` in `src/types.ts`.
 
 Required fields are title, aliases, primary discipline, primary `branchId`, tags, kind, date, summary, problem, development, limitations, standing, contributors, source IDs, and separate citation lists for the summary and history. Contributors must include a role. Credit an unnamed community when evidence does not identify individuals; do not invent a first discoverer.
 
@@ -39,13 +39,25 @@ Evidence is `documented`, `conceptual`, or `contested`. Conceptual links must ex
 
 Avoid self-links, duplicate pairs, cycles, or backward dates. When a later mathematical foundation describes an earlier theory’s reformulation, create a distinct reformulation entry rather than implying the mathematics preceded the original theory. Independent roots are permitted and often necessary.
 
+## Add a learning guide
+
+Add one entry keyed by concept ID to a collection in `src/data/learning-guides/`. In `essential`, list the topics needed for a first reading. A topic suitable for a newcomer can have an empty list and `startingPoint: true`. Each link needs the prerequisite `id`, an English `reason`, its Chinese counterpart `zh`, and supporting `sourceIds`. Describe a concrete task that becomes easier after studying the prerequisite.
+
+Use `optional` for a particular method or learning goal. Give each optional link a `goal` and `goalZh`. Use the same goal on links the reader should take together. The study order visits essentials recursively, once per concept, before the target. A selected method adds its prerequisites and their essentials. A prerequisite may have a later historical date. All learning links together must be acyclic.
+
+After reviewing the bilingual wording and sources, update the entry for that ID in `src/data/learning-guides/review.json` with `sourceDigest(guide)`. The digest covers both languages and the source IDs. The production website never loads this review manifest.
+
 ## Edit a tour
+
+Each tour follows an editorial narrative. Each concept also has its own learning guide, which readers can follow in their own order.
 
 `tours.json` contains guided journeys with 8–12 stops each. Append new journeys to preserve the existing order and keep their IDs stable for shared links. Interface statistics derive from the collection; validation does not require a fixed number of journeys. Every stop references an existing concept and supplies substantive narration. Explain branch changes; two consecutive stops need not have an edge, and tour order must not be presented as proof of derivation.
 
 The `neural-networks-to-transformers` journey distinguishes sequence-processing RNNs (`sequence-recurrent-networks`) from Hopfield associative memory (`recurrent-networks`). Its 2014 stops describe overlapping encoder–decoder and attention work: Cho’s June preprint preceded Bahdanau’s September 1 preprint, whereas Sutskever’s September 10 preprint did not. Preserve these qualifications when editing the narration or connections.
 
 ## Maintain the Chinese edition
+
+
 
 English entries remain authoritative for structure and evidence. Add or update their matching text overlays in `src/data/zh-CN/<collection>.json`; concepts and relationships are keyed by stable ID. `tours.json` uses the same journey IDs, with narration aligned to the original step order. Translate titles, aliases, tags, prose, contributor names and roles, date notes, and representation explanations. Keep contributor and alias arrays aligned. Optional fields must match the English entry. Do not add source records, graph endpoints, dates used for ordering, statuses, or other structural fields to overlays.
 
@@ -67,7 +79,7 @@ The content validator checks shape, required references, IDs, chronology, cycles
 
 ## Branches, periods, and rendering
 
-`branches.json` has its own version, a stable section order, and ordered branch IDs. Keep IDs stable when renaming labels. Edition 2.1 covers all 12 sections and 43 subbranches. `validateReleaseCoverage` requires exactly 573 concepts, ten journeys, and nonempty branches. These release checks are separate from the reusable content contract; revise the targets intentionally for a later edition.
+`branches.json` has its own version, a stable section order, and ordered branch IDs. Keep IDs stable when renaming labels. Edition 2.2 covers all 12 sections and 43 subbranches. Release checks require 621 concepts, a bilingual learning guide for every concept, ten journeys, and populated branches.
 
 Dates remain exact sorting anchors. The layout uses prehistory before 5000 BCE, 500-year floors to 500 BCE, 100-year floors to 1500, 25-year floors to 1850, 10-year floors to 1900, and five-year floors afterward. Era boundaries split periods. Empty floors are omitted. The precise chronological index is unaffected by these visual bins. Similar height means approximate contemporaneity, not simultaneous discovery.
 

@@ -54,8 +54,8 @@ export function validateAtlas(atlas:Atlas){
 
 export function validateReleaseCoverage(atlas:Atlas){
  const errors:string[]=[];
- if(atlas.concepts.length!==573)errors.push('Edition 2.1 must contain exactly 573 complete concepts');
- if(atlas.tours.length!==10)errors.push('Edition 2.1 must contain exactly 10 journeys');
+ if(atlas.concepts.length!==621)errors.push('Edition 2.2 must contain exactly 621 complete concepts');
+ if(atlas.tours.length!==10)errors.push('Edition 2.2 must contain exactly 10 journeys');
  for(const branch of branches)if(!atlas.concepts.some(c=>c.branchId===branch.id))errors.push(`Expanded edition: empty branch ${branch.id}`);
  return errors;
 }

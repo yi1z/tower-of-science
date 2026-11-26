@@ -1,4 +1,10 @@
 {
+  "Learn first": "先学什么",
+  "You can start here. This guide assumes no earlier topic in the tower.": "可以从这里开始学习。本指南无需先修塔中的其他主题。",
+  "I understand {concept}": "我已理解「{concept}」",
+  "Suggested study order": "建议学习顺序",
+  "For a particular approach": "按学习方向选读",
+  "Study order for this approach": "这一方向的学习顺序",
   "Hide sidebar": "隐藏侧栏",
   "Show sidebar": "显示侧栏",
   ", pillar of the atlas": "，图谱中的支柱",

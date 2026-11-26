@@ -1,0 +1,25 @@
+.detail-scroll .learning-guide {
+ background: #f0f3e9;
+ border: 1px solid #d3dccb;
+ border-left: 3px solid #83a17f;
+ border-radius: 3px;
+ padding: 15px;
+ margin: 18px 0;
+}
+.learning-guide h3 { display: flex; align-items: center; gap: 9px; margin: 0 0 12px; }
+.learning-guide h3 svg { color: var(--green); }
+.study-checklist { list-style: none; padding: 0; margin: 0; }
+.study-checklist li { display: flex; align-items: baseline; gap: 9px; margin: 0 0 10px; }
+.study-checklist li > div { min-width: 0; }
+.study-checklist input { flex: none; width: 16px; height: 16px; margin: 0; align-self: flex-start; margin-top: 3px; accent-color: var(--green); }
+.learning-guide a { overflow-wrap: anywhere; text-underline-offset: 3px; }
+.study-checklist li > div > a { font-weight: 650; }
+.detail-scroll .study-checklist p, .detail-scroll .learning-guide .study-start { margin: 4px 0; font-size: var(--text-ui); line-height: 1.55; }
+.study-disclosure { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; padding: 9px 0; border-top: 1px solid #d1dbca; text-align: start; color: var(--green); font-weight: 600; }
+.study-disclosure[aria-expanded="true"] svg { transform: rotate(180deg); }
+.study-options h4 { font-size: var(--text-ui); margin: 14px 0 7px; }
+.study-options .study-checklist { padding-top: 7px; }
+.study-sequence { padding-inline-start: 26px; margin: 4px 0 12px; }
+.study-sequence li { padding: 3px 0 3px 2px; }
+.study-sequence li::marker { color: #62715e; font-variant-numeric: tabular-nums; }
+.detail-identity h2:focus { outline: none; }

@@ -1,0 +1,3253 @@
+{
+  "acid-base-theories": {
+    "essential": [
+      {
+        "id": "chemical-bonding",
+        "reason": "Distinguish a proton from an electron pair to compare the Brønsted and Lewis descriptions of acids and bases.",
+        "zh": "先区分质子与电子对，再比较布朗斯特和路易斯的酸碱定义。",
+        "sourceIds": [
+          "lg-physical-chem",
+          "ph-acids"
+        ]
+      }
+    ]
+  },
+  "acoustics": {
+    "essential": [
+      {
+        "id": "wave-equation",
+        "reason": "Sound propagates as a traveling disturbance. In a fluid its pressure and density vary as the wave passes.",
+        "zh": "声以扰动的形式传播。声波通过流体时，局部压强和密度随之变化。",
+        "sourceIds": [
+          "lg-physical-lectures",
+          "xp-acoustics"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "normal-modes",
+        "reason": "The allowed standing patterns in a pipe or string determine which frequencies it can sustain strongly.",
+        "zh": "管内或弦上能够形成的驻波模式决定哪些频率容易引起共振。",
+        "sourceIds": [
+          "lg-physical-lectures",
+          "xp-acoustics"
+        ],
+        "goal": "Explain the notes of a resonator",
+        "goalZh": "解释共鸣器的音高"
+      }
+    ]
+  },
+  "adaptive-control": {
+    "essential": [
+      {
+        "id": "control-theory",
+        "reason": "Identify the feedback law before asking how observed behavior can be used to update its parameters during operation.",
+        "zh": "先辨认反馈控制律，再考察系统运行时怎样根据观测结果更新其中的参数。",
+        "sourceIds": [
+          "learn-feedback",
+          "e21-adaptive-control"
+        ]
+      }
+    ]
+  },
+  "alchemy": {
+    "essential": [
+      {
+        "id": "metallurgy",
+        "reason": "Smelting and alloying visibly transform materials, providing a concrete setting for alchemists’ ideas about transmutation.",
+        "zh": "冶炼和合金化能让材料发生可见的变化，这有助于理解炼金术士为何会设想物质可以转化。",
+        "sourceIds": [
+          "ph-alchemy"
+        ]
+      }
+    ]
+  },
+  "amorphous-materials": {
+    "essential": [
+      {
+        "id": "crystal-lattices",
+        "reason": "Use periodic atomic order as a reference to identify a solid with short-range organization but no repeating lattice.",
+        "zh": "以原子的周期性排列为参照，识别只有短程有序而无周期晶格的固体。",
+        "sourceIds": [
+          "lg-physical-materials",
+          "xp-glass"
+        ]
+      }
+    ]
+  },
+  "antimatter": {
+    "essential": [
+      {
+        "id": "electric-charge",
+        "reason": "Compare an electron with a positron: they have equal mass and opposite electric charge.",
+        "zh": "以电子和正电子为例，它们的质量相同，所带电荷则符号相反。",
+        "sourceIds": [
+          "lg-physical-qft",
+          "ph-antimatter"
+        ]
+      }
+    ]
+  },
+  "arrhenius-equation": {
+    "essential": [
+      {
+        "id": "chemical-kinetics",
+        "reason": "Distinguish a rate constant from the measured rate before examining how the constant varies with temperature.",
+        "zh": "先区分速率常数与测得的反应速率，再考察温度如何改变速率常数。",
+        "sourceIds": [
+          "lg-physical-chem",
+          "xp-arrhenius"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "logarithms",
+        "reason": "Taking the logarithm of the rate constant makes the activation energy accessible from a slope.",
+        "zh": "对速率常数取对数后，可以从直线斜率求出活化能。",
+        "sourceIds": [
+          "lg-physical-chem",
+          "xp-arrhenius"
+        ],
+        "goal": "Read an Arrhenius plot",
+        "goalZh": "读懂阿伦尼乌斯图"
+      }
+    ]
+  },
+  "atomic-theory": {
+    "essential": [
+      {
+        "id": "atomism",
+        "reason": "Use the idea of discrete particles to interpret why elements combine in reproducible ratios.",
+        "zh": "用物质由分立粒子构成的想法，解释元素为何按可重复测得的比例化合。",
+        "sourceIds": [
+          "lg-physical-chem",
+          "ph-atoms-early"
+        ]
+      }
+    ]
+  },
+  "atomism": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "attachment-theory": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "avogadro-hypothesis": {
+    "essential": [
+      {
+        "id": "gas-laws",
+        "reason": "Compare volumes at the same pressure and temperature before relating volume to the number of molecules.",
+        "zh": "先在相同压强和温度下比较气体体积，再建立体积与分子数之间的关系。",
+        "sourceIds": [
+          "lg-physical-chem",
+          "ph-gas-laws"
+        ]
+      }
+    ]
+  },
+  "bcs-superconductivity": {
+    "essential": [
+      {
+        "id": "superconductivity",
+        "reason": "Zero DC resistance and magnetic flux expulsion are observations a microscopic pairing theory must account for.",
+        "zh": "直流电阻消失和排斥磁通是微观配对理论需要解释的实验现象。",
+        "sourceIds": [
+          "e21-bcs-superconductivity"
+        ]
+      },
+      {
+        "id": "pauli-exclusion",
+        "reason": "Electrons obey fermion occupation rules; pairing near the Fermi surface allows a collective superconducting state to develop.",
+        "zh": "电子服从费米子的态占据规则；费米面附近的电子形成配对后，可出现集体超导态。",
+        "sourceIds": [
+          "e21-bcs-superconductivity"
+        ]
+      }
+    ]
+  },
+  "beam-theory": {
+    "essential": [
+      {
+        "id": "free-body-diagrams",
+        "reason": "Isolate part of a loaded beam to find the internal shear force and bending moment that balance its external loads.",
+        "zh": "截取受载梁的一段，求出与外载荷平衡的内剪力和弯矩。",
+        "sourceIds": [
+          "lg-physical-statics",
+          "xs-beam-theory"
+        ]
+      },
+      {
+        "id": "elasticity",
+        "reason": "Relate the stretching and compression of the beam’s fibers to the bending moment and curvature.",
+        "zh": "将梁内各纤维的拉伸与压缩同弯矩和曲率联系起来。",
+        "sourceIds": [
+          "lg-physical-mechanics",
+          "xs-beam-theory"
+        ]
+      }
+    ]
+  },
+  "behavioral-economics": {
+    "essential": [
+      {
+        "id": "bounded-rationality",
+        "reason": "Identify limits on search and calculation to understand why observed choices can depart systematically from an idealized model.",
+        "zh": "先找出搜索和计算能力的限制，便能理解实际选择为何会系统性地偏离理想模型。",
+        "sourceIds": [
+          "lg-physical-econ",
+          "sc-behavioral"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "prospect-theory",
+        "reason": "Reference-dependent valuation provides a specific model for comparing gains and losses in a risky choice.",
+        "zh": "依赖参照点的估值提供了具体模型，用于比较风险选择中的收益与损失。",
+        "sourceIds": [
+          "lg-physical-econ",
+          "sc-behavioral"
+        ],
+        "goal": "Study choices under risk",
+        "goalZh": "研究风险下的选择"
+      }
+    ]
+  },
+  "behaviorism": {
+    "essential": [
+      {
+        "id": "conditioning",
+        "reason": "Recognize how a learned response changes with experience to understand why behaviorists focused on observable stimulus–response relations.",
+        "zh": "先辨认习得反应如何随经验而改变，再理解行为主义为何着眼于可观察的刺激与反应关系。",
+        "sourceIds": [
+          "lg-physical-psych",
+          "sc-watson"
+        ]
+      }
+    ]
+  },
+  "bell-theorem": {
+    "essential": [
+      {
+        "id": "quantum-entanglement",
+        "reason": "Use a correlated pair and vary each observer’s measurement setting to see what correlations a Bell inequality bounds.",
+        "zh": "考虑一对纠缠粒子，改变两位观测者的测量设置，就能理解贝尔不等式约束的是哪些关联。",
+        "sourceIds": [
+          "xp-bell"
+        ]
+      }
+    ]
+  },
+  "bernoulli-flow": {
+    "essential": [
+      {
+        "id": "energy-conservation",
+        "reason": "Along a steady inviscid streamline, account for exchanges among pressure work, kinetic energy and gravitational energy.",
+        "zh": "沿稳定无黏流动的一条流线，核算压力功、动能和重力势能之间的转换。",
+        "sourceIds": [
+          "lg-physical-fluids",
+          "xs-bernoulli-flow"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "work-energy-theorem",
+        "reason": "Calculate the work of pressure forces on a small parcel and relate it to its change in kinetic energy.",
+        "zh": "计算压力对一小团流体所做的功，再把它与动能变化联系起来。",
+        "sourceIds": [
+          "lg-physical-fluids",
+          "xs-bernoulli-flow"
+        ],
+        "goal": "Derive the pressure and speed terms",
+        "goalZh": "推导压强项与速率项"
+      }
+    ]
+  },
+  "biochemistry": {
+    "essential": [
+      {
+        "id": "chemical-bonding",
+        "reason": "Recognize the bonds that join smaller units into proteins, nucleic acids and other cellular molecules.",
+        "zh": "认识把小单元连接成蛋白质、核酸等细胞分子的化学键。",
+        "sourceIds": [
+          "lg-physical-bio"
+        ]
+      }
+    ]
+  },
+  "blackbody-quanta": {
+    "essential": [
+      {
+        "id": "thermodynamics",
+        "reason": "An object in thermal equilibrium emits radiation with a spectrum determined by its temperature.",
+        "zh": "处于热平衡的黑体发出的辐射有特定光谱，其形状由温度决定。",
+        "sourceIds": [
+          "lg-physical-lectures",
+          "ph-quanta"
+        ]
+      }
+    ]
+  },
+  "bode-plots": {
+    "essential": [
+      {
+        "id": "transfer-functions",
+        "reason": "Evaluate the transfer function at each sinusoidal frequency to obtain the gain and phase plotted on the two curves.",
+        "zh": "在各个正弦频率下求传递函数，即可得到两条曲线上对应的增益与相位。",
+        "sourceIds": [
+          "learn-feedback",
+          "e21-transfer-functions"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "logarithms",
+        "reason": "A logarithm converts multiplicative gain changes into additive vertical steps on the magnitude plot.",
+        "zh": "对数把相乘的增益变化转换为幅值图中可以相加的纵向变化。",
+        "sourceIds": [
+          "learn-feedback",
+          "e21-transfer-functions"
+        ],
+        "goal": "Read gain in decibels",
+        "goalZh": "读懂增益的分贝刻度"
+      }
+    ]
+  },
+  "bose-einstein-condensation": {
+    "essential": [
+      {
+        "id": "bose-einstein-statistics",
+        "reason": "Sharing a quantum state is allowed for bosons. Condensation occurs when a macroscopic fraction occupies a single state.",
+        "zh": "多个玻色子可以共享一个量子态。当占据某个态的粒子达到宏观比例时，就出现凝聚。",
+        "sourceIds": [
+          "lg-physical-statphys",
+          "e21-bose-einstein-condensation"
+        ]
+      }
+    ]
+  },
+  "bose-einstein-statistics": {
+    "essential": [
+      {
+        "id": "statistical-mechanics",
+        "reason": "Counting occupations of energy levels becomes a different problem when exchanging identical particles leaves the physical state unchanged.",
+        "zh": "交换两个全同粒子后物理状态仍然相同时，能级占据数的计数规则就会改变。",
+        "sourceIds": [
+          "lg-physical-statphys"
+        ]
+      },
+      {
+        "id": "quantum-mechanics",
+        "reason": "Bosons can share the same one-particle quantum state. This property determines which occupations enter the count.",
+        "zh": "玻色子可以占据同一个单粒子量子态，这决定了计数时允许哪些占据方式。",
+        "sourceIds": [
+          "lg-physical-statphys"
+        ]
+      }
+    ]
+  },
+  "bounded-rationality": {
+    "essential": [
+      {
+        "id": "optimization",
+        "reason": "Use the best feasible choice under full information as a reference for understanding why a search might stop at a satisfactory option.",
+        "zh": "先以充分信息下的最优可行选择为参照，再理解人为何会在找到满意选项时停止搜索。",
+        "sourceIds": [
+          "lg-physical-econ",
+          "xs-bounded-rationality"
+        ]
+      }
+    ]
+  },
+  "brownian-motion": {
+    "essential": [
+      {
+        "id": "kinetic-theory",
+        "reason": "Molecules in thermal motion hit a suspended particle unevenly, producing a randomly changing displacement.",
+        "zh": "做热运动的分子不均匀地撞击悬浮微粒，使微粒的位移不断随机变化。",
+        "sourceIds": [
+          "lg-physical-lectures",
+          "ph-brownian"
+        ]
+      }
+    ]
+  },
+  "catalysis": {
+    "essential": [
+      {
+        "id": "chemical-kinetics",
+        "reason": "Compare rates with and without a catalyst at the same starting conditions to identify its effect on the reaction pathway.",
+        "zh": "在起始条件一致时比较有无催化剂的反应速率，考察它对反应路径的作用。",
+        "sourceIds": [
+          "lg-physical-chem",
+          "ph-catalysis"
+        ]
+      }
+    ]
+  },
+  "chemical-bonding": {
+    "essential": [
+      {
+        "id": "atomic-theory",
+        "reason": "Identify the atoms as separate units before asking how sharing or transferring electrons holds them together.",
+        "zh": "先认清参与结合的原子，再讨论电子的共享或转移如何使它们结合。",
+        "sourceIds": [
+          "lg-physical-chem",
+          "ph-lewis"
+        ]
+      }
+    ]
+  },
+  "chemical-equilibrium": {
+    "essential": [
+      {
+        "id": "chemical-kinetics",
+        "reason": "Compare forward and reverse rates to understand how the composition can stay steady while reactions continue.",
+        "zh": "比较正反应与逆反应速率，理解反应持续进行时组成也能保持稳定。",
+        "sourceIds": [
+          "lg-physical-chem",
+          "ph-equilibrium"
+        ]
+      }
+    ]
+  },
+  "chemical-kinetics": {
+    "essential": [
+      {
+        "id": "measurement",
+        "reason": "Measure the change in reactant concentration over a known time interval to define an average rate.",
+        "zh": "测出反应物浓度在一段已知时间内的变化，由此定义平均反应速率。",
+        "sourceIds": [
+          "lg-physical-chem",
+          "ph-rates"
+        ]
+      }
+    ]
+  },
+  "chemical-potential": {
+    "essential": [
+      {
+        "id": "gibbs-free-energy",
+        "reason": "At fixed temperature and pressure, ask how much the Gibbs energy changes when a small amount of one component is added.",
+        "zh": "在温度、压强固定时，考察加入少量某一组分会使吉布斯自由能改变多少。",
+        "sourceIds": [
+          "lg-physical-chem",
+          "xp-chemical-potential"
+        ]
+      }
+    ]
+  },
+  "chemical-structure": {
+    "essential": [
+      {
+        "id": "valence",
+        "reason": "Use typical bonding capacities to compare different arrangements of atoms with the same molecular formula.",
+        "zh": "利用原子的常见成键数，比较具有同一分子式的不同连接方式。",
+        "sourceIds": [
+          "lg-physical-organic"
+        ]
+      }
+    ]
+  },
+  "chemical-thermodynamics": {
+    "essential": [
+      {
+        "id": "thermodynamics",
+        "reason": "Carry the accounting of heat, work and energy into a system whose chemical composition changes.",
+        "zh": "把热、功、能量的收支分析应用到化学组成会发生变化的体系中。",
+        "sourceIds": [
+          "lg-physical-chem",
+          "ph-free-energy"
+        ]
+      }
+    ]
+  },
+  "chemiosmosis": {
+    "essential": [
+      {
+        "id": "lipid-bilayer",
+        "reason": "A membrane can separate two proton concentrations. Following protons down their electrochemical gradient explains where the energy for ATP synthesis comes from.",
+        "zh": "膜能维持两侧质子浓度的差异。追踪质子沿电化学梯度的流动，就能理解合成 ATP 所需能量的来源。",
+        "sourceIds": [
+          "lg-physical-bio",
+          "e21-chemiosmosis"
+        ]
+      }
+    ]
+  },
+  "chromatography": {
+    "essential": [
+      {
+        "id": "chemical-equilibrium",
+        "reason": "Compare how strongly a solute partitions between stationary and moving phases to explain its migration speed.",
+        "zh": "比较溶质在固定相和流动相之间的分配，即可解释不同溶质的迁移速度。",
+        "sourceIds": [
+          "lg-physical-organic",
+          "ph-chromatography-history"
+        ]
+      }
+    ]
+  },
+  "circuit-laws": {
+    "essential": [
+      {
+        "id": "electric-charge",
+        "reason": "Track charge flowing into and out of a junction to account for all branch currents.",
+        "zh": "追踪流入和流出节点的电荷，才能列出各支路电流之间的关系。",
+        "sourceIds": [
+          "lg-physical-signals"
+        ]
+      },
+      {
+        "id": "energy-conservation",
+        "reason": "Add voltage rises and drops around a loop to account for energy gained or lost per unit charge in a lumped circuit.",
+        "zh": "在集总电路中沿闭合回路相加各段电压升降，核算单位电荷的能量得失。",
+        "sourceIds": [
+          "lg-physical-signals"
+        ]
+      }
+    ]
+  },
+  "classical-mechanics": {
+    "essential": [
+      {
+        "id": "inertia",
+        "reason": "The constant-velocity motion of a force-free object supplies the reference case for interpreting acceleration.",
+        "zh": "物体在合力为零时保持匀速直线运动，这是解释加速度的参照情形。",
+        "sourceIds": [
+          "lg-physical-lectures",
+          "ph-newton"
+        ]
+      }
+    ]
+  },
+  "click-chemistry": {
+    "essential": [
+      {
+        "id": "organic-chemistry",
+        "reason": "Identify the reacting functional groups to see how a selective joining reaction connects two larger fragments.",
+        "zh": "先认出参与反应的官能团，就能理解选择性连接反应怎样把两个较大片段接在一起。",
+        "sourceIds": [
+          "xp-click-original"
+        ]
+      }
+    ]
+  },
+  "cognitive-development": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "cognitive-dissonance": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "cognitive-load-theory": {
+    "essential": [
+      {
+        "id": "working-memory",
+        "reason": "Distinguish information briefly held in mind from knowledge already stored to explain why a learning task can overload attention.",
+        "zh": "区分暂时保持的信息与已经储存的知识，理解为何有些学习任务会超出当前处理能力。",
+        "sourceIds": [
+          "lg-physical-psych",
+          "e21-cognitive-load-theory"
+        ]
+      }
+    ]
+  },
+  "cognitive-psychology": {
+    "essential": [
+      {
+        "id": "experimental-psychology",
+        "reason": "Use patterns of accuracy and response time to infer a process, such as retrieval from memory, that cannot be observed directly.",
+        "zh": "利用正确率和反应时间的规律，推断记忆提取等不能直接观察的过程。",
+        "sourceIds": [
+          "lg-physical-psych"
+        ]
+      }
+    ]
+  },
+  "combustion-oxygen": {
+    "essential": [
+      {
+        "id": "conservation-of-mass",
+        "reason": "Include the gas when accounting for mass to explain why a metal can gain weight as it burns.",
+        "zh": "把气体也计入质量收支，便能解释金属燃烧时为何可能增重。",
+        "sourceIds": [
+          "lg-physical-chem",
+          "ph-oxygen-history"
+        ]
+      }
+    ]
+  },
+  "common-pool-governance": {
+    "essential": [
+      {
+        "id": "public-goods",
+        "reason": "Use exclusion and rivalry as separate questions. A shared fish stock can be hard to fence off even though one catch leaves fewer fish for others.",
+        "zh": "分开考察排他性与竞争性。渔场虽难以阻止他人进入，一人的捕捞仍会减少他人可捕的鱼。",
+        "sourceIds": [
+          "lg-physical-econ",
+          "e21-common-pool-governance"
+        ]
+      }
+    ]
+  },
+  "comparative-advantage": {
+    "essential": [
+      {
+        "id": "fractions",
+        "reason": "Express the amount of one good given up per unit of another, then compare these opportunity-cost ratios across producers.",
+        "zh": "算出每多生产一单位产品要放弃多少另一种产品，再比较不同生产者的机会成本比。",
+        "sourceIds": [
+          "lg-physical-econ",
+          "sc-comparative"
+        ]
+      }
+    ]
+  },
+  "composite-materials": {
+    "essential": [
+      {
+        "id": "stress-strain",
+        "reason": "Compare how much load the reinforcement and matrix carry at a given deformation to understand their combined stiffness.",
+        "zh": "在给定变形下比较增强体和基体各自承担的载荷，理解复合材料的整体刚度。",
+        "sourceIds": [
+          "lg-physical-mechanics",
+          "e21-composite-materials"
+        ]
+      }
+    ]
+  },
+  "compositional-semantics": {
+    "essential": [
+      {
+        "id": "generative-grammar",
+        "reason": "A parse groups words into constituents, providing the order in which their meanings can be combined.",
+        "zh": "句法分析把词组合为成分，指出这些词义可以按怎样的次序组合。",
+        "sourceIds": [
+          "lg-physical-ling",
+          "e21-compositional-semantics"
+        ]
+      }
+    ]
+  },
+  "conditioning": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "conservation-of-mass": {
+    "essential": [
+      {
+        "id": "measurement",
+        "reason": "Weigh a closed system before and after a reaction to distinguish a change of substance from a change in total mass.",
+        "zh": "在反应前后称量密闭体系，区分物质种类的变化与总质量的变化。",
+        "sourceIds": [
+          "lg-physical-chem",
+          "ph-lavoisier"
+        ]
+      }
+    ]
+  },
+  "control-theory": {
+    "essential": [
+      {
+        "id": "measurement",
+        "reason": "To understand feedback, identify the measured output, its desired value and the difference that prompts corrective action.",
+        "zh": "先辨明测得的输出、希望达到的值以及两者的偏差，再理解反馈为何能产生纠正动作。",
+        "sourceIds": [
+          "learn-feedback",
+          "xs-control-theory"
+        ]
+      }
+    ]
+  },
+  "controllability": {
+    "essential": [
+      {
+        "id": "state-space-control",
+        "reason": "Identify the states and available inputs to ask which changes of state those inputs can produce.",
+        "zh": "明确状态和可用输入，才能判断这些输入能使系统达到哪些状态。",
+        "sourceIds": [
+          "learn-feedback",
+          "e21-observability"
+        ]
+      }
+    ]
+  },
+  "coordination-chemistry": {
+    "essential": [
+      {
+        "id": "chemical-bonding",
+        "reason": "Recognize a ligand donating an electron pair to a metal center, then count its attachment sites.",
+        "zh": "先辨认配体如何向中心金属提供电子对，再数它占据几个配位位置。",
+        "sourceIds": [
+          "lg-physical-chem",
+          "xp-coordination"
+        ]
+      }
+    ]
+  },
+  "coriolis-effect": {
+    "essential": [
+      {
+        "id": "galilean-relativity",
+        "reason": "Describe a trajectory from different frames first. In a rotating frame, a freely moving object can appear to turn.",
+        "zh": "先从不同参考系描述同一条轨迹，再看自由运动的物体为何在旋转参考系中显得发生偏转。",
+        "sourceIds": [
+          "lg-physical-fluids"
+        ]
+      }
+    ]
+  },
+  "crystal-lattices": {
+    "essential": [
+      {
+        "id": "geometry",
+        "reason": "Repeat a simple unit by translations to distinguish its shape from the periodic pattern it generates.",
+        "zh": "用平移反复复制一个单元，区分单元本身的形状和它生成的周期图样。",
+        "sourceIds": [
+          "lg-physical-materials",
+          "xp-bravais"
+        ]
+      }
+    ]
+  },
+  "density-functional-theory": {
+    "essential": [
+      {
+        "id": "quantum-chemistry",
+        "reason": "Start with the many-electron ground-state problem to understand why describing it by the electron density reduces the number of variables.",
+        "zh": "先了解多电子体系的基态问题，才能理解改用电子密度描述为何能减少自变量。",
+        "sourceIds": [
+          "e21-density-functional-theory"
+        ]
+      }
+    ]
+  },
+  "diffusion-in-solids": {
+    "essential": [
+      {
+        "id": "diffusion-laws",
+        "reason": "Use the concentration gradient to predict net atomic flux even as individual atoms hop in different directions.",
+        "zh": "利用浓度梯度预测原子的净通量，即使单个原子会向不同方向跳跃。",
+        "sourceIds": [
+          "lg-physical-materials",
+          "e21-diffusion-in-solids"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "point-defects",
+        "reason": "Vacant sites and spaces between lattice atoms provide different microscopic paths for atomic jumps.",
+        "zh": "空位与晶格原子之间的间隙为原子跳跃提供不同的微观路径。",
+        "sourceIds": [
+          "lg-physical-materials",
+          "e21-diffusion-in-solids"
+        ],
+        "goal": "Explain diffusion in a crystal",
+        "goalZh": "解释晶体内的扩散"
+      }
+    ]
+  },
+  "diffusion-laws": {
+    "essential": [
+      {
+        "id": "fractions",
+        "reason": "A concentration measures amount per volume. Compare concentrations on opposite sides of a layer to predict the direction of net diffusion.",
+        "zh": "浓度表示单位体积内物质的量。比较薄层两侧的浓度，可以预测净扩散方向。",
+        "sourceIds": [
+          "lg-physical-fluids",
+          "xp-fick-history"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "calculus",
+        "reason": "A spatial derivative gives the concentration gradient in Fick’s first law.",
+        "zh": "对位置求导可得到菲克第一定律中的浓度梯度。",
+        "sourceIds": [
+          "lg-physical-fluids",
+          "xp-fick-history"
+        ],
+        "goal": "Derive the local flux law",
+        "goalZh": "推导局部通量定律"
+      }
+    ]
+  },
+  "diffusion-of-innovations": {
+    "essential": [
+      {
+        "id": "social-network-analysis",
+        "reason": "Follow the ties through which people observe others’ choices when tracing how adoption can spread.",
+        "zh": "沿着人们观察他人选择的关系追踪，理解新事物的采用如何扩散。",
+        "sourceIds": [
+          "lg-physical-networks",
+          "xs-diffusion-of-innovations"
+        ]
+      }
+    ]
+  },
+  "dimensional-analysis": {
+    "essential": [
+      {
+        "id": "measurement",
+        "reason": "Attach units to each measured quantity before testing a formula or forming dimensionless groups.",
+        "zh": "先为每个测量量标明单位，再检验公式或构造无量纲组合。",
+        "sourceIds": [
+          "lg-physical-lectures",
+          "xs-dimensional-analysis"
+        ]
+      }
+    ]
+  },
+  "dislocations": {
+    "essential": [
+      {
+        "id": "crystal-lattices",
+        "reason": "Compare a regular stack of atomic planes with one containing a line defect to see how slip can advance locally.",
+        "zh": "将规则排列的晶面与含线缺陷的晶面比较，就能理解滑移如何局部推进。",
+        "sourceIds": [
+          "lg-physical-materials",
+          "xp-dislocations"
+        ]
+      }
+    ]
+  },
+  "division-of-labor": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "doppler-effect": {
+    "essential": [
+      {
+        "id": "oscillations",
+        "reason": "Relate frequency to the time between crests. Relative motion changes the interval at which crests reach an observer.",
+        "zh": "把频率同相邻波峰到达的时间间隔联系起来：相对运动会改变观测者接收到波峰的间隔。",
+        "sourceIds": [
+          "lg-physical-lectures"
+        ]
+      }
+    ]
+  },
+  "elasticity": {
+    "essential": [
+      {
+        "id": "stress-strain",
+        "reason": "A stress–strain plot lets you compare how much a sample stretches under different loads and whether it returns to its original shape.",
+        "zh": "用应力–应变图比较样品在不同载荷下的伸长程度，并考察卸载后能否恢复原状。",
+        "sourceIds": [
+          "lg-physical-lectures"
+        ]
+      }
+    ]
+  },
+  "electric-charge": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "electrical-impedance": {
+    "essential": [
+      {
+        "id": "circuit-laws",
+        "reason": "Use voltage and current as circuit variables, then compare their amplitudes and phases under sinusoidal driving.",
+        "zh": "以电压和电流为电路变量，再比较正弦激励下它们的幅值和相位。",
+        "sourceIds": [
+          "lg-physical-signals"
+        ]
+      },
+      {
+        "id": "complex-numbers",
+        "reason": "Represent the phase difference and the amplitude ratio together in a single complex number.",
+        "zh": "把相位差和幅值比一起表示为一个复数。",
+        "sourceIds": [
+          "lg-physical-signals"
+        ]
+      }
+    ]
+  },
+  "electrochemistry": {
+    "essential": [
+      {
+        "id": "redox-reactions",
+        "reason": "Separate electron donation and acceptance into two half-reactions to explain a cell’s electron flow.",
+        "zh": "把电子的失去与得到拆成两个半反应，就能解释电池中电子流动的方向。",
+        "sourceIds": [
+          "lg-physical-chem",
+          "ph-cells"
+        ]
+      }
+    ]
+  },
+  "electromagnetic-induction": {
+    "essential": [
+      {
+        "id": "electric-charge",
+        "reason": "An induced voltage can drive the motion of charge around a closed conducting loop.",
+        "zh": "感应电压能驱动电荷沿闭合导体回路运动。",
+        "sourceIds": [
+          "lg-physical-lectures",
+          "ph-induction"
+        ]
+      }
+    ]
+  },
+  "electromagnetic-waves": {
+    "essential": [
+      {
+        "id": "electromagnetism",
+        "reason": "A changing electric field accompanies a changing magnetic field. Together they can carry a disturbance across empty space.",
+        "zh": "变化的电场与变化的磁场相伴，可以把扰动传过真空。",
+        "sourceIds": [
+          "lg-physical-lectures",
+          "xp-hertz-waves"
+        ]
+      }
+    ]
+  },
+  "electromagnetism": {
+    "essential": [
+      {
+        "id": "electric-charge",
+        "reason": "Charges and their currents supply the sources of electric and magnetic fields in Maxwell’s equations.",
+        "zh": "电荷及其形成的电流是麦克斯韦方程中电场与磁场的源。",
+        "sourceIds": [
+          "lg-physical-lectures",
+          "ph-maxwell"
+        ]
+      },
+      {
+        "id": "electromagnetic-induction",
+        "reason": "Faraday’s induction law connects a changing magnetic field with the electric field around a loop.",
+        "zh": "法拉第感应定律把变化的磁场同沿闭合回路的电场联系起来。",
+        "sourceIds": [
+          "lg-physical-lectures",
+          "ph-maxwell"
+        ]
+      }
+    ]
+  },
+  "electron": {
+    "essential": [
+      {
+        "id": "electric-charge",
+        "reason": "A beam bending in an electric field reveals the sign of the particles’ charge and helps distinguish electrons from neutral matter.",
+        "zh": "观察粒子束在电场中的偏转可以判断电荷符号，并把电子同中性物质区分开。",
+        "sourceIds": [
+          "lg-physical-lectures",
+          "ph-atomic-evolution"
+        ]
+      }
+    ]
+  },
+  "electron-spin": {
+    "essential": [
+      {
+        "id": "quantum-mechanics",
+        "reason": "A spin measurement along one axis has two possible results for an electron. Quantum states describe the probabilities of these results.",
+        "zh": "沿一个轴测量电子自旋只有两个可能结果，量子态给出各结果的概率。",
+        "sourceIds": [
+          "lg-physical-lectures",
+          "xp-electron-spin"
+        ]
+      }
+    ]
+  },
+  "electroweak-theory": {
+    "essential": [
+      {
+        "id": "weak-interaction",
+        "reason": "Use beta decay as a concrete example of the weak processes that the electroweak theory describes alongside electromagnetism.",
+        "zh": "从β衰变这个具体例子出发，可以理解电弱理论与电磁过程一起描述哪些弱过程。",
+        "sourceIds": [
+          "xp-electroweak"
+        ]
+      },
+      {
+        "id": "electromagnetism",
+        "reason": "The electromagnetic field supplies a familiar interaction to compare with the weak part of the unified description.",
+        "zh": "电磁场提供一种熟悉的相互作用，可据此比较统一描述中的弱相互作用部分。",
+        "sourceIds": [
+          "xp-electroweak"
+        ]
+      }
+    ]
+  },
+  "embodied-cognition": {
+    "essential": [
+      {
+        "id": "cognitive-psychology",
+        "reason": "Specify the mental task being studied, such as recognizing an object, before asking how action and bodily experience shape performance.",
+        "zh": "先明确要研究的认知任务，例如辨认物体，再考察行动与身体经验怎样影响表现。",
+        "sourceIds": [
+          "lg-physical-psych",
+          "xs-embodied-cognition"
+        ]
+      }
+    ]
+  },
+  "energy-conservation": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "entropy": {
+    "essential": [
+      {
+        "id": "thermodynamics",
+        "reason": "Identify heat transferred in a reversible process and the temperature at which it is transferred to calculate an entropy change.",
+        "zh": "确定可逆过程中传入或传出的热量及其发生时的温度，便能计算熵变。",
+        "sourceIds": [
+          "lg-physical-lectures",
+          "ph-entropy"
+        ]
+      }
+    ]
+  },
+  "enzyme-allostery": {
+    "essential": [
+      {
+        "id": "catalysis",
+        "reason": "Identify the catalytic site first, then ask how binding at a second site changes activity there.",
+        "zh": "先找到催化位点，再考察另一位点上的结合怎样改变催化活性。",
+        "sourceIds": [
+          "lg-physical-bio",
+          "e21-enzyme-allostery"
+        ]
+      }
+    ]
+  },
+  "expected-utility": {
+    "essential": [
+      {
+        "id": "probability",
+        "reason": "Weight the utility of each possible outcome by its probability to compare risky choices.",
+        "zh": "按发生概率给每种可能结果的效用加权，才能比较带有风险的选择。",
+        "sourceIds": [
+          "lg-physical-econ",
+          "sc-utility"
+        ]
+      }
+    ]
+  },
+  "experimental-psychology": {
+    "essential": [
+      {
+        "id": "experimental-method",
+        "reason": "Vary one condition and compare responses to test an explanation of perception, memory or behavior.",
+        "zh": "改变一个实验条件并比较反应，即可检验对知觉、记忆或行为的解释。",
+        "sourceIds": [
+          "lg-physical-psych",
+          "sc-psych-history"
+        ]
+      }
+    ]
+  },
+  "externalities": {
+    "essential": [
+      {
+        "id": "supply-demand",
+        "reason": "Compare the costs and benefits facing buyers and sellers with those borne by people outside the transaction.",
+        "zh": "比较买卖双方考虑的成本和收益与交易之外的人所承担的成本和收益。",
+        "sourceIds": [
+          "lg-physical-econ",
+          "e21-externalities"
+        ]
+      }
+    ]
+  },
+  "fatigue-life": {
+    "essential": [
+      {
+        "id": "stress-strain",
+        "reason": "Read the amplitude of repeated loading and deformation before comparing the number of cycles specimens survive.",
+        "zh": "先读出反复加载和变形的幅值，再比较试样能承受的循环次数。",
+        "sourceIds": [
+          "lg-physical-mechanics",
+          "e21-fatigue-life"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "fracture-mechanics",
+        "reason": "The changing stress intensity over a cycle helps relate crack extension to the number of cycles.",
+        "zh": "每个循环中的应力强度变化可用来联系裂纹扩展量和循环次数。",
+        "sourceIds": [
+          "lg-physical-mechanics",
+          "e21-fatigue-life"
+        ],
+        "goal": "Estimate growth of an existing crack",
+        "goalZh": "估算已有裂纹的增长"
+      }
+    ]
+  },
+  "fermi-dirac-statistics": {
+    "essential": [
+      {
+        "id": "pauli-exclusion",
+        "reason": "The exclusion rule restricts each one-particle state to zero or one identical fermion when counting occupations.",
+        "zh": "计算各态的占据情况时，泡利原理规定每个单粒子态只能有零个或一个全同费米子。",
+        "sourceIds": [
+          "lg-physical-statphys",
+          "xp-fermi-statistics"
+        ]
+      },
+      {
+        "id": "statistical-mechanics",
+        "reason": "Thermal weights turn the allowed configurations into an average occupation for each energy level.",
+        "zh": "用热平衡权重对允许的构型取平均，就能得到各能级的平均占据数。",
+        "sourceIds": [
+          "lg-physical-statphys",
+          "xp-fermi-statistics"
+        ]
+      }
+    ]
+  },
+  "ferroelectricity": {
+    "essential": [
+      {
+        "id": "electric-charge",
+        "reason": "Start with a separation of positive and negative charge to define polarization, then ask whether a field can reverse it.",
+        "zh": "由正负电荷的分离理解极化，再考察外电场能否将极化方向反转。",
+        "sourceIds": [
+          "lg-physical-materials",
+          "xp-ferroelectricity"
+        ]
+      }
+    ]
+  },
+  "finite-element-method": {
+    "essential": [
+      {
+        "id": "linear-algebra",
+        "reason": "Element contributions combine into a matrix equation whose unknowns are the approximated field values at the nodes.",
+        "zh": "把各单元的贡献组装成矩阵方程，其中未知量是节点上近似的场值。",
+        "sourceIds": [
+          "xs-finite-element-method"
+        ]
+      },
+      {
+        "id": "differential-equations",
+        "reason": "Identify the governing field equation and boundary conditions before approximating its solution over small elements.",
+        "zh": "先确定控制场的微分方程与边界条件，再用小单元近似它的解。",
+        "sourceIds": [
+          "xs-finite-element-method"
+        ]
+      }
+    ]
+  },
+  "finite-volume-method": {
+    "essential": [
+      {
+        "id": "control-volume-mass-balance",
+        "reason": "Balance what flows through each face against the change stored in a cell. Shared faces then exchange equal and opposite fluxes.",
+        "zh": "把流经各个面的通量同单元内部的储量变化配平，相邻单元便会在共用面上交换等量反向的通量。",
+        "sourceIds": [
+          "e21-finite-volume-method"
+        ]
+      }
+    ]
+  },
+  "fluctuation-dissipation-theorem": {
+    "essential": [
+      {
+        "id": "statistical-mechanics",
+        "reason": "Equilibrium fluctuations provide a measurable baseline for the response to a sufficiently small disturbance.",
+        "zh": "平衡态的自发涨落可以测量，并可用来预测系统受到足够微小扰动时的响应。",
+        "sourceIds": [
+          "lg-physical-statphys",
+          "e21-fluctuation-dissipation-theorem"
+        ]
+      }
+    ]
+  },
+  "fluid-dynamics": {
+    "essential": [
+      {
+        "id": "classical-mechanics",
+        "reason": "Apply force and momentum balance to a small moving parcel of fluid to see why a pressure difference accelerates it.",
+        "zh": "把力和动量的平衡应用到运动的微小流体团上，就能理解压强差为何使流体加速。",
+        "sourceIds": [
+          "lg-physical-fluids",
+          "xp-euler-fluid"
+        ]
+      }
+    ]
+  },
+  "four-elements": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "fracture-mechanics": {
+    "essential": [
+      {
+        "id": "elasticity",
+        "reason": "A loaded body stores recoverable energy. Ask how much of it is released when an existing crack extends.",
+        "zh": "受载物体储存可恢复的能量，考察已有裂纹扩展时会释放多少能量。",
+        "sourceIds": [
+          "lg-physical-mechanics",
+          "e21-fracture-mechanics"
+        ]
+      }
+    ]
+  },
+  "galilean-relativity": {
+    "essential": [
+      {
+        "id": "inertia",
+        "reason": "An object coasting at constant velocity defines the kind of reference frame in which Galileo compares motions.",
+        "zh": "匀速滑行的物体帮助识别惯性参考系，伽利略相对性讨论的正是这些参考系之间的运动比较。",
+        "sourceIds": [
+          "lg-physical-lectures",
+          "ph-relativity"
+        ]
+      }
+    ]
+  },
+  "game-theory": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "gas-laws": {
+    "essential": [
+      {
+        "id": "measurement",
+        "reason": "Keep one of pressure, volume and temperature fixed while measuring how the other two vary together.",
+        "zh": "在压强、体积、温度中固定一项，测量另外两项如何相互关联。",
+        "sourceIds": [
+          "lg-physical-chem",
+          "ph-gas-laws"
+        ]
+      }
+    ]
+  },
+  "gauge-theory": {
+    "essential": [
+      {
+        "id": "quantum-field-theory",
+        "reason": "The matter fields and their derivatives are the quantities that must transform consistently under a local symmetry.",
+        "zh": "在局域对称变换下，物质场及其导数必须按彼此相容的方式变换。",
+        "sourceIds": [
+          "lg-physical-qft",
+          "ph-gauge"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "group-theory",
+        "reason": "Group composition keeps track of local transformations, including pairs whose order matters.",
+        "zh": "群的复合运算可描述局域变换，包括先后顺序会影响结果的变换。",
+        "sourceIds": [
+          "lg-physical-qft",
+          "ph-gauge"
+        ],
+        "goal": "Work with the symmetry transformations",
+        "goalZh": "计算对称变换"
+      }
+    ]
+  },
+  "general-equilibrium": {
+    "essential": [
+      {
+        "id": "supply-demand",
+        "reason": "Understand how one price clears one market before solving for prices that clear several connected markets together.",
+        "zh": "先理解一个价格怎样使单一市场供求相等，再求能让多个关联市场同时出清的价格。",
+        "sourceIds": [
+          "lg-physical-econ",
+          "xs-general-equilibrium"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "budget-constraints",
+        "reason": "Determine which bundles each household can afford at proposed prices before checking whether demands add up to the available goods.",
+        "zh": "先按给定价格确定各家庭买得起哪些商品组合，再检查总需求能否与现有商品数量相符。",
+        "sourceIds": [
+          "lg-physical-econ",
+          "xs-general-equilibrium"
+        ],
+        "goal": "Work through an exchange economy",
+        "goalZh": "分析交换经济中的均衡"
+      }
+    ]
+  },
+  "general-relativity": {
+    "essential": [
+      {
+        "id": "special-relativity",
+        "reason": "Use local inertial frames to connect measurements of space and time to the geometry in a small neighborhood.",
+        "zh": "用局部惯性系把空间和时间的测量同一个小邻域内的几何联系起来。",
+        "sourceIds": [
+          "lg-physical-gr",
+          "ph-gr-curvature"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "differential-geometry",
+        "reason": "Metrics and geodesics express intervals and free-fall trajectories on curved spacetime.",
+        "zh": "度规与测地线分别描述弯曲时空中的间隔和自由落体轨迹。",
+        "sourceIds": [
+          "lg-physical-gr",
+          "ph-gr-curvature"
+        ],
+        "goal": "Describe curved spacetime mathematically",
+        "goalZh": "用数学描述弯曲时空"
+      }
+    ]
+  },
+  "generative-grammar": {
+    "essential": [
+      {
+        "id": "structural-linguistics",
+        "reason": "Identify recurring units and their positions in sentences before proposing rules that build sentences from those units.",
+        "zh": "先识别句子中反复出现的单位和位置，再提出由这些单位构成句子的规则。",
+        "sourceIds": [
+          "lg-physical-ling",
+          "xs-generative-grammar"
+        ]
+      }
+    ]
+  },
+  "geometric-optics": {
+    "essential": [
+      {
+        "id": "geometry",
+        "reason": "Straight lines, angles, and normals let you draw the path of a reflected or refracted ray.",
+        "zh": "利用直线、角和法线，可以画出光线反射或折射后的路径。",
+        "sourceIds": [
+          "lg-physical-lectures"
+        ]
+      }
+    ]
+  },
+  "gestalt": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "glass-transition": {
+    "essential": [
+      {
+        "id": "amorphous-materials",
+        "reason": "Follow how molecular rearrangement slows in a disordered structure as it cools to understand its change from fluidlike to rigid behavior.",
+        "zh": "冷却时追踪无序结构中分子重排如何变慢，从而理解材料为何由可流动变得刚硬。",
+        "sourceIds": [
+          "e21-glass-transition"
+        ]
+      }
+    ]
+  },
+  "grain-boundaries": {
+    "essential": [
+      {
+        "id": "crystal-lattices",
+        "reason": "Compare lattice orientations in neighboring regions to locate the interface where two crystals meet.",
+        "zh": "比较相邻区域的晶格取向，就能定位两个晶粒相接的界面。",
+        "sourceIds": [
+          "lg-physical-materials",
+          "e21-grain-boundaries"
+        ]
+      }
+    ]
+  },
+  "graphene": {
+    "essential": [
+      {
+        "id": "chemical-bonding",
+        "reason": "Map the three bonds around each carbon atom in a honeycomb sheet to distinguish in-plane bonding from the extended π electrons.",
+        "zh": "在蜂窝状碳层中标出每个碳原子周围的三个键，区分面内成键与扩展的 π 电子。",
+        "sourceIds": [
+          "lg-physical-solid",
+          "xp-graphene"
+        ]
+      }
+    ]
+  },
+  "hall-petch": {
+    "essential": [
+      {
+        "id": "grain-boundaries",
+        "reason": "Compare the distance between grain boundaries in coarse and fine material to interpret the grain-size term in the strength relation.",
+        "zh": "比较粗晶和细晶材料中相邻晶界的距离，理解强度关系式中的晶粒尺寸项。",
+        "sourceIds": [
+          "lg-physical-materials",
+          "e21-hall-petch-reference"
+        ]
+      },
+      {
+        "id": "yield-strength",
+        "reason": "The measured quantity in the usual relation is the stress at the onset of permanent deformation.",
+        "zh": "这一常用关系式所描述的量是材料开始出现永久变形时的应力。",
+        "sourceIds": [
+          "lg-physical-materials",
+          "e21-hall-petch-reference"
+        ]
+      }
+    ]
+  },
+  "hamiltonian-mechanics": {
+    "essential": [
+      {
+        "id": "lagrangian-mechanics",
+        "reason": "Replace a generalized velocity with its conjugate momentum to describe motion by a point in phase space.",
+        "zh": "用共轭动量替代广义速度，就能用相空间中的点描述运动状态。",
+        "sourceIds": [
+          "lg-physical-dynamics"
+        ]
+      }
+    ]
+  },
+  "higgs-mechanism": {
+    "essential": [
+      {
+        "id": "gauge-theory",
+        "reason": "Gauge fields specify which interactions can be built into the model. Their coupling to a scalar field leads to the vector-boson mass terms.",
+        "zh": "规范场限定模型中相互作用的形式；它们与标量场的耦合会产生矢量玻色子的质量项。",
+        "sourceIds": [
+          "xp-higgs"
+        ]
+      },
+      {
+        "id": "spontaneous-symmetry-breaking",
+        "reason": "A field can have a nonzero value in the lowest-energy state. Expanding around that state reveals the particle excitations.",
+        "zh": "场在最低能量状态中可以取非零值。围绕这个状态作展开，可以识别粒子激发。",
+        "sourceIds": [
+          "xp-higgs"
+        ]
+      }
+    ]
+  },
+  "high-entropy-alloys": {
+    "essential": [
+      {
+        "id": "entropy",
+        "reason": "Count the arrangements available to several atomic species to understand the configurational contribution to mixing entropy.",
+        "zh": "考察多种原子可采用的排列方式，理解构型对混合熵的贡献。",
+        "sourceIds": [
+          "e21-high-entropy-alloys"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "phase-diagrams",
+        "reason": "Read competing phase fields to see why a large mixing entropy alone does not guarantee a single solid solution.",
+        "zh": "比较各相的稳定区域，理解为何较大的混合熵本身还不足以保证形成单相固溶体。",
+        "sourceIds": [
+          "e21-high-entropy-alloys"
+        ],
+        "goal": "Assess whether a single phase is stable",
+        "goalZh": "判断单相是否稳定"
+      }
+    ]
+  },
+  "holographic-principle": {
+    "essential": [
+      {
+        "id": "black-holes",
+        "reason": "The horizon supplies a boundary whose area enters black-hole entropy, motivating a relation between boundary data and bulk physics.",
+        "zh": "黑洞视界构成一个边界，其面积决定黑洞熵，由此引出边界信息与内部物理的关系。",
+        "sourceIds": [
+          "e21-holographic-principle-2"
+        ]
+      },
+      {
+        "id": "entropy",
+        "reason": "Entropy quantifies how many microscopic possibilities fit macroscopic information. Its scaling with area is the clue to holography.",
+        "zh": "熵衡量与宏观信息相容的微观可能性数目；黑洞熵随面积变化，是全息思想的一条线索。",
+        "sourceIds": [
+          "e21-holographic-principle-2"
+        ]
+      }
+    ]
+  },
+  "hydrostatics": {
+    "essential": [
+      {
+        "id": "measurement",
+        "reason": "Compare pressure readings at different depths to see how the weight of fluid above affects pressure below.",
+        "zh": "比较不同深度的压强读数，可以看到上方流体的重量怎样影响下方的压强。",
+        "sourceIds": [
+          "lg-physical-lectures",
+          "ph-buoyancy"
+        ]
+      }
+    ]
+  },
+  "inertia": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "information-asymmetry": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "kalman-filter": {
+    "essential": [
+      {
+        "id": "state-space-control",
+        "reason": "Separate the state update from the measurement equation before combining the prediction with the next noisy reading.",
+        "zh": "先区分状态更新方程与观测方程，再把预测和下一次含噪测量结合起来。",
+        "sourceIds": [
+          "learn-feedback",
+          "xs-kalman-filter"
+        ]
+      },
+      {
+        "id": "probability",
+        "reason": "Uncertainties in the prediction and measurement determine how strongly the filter should weight each.",
+        "zh": "预测和测量各自的不确定性决定滤波器应给两者多大权重。",
+        "sourceIds": [
+          "learn-feedback",
+          "xs-kalman-filter"
+        ]
+      }
+    ]
+  },
+  "kinetic-theory": {
+    "essential": [
+      {
+        "id": "atomic-theory",
+        "reason": "Picture the gas as many rapidly moving particles. Their collisions with a wall produce the measured pressure.",
+        "zh": "把气体想象成大量快速运动的粒子，它们与器壁碰撞会产生可测的压强。",
+        "sourceIds": [
+          "lg-physical-lectures",
+          "ph-gas-model"
+        ]
+      }
+    ]
+  },
+  "lagrangian-mechanics": {
+    "essential": [
+      {
+        "id": "classical-mechanics",
+        "reason": "First describe a pendulum through forces and acceleration. Its angle then gives a concrete example of a generalized coordinate.",
+        "zh": "先用力和加速度描述单摆，再用摆角理解什么是广义坐标。",
+        "sourceIds": [
+          "lg-physical-dynamics",
+          "xp-lagrange-mechanics"
+        ]
+      },
+      {
+        "id": "least-action",
+        "reason": "Stationarity of the action gives the condition from which the Euler–Lagrange equations follow.",
+        "zh": "作用量的驻值条件是推导欧拉–拉格朗日方程的起点。",
+        "sourceIds": [
+          "lg-physical-dynamics",
+          "xp-lagrange-mechanics"
+        ]
+      }
+    ]
+  },
+  "landau-phase-transitions": {
+    "essential": [
+      {
+        "id": "spontaneous-symmetry-breaking",
+        "reason": "An order parameter distinguishes symmetry-related low-temperature states, such as the two magnetization directions in a simple magnet.",
+        "zh": "序参量可区分与对称性有关的低温状态，例如简单磁体中两个相反的磁化方向。",
+        "sourceIds": [
+          "lg-physical-field",
+          "xp-landau"
+        ]
+      },
+      {
+        "id": "gibbs-free-energy",
+        "reason": "At fixed temperature and pressure, compare the free energies of competing states to identify the stable phase.",
+        "zh": "给定温度和压强时，比较候选状态的自由能可以判别稳定相。",
+        "sourceIds": [
+          "lg-physical-field",
+          "xp-landau"
+        ]
+      }
+    ]
+  },
+  "le-chatelier-principle": {
+    "essential": [
+      {
+        "id": "chemical-equilibrium",
+        "reason": "Establish the original balance of forward and reverse reactions before predicting the effect of a disturbance.",
+        "zh": "先明确可逆反应原有的动态平衡，再判断扰动会使平衡向哪边移动。",
+        "sourceIds": [
+          "lg-physical-chem",
+          "xp-lechatelier"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "reaction-quotient",
+        "reason": "Compare Q just after a concentration change with K at the same temperature.",
+        "zh": "改变浓度后，把此刻的反应商 Q 与同温度下的平衡常数 K 比较。",
+        "sourceIds": [
+          "lg-physical-chem",
+          "xp-lechatelier"
+        ],
+        "goal": "Predict the direction numerically",
+        "goalZh": "定量判断移动方向"
+      }
+    ]
+  },
+  "least-action": {
+    "essential": [
+      {
+        "id": "calculus",
+        "reason": "Sum a quantity along a possible trajectory using an integral, then compare the integral for nearby paths.",
+        "zh": "用积分沿一条可能的轨迹累加某个量，再同邻近轨迹上的积分值进行比较。",
+        "sourceIds": [
+          "lg-physical-dynamics",
+          "ph-action"
+        ]
+      },
+      {
+        "id": "classical-mechanics",
+        "reason": "A motion between fixed endpoints supplies the candidate trajectories whose actions you compare.",
+        "zh": "先明确物体运动的两个端点，就能比较连接端点的各候选轨迹的作用量。",
+        "sourceIds": [
+          "lg-physical-dynamics",
+          "ph-action"
+        ]
+      }
+    ]
+  },
+  "li-ion-intercalation": {
+    "essential": [
+      {
+        "id": "crystal-lattices",
+        "reason": "Identify available sites in a host lattice to understand how ions enter and leave while the framework persists.",
+        "zh": "找出主体晶格中的可占位置，理解离子怎样嵌入和脱出而骨架仍可保留。",
+        "sourceIds": [
+          "lg-physical-materials",
+          "xp-intercalation"
+        ]
+      },
+      {
+        "id": "electrochemistry",
+        "reason": "Balance the lithium-ion transfer between electrodes with the passage of electrons through the external circuit.",
+        "zh": "把锂离子在电极间的转移与电子在外电路中的流动对应起来。",
+        "sourceIds": [
+          "lg-physical-materials",
+          "xp-intercalation"
+        ]
+      }
+    ]
+  },
+  "ligand-field-theory": {
+    "essential": [
+      {
+        "id": "coordination-chemistry",
+        "reason": "Identify the metal and surrounding ligands to see how their arrangement splits the energies of the metal’s d orbitals.",
+        "zh": "先辨认中心金属及周围配体，再看配体的空间排列如何使金属的 d 轨道能级分裂。",
+        "sourceIds": [
+          "lg-physical-chem",
+          "e21-ligand-field-theory"
+        ]
+      }
+    ]
+  },
+  "linguistic-relativity": {
+    "essential": [
+      {
+        "id": "structural-linguistics",
+        "reason": "Compare which distinctions different languages encode before testing whether those distinctions affect thought.",
+        "zh": "先比较不同语言编码了哪些区分，再检验这些区分是否会影响思维。",
+        "sourceIds": [
+          "lg-physical-ling",
+          "xs-linguistic-relativity"
+        ]
+      }
+    ]
+  },
+  "liquid-crystals": {
+    "essential": [
+      {
+        "id": "phase-diagrams",
+        "reason": "Recognize distinct phases and their transitions before studying a phase that flows while retaining orientational order.",
+        "zh": "先辨别不同相及其转变，再研究既能流动、分子取向又有序的相。",
+        "sourceIds": [
+          "lg-physical-materials",
+          "xp-liquid-crystal-history"
+        ]
+      }
+    ]
+  },
+  "loop-quantum-gravity": {
+    "essential": [
+      {
+        "id": "general-relativity",
+        "reason": "Spacetime geometry is itself dynamical. The proposal seeks quantum states for this geometry.",
+        "zh": "时空几何本身会演化；圈量子引力试图为这种几何构造量子态。",
+        "sourceIds": [
+          "e21-loop-quantum-gravity"
+        ]
+      },
+      {
+        "id": "quantum-mechanics",
+        "reason": "States and observables supply the language for asking whether geometric quantities have discrete spectra.",
+        "zh": "量子态与可观测量提供了讨论面积等几何量是否具有离散谱的语言。",
+        "sourceIds": [
+          "e21-loop-quantum-gravity"
+        ]
+      }
+    ]
+  },
+  "marginal-utility": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "martensitic-transformations": {
+    "essential": [
+      {
+        "id": "crystal-lattices",
+        "reason": "Compare parent and product lattices to see how a coordinated displacement changes the structure without long-range diffusion.",
+        "zh": "比较母相与产物相的晶格，理解原子如何通过协调位移而非长程扩散改变结构。",
+        "sourceIds": [
+          "lg-physical-materials",
+          "e21-martensitic-transformations"
+        ]
+      }
+    ]
+  },
+  "mass-spectrometry": {
+    "essential": [
+      {
+        "id": "electric-charge",
+        "reason": "The instrument separates ions by mass divided by charge, so a doubly charged ion can appear at a different position from a singly charged one of the same mass.",
+        "zh": "仪器按质荷比分离离子，因此质量相等但电荷不同的离子可出现在不同峰位。",
+        "sourceIds": [
+          "lg-physical-organic",
+          "xp-mass-spectrometry"
+        ]
+      }
+    ]
+  },
+  "matched-filtering": {
+    "essential": [
+      {
+        "id": "signal-convolution",
+        "reason": "Convolve the observation with a reversed, conjugated copy of the expected waveform to obtain the correlation at each possible delay.",
+        "zh": "将观测信号与预期波形经时间反转并取复共轭后的副本卷积，得到每个候选时延处的相关值。",
+        "sourceIds": [
+          "lg-physical-matched",
+          "e21-matched-filtering"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "probability",
+        "reason": "Compare expected signal and noise power at the decision time to interpret the maximum signal-to-noise ratio.",
+        "zh": "比较判决时刻的信号与噪声功率，即可理解为什么要使信噪比达到最大。",
+        "sourceIds": [
+          "lg-physical-matched",
+          "e21-matched-filtering"
+        ],
+        "goal": "Explain optimality in white noise",
+        "goalZh": "解释白噪声条件下的最优性"
+      }
+    ]
+  },
+  "mechanism-design": {
+    "essential": [
+      {
+        "id": "game-theory",
+        "reason": "Identify what each participant can do and wants before selecting rules that give them incentives to reveal information or coordinate.",
+        "zh": "先认清参与者可采取的行动与各自目标，再选择能激励他们披露信息或协调行动的规则。",
+        "sourceIds": [
+          "lg-physical-networks",
+          "xs-mechanism-design"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "nash-equilibrium",
+        "reason": "Compare each participant’s payoff from following the intended strategy with what a unilateral deviation would yield.",
+        "zh": "比较各参与者按预定策略行动和单方面偏离时的收益。",
+        "sourceIds": [
+          "lg-physical-networks",
+          "xs-mechanism-design"
+        ],
+        "goal": "Check a proposed rule",
+        "goalZh": "检验一项候选规则"
+      }
+    ]
+  },
+  "metallurgy": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "metamaterials": {
+    "essential": [
+      {
+        "id": "wave-equation",
+        "reason": "Relate wavelength to the size of a repeating structure before treating it as a medium with an effective wave speed or impedance.",
+        "zh": "先比较波长与重复结构的尺寸，再考虑能否用有效波速或阻抗来描述这种材料。",
+        "sourceIds": [
+          "e21-metamaterials"
+        ]
+      }
+    ]
+  },
+  "michaelis-menten-kinetics": {
+    "essential": [
+      {
+        "id": "catalysis",
+        "reason": "Follow substrate binding to the enzyme and product release to understand why occupied active sites limit the rate.",
+        "zh": "追踪底物与酶结合到产物释放的过程，就能理解活性位点被占满时反应速率为何受限。",
+        "sourceIds": [
+          "lg-physical-bio",
+          "e21-michaelis-menten-kinetics"
+        ]
+      },
+      {
+        "id": "chemical-kinetics",
+        "reason": "Distinguish initial reaction rate from substrate concentration before reading a saturation curve.",
+        "zh": "先分清初始反应速率与底物浓度，再读饱和曲线。",
+        "sourceIds": [
+          "lg-physical-bio",
+          "e21-michaelis-menten-kinetics"
+        ]
+      }
+    ]
+  },
+  "model-predictive-control": {
+    "essential": [
+      {
+        "id": "optimal-control",
+        "reason": "Understand a finite-horizon input optimization before shifting the horizon and recomputing after each measurement.",
+        "zh": "先理解有限时域内的输入优化，再看每次测量后如何向前移动时域并重新求解。",
+        "sourceIds": [
+          "learn-feedback",
+          "xs-model-predictive-control"
+        ]
+      }
+    ]
+  },
+  "molecular-orbital-theory": {
+    "essential": [
+      {
+        "id": "quantum-chemistry",
+        "reason": "Combine atomic wavefunctions to construct orbitals spread over more than one nucleus.",
+        "zh": "将原子波函数组合起来，得到跨越多个原子核的分子轨道。",
+        "sourceIds": [
+          "lg-physical-chem",
+          "ph-orbitals"
+        ]
+      }
+    ]
+  },
+  "momentum": {
+    "essential": [
+      {
+        "id": "classical-mechanics",
+        "reason": "Distinguish the force on one object from the total external force on a system when balancing changes of momentum.",
+        "zh": "考察动量变化时，需要区分作用于单个物体的力和作用于整个系统的外力之和。",
+        "sourceIds": [
+          "lg-physical-lectures",
+          "ph-momentum"
+        ]
+      }
+    ]
+  },
+  "nash-equilibrium": {
+    "essential": [
+      {
+        "id": "game-theory",
+        "reason": "List each player’s available actions and payoffs to check whether anyone gains by changing strategy alone.",
+        "zh": "列出每位参与者的可选行动与收益，再检验是否有人能从单方面改变策略中获益。",
+        "sourceIds": [
+          "lg-physical-networks",
+          "sc-nash"
+        ]
+      }
+    ]
+  },
+  "negative-feedback-amplifier": {
+    "essential": [
+      {
+        "id": "control-theory",
+        "reason": "Follow the fraction of the output returned to the input to see how it reduces the effective error and changes the gain.",
+        "zh": "追踪反馈到输入端的那部分输出，理解它为何能减小有效偏差并改变增益。",
+        "sourceIds": [
+          "learn-feedback",
+          "xs-negative-feedback-amplifier"
+        ]
+      }
+    ]
+  },
+  "network-synthesis": {
+    "essential": [
+      {
+        "id": "electrical-impedance",
+        "reason": "Express the target voltage-to-current ratio as a function of frequency before looking for a circuit that realizes it.",
+        "zh": "先把目标电压与电流之比表示为频率的函数，再寻找能实现它的电路。",
+        "sourceIds": [
+          "lg-physical-signals",
+          "xs-network-synthesis"
+        ]
+      }
+    ]
+  },
+  "neutrino-oscillations": {
+    "essential": [
+      {
+        "id": "quantum-mechanics",
+        "reason": "A flavor state is a superposition of mass states. Their phases evolve differently, changing the probability of measuring each flavor.",
+        "zh": "味本征态是不同质量本征态的叠加；各分量的相位演化不同，从而改变测到各种味的概率。",
+        "sourceIds": [
+          "xp-neutrino-experiment"
+        ]
+      }
+    ]
+  },
+  "nuclear-atom": {
+    "essential": [
+      {
+        "id": "electric-charge",
+        "reason": "Repulsion of positively charged projectiles lets you infer that most positive charge is concentrated in a very small region.",
+        "zh": "根据带正电入射粒子受到的排斥，可以推断原子的大部分正电荷集中在很小的区域。",
+        "sourceIds": [
+          "lg-physical-lectures",
+          "ph-atomic-evolution"
+        ]
+      }
+    ]
+  },
+  "nuclear-fission": {
+    "essential": [
+      {
+        "id": "nuclear-atom",
+        "reason": "Locate the nucleus within the atom to identify what splits and where the emerging fragments came from.",
+        "zh": "先明确原子核在原子中的位置，就能理解发生分裂的是哪一部分以及裂变碎片来自哪里。",
+        "sourceIds": [
+          "lg-physical-lectures",
+          "ph-fission"
+        ]
+      }
+    ]
+  },
+  "nuclear-magnetic-resonance": {
+    "essential": [
+      {
+        "id": "quantum-mechanics",
+        "reason": "A nucleus with spin can occupy discrete magnetic energy levels. Resonance measures the gap between them.",
+        "zh": "有自旋的原子核在磁场中有分立的能级，共振频率反映能级间隔。",
+        "sourceIds": [
+          "lg-physical-organic",
+          "xp-nmr-chemistry"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "spectroscopy",
+        "reason": "Compare resonance frequencies across local chemical environments to distinguish sites in a molecule.",
+        "zh": "比较不同局部化学环境下的共振频率，就能区分分子中不同位置的原子核。",
+        "sourceIds": [
+          "lg-physical-organic",
+          "xp-nmr-chemistry"
+        ],
+        "goal": "Interpret a chemical shift",
+        "goalZh": "解读化学位移"
+      }
+    ]
+  },
+  "nyquist-stability": {
+    "essential": [
+      {
+        "id": "transfer-functions",
+        "reason": "Evaluate the open-loop response at successive frequencies to draw the complex curve used in the stability test.",
+        "zh": "依次求出各频率下的开环响应，即可画出稳定性判据所用的复平面曲线。",
+        "sourceIds": [
+          "learn-feedback",
+          "xs-nyquist-stability"
+        ]
+      },
+      {
+        "id": "complex-numbers",
+        "reason": "Real and imaginary components locate each point, so the curve’s turns around −1 can be counted.",
+        "zh": "实部和虚部确定各点的位置，因而可以数出曲线绕 −1 的圈数。",
+        "sourceIds": [
+          "learn-feedback",
+          "xs-nyquist-stability"
+        ]
+      }
+    ]
+  },
+  "observability": {
+    "essential": [
+      {
+        "id": "state-space-control",
+        "reason": "Distinguish the internal state from the measured output before asking which initial states can be told apart.",
+        "zh": "先区分内部状态与可测输出，再判断哪些初始状态能从输出中分辨出来。",
+        "sourceIds": [
+          "learn-feedback",
+          "e21-observability"
+        ]
+      }
+    ]
+  },
+  "operant-conditioning": {
+    "essential": [
+      {
+        "id": "conditioning",
+        "reason": "Distinguish a cue that predicts an event from a consequence that changes how often an action is repeated.",
+        "zh": "区分预示事件的线索与改变行为重复频率的后果。",
+        "sourceIds": [
+          "lg-physical-psych",
+          "sc-operant"
+        ]
+      }
+    ]
+  },
+  "optimal-control": {
+    "essential": [
+      {
+        "id": "optimization",
+        "reason": "State an objective and its constraints before choosing the input history that gives the best admissible trajectory.",
+        "zh": "先明确目标和约束，再寻找使可行轨迹达到最优的输入过程。",
+        "sourceIds": [
+          "learn-feedback",
+          "xs-optimal-control"
+        ]
+      },
+      {
+        "id": "state-space-control",
+        "reason": "Use the state equation to decide which future trajectories a proposed control input can reach.",
+        "zh": "用状态方程判断给定控制输入能够产生哪些未来轨迹。",
+        "sourceIds": [
+          "learn-feedback",
+          "xs-optimal-control"
+        ]
+      }
+    ]
+  },
+  "organic-chemistry": {
+    "essential": [
+      {
+        "id": "chemical-structure",
+        "reason": "Read how carbon atoms connect into chains, rings and functional groups to distinguish families of compounds.",
+        "zh": "读出碳原子如何组成链、环和官能团，才能辨别不同类别的有机化合物。",
+        "sourceIds": [
+          "lg-physical-organic"
+        ]
+      }
+    ]
+  },
+  "oscillations": {
+    "essential": [
+      {
+        "id": "measurement",
+        "reason": "Measure the time for one complete swing to distinguish a period from the length of the pendulum’s path.",
+        "zh": "测量摆完成一个往返所需的时间，就能把周期与摆走过的路程区分开。",
+        "sourceIds": [
+          "lg-physical-lectures"
+        ]
+      }
+    ]
+  },
+  "pauli-exclusion": {
+    "essential": [
+      {
+        "id": "quantum-mechanics",
+        "reason": "Identify a full one-particle state, including spin, to say precisely what two identical fermions cannot share.",
+        "zh": "明确一个包含自旋在内的完整单粒子态，才能准确说明两个全同费米子不能共享什么。",
+        "sourceIds": [
+          "lg-physical-statphys",
+          "xp-pauli"
+        ]
+      }
+    ]
+  },
+  "percolation": {
+    "essential": [
+      {
+        "id": "probability",
+        "reason": "Assign a probability to each occupied site or open bond, then ask when connected paths span the sample.",
+        "zh": "给每个位点的占据或每条键的接通赋予概率，再考察连通路径何时跨越整个样品。",
+        "sourceIds": [
+          "e21-percolation"
+        ]
+      }
+    ]
+  },
+  "pericyclic-selection-rules": {
+    "essential": [
+      {
+        "id": "molecular-orbital-theory",
+        "reason": "Follow the signs of orbital lobes as bonds rearrange to judge whether the reacting ends can overlap constructively.",
+        "zh": "随着化学键重组追踪轨道瓣的正负相位，从而判断反应两端能否同相重叠。",
+        "sourceIds": [
+          "lg-physical-organic",
+          "e21-pericyclic-selection-rules"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "stereochemistry",
+        "reason": "Distinguish the two directions of terminal rotation to predict where substituents end up.",
+        "zh": "区分两端基团同向和反向旋转，判断取代基最终位于哪一侧。",
+        "sourceIds": [
+          "lg-physical-organic",
+          "e21-pericyclic-selection-rules"
+        ],
+        "goal": "Predict the product geometry",
+        "goalZh": "预测产物的空间构型"
+      }
+    ]
+  },
+  "periodic-table": {
+    "essential": [
+      {
+        "id": "atomic-theory",
+        "reason": "Treat atoms of the same element as a class before comparing recurring properties across elements.",
+        "zh": "先把同一元素的原子看作一类，再比较不同元素之间反复出现的性质。",
+        "sourceIds": [
+          "lg-physical-chem",
+          "ph-periodic"
+        ]
+      }
+    ]
+  },
+  "phase-diagrams": {
+    "essential": [
+      {
+        "id": "chemical-equilibrium",
+        "reason": "Read a phase boundary as conditions where two phases coexist in equilibrium before predicting which phase is stable.",
+        "zh": "先把相界线理解为两相平衡共存的条件，再判断哪一相稳定。",
+        "sourceIds": [
+          "lg-physical-materials",
+          "xp-phase-diagrams"
+        ]
+      }
+    ]
+  },
+  "phlogiston": {
+    "essential": [
+      {
+        "id": "measurement",
+        "reason": "Compare the mass of a metal before and after heating in air to see what the historical substance-loss account had to explain.",
+        "zh": "比较金属在空气中加热前后的质量，就能看出历史上的燃素逸出说需要解释的现象。",
+        "sourceIds": [
+          "ph-lavoisier"
+        ]
+      }
+    ]
+  },
+  "photoelectric-effect": {
+    "essential": [
+      {
+        "id": "electron",
+        "reason": "The escaping charge carriers are electrons. Their kinetic energy can be inferred from the voltage needed to stop them.",
+        "zh": "逸出的带电粒子是电子。根据恰好阻止电子到达的电压，可以推断其动能。",
+        "sourceIds": [
+          "lg-physical-lectures",
+          "ph-photoelectric"
+        ]
+      },
+      {
+        "id": "blackbody-quanta",
+        "reason": "A quantum carries energy proportional to frequency, which explains why changing the light’s frequency affects the maximum electron energy.",
+        "zh": "一个光量子的能量与频率成正比，这解释了为何改变光的频率会改变逸出电子的最大动能。",
+        "sourceIds": [
+          "lg-physical-lectures",
+          "ph-photoelectric"
+        ]
+      }
+    ]
+  },
+  "pid-control": {
+    "essential": [
+      {
+        "id": "control-theory",
+        "reason": "Identify the error in a feedback loop before dividing the correction into a response to its present value, accumulated history and rate of change.",
+        "zh": "先找出反馈回路中的偏差，再看它的当前值、累积值与变化率如何分别产生纠正作用。",
+        "sourceIds": [
+          "learn-feedback",
+          "xs-pid-control"
+        ]
+      }
+    ]
+  },
+  "piezoelectricity": {
+    "essential": [
+      {
+        "id": "stress-strain",
+        "reason": "Distinguish applied stress from the strain it produces to describe how mechanical loading can induce electric polarization.",
+        "zh": "区分外加应力与它引起的应变，才能描述机械加载怎样诱发电极化。",
+        "sourceIds": [
+          "lg-physical-materials",
+          "xp-piezoelectricity"
+        ]
+      },
+      {
+        "id": "electric-charge",
+        "reason": "A separation of positive and negative charge in each unit cell explains the appearance of a voltage across the crystal.",
+        "zh": "晶胞内正负电荷中心的相对位移有助于解释晶体两端出现的电压。",
+        "sourceIds": [
+          "lg-physical-materials",
+          "xp-piezoelectricity"
+        ]
+      }
+    ]
+  },
+  "point-defects": {
+    "essential": [
+      {
+        "id": "crystal-lattices",
+        "reason": "Compare each site with the ideal repeating structure to distinguish a vacancy, an interstitial atom and a substitution.",
+        "zh": "对照理想晶格逐个位点检查，就能区分空位、间隙原子和置换原子。",
+        "sourceIds": [
+          "lg-physical-materials",
+          "e21-point-defects"
+        ]
+      }
+    ]
+  },
+  "polymer-science": {
+    "essential": [
+      {
+        "id": "chemical-structure",
+        "reason": "Read the bonds linking one repeat unit to the next to distinguish a long chain from a collection of small molecules.",
+        "zh": "读出相邻重复单元间的化学键，就能分清长链和许多彼此独立的小分子。",
+        "sourceIds": [
+          "lg-physical-organic",
+          "ph-polymer"
+        ]
+      }
+    ]
+  },
+  "precipitation-hardening": {
+    "essential": [
+      {
+        "id": "dislocations",
+        "reason": "An embedded particle strengthens an alloy when it obstructs the dislocation motion needed for plastic flow.",
+        "zh": "析出颗粒阻碍塑性流动所需的位错运动，因而能提高合金强度。",
+        "sourceIds": [
+          "lg-physical-materials",
+          "e21-precipitation-hardening"
+        ]
+      },
+      {
+        "id": "phase-diagrams",
+        "reason": "Use the change in solubility with temperature to understand how a supersaturated solid can form a second phase.",
+        "zh": "根据固溶度随温度的变化，理解过饱和固体为何能析出第二相。",
+        "sourceIds": [
+          "lg-physical-materials",
+          "e21-precipitation-hardening"
+        ]
+      }
+    ]
+  },
+  "predictive-processing": {
+    "essential": [
+      {
+        "id": "bayes-theorem",
+        "reason": "Separate expectations from incoming evidence to interpret accounts in which a sensory error updates a prediction.",
+        "zh": "先分清已有预期与新来的证据，才能理解感觉误差如何修正预测的模型。",
+        "sourceIds": [
+          "e21-predictive-processing"
+        ]
+      }
+    ]
+  },
+  "preferential-attachment": {
+    "essential": [
+      {
+        "id": "graph-theory",
+        "reason": "Count the existing links at each vertex to define how its degree affects its chance of gaining the next link.",
+        "zh": "计算每个顶点已有的连边数，才能定义它的度怎样影响获得下一条连边的概率。",
+        "sourceIds": [
+          "lg-physical-networks",
+          "xs-preferential-attachment"
+        ]
+      }
+    ]
+  },
+  "prospect-theory": {
+    "essential": [
+      {
+        "id": "expected-utility",
+        "reason": "Use an expected-utility comparison as a benchmark when investigating reference points, loss aversion and decision weights.",
+        "zh": "研究参照点、损失厌恶和决策权重时，可以先用期望效用比较两项选择作为基准。",
+        "sourceIds": [
+          "lg-physical-econ"
+        ]
+      }
+    ]
+  },
+  "protein-folding-thermodynamics": {
+    "essential": [
+      {
+        "id": "gibbs-free-energy",
+        "reason": "Compare the free energies of folded and unfolded states under the same solvent conditions to predict which is favored.",
+        "zh": "比较同一溶液条件下折叠态和未折叠态的自由能，判断哪一态更有利。",
+        "sourceIds": [
+          "lg-physical-bio",
+          "e21-protein-folding-thermodynamics"
+        ]
+      }
+    ]
+  },
+  "psychophysics": {
+    "essential": [
+      {
+        "id": "measurement",
+        "reason": "Put stimulus intensity on a reproducible scale before comparing it with reports of seeing, hearing or feeling a difference.",
+        "zh": "先用可重复的量表表示刺激强度，再同能否看见、听见或感觉到差异的报告比较。",
+        "sourceIds": [
+          "lg-physical-psych",
+          "sc-fechner"
+        ]
+      }
+    ]
+  },
+  "public-goods": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "quantum-chemistry": {
+    "essential": [
+      {
+        "id": "quantum-mechanics",
+        "reason": "Use a wavefunction and its allowed energies to describe electrons in atoms and molecules.",
+        "zh": "用波函数及其允许的能量描述原子和分子中的电子。",
+        "sourceIds": [
+          "lg-physical-chem",
+          "ph-valence"
+        ]
+      }
+    ]
+  },
+  "quantum-chromodynamics": {
+    "essential": [
+      {
+        "id": "quark-model",
+        "reason": "Start with the quark content of hadrons. QCD explains their strong interaction in terms of color charge and gluons.",
+        "zh": "先弄清强子由哪些夸克组成，再用色荷和胶子理解量子色动力学怎样描述强相互作用。",
+        "sourceIds": [
+          "xp-qcd"
+        ]
+      }
+    ]
+  },
+  "quantum-decoherence": {
+    "essential": [
+      {
+        "id": "quantum-entanglement",
+        "reason": "Interaction can entangle a system with its surroundings. Ignoring the environmental state then changes the interference visible in the system.",
+        "zh": "系统可能因相互作用而与环境纠缠；只观察系统而不区分环境状态时，可见的干涉就会改变。",
+        "sourceIds": [
+          "lg-physical-lectures",
+          "e21-quantum-decoherence-2"
+        ]
+      }
+    ]
+  },
+  "quantum-electrodynamics": {
+    "essential": [
+      {
+        "id": "quantum-field-theory",
+        "reason": "Treat electrons, positrons, and photons as field excitations to describe emission, absorption, and scattering.",
+        "zh": "把电子、正电子和光子看作场的激发，就能描述光子的发射、吸收以及粒子散射。",
+        "sourceIds": [
+          "lg-physical-qft",
+          "ph-qed-history"
+        ]
+      }
+    ]
+  },
+  "quantum-entanglement": {
+    "essential": [
+      {
+        "id": "quantum-mechanics",
+        "reason": "Describe two systems by a joint state, then ask whether that state can be written as a product of separate states.",
+        "zh": "用一个联合态描述两个系统，再考察这个态能否写成各自单独状态的乘积。",
+        "sourceIds": [
+          "lg-physical-lectures",
+          "ph-entanglement"
+        ]
+      }
+    ]
+  },
+  "quantum-field-theory": {
+    "essential": [
+      {
+        "id": "quantum-mechanics",
+        "reason": "Quantizing a field turns its excitations into particle states and gives probabilities for transitions between them.",
+        "zh": "场量子化后，其激发对应粒子态，态与态之间的跃迁由概率描述。",
+        "sourceIds": [
+          "lg-physical-qft",
+          "ph-qft"
+        ]
+      },
+      {
+        "id": "special-relativity",
+        "reason": "Relativistic fields connect particle energies and momenta consistently between inertial observers.",
+        "zh": "相对论性场使不同惯性观测者对粒子能量和动量的描述彼此相容。",
+        "sourceIds": [
+          "lg-physical-qft",
+          "ph-qft"
+        ]
+      }
+    ]
+  },
+  "quantum-mechanics": {
+    "essential": [
+      {
+        "id": "probability",
+        "reason": "A quantum state predicts probabilities of measurement outcomes, including the possible detection positions of a particle.",
+        "zh": "量子态用概率预测各种测量结果，例如一个粒子可能被探测到的位置。",
+        "sourceIds": [
+          "lg-physical-lectures",
+          "ph-schrodinger"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "linear-algebra",
+        "reason": "Represent states by vectors and observables by operators to compute outcome probabilities.",
+        "zh": "以向量表示态，以算符表示可观测量，便可计算结果的概率。",
+        "sourceIds": [
+          "lg-physical-lectures",
+          "ph-schrodinger"
+        ],
+        "goal": "Calculate measurement predictions",
+        "goalZh": "计算测量结果的概率"
+      }
+    ]
+  },
+  "quantum-tunneling": {
+    "essential": [
+      {
+        "id": "quantum-mechanics",
+        "reason": "A wavefunction can extend into and beyond a finite barrier, giving a nonzero probability of detection on its far side.",
+        "zh": "波函数可伸入并穿过有限势垒，因此在势垒另一侧探测到粒子的概率可以大于零。",
+        "sourceIds": [
+          "lg-physical-lectures",
+          "xp-tunneling"
+        ]
+      }
+    ]
+  },
+  "quark-model": {
+    "essential": [
+      {
+        "id": "electric-charge",
+        "reason": "Adding fractional quark charges accounts for the integer charges measured for familiar hadrons.",
+        "zh": "夸克的分数电荷相加，可以得到质子、中子等强子的整数电荷。",
+        "sourceIds": [
+          "lg-physical-qft",
+          "ph-quarks"
+        ]
+      }
+    ]
+  },
+  "radioactivity": {
+    "essential": [
+      {
+        "id": "atomic-theory",
+        "reason": "Start with matter made of atoms to understand a decay as a change in the emitting atom’s nucleus.",
+        "zh": "先理解物质由原子构成，再把放射性衰变理解为发射粒子或射线的原子核发生改变。",
+        "sourceIds": [
+          "lg-physical-lectures",
+          "ph-chemistry-history"
+        ]
+      }
+    ]
+  },
+  "randomized-development": {
+    "essential": [
+      {
+        "id": "randomized-trials",
+        "reason": "Distinguish assignment to a program from outcomes after assignment to interpret the comparison between treatment and control groups.",
+        "zh": "分清项目分组与分组后的结果，才能解释干预组和对照组之间的比较。",
+        "sourceIds": [
+          "sc-field"
+        ]
+      }
+    ]
+  },
+  "reaction-mechanisms": {
+    "essential": [
+      {
+        "id": "chemical-bonding",
+        "reason": "Track which bonds break or form at each proposed step between reactants and products.",
+        "zh": "逐步追踪哪些键断裂、哪些键形成，就能从反应物走到产物。",
+        "sourceIds": [
+          "lg-physical-organic",
+          "xp-substitution"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "chemical-kinetics",
+        "reason": "A sequence of elementary steps predicts a rate law that can be compared with measurements.",
+        "zh": "根据基元步骤推导速率方程，再同测量结果比较。",
+        "sourceIds": [
+          "lg-physical-organic",
+          "xp-substitution"
+        ],
+        "goal": "Test a proposed mechanism",
+        "goalZh": "检验候选机理"
+      }
+    ]
+  },
+  "recrystallization": {
+    "essential": [
+      {
+        "id": "dislocations",
+        "reason": "Plastic deformation stores energy in dislocations. Growth of new grains with fewer dislocations can lower that energy during annealing.",
+        "zh": "塑性变形通过位错储存能量，退火时位错较少的新晶粒长大可以降低这部分能量。",
+        "sourceIds": [
+          "lg-physical-materials",
+          "e21-recrystallization"
+        ]
+      },
+      {
+        "id": "grain-boundaries",
+        "reason": "Follow the motion of interfaces to see how new grains replace the deformed ones.",
+        "zh": "跟踪晶界移动，就能看出新晶粒怎样逐步取代变形晶粒。",
+        "sourceIds": [
+          "lg-physical-materials",
+          "e21-recrystallization"
+        ]
+      }
+    ]
+  },
+  "redox-reactions": {
+    "essential": [
+      {
+        "id": "electric-charge",
+        "reason": "Track electrons and their negative charge to see why oxidation in one species accompanies reduction in another.",
+        "zh": "追踪带负电的电子，就能看出一种物质被氧化时为什么必有另一种物质被还原。",
+        "sourceIds": [
+          "lg-physical-chem",
+          "xp-oxidation-history"
+        ]
+      }
+    ]
+  },
+  "renormalization-group": {
+    "essential": [
+      {
+        "id": "statistical-mechanics",
+        "reason": "A microscopic system can be described at different resolutions. Compare which parameters still matter after averaging over short-distance fluctuations.",
+        "zh": "同一微观系统可以用不同分辨尺度描述；对短程涨落取平均后，可比较哪些参数仍然重要。",
+        "sourceIds": [
+          "lg-physical-field",
+          "ph-rg"
+        ]
+      }
+    ]
+  },
+  "resonance-delocalization": {
+    "essential": [
+      {
+        "id": "chemical-bonding",
+        "reason": "Draw possible Lewis structures with the same nuclei and electron count before describing the distributed electrons they represent.",
+        "zh": "先在原子核位置和电子数不变的前提下画出几种路易斯结构，再说明它们共同表示的电子分布。",
+        "sourceIds": [
+          "lg-physical-chem",
+          "e21-resonance-delocalization"
+        ]
+      }
+    ]
+  },
+  "rna-world": {
+    "essential": [
+      {
+        "id": "molecular-biology",
+        "reason": "Distinguish storing sequence information from catalyzing a reaction to understand why RNA’s capacity for both matters to this hypothesis.",
+        "zh": "先区分储存序列信息与催化反应这两种功能，再理解 RNA 能兼具二者为何对该假说重要。",
+        "sourceIds": [
+          "e21-rna-world"
+        ]
+      }
+    ]
+  },
+  "robot-kinematics": {
+    "essential": [
+      {
+        "id": "trigonometry",
+        "reason": "Resolve each link into coordinate components to connect joint angles with the position of the arm’s tip.",
+        "zh": "把每段连杆分解为各坐标方向的分量，便可从关节角度求出机械臂末端位置。",
+        "sourceIds": [
+          "xs-robot-kinematics"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "linear-algebra",
+        "reason": "Multiply coordinate transformation matrices in link order to determine the final pose.",
+        "zh": "按连杆顺序相乘坐标变换矩阵，得到末端的姿态与位置。",
+        "sourceIds": [
+          "xs-robot-kinematics"
+        ],
+        "goal": "Combine rotations and translations",
+        "goalZh": "组合旋转和平移"
+      }
+    ]
+  },
+  "robust-control": {
+    "essential": [
+      {
+        "id": "stability-theory",
+        "reason": "First recognize stability for one model, then ask whether it survives across a specified family of uncertain models.",
+        "zh": "先会判断单个模型的稳定性，再考察一组带不确定性的模型能否都保持稳定。",
+        "sourceIds": [
+          "learn-feedback",
+          "e21-robust-control"
+        ]
+      }
+    ]
+  },
+  "sampling-theorem": {
+    "essential": [
+      {
+        "id": "fourier-analysis",
+        "reason": "Locate the highest frequency in a band-limited signal to see when sampling makes neighboring spectral copies overlap.",
+        "zh": "确定带限信号的最高频率，才能判断采样产生的相邻频谱副本何时会重叠。",
+        "sourceIds": [
+          "lg-physical-signals",
+          "xs-sampling-theorem"
+        ]
+      }
+    ]
+  },
+  "semiconductor-band-theory": {
+    "essential": [
+      {
+        "id": "quantum-mechanics",
+        "reason": "Electrons occupy allowed energy states. Repeating atoms in a crystal organize these states into bands separated by gaps.",
+        "zh": "电子占据允许的能态；晶体中重复排列的原子使这些能态组成能带，带与带之间可能有能隙。",
+        "sourceIds": [
+          "lg-physical-solid",
+          "ph-bands"
+        ]
+      },
+      {
+        "id": "crystal-lattices",
+        "reason": "Periodic atomic positions give electrons a repeating environment and help explain why crystal momentum labels their states.",
+        "zh": "周期性晶格给电子提供重复的环境，也是可用晶体动量标记其状态的原因。",
+        "sourceIds": [
+          "lg-physical-solid",
+          "ph-bands"
+        ]
+      }
+    ]
+  },
+  "shape-memory-alloys": {
+    "essential": [
+      {
+        "id": "martensitic-transformations",
+        "reason": "Follow the reversible change between crystal structures to see why heating can restore a previously set shape.",
+        "zh": "追踪晶体结构之间的可逆转变，就能理解加热为什么可以恢复原先设定的形状。",
+        "sourceIds": [
+          "lg-physical-materials",
+          "xp-shape-memory"
+        ]
+      }
+    ]
+  },
+  "signal-detection-theory": {
+    "essential": [
+      {
+        "id": "probability",
+        "reason": "Compare the probability of saying “yes” when a signal is present with the probability of saying “yes” when it is absent.",
+        "zh": "比较有信号时报告“有”的概率与无信号时报告“有”的概率。",
+        "sourceIds": [
+          "lg-physical-psych",
+          "xs-signal-detection-theory"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "psychophysics",
+        "reason": "Vary stimulus strength around threshold and record both hits and false alarms.",
+        "zh": "在感觉阈限附近改变刺激强度，同时记录命中和虚报。",
+        "sourceIds": [
+          "lg-physical-psych",
+          "xs-signal-detection-theory"
+        ],
+        "goal": "Design a perception experiment",
+        "goalZh": "设计知觉实验"
+      }
+    ]
+  },
+  "small-world-networks": {
+    "essential": [
+      {
+        "id": "social-network-analysis",
+        "reason": "Distinguish connections among neighbors from the length of routes across the whole network to recognize the small-world pattern.",
+        "zh": "区分邻居间的相互连接与横跨整个网络的路径长度，才能辨认小世界特征。",
+        "sourceIds": [
+          "lg-physical-networks",
+          "xs-small-world-networks"
+        ]
+      }
+    ]
+  },
+  "social-learning": {
+    "essential": [
+      {
+        "id": "conditioning",
+        "reason": "Compare learning from the consequences of one’s own actions with learning after observing another person’s actions and outcomes.",
+        "zh": "把从自身行动后果中学习与观察他人的行动及其后果后学习进行比较。",
+        "sourceIds": [
+          "lg-physical-psych",
+          "sc-social"
+        ]
+      }
+    ]
+  },
+  "social-network-analysis": {
+    "essential": [
+      {
+        "id": "graph-theory",
+        "reason": "Represent people by vertices and their ties by edges before measuring paths or centrality.",
+        "zh": "用顶点表示人、用边表示关系，再测量路径长度或中心性。",
+        "sourceIds": [
+          "lg-physical-networks",
+          "xs-social-network-analysis"
+        ]
+      }
+    ]
+  },
+  "special-relativity": {
+    "essential": [
+      {
+        "id": "galilean-relativity",
+        "reason": "Comparing clocks and velocities in two inertial frames sets up the question of how both can measure the same speed of light.",
+        "zh": "比较两个惯性系中的钟和速度，便能提出为何两者会测得相同光速的问题。",
+        "sourceIds": [
+          "lg-physical-lectures",
+          "ph-relativity"
+        ]
+      }
+    ]
+  },
+  "speech-acts": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "spontaneous-symmetry-breaking": {
+    "essential": [
+      {
+        "id": "energy-conservation",
+        "reason": "Picture several equally low-energy configurations, such as different orientations of a magnet. One realized state can single out a direction.",
+        "zh": "设想磁体的不同取向具有相同的最低能量；实际选定的一个状态可以具有特定方向。",
+        "sourceIds": [
+          "lg-physical-field",
+          "e21-spontaneous-symmetry-breaking"
+        ]
+      }
+    ]
+  },
+  "stability-theory": {
+    "essential": [
+      {
+        "id": "differential-equations",
+        "reason": "Follow nearby solutions after a small disturbance to distinguish returning to equilibrium from drifting away.",
+        "zh": "跟踪受小扰动后的邻近解，区分回到平衡与逐渐偏离平衡。",
+        "sourceIds": [
+          "learn-feedback",
+          "xs-stability-theory"
+        ]
+      }
+    ]
+  },
+  "standard-model": {
+    "essential": [
+      {
+        "id": "quark-model",
+        "reason": "Organize hadrons by their quark constituents before placing quarks alongside leptons in the particle families.",
+        "zh": "先按夸克组成整理强子，再理解夸克和轻子在粒子家族中的位置。",
+        "sourceIds": [
+          "lg-physical-qft",
+          "ph-standard"
+        ]
+      },
+      {
+        "id": "electroweak-theory",
+        "reason": "Electroweak interactions account for two of the three forces described by the Standard Model.",
+        "zh": "电弱理论描述标准模型所包含的三种基本相互作用中的电磁作用和弱作用。",
+        "sourceIds": [
+          "lg-physical-qft",
+          "ph-standard"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "quantum-chromodynamics",
+        "reason": "Color charge and gluons explain how the model treats interactions among quarks.",
+        "zh": "色荷和胶子解释了该模型如何描述夸克之间的相互作用。",
+        "sourceIds": [
+          "lg-physical-qft",
+          "ph-standard"
+        ],
+        "goal": "Study the strong interaction sector",
+        "goalZh": "学习强相互作用部分"
+      }
+    ]
+  },
+  "state-space-control": {
+    "essential": [
+      {
+        "id": "differential-equations",
+        "reason": "Write an evolution equation for each state variable to predict the system’s future from its current state and inputs.",
+        "zh": "为每个状态变量写出演化方程，就能从当前状态和输入预测系统未来的变化。",
+        "sourceIds": [
+          "learn-feedback",
+          "xs-state-space-control"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "linear-algebra",
+        "reason": "Matrix multiplication expresses how one input or state can affect several state derivatives.",
+        "zh": "矩阵乘法可以表示一个输入或状态如何同时影响多个状态变量的变化率。",
+        "sourceIds": [
+          "learn-feedback",
+          "xs-state-space-control"
+        ],
+        "goal": "Work with several interacting states",
+        "goalZh": "计算多个状态的相互作用"
+      }
+    ]
+  },
+  "statistical-mechanics": {
+    "essential": [
+      {
+        "id": "probability",
+        "reason": "Weight microscopic configurations by their probabilities to predict average pressure, energy, and other bulk properties.",
+        "zh": "按概率给微观构型赋权，可预测平均压强、能量等宏观性质。",
+        "sourceIds": [
+          "lg-physical-statphys",
+          "ph-statistical"
+        ]
+      },
+      {
+        "id": "thermodynamics",
+        "reason": "Temperature, energy, and entropy are the macroscopic quantities that an ensemble of microscopic states must reproduce.",
+        "zh": "温度、能量和熵是微观状态系综需要解释的宏观量。",
+        "sourceIds": [
+          "lg-physical-statphys",
+          "ph-statistical"
+        ]
+      }
+    ]
+  },
+  "steam-engine": {
+    "essential": [
+      {
+        "id": "energy-conservation",
+        "reason": "Track the heat supplied, the work delivered and the heat rejected over an engine cycle.",
+        "zh": "沿发动机的一个循环核算输入的热量、输出的功以及排出的热量。",
+        "sourceIds": [
+          "lg-physical-lectures",
+          "xs-steam-engine"
+        ]
+      }
+    ]
+  },
+  "stereochemistry": {
+    "essential": [
+      {
+        "id": "chemical-structure",
+        "reason": "Establish which atoms are connected before comparing molecules with the same connections but different spatial arrangements.",
+        "zh": "先确定原子之间的连接关系，再比较连接相同但空间排列不同的分子。",
+        "sourceIds": [
+          "lg-physical-organic",
+          "ph-structure"
+        ]
+      }
+    ]
+  },
+  "stoichiometry": {
+    "essential": [
+      {
+        "id": "mole",
+        "reason": "Read the coefficients in a balanced equation as mole ratios to convert the amount of one substance into another.",
+        "zh": "把配平方程式的系数读成物质的量之比，就能从一种物质的量求出另一种的量。",
+        "sourceIds": [
+          "lg-physical-chem"
+        ]
+      },
+      {
+        "id": "conservation-of-mass",
+        "reason": "Count each element on both sides before using an equation to predict a yield.",
+        "zh": "计算产量前，先检查方程式两边每种元素的原子数是否相等。",
+        "sourceIds": [
+          "lg-physical-chem"
+        ]
+      }
+    ]
+  },
+  "string-theory": {
+    "essential": [
+      {
+        "id": "quantum-mechanics",
+        "reason": "Quantized vibrational states supply the starting point for interpreting different string excitations as particles.",
+        "zh": "量子化的振动状态是把弦的不同激发解释为不同粒子的起点。",
+        "sourceIds": [
+          "ph-string"
+        ]
+      },
+      {
+        "id": "special-relativity",
+        "reason": "The string’s motion in spacetime must respect the relativistic relation between space and time.",
+        "zh": "弦在时空中的运动必须满足空间与时间之间的相对论关系。",
+        "sourceIds": [
+          "ph-string"
+        ]
+      }
+    ]
+  },
+  "structural-buckling": {
+    "essential": [
+      {
+        "id": "beam-theory",
+        "reason": "Compare bending stiffness and compressive loading to understand why a slender member can bow sideways.",
+        "zh": "比较弯曲刚度与压缩载荷，理解细长构件为何会发生侧向弯曲。",
+        "sourceIds": [
+          "lg-physical-mechanics",
+          "e21-structural-buckling"
+        ]
+      }
+    ]
+  },
+  "structural-linguistics": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "superconductivity": {
+    "essential": [
+      {
+        "id": "circuit-laws",
+        "reason": "For an ordinary resistive sample a current produces a voltage drop. Measuring that drop helps identify the transition to zero DC resistance.",
+        "zh": "对普通电阻样品通入电流会产生电压降，测量这个电压降有助于识别直流电阻降至零的转变。",
+        "sourceIds": [
+          "ph-superconductivity"
+        ]
+      }
+    ]
+  },
+  "superfluidity": {
+    "essential": [
+      {
+        "id": "fluid-dynamics",
+        "reason": "Ordinary viscosity dissipates energy as fluid layers slide past each other. This provides a reference for the persistent flow of a superfluid.",
+        "zh": "普通流体各层相对滑动时，黏性会耗散能量。以此为参照，就能理解超流体持续流动的特殊之处。",
+        "sourceIds": [
+          "lg-physical-statphys",
+          "xp-superfluidity"
+        ]
+      }
+    ]
+  },
+  "supply-demand": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "supramolecular-chemistry": {
+    "essential": [
+      {
+        "id": "chemical-bonding",
+        "reason": "Separate the bonds within each molecule from weaker attractions that hold several molecules together.",
+        "zh": "先分清分子内部的化学键和让多个分子结合的较弱相互作用。",
+        "sourceIds": [
+          "xp-supramolecular"
+        ]
+      }
+    ]
+  },
+  "system-identification": {
+    "essential": [
+      {
+        "id": "measurement",
+        "reason": "Record the applied input and resulting output as paired observations to infer a model of the system’s response.",
+        "zh": "把施加的输入和相应输出记录为成对观测值，再由它们推断系统响应模型。",
+        "sourceIds": [
+          "learn-feedback",
+          "e21-system-identification"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "least-squares",
+        "reason": "Measure the discrepancy between predictions and observations, then choose parameters that minimize its squared sum.",
+        "zh": "求出预测与观测的偏差，再选择使偏差平方和最小的参数。",
+        "sourceIds": [
+          "learn-feedback",
+          "e21-system-identification"
+        ],
+        "goal": "Fit model parameters from data",
+        "goalZh": "用数据拟合模型参数"
+      }
+    ]
+  },
+  "theory-of-mind": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "thermodynamics": {
+    "essential": [
+      {
+        "id": "energy-conservation",
+        "reason": "Keep an account of heat and work exchanged with the surroundings to infer changes in a system’s internal energy.",
+        "zh": "核算系统与环境交换的热量和功，就可以推断其内能变化。",
+        "sourceIds": [
+          "lg-physical-lectures",
+          "ph-carnot"
+        ]
+      }
+    ]
+  },
+  "topological-insulators": {
+    "essential": [
+      {
+        "id": "semiconductor-band-theory",
+        "reason": "Identify the bulk band gap before asking why conducting states can still occur at the boundary.",
+        "zh": "先找出体材料的能带间隙，再追问为什么边界仍会出现导电态。",
+        "sourceIds": [
+          "xp-topological-insulator"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "topology",
+        "reason": "Ask which properties of occupied bands survive continuous changes that preserve the relevant symmetry and keep the gap open.",
+        "zh": "考察在保持有关对称性且能隙不闭合的连续变化下，占据能带的哪些性质不变。",
+        "sourceIds": [
+          "xp-topological-insulator"
+        ],
+        "goal": "Understand the protection of surface states",
+        "goalZh": "理解表面态为何受到保护"
+      }
+    ]
+  },
+  "transfer-functions": {
+    "essential": [
+      {
+        "id": "differential-equations",
+        "reason": "A linear system’s differential equation describes its input and output. Transforming the equation with zero initial conditions gives their ratio in the transform domain.",
+        "zh": "线性系统的微分方程描述输入和输出。在零初始条件下变换该方程，可以得到变换域中两者的比值。",
+        "sourceIds": [
+          "learn-feedback",
+          "e21-transfer-functions-2"
+        ]
+      }
+    ]
+  },
+  "transition-state-theory": {
+    "essential": [
+      {
+        "id": "chemical-kinetics",
+        "reason": "A rate constant quantifies how quickly reactants become products. The theory relates that constant to crossing a free-energy barrier.",
+        "zh": "速率常数描述反应物转化的快慢，过渡态理论把它与跨越自由能势垒联系起来。",
+        "sourceIds": [
+          "lg-physical-chem",
+          "e21-transition-state-theory"
+        ]
+      },
+      {
+        "id": "gibbs-free-energy",
+        "reason": "Compare the free energy of the reactants with that of the activated configuration to define the activation free energy.",
+        "zh": "比较反应物与活化构型的自由能，得到活化自由能。",
+        "sourceIds": [
+          "lg-physical-chem",
+          "e21-transition-state-theory"
+        ]
+      }
+    ]
+  },
+  "turbulent-energy-cascade": {
+    "essential": [
+      {
+        "id": "fluid-dynamics",
+        "reason": "Recognize eddies of different sizes in a flow. Their interactions transfer kinetic energy across length scales.",
+        "zh": "辨认流动中大小不同的涡旋，它们的相互作用使动能在不同长度尺度间传递。",
+        "sourceIds": [
+          "lg-physical-fluids",
+          "e21-turbulent-energy-cascade"
+        ]
+      }
+    ]
+  },
+  "uncertainty-principle": {
+    "essential": [
+      {
+        "id": "quantum-mechanics",
+        "reason": "Position and momentum measurements on identically prepared states have distributions whose spreads obey the uncertainty relation.",
+        "zh": "对同样制备的量子态测量位置和动量会得到分布，两种分布的展宽受到不确定关系约束。",
+        "sourceIds": [
+          "lg-physical-lectures",
+          "ph-uncertainty"
+        ]
+      }
+    ]
+  },
+  "universal-gravitation": {
+    "essential": [
+      {
+        "id": "classical-mechanics",
+        "reason": "Newton’s motion laws turn a mutual attraction into a prediction about the acceleration of each body.",
+        "zh": "牛顿运动定律把两个物体间的引力转化成对各自加速度的预测。",
+        "sourceIds": [
+          "lg-physical-lectures",
+          "ph-gravity"
+        ]
+      }
+    ]
+  },
+  "valence": {
+    "essential": [
+      {
+        "id": "atomic-theory",
+        "reason": "Distinguish an atom from a compound to ask how many bonds an atom of a given element usually forms.",
+        "zh": "先区分原子与化合物，才能讨论某种元素的原子通常能形成几个键。",
+        "sourceIds": [
+          "lg-physical-chem"
+        ]
+      }
+    ]
+  },
+  "viscoelasticity": {
+    "essential": [
+      {
+        "id": "elasticity",
+        "reason": "An elastic response supplies the recoverable part of the deformation. Tracking recovery in time reveals the additional delayed response.",
+        "zh": "弹性响应给出可恢复变形的参照，随时间跟踪恢复过程便能辨认延迟响应。",
+        "sourceIds": [
+          "lg-physical-mechanics"
+        ]
+      }
+    ]
+  },
+  "wave-equation": {
+    "essential": [
+      {
+        "id": "oscillations",
+        "reason": "Track one point on a vibrating string, then compare neighboring points to see how the disturbance travels.",
+        "zh": "先观察振动弦上的一个点，再比较相邻各点的运动，理解扰动是怎样传播的。",
+        "sourceIds": [
+          "lg-physical-lectures"
+        ]
+      },
+      {
+        "id": "differential-equations",
+        "reason": "The equation links how a string bends in space to how each part accelerates in time.",
+        "zh": "波动方程把弦在空间中的弯曲程度同各部分随时间的加速度联系起来。",
+        "sourceIds": [
+          "lg-physical-lectures"
+        ]
+      }
+    ]
+  },
+  "wave-optics": {
+    "essential": [
+      {
+        "id": "oscillations",
+        "reason": "Two light waves can add or cancel depending on where each lies in its oscillation cycle.",
+        "zh": "两束光叠加时，是增强还是相消取决于它们各自处在振动周期中的哪个位置。",
+        "sourceIds": [
+          "lg-physical-lectures",
+          "ph-interference"
+        ]
+      }
+    ]
+  },
+  "weak-interaction": {
+    "essential": [
+      {
+        "id": "radioactivity",
+        "reason": "In beta decay a nucleus changes its charge while emitting particles. These changes are the observations the weak interaction explains.",
+        "zh": "在β衰变中，原子核改变电荷并放出粒子。弱相互作用需要解释的正是这些变化。",
+        "sourceIds": [
+          "xp-fermi-weak"
+        ]
+      }
+    ]
+  },
+  "weak-ties": {
+    "essential": [
+      {
+        "id": "social-network-analysis",
+        "reason": "Identify clusters and bridges in a network to explain how an acquaintance can connect people who hear different information.",
+        "zh": "在关系网中找出群组和桥接关系，解释为何泛泛之交能让人接触到不同圈子的信息。",
+        "sourceIds": [
+          "lg-physical-networks",
+          "e21-weak-ties"
+        ]
+      }
+    ]
+  },
+  "working-memory": {
+    "essential": [
+      {
+        "id": "cognitive-psychology",
+        "reason": "Separate remembering a list from performing a task while holding that list in mind to recognize temporary storage and processing.",
+        "zh": "区分记住一张清单与记着清单同时做另一项任务，从而辨认暂时保持与加工信息的功能。",
+        "sourceIds": [
+          "lg-physical-psych",
+          "sc-working"
+        ]
+      }
+    ]
+  },
+  "x-ray-diffraction": {
+    "essential": [
+      {
+        "id": "crystal-lattices",
+        "reason": "Identify repeating planes of atoms so that a diffraction angle can be related to the distance between planes.",
+        "zh": "先认出周期排列的原子面，再把衍射角与晶面间距联系起来。",
+        "sourceIds": [
+          "lg-physical-materials",
+          "xp-bragg-law"
+        ]
+      },
+      {
+        "id": "wave-optics",
+        "reason": "Add scattered waves with their phases to understand why only certain angles produce intense peaks.",
+        "zh": "考虑相位叠加各束散射波，理解为何只有某些角度会出现强峰。",
+        "sourceIds": [
+          "lg-physical-materials",
+          "xp-bragg-law"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "miller-indices",
+        "reason": "Label a family of planes with indices before matching its spacing to a measured diffraction peak.",
+        "zh": "用指数标记一族晶面，再将其面间距与测得的衍射峰匹配。",
+        "sourceIds": [
+          "lg-physical-materials",
+          "xp-bragg-law"
+        ],
+        "goal": "Assign peaks to crystal planes",
+        "goalZh": "把衍射峰归属于晶面"
+      }
+    ]
+  }
+}

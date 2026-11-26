@@ -653,7 +653,9 @@
     },
     "optimization": {
       "title": "最大值和最小值",
-      "aliases": [],
+      "aliases": [
+        "数学优化"
+      ],
       "tags": [],
       "summary": "优化寻求数量的最佳可行值，例如最短的行程时间或最大的面积。",
       "problem": "在不尝试每一种可能性的情况下，如何识别极值？",
@@ -672,7 +674,7 @@
       "representation": {
         "explanation": "在可微实函数 f 的内部局部最优 x* 处，导数为零。这个必要条件是不充分的，并且不涵盖边界或不可微的最优值。"
       },
-      "sourceDigest": "deb10ccc90899c124990f885b11903fc9ea75836c8e71aeb90786a37cc21a499"
+      "sourceDigest": "5e04614f36df7fbbc64f90aa2eb4530b209bf74475345989a82daa74a020de31"
     },
     "calculus": {
       "title": "微积分",
@@ -809,8 +811,7 @@
     "bayes-theorem": {
       "title": "贝叶斯更新",
       "aliases": [
-        "贝叶斯定理",
-        "条件概率"
+        "贝叶斯定理"
       ],
       "tags": [],
       "summary": "贝叶斯推理在观察证据后更新假设的不确定性。",
@@ -838,7 +839,7 @@
       "representation": {
         "explanation": "H是假设，E是证据；当 P(E) 非零时，该方程适用。"
       },
-      "sourceDigest": "75567e1c27014a2e535f54452b3644da2ea8f91a8fe5c6d5b441b566359dfa9f"
+      "sourceDigest": "2365193fa48b66f3970131c9c748b3e4412481bcf7dfbaebc9fcf3182a48ab3f"
     },
     "fourier-analysis": {
       "title": "傅里叶分析",

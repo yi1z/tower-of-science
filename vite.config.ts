@@ -8,6 +8,7 @@ export default defineConfig({
    output: {
     manualChunks(id) {
      if (id.includes('/node_modules/')) return 'vendor';
+     if (id.includes('/learning-guides/')) return 'guides-' + id.split('/').at(-1)!.replace('.json', '');
      if (id.includes('/src/data/') && id.endsWith('.json')) {
       return `content-${id.split('/').at(-1)!.replace('.json', '')}`;
      }

@@ -1,0 +1,2303 @@
+{
+  "counting": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "geometry": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "deductive-proof": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "formal-logic": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "set-theory": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "tally-marks": {
+    "essential": [
+      {
+        "id": "counting",
+        "reason": "Match one mark to each object and count the marks to recover the total.",
+        "zh": "每件物品对应一个刻痕，再数刻痕便能还原总数。",
+        "sourceIds": [
+          "learn-modern",
+          "f-world"
+        ]
+      }
+    ]
+  },
+  "arithmetic": {
+    "essential": [
+      {
+        "id": "counting",
+        "reason": "Combining two counted groups gives addition a concrete meaning.",
+        "zh": "把两个数过的集合合起来，就能看出加法的含义。",
+        "sourceIds": [
+          "learn-num"
+        ]
+      }
+    ]
+  },
+  "egyptian-numerals": {
+    "essential": [
+      {
+        "id": "counting",
+        "reason": "Count repeated signs of the same value before adding their groups.",
+        "zh": "先数出每种符号重复几次，再把各组所表示的数合起来。",
+        "sourceIds": [
+          "f-egypt-num"
+        ]
+      }
+    ]
+  },
+  "fractions": {
+    "essential": [
+      {
+        "id": "arithmetic",
+        "reason": "Division explains how sharing one whole equally determines the size of each part.",
+        "zh": "除法能说明平均分配一个整体时每份有多大。",
+        "sourceIds": [
+          "learn-num"
+        ]
+      }
+    ]
+  },
+  "positional-notation": {
+    "essential": [
+      {
+        "id": "arithmetic",
+        "reason": "Repeated multiplication by a base determines the value attached to each place.",
+        "zh": "按同一个基数反复相乘，就得到各数位的位值。",
+        "sourceIds": [
+          "learn-modern"
+        ]
+      }
+    ]
+  },
+  "quadratic-equations": {
+    "essential": [
+      {
+        "id": "algebra",
+        "reason": "Translate a square and a linear term into an equation with an unknown to solve for.",
+        "zh": "用代数把平方项和一次项写成含未知数的方程，再求它的解。",
+        "sourceIds": [
+          "learn-num"
+        ]
+      }
+    ]
+  },
+  "irrational-numbers": {
+    "essential": [
+      {
+        "id": "fractions",
+        "reason": "Ask whether a length can be expressed exactly as a ratio of whole numbers.",
+        "zh": "先问一段长度能否用两个整数之比精确表示。",
+        "sourceIds": [
+          "learn-modern"
+        ]
+      }
+    ]
+  },
+  "chinese-rods": {
+    "essential": [
+      {
+        "id": "positional-notation",
+        "reason": "A rod pattern changes value when it moves from units to tens.",
+        "zh": "同一组算筹从个位移到十位，表示的数值就会改变。",
+        "sourceIds": [
+          "f-chinese"
+        ]
+      }
+    ]
+  },
+  "zero-placeholder": {
+    "essential": [
+      {
+        "id": "positional-notation",
+        "reason": "An empty place in a numeral must retain its position between the occupied places.",
+        "zh": "在两个有数字的数位之间，空位也必须占据自己的位置。",
+        "sourceIds": [
+          "f-zero"
+        ]
+      }
+    ]
+  },
+  "euclidean-geometry": {
+    "essential": [
+      {
+        "id": "geometry",
+        "reason": "Recognize the points, lines, and angles used in a geometric construction.",
+        "zh": "先辨认几何作图中用到的点、直线和角。",
+        "sourceIds": [
+          "learn-modern"
+        ]
+      },
+      {
+        "id": "deductive-proof",
+        "reason": "Follow how a conclusion about a figure follows from the postulates.",
+        "zh": "理解有关图形的结论怎样从公设逐步推出。",
+        "sourceIds": [
+          "learn-proof"
+        ]
+      }
+    ]
+  },
+  "prime-numbers": {
+    "essential": [
+      {
+        "id": "arithmetic",
+        "reason": "Test whether division by a positive integer leaves a remainder.",
+        "zh": "用整数试除，观察是否有余数，就能检查一个数的因数。",
+        "sourceIds": [
+          "learn-proof"
+        ]
+      }
+    ]
+  },
+  "negative-numbers": {
+    "essential": [
+      {
+        "id": "arithmetic",
+        "reason": "Subtraction motivates extending the number line below zero.",
+        "zh": "从减法出发，可以理解为什么需要把数轴延伸到零以下。",
+        "sourceIds": [
+          "learn-num"
+        ]
+      }
+    ]
+  },
+  "trigonometry": {
+    "essential": [
+      {
+        "id": "geometry",
+        "reason": "Locate an angle and the sides opposite and adjacent to it in a right triangle.",
+        "zh": "在直角三角形中找出一个角及其对边和邻边。",
+        "sourceIds": [
+          "learn-calc"
+        ]
+      },
+      {
+        "id": "fractions",
+        "reason": "Form side-length ratios that stay fixed when the triangle is scaled.",
+        "zh": "写出边长之比，观察三角形放缩时哪些比值保持不变。",
+        "sourceIds": [
+          "learn-calc"
+        ]
+      }
+    ]
+  },
+  "maya-numerals": {
+    "essential": [
+      {
+        "id": "positional-notation",
+        "reason": "Read a sign in the context of its place when combining dots, bars, and levels.",
+        "zh": "读玛雅数字时，要把点和横线表示的数同所在层级的位值结合。",
+        "sourceIds": [
+          "f-maya"
+        ]
+      }
+    ]
+  },
+  "decimal-numerals": {
+    "essential": [
+      {
+        "id": "positional-notation",
+        "reason": "Successive places to the left carry ten times the weight of the previous place.",
+        "zh": "向左每移一位，数位的权重就变为原来的十倍。",
+        "sourceIds": [
+          "learn-num",
+          "f-india"
+        ]
+      }
+    ]
+  },
+  "zero-number": {
+    "essential": [
+      {
+        "id": "arithmetic",
+        "reason": "Compare adding nothing with subtracting a number from itself.",
+        "zh": "比较加上零和一个数减去自身这两种运算。",
+        "sourceIds": [
+          "learn-num"
+        ]
+      }
+    ]
+  },
+  "algebra": {
+    "essential": [
+      {
+        "id": "arithmetic",
+        "reason": "Replacing a number with a symbol lets one describe an operation for many possible inputs.",
+        "zh": "把一个具体的数换成符号，就能描述对许多输入都适用的运算。",
+        "sourceIds": [
+          "learn-num"
+        ]
+      }
+    ]
+  },
+  "algorithms": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "complex-numbers": {
+    "essential": [
+      {
+        "id": "quadratic-equations",
+        "reason": "Trying to solve x² = −1 explains why a new kind of number is introduced.",
+        "zh": "试着求解 x² = −1，就能理解引入新数的动机。",
+        "sourceIds": [
+          "learn-calc"
+        ]
+      }
+    ]
+  },
+  "logarithms": {
+    "essential": [
+      {
+        "id": "algebra",
+        "reason": "Read a logarithm as the unknown exponent in an equation such as 2ˣ = 8.",
+        "zh": "把对数理解为方程里的未知指数，例如 2ˣ = 8 中的 x。",
+        "sourceIds": [
+          "learn-calc"
+        ]
+      }
+    ]
+  },
+  "analytic-geometry": {
+    "essential": [
+      {
+        "id": "algebra",
+        "reason": "An equation specifies which coordinate pairs belong to the curve.",
+        "zh": "方程规定了哪些坐标对位于曲线上。",
+        "sourceIds": [
+          "learn-calc"
+        ]
+      },
+      {
+        "id": "geometry",
+        "reason": "Interpret the coordinates as positions and the set of solutions as a shape.",
+        "zh": "把坐标解释为位置，把全部解看成一个图形。",
+        "sourceIds": [
+          "learn-calc"
+        ]
+      }
+    ]
+  },
+  "probability": {
+    "essential": [
+      {
+        "id": "fractions",
+        "reason": "Read a chance such as one in four as a share of equally likely outcomes.",
+        "zh": "把四分之一的机会理解为四个等可能结果中有一个符合条件。",
+        "sourceIds": [
+          "learn-stat"
+        ]
+      }
+    ]
+  },
+  "optimization": {
+    "essential": [
+      {
+        "id": "algebra",
+        "reason": "Describe how the quantity to maximize changes with the choices available.",
+        "zh": "用变量写出目标量怎样随可选方案而变化。",
+        "sourceIds": [
+          "learn-calc"
+        ]
+      }
+    ]
+  },
+  "calculus": {
+    "essential": [
+      {
+        "id": "analytic-geometry",
+        "reason": "Interpret slope on a graph and area beneath a curve before studying their limiting values.",
+        "zh": "先理解曲线图上的斜率与曲线下的面积，再研究它们的极限值。",
+        "sourceIds": [
+          "learn-calc"
+        ]
+      },
+      {
+        "id": "limits",
+        "reason": "Follow how the slopes of secant lines approach the derivative and how sums approach a definite integral.",
+        "zh": "理解割线斜率如何趋近于导数，以及求和如何趋近于定积分。",
+        "sourceIds": [
+          "learn-calc"
+        ]
+      }
+    ]
+  },
+  "differential-equations": {
+    "essential": [
+      {
+        "id": "calculus",
+        "reason": "A differential equation relates a quantity to one or more of its rates of change.",
+        "zh": "微分方程把一个量同它的一阶或高阶变化率联系起来。",
+        "sourceIds": [
+          "learn-calc"
+        ]
+      }
+    ]
+  },
+  "binary-numbers": {
+    "essential": [
+      {
+        "id": "positional-notation",
+        "reason": "Switch the place weights to powers of two and keep the place-value rule.",
+        "zh": "把各数位的权重换成二的幂，便可沿用位值规则。",
+        "sourceIds": [
+          "learn-circuits"
+        ]
+      }
+    ]
+  },
+  "graph-theory": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "statistics": {
+    "essential": [
+      {
+        "id": "arithmetic",
+        "reason": "Tally observations and divide a total by a count to summarize a sample.",
+        "zh": "对观测值计数，再用总和除以个数，就能用均值概括样本。",
+        "sourceIds": [
+          "learn-stat"
+        ]
+      }
+    ]
+  },
+  "bayes-theorem": {
+    "essential": [
+      {
+        "id": "conditional-probability",
+        "reason": "Distinguish the chance of evidence given a hypothesis from the chance of the hypothesis given the evidence.",
+        "zh": "分清给定假设时证据出现的概率与看到证据后假设成立的概率。",
+        "sourceIds": [
+          "l22-prob"
+        ]
+      }
+    ]
+  },
+  "fourier-analysis": {
+    "essential": [
+      {
+        "id": "trigonometry",
+        "reason": "Sines and cosines supply the repeating patterns mixed to represent a signal.",
+        "zh": "正弦和余弦提供可叠加的周期模式，用来表示信号。",
+        "sourceIds": [
+          "learn-cse"
+        ]
+      }
+    ]
+  },
+  "differential-geometry": {
+    "essential": [
+      {
+        "id": "multivariable-calculus",
+        "reason": "Partial derivatives describe the tangent directions to a parametrized surface.",
+        "zh": "对曲面的参数分别求导，就能得到不同的切向方向。",
+        "sourceIds": [
+          "learn-geom",
+          "l22-calc"
+        ]
+      }
+    ]
+  },
+  "non-euclidean-geometry": {
+    "essential": [
+      {
+        "id": "euclidean-geometry",
+        "reason": "Compare what happens to parallels and triangle angles when the parallel postulate changes.",
+        "zh": "改变平行公设后，比较平行线与三角形内角的性质。",
+        "sourceIds": [
+          "f-non-euclid"
+        ]
+      }
+    ]
+  },
+  "group-theory": {
+    "essential": [
+      {
+        "id": "algebra",
+        "reason": "Think of multiplication or composition as an operation with a rule, an identity, and inverses.",
+        "zh": "把乘法或复合看成一种运算，观察它的规则、单位元和逆元。",
+        "sourceIds": [
+          "learn-algebra"
+        ]
+      }
+    ]
+  },
+  "vectors": {
+    "essential": [
+      {
+        "id": "analytic-geometry",
+        "reason": "Coordinate differences encode the size and direction of a displacement.",
+        "zh": "坐标的差可用来表示位移的大小和方向。",
+        "sourceIds": [
+          "learn-linear"
+        ]
+      }
+    ]
+  },
+  "boolean-algebra": {
+    "essential": [
+      {
+        "id": "formal-logic",
+        "reason": "Conjunction, disjunction, and negation become operations on truth values.",
+        "zh": "合取、析取和否定成为对真值进行的运算。",
+        "sourceIds": [
+          "learn-proof"
+        ]
+      }
+    ]
+  },
+  "linear-algebra": {
+    "essential": [
+      {
+        "id": "vectors",
+        "reason": "Represent transformations by following their action on vectors and vector sums.",
+        "zh": "跟踪变换如何作用于向量及其和，就能理解线性变换。",
+        "sourceIds": [
+          "learn-linear"
+        ]
+      }
+    ]
+  },
+  "real-numbers": {
+    "essential": [
+      {
+        "id": "irrational-numbers",
+        "reason": "A complete number line must accommodate limits that fractions cannot represent exactly.",
+        "zh": "完整的数轴要包含那些无法用分数精确表示的极限值。",
+        "sourceIds": [
+          "learn-analysis"
+        ]
+      }
+    ]
+  },
+  "mathematical-logic": {
+    "essential": [
+      {
+        "id": "formal-logic",
+        "reason": "Start with propositions, then follow how variables and quantifiers express statements about objects.",
+        "zh": "从命题出发，观察变量和量词怎样表达关于对象的陈述。",
+        "sourceIds": [
+          "learn-proof"
+        ]
+      }
+    ]
+  },
+  "topology": {
+    "essential": [
+      {
+        "id": "set-theory",
+        "reason": "Open sets encode neighborhoods and give a way to define continuity.",
+        "zh": "开集描述点的邻域，由此可以定义连续性。",
+        "sourceIds": [
+          "learn-top"
+        ]
+      }
+    ]
+  },
+  "tensor-calculus": {
+    "essential": [
+      {
+        "id": "linear-algebra",
+        "reason": "A change of basis explains why the components change while the geometric object stays the same.",
+        "zh": "换基能说明为何分量会变，而它所描述的几何对象仍是同一个。",
+        "sourceIds": [
+          "learn-tensors"
+        ]
+      },
+      {
+        "id": "multivariable-calculus",
+        "reason": "Differentiate component functions with respect to coordinates to describe fields that vary across space.",
+        "zh": "对各坐标分别求分量函数的导数，可描述场在空间中的变化。",
+        "sourceIds": [
+          "learn-tensors"
+        ]
+      }
+    ]
+  },
+  "measure-theory": {
+    "essential": [
+      {
+        "id": "set-theory",
+        "reason": "A measure assigns sizes to sets and combines sizes of disjoint pieces.",
+        "zh": "测度给集合赋予大小，并能把互不相交部分的测度相加。",
+        "sourceIds": [
+          "learn-func"
+        ]
+      }
+    ]
+  },
+  "incompleteness": {
+    "essential": [
+      {
+        "id": "mathematical-logic",
+        "reason": "Separate a sentence in a formal language from a proof of that sentence within a given system.",
+        "zh": "分清形式语言中的语句与在给定系统内对该语句的证明。",
+        "sourceIds": [
+          "f-godel"
+        ]
+      }
+    ]
+  },
+  "category-theory": {
+    "essential": [
+      {
+        "id": "set-theory",
+        "reason": "Use sets and the functions between them as a first example of objects, arrows, identity maps and composition.",
+        "zh": "以集合以及集合间的函数为例，理解对象、箭头、恒等映射与复合。",
+        "sourceIds": [
+          "learn-cat"
+        ]
+      }
+    ]
+  },
+  "chaos-theory": {
+    "essential": [
+      {
+        "id": "algebra",
+        "reason": "Iterate a rule from two nearby initial values and watch how their separation changes.",
+        "zh": "从两个相近的初值反复应用同一规则，观察两者的差距怎样变化。",
+        "sourceIds": [
+          "learn-cse"
+        ]
+      }
+    ]
+  },
+  "fractals": {
+    "essential": [
+      {
+        "id": "geometry",
+        "reason": "Compare a figure with a magnified part to recognize structure repeated across scales.",
+        "zh": "将图形与放大后的局部比较，辨认不同尺度上重复出现的结构。",
+        "sourceIds": [
+          "f-fractals"
+        ]
+      }
+    ]
+  },
+  "homotopy-type-theory": {
+    "essential": [
+      {
+        "id": "type-theory",
+        "reason": "Begin with terms and types before interpreting equalities as paths.",
+        "zh": "先掌握项和类型，再把相等关系解释成路径。",
+        "sourceIds": [
+          "learn-code",
+          "f-hott"
+        ]
+      },
+      {
+        "id": "topology",
+        "reason": "Continuous paths and their deformations give the geometric interpretation of identity proofs.",
+        "zh": "连续路径及其变形给出了等同证明的几何解释。",
+        "sourceIds": [
+          "learn-top",
+          "f-hott"
+        ]
+      }
+    ]
+  },
+  "pythagorean-theorem": {
+    "essential": [
+      {
+        "id": "geometry",
+        "reason": "Identify the two legs and the hypotenuse before comparing the three squares on a right triangle.",
+        "zh": "先找出直角三角形的两条直角边和斜边，再比较三边上正方形的面积。",
+        "sourceIds": [
+          "learn-modern"
+        ]
+      }
+    ]
+  },
+  "euclidean-algorithm": {
+    "essential": [
+      {
+        "id": "arithmetic",
+        "reason": "Repeated division with remainder produces smaller pairs with the same common divisors.",
+        "zh": "反复带余除法得到越来越小的数对，同时保留原有的公因数。",
+        "sourceIds": [
+          "learn-proof"
+        ]
+      }
+    ]
+  },
+  "conic-sections": {
+    "essential": [
+      {
+        "id": "geometry",
+        "reason": "Changing how a plane cuts a cone produces different planar curves.",
+        "zh": "改变平面切割圆锥的方式，可以得到不同的平面曲线。",
+        "sourceIds": [
+          "xp-Apollonius"
+        ]
+      }
+    ]
+  },
+  "combinatorics": {
+    "essential": [
+      {
+        "id": "counting",
+        "reason": "Divide possibilities into disjoint cases and count each case once.",
+        "zh": "把可能情形分成互不相交的几类，确保每种情形只数一次。",
+        "sourceIds": [
+          "learn-proof"
+        ]
+      }
+    ]
+  },
+  "binomial-theorem": {
+    "essential": [
+      {
+        "id": "combinatorics",
+        "reason": "Count which factors supply each term when multiplying out a power of a sum.",
+        "zh": "展开和的幂时，通过计数确定每一项来自哪些因子的选择。",
+        "sourceIds": [
+          "learn-proof"
+        ]
+      }
+    ]
+  },
+  "taylor-series": {
+    "essential": [
+      {
+        "id": "calculus",
+        "reason": "Successive derivatives at one point determine the coefficients of the local polynomial approximation.",
+        "zh": "一点处的各阶导数决定局部多项式近似的系数。",
+        "sourceIds": [
+          "learn-series"
+        ]
+      }
+    ]
+  },
+  "eulers-formula": {
+    "essential": [
+      {
+        "id": "complex-numbers",
+        "reason": "Interpret a unit complex number as a point rotating in the complex plane.",
+        "zh": "把单位复数理解为在复平面单位圆上转动的点。",
+        "sourceIds": [
+          "xp-euler-formula",
+          "learn-complex"
+        ]
+      },
+      {
+        "id": "trigonometry",
+        "reason": "Read cosine and sine as the horizontal and vertical coordinates of that point.",
+        "zh": "把余弦和正弦读作该点的横坐标和纵坐标。",
+        "sourceIds": [
+          "xp-euler-formula",
+          "learn-complex"
+        ]
+      }
+    ]
+  },
+  "calculus-of-variations": {
+    "essential": [
+      {
+        "id": "optimization",
+        "reason": "Compare whole candidate curves using a single cost, such as the length of a path.",
+        "zh": "用同一个代价量来比较整条候选曲线，例如用弧长比较路径。",
+        "sourceIds": [
+          "learn-cse"
+        ]
+      },
+      {
+        "id": "calculus",
+        "reason": "An integral can turn local contributions along a path into the total cost to be minimized.",
+        "zh": "积分把沿路径的各处贡献合成为需要最小化的总代价。",
+        "sourceIds": [
+          "learn-cse"
+        ]
+      }
+    ]
+  },
+  "lagrange-multipliers": {
+    "essential": [
+      {
+        "id": "multivariable-calculus",
+        "reason": "Use the objective and constraint gradients to describe directions of allowed improvement.",
+        "zh": "用目标函数与约束函数的梯度描述哪些方向上仍可能改进。",
+        "sourceIds": [
+          "l22-calc",
+          "l22-convex"
+        ]
+      },
+      {
+        "id": "optimization",
+        "reason": "Distinguish the quantity to optimize from the restriction on feasible choices.",
+        "zh": "分清要优化的量与限制可行选择的条件。",
+        "sourceIds": [
+          "l22-calc",
+          "l22-convex"
+        ]
+      }
+    ]
+  },
+  "least-squares": {
+    "essential": [
+      {
+        "id": "optimization",
+        "reason": "Fitting a line means choosing parameters that minimize a sum of squared residuals.",
+        "zh": "拟合直线就是选取参数，使残差平方和最小。",
+        "sourceIds": [
+          "learn-linear"
+        ]
+      }
+    ]
+  },
+  "central-limit-theorem": {
+    "essential": [
+      {
+        "id": "expectation-variance",
+        "reason": "Center and scale a sum to compare its fluctuations with a normal distribution.",
+        "zh": "对和进行中心化与缩放，才能把它的波动与正态分布比较。",
+        "sourceIds": [
+          "learn-stat"
+        ]
+      }
+    ]
+  },
+  "limits": {
+    "essential": [
+      {
+        "id": "algebra",
+        "reason": "Evaluate a function near a chosen input and describe the value its outputs approach.",
+        "zh": "考察函数在某输入附近的取值，描述输出所逼近的值。",
+        "sourceIds": [
+          "learn-calc"
+        ]
+      }
+    ]
+  },
+  "complex-analysis": {
+    "essential": [
+      {
+        "id": "complex-numbers",
+        "reason": "Treat the argument and value of a function as points in the complex plane.",
+        "zh": "把函数的自变量与函数值都看作复平面中的点。",
+        "sourceIds": [
+          "learn-complex"
+        ]
+      },
+      {
+        "id": "calculus",
+        "reason": "Compare a complex derivative with the familiar limiting ratio of changes.",
+        "zh": "把复导数与熟悉的变化量之比的极限进行比较。",
+        "sourceIds": [
+          "learn-complex"
+        ]
+      }
+    ]
+  },
+  "galois-theory": {
+    "essential": [
+      {
+        "id": "group-theory",
+        "reason": "Permutations of a polynomial’s roots can form a group that preserves algebraic relations.",
+        "zh": "多项式根的某些置换能保持代数关系，从而组成一个群。",
+        "sourceIds": [
+          "learn-algebra"
+        ]
+      }
+    ]
+  },
+  "riemannian-geometry": {
+    "essential": [
+      {
+        "id": "differential-geometry",
+        "reason": "Use tangent spaces to assign local lengths and angles on a curved surface.",
+        "zh": "利用切空间定义弯曲曲面上的局部长度与角度。",
+        "sourceIds": [
+          "learn-geom"
+        ]
+      }
+    ]
+  },
+  "stochastic-processes": {
+    "essential": [
+      {
+        "id": "random-variables",
+        "reason": "Describe a changing quantity by assigning a random variable to each observation time.",
+        "zh": "给每个观测时刻配备一个随机变量，从而描述随时间变化的量。",
+        "sourceIds": [
+          "learn-stoch"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "conditional-probability",
+        "reason": "A transition probability describes the next state conditional on the current state.",
+        "zh": "转移概率描述当前状态给定时，下一个状态的可能性。",
+        "sourceIds": [
+          "learn-stoch",
+          "xp-markov-centenary"
+        ],
+        "goal": "Follow a Markov chain",
+        "goalZh": "研究马尔可夫链"
+      }
+    ]
+  },
+  "hilbert-spaces": {
+    "essential": [
+      {
+        "id": "linear-algebra",
+        "reason": "Extend lengths, inner products, and orthogonality from finite vectors to spaces of functions.",
+        "zh": "把有限维向量的长度、内积与正交性推广到函数空间。",
+        "sourceIds": [
+          "learn-func"
+        ]
+      }
+    ]
+  },
+  "noethers-theorem": {
+    "essential": [
+      {
+        "id": "calculus-of-variations",
+        "reason": "Express the motion through a stationary action before asking which continuous changes preserve that action.",
+        "zh": "先把运动写成作用量取驻值的问题，再考察哪些连续变换保持作用量。",
+        "sourceIds": [
+          "xp-noether"
+        ]
+      }
+    ]
+  },
+  "distribution-theory": {
+    "essential": [
+      {
+        "id": "calculus",
+        "reason": "Integration against a smooth test function describes even a sharply concentrated source.",
+        "zh": "同光滑测试函数积分，可以描述高度集中的源。",
+        "sourceIds": [
+          "learn-distributions"
+        ]
+      }
+    ]
+  },
+  "numerical-analysis": {
+    "essential": [
+      {
+        "id": "algorithms",
+        "reason": "Compare a sequence of approximate computational steps with the exact mathematical operation.",
+        "zh": "把一连串近似计算步骤与精确的数学运算加以比较。",
+        "sourceIds": [
+          "learn-cse",
+          "xp-numerical-errors"
+        ]
+      }
+    ]
+  },
+  "modular-arithmetic": {
+    "essential": [
+      {
+        "id": "arithmetic",
+        "reason": "Division with remainder groups different integers by their position in a repeating cycle.",
+        "zh": "按余数给整数分组，就能描述它们在重复周期中的位置。",
+        "sourceIds": [
+          "learn-proof"
+        ]
+      }
+    ]
+  },
+  "fundamental-theorem-calculus": {
+    "essential": [
+      {
+        "id": "calculus",
+        "reason": "Link the rate of change of an accumulated area to the height of its integrand.",
+        "zh": "把累积面积的变化率与被积函数在该点的高度联系起来。",
+        "sourceIds": [
+          "learn-calc"
+        ]
+      }
+    ]
+  },
+  "prime-number-theorem": {
+    "essential": [
+      {
+        "id": "prime-numbers",
+        "reason": "Count primes up to a chosen bound to see what the estimate predicts.",
+        "zh": "先数出某上界以内的素数，才能理解定理估计的是什么。",
+        "sourceIds": [
+          "e21-prime-number-theorem-reference",
+          "f-prime"
+        ]
+      },
+      {
+        "id": "logarithms",
+        "reason": "The logarithm specifies how slowly the fraction of primes decreases at large bounds.",
+        "zh": "对数刻画了上界增大时素数比例缓慢下降的尺度。",
+        "sourceIds": [
+          "e21-prime-number-theorem-reference",
+          "f-prime"
+        ]
+      }
+    ]
+  },
+  "spectral-theorem": {
+    "essential": [
+      {
+        "id": "linear-algebra",
+        "reason": "Follow the directions that a symmetric matrix stretches without turning.",
+        "zh": "找出对称矩阵只拉伸而不转动的方向。",
+        "sourceIds": [
+          "e21-spectral-theorem-2",
+          "learn-linear"
+        ]
+      }
+    ]
+  },
+  "singular-value-decomposition": {
+    "essential": [
+      {
+        "id": "linear-algebra",
+        "reason": "Interpret a matrix as a transformation of input directions into output directions with different stretches.",
+        "zh": "把矩阵理解为将输入方向映射到输出方向并作不同程度拉伸的变换。",
+        "sourceIds": [
+          "learn-linear"
+        ]
+      }
+    ]
+  },
+  "law-large-numbers": {
+    "essential": [
+      {
+        "id": "expectation-variance",
+        "reason": "Distinguish the mean of repeated observations from the population expectation it approaches.",
+        "zh": "分清多次观测的样本均值与它所逼近的总体期望。",
+        "sourceIds": [
+          "learn-stat"
+        ]
+      }
+    ]
+  },
+  "stochastic-calculus": {
+    "essential": [
+      {
+        "id": "random-variables",
+        "reason": "Treat each small increment along a noisy path as a random quantity.",
+        "zh": "把噪声路径上每一小段的增量看成随机量。",
+        "sourceIds": [
+          "learn-stat",
+          "e21-stochastic-calculus"
+        ]
+      },
+      {
+        "id": "calculus",
+        "reason": "Compare integration along an irregular path with ordinary integration along a smooth one.",
+        "zh": "把沿不规则路径的积分与沿光滑路径的普通积分比较。",
+        "sourceIds": [
+          "learn-calc",
+          "e21-stochastic-calculus"
+        ]
+      }
+    ]
+  },
+  "algebraic-topology": {
+    "essential": [
+      {
+        "id": "topology",
+        "reason": "Continuous deformation defines which features the algebraic description must preserve.",
+        "zh": "连续变形界定了代数描述需要保留的特征。",
+        "sourceIds": [
+          "learn-top"
+        ]
+      },
+      {
+        "id": "group-theory",
+        "reason": "Composing loops gives a group whose elements record distinct ways around holes.",
+        "zh": "把闭合路径首尾相接会产生一个群，群元素记录绕过孔洞的不同方式。",
+        "sourceIds": [
+          "learn-top"
+        ]
+      }
+    ]
+  },
+  "optimal-transport": {
+    "essential": [
+      {
+        "id": "optimization",
+        "reason": "Among ways to redistribute mass, compare the total cost of moving it.",
+        "zh": "在重新分配质量的多种方案中比较总搬运成本。",
+        "sourceIds": [
+          "learn-cse",
+          "e21-optimal-transport"
+        ]
+      },
+      {
+        "id": "probability",
+        "reason": "Treat each mass distribution as a set of nonnegative weights of equal total mass so that a transport plan can match its marginals.",
+        "zh": "将各质量分布表示为一组非负权重，两组总质量相等，运输方案才能满足给定边缘分布。",
+        "sourceIds": [
+          "e21-optimal-transport"
+        ]
+      }
+    ]
+  },
+  "riemann-hypothesis": {
+    "essential": [
+      {
+        "id": "complex-analysis",
+        "reason": "The hypothesis locates zeros of a function whose input is a complex number.",
+        "zh": "这一猜想描述一个复变量函数的零点所在的位置。",
+        "sourceIds": [
+          "e21-riemann-hypothesis"
+        ]
+      },
+      {
+        "id": "prime-numbers",
+        "reason": "Prime counts explain why the location of those zeros matters for arithmetic.",
+        "zh": "素数计数说明了这些零点的位置为何会影响对整数的研究。",
+        "sourceIds": [
+          "e21-riemann-hypothesis"
+        ]
+      }
+    ]
+  },
+  "measurement": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "experimental-method": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "peer-review": {
+    "essential": [
+      {
+        "id": "experimental-method",
+        "reason": "A reviewer asks whether the observations actually test the proposed explanation.",
+        "zh": "审稿人要判断观测是否真的检验了作者提出的解释。",
+        "sourceIds": [
+          "learn-phil"
+        ]
+      }
+    ]
+  },
+  "falsifiability": {
+    "essential": [
+      {
+        "id": "experimental-method",
+        "reason": "Designing a test helps you specify which observation would count against a claim.",
+        "zh": "从实验设计入手，才能说清什么观测结果会反驳一个主张。",
+        "sourceIds": [
+          "learn-phil"
+        ]
+      }
+    ]
+  },
+  "microscope": {
+    "essential": [
+      {
+        "id": "measurement",
+        "reason": "Compare the size of a specimen with a scale to distinguish magnification from actual size.",
+        "zh": "用标尺估计标本的实际大小，以区分放大倍数和物体尺寸。",
+        "sourceIds": [
+          "learn-cells"
+        ]
+      }
+    ]
+  },
+  "telescope": {
+    "essential": [
+      {
+        "id": "geometric-optics",
+        "reason": "Follow light from a distant object through a lens or mirror to its focus.",
+        "zh": "沿光路追踪远处物体发出的光，看它如何经过透镜或反射镜到达焦点。",
+        "sourceIds": [
+          "learn-optics"
+        ]
+      }
+    ]
+  },
+  "spectroscopy": {
+    "essential": [
+      {
+        "id": "electromagnetic-waves",
+        "reason": "A spectrum sorts light by wavelength or frequency, so first relate those quantities to wave propagation.",
+        "zh": "光谱按波长或频率排列光，先理解这些量和波传播的关系。",
+        "sourceIds": [
+          "learn-optics"
+        ]
+      }
+    ]
+  },
+  "controlled-trials": {
+    "essential": [
+      {
+        "id": "experimental-method",
+        "reason": "Identify the comparison group that lets an intervention answer a testable question.",
+        "zh": "先找出对照组，才能判断干预是否回答了可检验的问题。",
+        "sourceIds": [
+          "learn-clinical"
+        ]
+      }
+    ]
+  },
+  "randomized-trials": {
+    "essential": [
+      {
+        "id": "controlled-trials",
+        "reason": "Once the treatment and comparison groups are clear, random assignment explains how to limit selection bias.",
+        "zh": "先明确处理组和对照组，再理解随机分配怎样减少选择偏差。",
+        "sourceIds": [
+          "learn-clinical"
+        ]
+      },
+      {
+        "id": "probability",
+        "reason": "Distinguish assigning treatment by chance from selecting volunteers by chance.",
+        "zh": "理解随机事件，才能区分随机分配治疗和随机抽取志愿者。",
+        "sourceIds": [
+          "learn-stat"
+        ]
+      }
+    ]
+  },
+  "maximum-likelihood": {
+    "essential": [
+      {
+        "id": "random-variables",
+        "reason": "A likelihood compares how different parameter values account for the same observed outcomes.",
+        "zh": "理解随机变量的分布，才能比较不同参数对同一批观测结果的解释。",
+        "sourceIds": [
+          "learn-info"
+        ]
+      }
+    ]
+  },
+  "hypothesis-testing": {
+    "essential": [
+      {
+        "id": "probability",
+        "reason": "A p-value uses the probability of outcomes at least as extreme as the observation under a specified null model.",
+        "zh": "要解释 p 值，先学会在给定零假设模型下计算同样或更极端结果的概率。",
+        "sourceIds": [
+          "learn-stat"
+        ]
+      }
+    ]
+  },
+  "statistical-sampling": {
+    "essential": [
+      {
+        "id": "probability",
+        "reason": "Selection probabilities explain why a sample can represent a population and how selection can bias it.",
+        "zh": "掌握入样概率，有助于解释样本何时能够代表总体，以及选择偏差从何而来。",
+        "sourceIds": [
+          "learn-stat"
+        ]
+      }
+    ]
+  },
+  "electron-microscopy": {
+    "essential": [
+      {
+        "id": "quantum-mechanics",
+        "reason": "The wavelength associated with a beam of electrons helps explain its resolving power.",
+        "zh": "电子束具有相应的波长，这有助于解释电子显微镜的分辨能力。",
+        "sourceIds": [
+          "learn-optics",
+          "xs-electron-microscopy"
+        ]
+      }
+    ]
+  },
+  "magnetic-resonance-imaging": {
+    "essential": [
+      {
+        "id": "nuclear-magnetic-resonance",
+        "reason": "MRI turns the resonance signals from nuclei in a magnetic field into spatial information.",
+        "zh": "先理解磁场中原子核发出的共振信号，才能理解如何从信号得到位置信息。",
+        "sourceIds": [
+          "learn-optics",
+          "xs-magnetic-resonance-imaging"
+        ]
+      }
+    ]
+  },
+  "uncertainty-quantification": {
+    "essential": [
+      {
+        "id": "measurement",
+        "reason": "Identify what was measured and which quantities might vary before propagating uncertainty.",
+        "zh": "传播不确定度之前，先列出测量量以及可能变化的输入。",
+        "sourceIds": [
+          "learn-met"
+        ]
+      },
+      {
+        "id": "random-variables",
+        "reason": "Distributions describe the range and relative likelihood of uncertain inputs.",
+        "zh": "先用分布表示不确定输入的范围和各取值的可能性。",
+        "sourceIds": [
+          "learn-met"
+        ]
+      }
+    ]
+  },
+  "confidence-intervals": {
+    "essential": [
+      {
+        "id": "statistical-sampling",
+        "reason": "Imagine drawing many samples by the same procedure to interpret the interval’s coverage.",
+        "zh": "想象用同一方法反复抽样，才能解释区间的覆盖率。",
+        "sourceIds": [
+          "learn-stat"
+        ]
+      }
+    ]
+  },
+  "bootstrap-resampling": {
+    "essential": [
+      {
+        "id": "statistical-sampling",
+        "reason": "First distinguish the original draw from the population and the later draws with replacement from the sample.",
+        "zh": "先区分从总体抽得的原样本，以及随后从样本中有放回地重复抽取。",
+        "sourceIds": [
+          "learn-isl"
+        ]
+      }
+    ]
+  },
+  "meta-analysis": {
+    "essential": [
+      {
+        "id": "expectation-variance",
+        "reason": "The precision of a study estimate determines its weight in an inverse-variance synthesis.",
+        "zh": "先理解估计量的方差，才能解释逆方差合并时每项研究的权重。",
+        "sourceIds": [
+          "learn-meta"
+        ]
+      }
+    ]
+  },
+  "survival-analysis": {
+    "essential": [
+      {
+        "id": "conditional-probability",
+        "reason": "Survival curves multiply the chances of getting through each interval conditional on reaching it.",
+        "zh": "生存曲线逐段累乘条件概率，每段都以已经生存到该段为条件。",
+        "sourceIds": [
+          "e21-survival-analysis",
+          "learn-isl"
+        ]
+      }
+    ]
+  },
+  "design-of-experiments": {
+    "essential": [
+      {
+        "id": "experimental-method",
+        "reason": "Choose a response and a comparison before arranging treatments, blocks and replicates.",
+        "zh": "先选定响应变量和比较对象，再安排处理、区组与重复实验。",
+        "sourceIds": [
+          "e21-design-of-experiments",
+          "learn-stat"
+        ]
+      }
+    ]
+  },
+  "principal-component-analysis": {
+    "essential": [
+      {
+        "id": "covariance-correlation",
+        "reason": "Principal directions depend on how variables vary together and on the scales used to measure them.",
+        "zh": "主成分方向取决于变量怎样一起变化，也取决于所用的测量尺度。",
+        "sourceIds": [
+          "learn-isl"
+        ]
+      },
+      {
+        "id": "vectors",
+        "reason": "Project a data point onto a direction to obtain its principal component score.",
+        "zh": "把数据点投影到一个方向上，便能理解主成分得分。",
+        "sourceIds": [
+          "learn-linear"
+        ]
+      }
+    ]
+  },
+  "missing-data-mechanisms": {
+    "essential": [
+      {
+        "id": "conditional-probability",
+        "reason": "Describe how the probability that a value is missing changes with observed and unobserved values.",
+        "zh": "用条件概率描述在不同已观测值和未观测值下，数据缺失的可能性。",
+        "sourceIds": [
+          "learn-stat",
+          "e21-missing-data-mechanisms"
+        ]
+      }
+    ]
+  },
+  "multiple-testing-control": {
+    "essential": [
+      {
+        "id": "hypothesis-testing",
+        "reason": "Understand what a false rejection means for one test before controlling errors across many tests.",
+        "zh": "先理解单次检验中错误拒绝的含义，再学习多次检验的错误控制。",
+        "sourceIds": [
+          "e21-multiple-testing-control"
+        ]
+      }
+    ]
+  },
+  "reproducible-research": {
+    "essential": [],
+    "startingPoint": true,
+    "optional": [
+      {
+        "id": "algorithms",
+        "reason": "Trace the processing steps in order so that the same inputs, code and environment can reproduce a result.",
+        "zh": "按顺序跟踪数据处理步骤，使相同的输入、代码和环境能够复现结果。",
+        "sourceIds": [
+          "learn-repro"
+        ],
+        "goal": "Repeat a computational analysis",
+        "goalZh": "复现计算分析"
+      }
+    ]
+  },
+  "atomic-clocks": {
+    "essential": [
+      {
+        "id": "quantum-mechanics",
+        "reason": "An atomic transition defines a reproducible frequency that can discipline an oscillator.",
+        "zh": "先了解原子跃迁怎样给出可重复的频率，再看它如何校准振荡器。",
+        "sourceIds": [
+          "learn-atomic-clock"
+        ]
+      }
+    ]
+  },
+  "scanning-tunneling-microscopy": {
+    "essential": [
+      {
+        "id": "quantum-tunneling",
+        "reason": "A tunneling current changes sharply with the gap between tip and sample, making the surface measurable.",
+        "zh": "隧穿电流对针尖与样品间距十分敏感，因而可以用来测量表面。",
+        "sourceIds": [
+          "learn-optics",
+          "e21-scanning-tunneling-microscopy"
+        ]
+      }
+    ]
+  },
+  "cryo-electron-microscopy": {
+    "essential": [
+      {
+        "id": "electron-microscopy",
+        "reason": "First learn how electrons form an image of a specimen before considering frozen samples and many viewing angles.",
+        "zh": "先学习电子怎样形成样品的图像，再考虑冷冻样品和多个观察角度。",
+        "sourceIds": [
+          "learn-cells",
+          "e21-cryo-electron-microscopy"
+        ]
+      }
+    ]
+  },
+  "recursive-functions": {
+    "essential": [
+      {
+        "id": "algorithms",
+        "reason": "Trace a finite list of instructions before allowing one instruction to call the same procedure on a smaller input.",
+        "zh": "先追踪一串有限的指令，再学习让某一步对较小的输入调用同一过程。",
+        "sourceIds": [
+          "learn-tcs"
+        ]
+      }
+    ]
+  },
+  "type-theory": {
+    "essential": [
+      {
+        "id": "formal-logic",
+        "reason": "Read a judgment with premises and a conclusion before interpreting the rules that assign types to expressions.",
+        "zh": "先读懂有前提和结论的判断式，再理解给表达式赋予类型的规则。",
+        "sourceIds": [
+          "learn-code"
+        ]
+      }
+    ]
+  },
+  "monte-carlo": {
+    "essential": [
+      {
+        "id": "random-variables",
+        "reason": "A simulation approximates a quantity by averaging outcomes drawn from a specified distribution.",
+        "zh": "模拟以指定分布生成结果，再利用这些结果的平均值近似所求的量。",
+        "sourceIds": [
+          "learn-info"
+        ]
+      }
+    ]
+  },
+  "compilers": {
+    "essential": [
+      {
+        "id": "programming-languages",
+        "reason": "Distinguish what a program means from how it is written before translating it into another representation.",
+        "zh": "把程序的含义和写法区分开，才能判断翻译后的表示是否保留了原意。",
+        "sourceIds": [
+          "learn-code"
+        ]
+      }
+    ]
+  },
+  "formal-languages": {
+    "essential": [
+      {
+        "id": "set-theory",
+        "reason": "Treat a language as a set of finite strings and ask whether a given string belongs to it.",
+        "zh": "把语言看作有限字符串的集合，再问某个字符串是否属于它。",
+        "sourceIds": [
+          "learn-tcs"
+        ]
+      }
+    ]
+  },
+  "finite-automata": {
+    "essential": [
+      {
+        "id": "formal-languages",
+        "reason": "A finite-state recognizer reads a string and decides whether it belongs to a language.",
+        "zh": "有限状态机读取一个字符串，判断它是否属于指定的语言。",
+        "sourceIds": [
+          "learn-tcs"
+        ]
+      }
+    ]
+  },
+  "dynamic-programming": {
+    "essential": [
+      {
+        "id": "algorithms",
+        "reason": "Break a problem into smaller cases and identify repeated cases whose answers you can reuse.",
+        "zh": "把一个问题分成较小的情形，找出能够重复利用答案的子问题。",
+        "sourceIds": [
+          "xs-dynamic-programming"
+        ]
+      }
+    ]
+  },
+  "functional-programming": {
+    "essential": [
+      {
+        "id": "lambda-calculus",
+        "reason": "Substituting an argument into a function body supplies a small model of function application.",
+        "zh": "用实参替换函数体里的形参，就能逐步理解函数应用。",
+        "sourceIds": [
+          "learn-code"
+        ]
+      }
+    ]
+  },
+  "fast-fourier-transform": {
+    "essential": [
+      {
+        "id": "fourier-analysis",
+        "reason": "Know which frequency coefficients the discrete transform computes before reorganizing it into smaller transforms.",
+        "zh": "先了解离散变换要求哪些频率系数，再把计算拆成较小的变换。",
+        "sourceIds": [
+          "learn-cse"
+        ]
+      }
+    ]
+  },
+  "relational-model": {
+    "essential": [
+      {
+        "id": "set-theory",
+        "reason": "View table rows as tuples in a set to reason about selecting rows and joining relations.",
+        "zh": "把各行看作集合中的元组，才能推理筛选和连接关系产生的结果。",
+        "sourceIds": [
+          "xs-relational-model"
+        ]
+      }
+    ]
+  },
+  "logic-programming": {
+    "essential": [
+      {
+        "id": "formal-logic",
+        "reason": "Read facts and implication rules before following how a query is proved from them.",
+        "zh": "先读懂事实和蕴含规则，再追踪系统怎样用这些规则证明查询。",
+        "sourceIds": [
+          "xs-logic-programming"
+        ]
+      }
+    ]
+  },
+  "logical-clocks": {
+    "essential": [
+      {
+        "id": "algorithms",
+        "reason": "Trace the order in which a process sends and receives messages before assigning event counters.",
+        "zh": "先追踪进程发送与接收消息的次序，再给事件赋予逻辑计数。",
+        "sourceIds": [
+          "xs-logical-clocks"
+        ]
+      }
+    ]
+  },
+  "randomized-algorithms": {
+    "essential": [
+      {
+        "id": "algorithms",
+        "reason": "Trace a deterministic procedure first so you can identify exactly which decision a random draw replaces.",
+        "zh": "先追踪确定性过程，才能指出随机抽取替代了哪一次决策。",
+        "sourceIds": [
+          "learn-tcs"
+        ]
+      },
+      {
+        "id": "probability",
+        "reason": "Use event probabilities to distinguish expected running time from the chance of an incorrect answer.",
+        "zh": "利用事件概率，区分平均运行时间和给出错误答案的概率。",
+        "sourceIds": [
+          "learn-tcs"
+        ]
+      }
+    ]
+  },
+  "recurrent-networks": {
+    "essential": [
+      {
+        "id": "neural-networks",
+        "reason": "Follow how connected neurons update one another so a partial pattern can settle into a stored pattern of activity.",
+        "zh": "跟踪相连神经元如何相互更新，理解不完整的模式怎样逐步稳定为已存储的活动模式。",
+        "sourceIds": [
+          "xs-recurrent-networks"
+        ]
+      }
+    ]
+  },
+  "pac-learning": {
+    "essential": [
+      {
+        "id": "probability",
+        "reason": "Separate the permitted prediction error from the probability of drawing an unrepresentative training sample.",
+        "zh": "先分清允许的预测误差和抽到不具代表性的训练样本的概率。",
+        "sourceIds": [
+          "learn-tcs",
+          "xs-pac-learning"
+        ]
+      },
+      {
+        "id": "supervised-learning",
+        "reason": "Identify the labeled examples and the predictor whose generalization guarantee you are studying.",
+        "zh": "先找出带标签的样本和预测器，才能讨论其泛化保证。",
+        "sourceIds": [
+          "learn-isl",
+          "xs-pac-learning"
+        ]
+      }
+    ]
+  },
+  "convolutional-networks": {
+    "essential": [
+      {
+        "id": "neural-networks",
+        "reason": "After tracing one layer, examine how the same weights act on successive local patches of an image.",
+        "zh": "先追踪一层的计算，再观察同一组权重如何作用于图像中的各个局部区域。",
+        "sourceIds": [
+          "learn-d2l"
+        ]
+      },
+      {
+        "id": "signal-convolution",
+        "reason": "Sliding a filter across an input explains local feature extraction and why weights can be shared.",
+        "zh": "把滤波器沿输入移动，可以解释如何提取局部特征，以及为什么能够共享权重。",
+        "sourceIds": [
+          "learn-d2l"
+        ]
+      }
+    ]
+  },
+  "probabilistic-programming": {
+    "essential": [
+      {
+        "id": "random-variables",
+        "reason": "Follow how a program draws random quantities and uses observations to constrain their possible values.",
+        "zh": "追踪程序怎样抽取随机量，再观察数据如何约束它们可能的取值。",
+        "sourceIds": [
+          "xs-probabilistic-programming"
+        ]
+      },
+      {
+        "id": "programming-languages",
+        "reason": "Distinguish the execution of one program run from the distribution over all its possible runs.",
+        "zh": "先读懂一次程序运行的过程，再考虑所有可能运行结果形成的分布。",
+        "sourceIds": [
+          "xs-probabilistic-programming"
+        ]
+      }
+    ]
+  },
+  "variational-autoencoders": {
+    "essential": [
+      {
+        "id": "neural-networks",
+        "reason": "Identify the encoder and decoder as learned functions mapping between observations and latent representations.",
+        "zh": "把编码器和解码器理解为在观测和潜在表示之间映射的可学习函数。",
+        "sourceIds": [
+          "learn-d2l",
+          "xs-variational-autoencoders"
+        ]
+      },
+      {
+        "id": "bayesian-inference",
+        "reason": "The encoder approximates a posterior distribution over latent variables after observing data.",
+        "zh": "编码器近似的是给定观测数据后潜在变量的后验分布。",
+        "sourceIds": [
+          "learn-info",
+          "xs-variational-autoencoders"
+        ]
+      }
+    ]
+  },
+  "generative-adversarial-networks": {
+    "essential": [
+      {
+        "id": "neural-networks",
+        "reason": "Identify the two trainable functions before working through the feedback between generator and discriminator.",
+        "zh": "先辨认两个可训练的函数，再追踪生成器与判别器之间的反馈。",
+        "sourceIds": [
+          "learn-d2l"
+        ]
+      }
+    ]
+  },
+  "attention-mechanisms": {
+    "essential": [
+      {
+        "id": "vectors",
+        "reason": "Comparing query and key vectors assigns weights to the values that contribute to an output.",
+        "zh": "比较查询向量与键向量，为参与输出的各个值分配权重。",
+        "sourceIds": [
+          "learn-d2l"
+        ]
+      }
+    ]
+  },
+  "sequence-recurrent-networks": {
+    "essential": [
+      {
+        "id": "neural-networks",
+        "reason": "Trace a neural layer, then feed its hidden state into the next time step to see how earlier inputs affect later predictions.",
+        "zh": "先跟踪一个神经层的运算，再把隐藏状态传给下一时刻，观察早期输入怎样影响后续预测。",
+        "sourceIds": [
+          "learn-d2l",
+          "xs-sequence-rnn"
+        ]
+      }
+    ]
+  },
+  "long-short-term-memory": {
+    "essential": [
+      {
+        "id": "sequence-recurrent-networks",
+        "reason": "Trace a plain recurrent state before following the gates that control information in a memory cell.",
+        "zh": "先追踪普通循环状态，再学习控制记忆单元信息流动的门。",
+        "sourceIds": [
+          "learn-d2l",
+          "xs-lstm"
+        ]
+      }
+    ]
+  },
+  "sequence-to-sequence": {
+    "essential": [
+      {
+        "id": "sequence-recurrent-networks",
+        "reason": "Trace how the encoder reads an ordered input and how a decoder can generate one output at a time.",
+        "zh": "先追踪编码器如何读取有序输入，再看解码器怎样逐项生成输出。",
+        "sourceIds": [
+          "learn-d2l"
+        ]
+      }
+    ]
+  },
+  "gradient-descent": {
+    "essential": [
+      {
+        "id": "optimization",
+        "reason": "Identify the objective being minimized before deciding which direction makes it decrease.",
+        "zh": "先明确要最小化的目标，再判断沿哪个方向移动能使它下降。",
+        "sourceIds": [
+          "learn-d2l"
+        ]
+      },
+      {
+        "id": "multivariable-calculus",
+        "reason": "Partial derivatives give the slope with respect to each parameter, which determines the gradient step.",
+        "zh": "偏导数给出各参数方向的斜率，据此才能确定梯度更新的步子。",
+        "sourceIds": [
+          "learn-d2l"
+        ]
+      }
+    ]
+  },
+  "automatic-differentiation": {
+    "essential": [
+      {
+        "id": "calculus",
+        "reason": "Apply the chain rule to a composition of functions before tracking derivatives through a computation.",
+        "zh": "先对复合函数运用链式法则，再追踪导数怎样沿计算过程传递。",
+        "sourceIds": [
+          "learn-d2l"
+        ]
+      }
+    ]
+  },
+  "decision-trees": {
+    "essential": [
+      {
+        "id": "supervised-learning",
+        "reason": "In a supervised tree, the labeled training cases determine which split best predicts the response.",
+        "zh": "在监督式决策树中，带有标签的训练样本用来判断哪种划分最利于预测。",
+        "sourceIds": [
+          "learn-isl"
+        ]
+      }
+    ]
+  },
+  "ensemble-learning": {
+    "essential": [
+      {
+        "id": "supervised-learning",
+        "reason": "First evaluate one predictor on labeled data, then examine what changes when many predictors vote or average.",
+        "zh": "先用带标签的数据评估单个预测器，再看多个预测器投票或取平均后会怎样。",
+        "sourceIds": [
+          "learn-isl"
+        ]
+      }
+    ]
+  },
+  "self-supervised-learning": {
+    "essential": [
+      {
+        "id": "machine-learning",
+        "reason": "Identify the input, prediction target and training signal before constructing targets from the data itself.",
+        "zh": "先区分输入、预测目标和训练信号，再学习怎样从数据本身构造目标。",
+        "sourceIds": [
+          "learn-d2l"
+        ]
+      }
+    ]
+  },
+  "graph-neural-networks": {
+    "essential": [
+      {
+        "id": "graph-theory",
+        "reason": "Identify each vertex and its neighbors before describing which messages a vertex can aggregate.",
+        "zh": "先辨认顶点及其邻居，再说明每个顶点能汇集哪些消息。",
+        "sourceIds": [
+          "learn-d2l",
+          "e21-graph-neural-networks"
+        ]
+      },
+      {
+        "id": "neural-networks",
+        "reason": "A learned update maps the aggregated messages to new features at each vertex.",
+        "zh": "可学习的更新函数把汇总的消息映射为各个顶点的新特征。",
+        "sourceIds": [
+          "learn-d2l",
+          "e21-graph-neural-networks"
+        ]
+      }
+    ]
+  },
+  "differential-privacy": {
+    "essential": [
+      {
+        "id": "probability",
+        "reason": "Compare the probabilities of the same output event for datasets differing in one person’s record.",
+        "zh": "比较仅相差一人记录的两个数据集产生同一输出事件的概率。",
+        "sourceIds": [
+          "learn-tcs",
+          "e21-differential-privacy"
+        ]
+      }
+    ]
+  },
+  "zero-knowledge-proofs": {
+    "essential": [
+      {
+        "id": "probability",
+        "reason": "Distinguish an honest verifier’s acceptance probability from the chance of accepting a false claim.",
+        "zh": "区分诚实验证者接受正确陈述的概率和接受虚假陈述的概率。",
+        "sourceIds": [
+          "learn-tcs",
+          "e21-zero-knowledge-proofs"
+        ]
+      },
+      {
+        "id": "deductive-proof",
+        "reason": "Identify the statement to be justified before asking what a verifier learns during an interactive proof.",
+        "zh": "先明确要证明的陈述，再问验证者在交互证明中还获得了什么信息。",
+        "sourceIds": [
+          "learn-tcs",
+          "e21-zero-knowledge-proofs"
+        ]
+      }
+    ]
+  },
+  "quantum-error-correction": {
+    "essential": [
+      {
+        "id": "quantum-information",
+        "reason": "A quantum code must preserve the amplitudes of an unknown state while detecting errors.",
+        "zh": "量子码需要在检测错误的同时保全未知状态的振幅。",
+        "sourceIds": [
+          "learn-quantum",
+          "e21-quantum-error-correction"
+        ]
+      },
+      {
+        "id": "error-correction",
+        "reason": "Redundancy and error syndromes give a starting vocabulary for detecting damage to an encoded message.",
+        "zh": "冗余和错误伴随式为学习识别编码信息中的错误提供了基础。",
+        "sourceIds": [
+          "learn-quantum",
+          "e21-quantum-error-correction"
+        ]
+      }
+    ]
+  },
+  "flp-impossibility": {
+    "essential": [
+      {
+        "id": "distributed-consensus",
+        "reason": "Specify agreement, validity and termination before examining why asynchrony can prevent a decision.",
+        "zh": "先说明一致性、有效性和终止性，再研究异步执行怎样阻止达成决定。",
+        "sourceIds": [
+          "learn-dist"
+        ]
+      }
+    ]
+  },
+  "abacus": {
+    "essential": [
+      {
+        "id": "counting",
+        "reason": "Relate moving a bead to counting one unit before grouping beads by place.",
+        "zh": "先把拨动一颗珠子和数一个单位联系起来，再按数位把珠子分组。",
+        "sourceIds": [
+          "learn-num"
+        ]
+      }
+    ]
+  },
+  "mechanical-calculator": {
+    "essential": [
+      {
+        "id": "positional-notation",
+        "reason": "Place value explains why advancing a wheel through a full turn causes a carry on the next wheel.",
+        "zh": "理解位值后，就能说明为什么一个齿轮转满一圈会向下一位进位。",
+        "sourceIds": [
+          "learn-num"
+        ]
+      }
+    ]
+  },
+  "analytical-engine": {
+    "essential": [
+      {
+        "id": "algorithms",
+        "reason": "Separate instructions from the quantities they act on to follow the engine’s planned sequence of operations.",
+        "zh": "分清指令和指令处理的数，就能追踪分析机设计中的运算次序。",
+        "sourceIds": [
+          "sc-babbage"
+        ]
+      }
+    ]
+  },
+  "turing-machine": {
+    "essential": [
+      {
+        "id": "algorithms",
+        "reason": "Describe a procedure step by step before restricting every step to reading, writing and moving on a tape.",
+        "zh": "先逐步描述计算过程，再把每一步限制为对纸带的读、写和移动。",
+        "sourceIds": [
+          "learn-tcs"
+        ]
+      }
+    ]
+  },
+  "lambda-calculus": {
+    "essential": [
+      {
+        "id": "algebra",
+        "reason": "Recognizing a bound variable and substituting a value for it prepares you to evaluate a function application.",
+        "zh": "认识变量和代入，才能进一步分辨约束变量并计算函数应用。",
+        "sourceIds": [
+          "learn-code"
+        ]
+      }
+    ]
+  },
+  "halting-problem": {
+    "essential": [
+      {
+        "id": "turing-machine",
+        "reason": "Give a precise meaning to a program’s input, steps and stopping condition before asking whether it halts.",
+        "zh": "先精确定义输入、执行步骤和停止条件，再问程序是否会停机。",
+        "sourceIds": [
+          "learn-tcs"
+        ]
+      }
+    ]
+  },
+  "neural-networks": {
+    "essential": [
+      {
+        "id": "vectors",
+        "reason": "A neuron combines several input coordinates with a vector of weights before applying an activation.",
+        "zh": "神经元先用权重向量组合多个输入分量，再应用激活函数。",
+        "sourceIds": [
+          "learn-d2l"
+        ]
+      }
+    ]
+  },
+  "stored-program": {
+    "essential": [
+      {
+        "id": "binary-numbers",
+        "reason": "Understand how the same memory can hold bit patterns representing either data or instructions.",
+        "zh": "先学习二进制表示，再理解为什么同一存储器既可以保存数据也可以保存指令。",
+        "sourceIds": [
+          "learn-circuits"
+        ]
+      }
+    ]
+  },
+  "information-theory": {
+    "essential": [
+      {
+        "id": "probability",
+        "reason": "A rare outcome carries more surprise than a common one, so probabilities determine average information.",
+        "zh": "罕见结果的意外程度较高，只有知道各结果的概率才能计算平均信息量。",
+        "sourceIds": [
+          "learn-info"
+        ]
+      }
+    ]
+  },
+  "cybernetics": {
+    "essential": [
+      {
+        "id": "control-theory",
+        "reason": "Trace how a system measures its output and feeds a correction back into its behavior.",
+        "zh": "追踪系统怎样测量输出，再把修正信号反馈到系统中。",
+        "sourceIds": [
+          "learn-feedback",
+          "sc-cybernetics"
+        ]
+      }
+    ]
+  },
+  "error-correction": {
+    "essential": [
+      {
+        "id": "binary-numbers",
+        "reason": "Represent a message as bits to see how a code adds redundancy and identifies corrupted symbols.",
+        "zh": "用比特表示消息，再看编码如何添加冗余、识别受损符号。",
+        "sourceIds": [
+          "learn-info"
+        ]
+      }
+    ]
+  },
+  "artificial-intelligence": {
+    "essential": [
+      {
+        "id": "algorithms",
+        "reason": "Specify the steps an agent can take before comparing strategies for searching candidate solutions.",
+        "zh": "先说明智能体可以采取的步骤，再比较搜索候选解的策略。",
+        "sourceIds": [
+          "sc-dartmouth",
+          "learn-tcs"
+        ]
+      }
+    ]
+  },
+  "machine-learning": {
+    "essential": [
+      {
+        "id": "algorithms",
+        "reason": "Identify what the procedure learns from examples and what it does with a new input.",
+        "zh": "先读懂算法的步骤，区分它从样本中学到什么、收到新输入后又做什么。",
+        "sourceIds": [
+          "learn-isl"
+        ]
+      }
+    ]
+  },
+  "computational-complexity": {
+    "essential": [
+      {
+        "id": "algorithms",
+        "reason": "Count how a procedure’s steps grow with input size to give a resource bound meaning.",
+        "zh": "统计步骤数怎样随输入规模增长，才能解释资源界限。",
+        "sourceIds": [
+          "learn-tcs"
+        ]
+      }
+    ]
+  },
+  "np-completeness": {
+    "essential": [
+      {
+        "id": "computational-complexity",
+        "reason": "Know what polynomial time means before comparing problems by polynomial-time reductions.",
+        "zh": "先了解多项式时间，再通过多项式时间归约来比较问题。",
+        "sourceIds": [
+          "learn-tcs"
+        ]
+      }
+    ]
+  },
+  "public-key-cryptography": {
+    "essential": [
+      {
+        "id": "algorithms",
+        "reason": "Distinguish the publicly specified operation from the secret-key operation and follow what each does to a message.",
+        "zh": "区分公开规定的运算和需要私钥的运算，跟踪两者各自怎样作用于消息。",
+        "sourceIds": [
+          "learn-tcs",
+          "sc-cryptography"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "modular-arithmetic",
+        "reason": "Working with remainders gives a concrete setting for public and private operations in RSA.",
+        "zh": "掌握余数运算，就能在 RSA 这个例子中理解公钥和私钥所对应的运算。",
+        "sourceIds": [
+          "learn-rsa"
+        ],
+        "goal": "Work through RSA",
+        "goalZh": "理解 RSA 的运算"
+      }
+    ]
+  },
+  "distributed-consensus": {
+    "essential": [
+      {
+        "id": "algorithms",
+        "reason": "Trace the steps of several participants separately before asking whether they eventually decide the same value.",
+        "zh": "分别追踪各个参与者的步骤，再判断它们最终能否选定同一个值。",
+        "sourceIds": [
+          "learn-dist"
+        ]
+      }
+    ]
+  },
+  "quantum-computing": {
+    "essential": [
+      {
+        "id": "quantum-mechanics",
+        "reason": "State amplitudes and measurement probabilities describe what a qubit can store and what a readout returns.",
+        "zh": "用状态振幅和测量概率描述量子位能保存的信息以及读出的结果。",
+        "sourceIds": [
+          "learn-quantum"
+        ]
+      }
+    ]
+  },
+  "quantum-information": {
+    "essential": [
+      {
+        "id": "quantum-mechanics",
+        "reason": "Distinguish preparing a quantum state from measuring it before interpreting information carried by a qubit.",
+        "zh": "先区分制备量子态和测量量子态，才能解释量子位所携带的信息。",
+        "sourceIds": [
+          "learn-quantum"
+        ]
+      }
+    ]
+  },
+  "backpropagation": {
+    "essential": [
+      {
+        "id": "automatic-differentiation",
+        "reason": "Reverse accumulation of derivatives explains how each weight receives a loss gradient.",
+        "zh": "反向累积导数可以解释每个权重的损失梯度从何而来。",
+        "sourceIds": [
+          "learn-d2l"
+        ]
+      },
+      {
+        "id": "neural-networks",
+        "reason": "Trace the forward activations first so you know which intermediate values the backward pass uses.",
+        "zh": "先追踪前向激活计算，找出反向传播要用的中间值。",
+        "sourceIds": [
+          "learn-d2l"
+        ]
+      }
+    ]
+  },
+  "reinforcement-learning": {
+    "essential": [
+      {
+        "id": "probability",
+        "reason": "Expected return averages the rewards of possible future trajectories under a policy.",
+        "zh": "期望回报是对一项策略下可能出现的未来轨迹的奖励取平均。",
+        "sourceIds": [
+          "learn-d2l"
+        ]
+      }
+    ]
+  },
+  "bayesian-networks": {
+    "essential": [
+      {
+        "id": "conditional-probability",
+        "reason": "Each node specifies a distribution conditional on its parents, allowing a joint distribution to factor.",
+        "zh": "每个节点给出以其父节点为条件的分布，由此可以分解联合分布。",
+        "sourceIds": [
+          "learn-info"
+        ]
+      },
+      {
+        "id": "graph-theory",
+        "reason": "Read arrows and paths in a directed acyclic graph to identify the modeled dependencies.",
+        "zh": "读懂有向无环图中的箭头和路径，才能辨认模型表示的依赖。",
+        "sourceIds": [
+          "learn-info"
+        ]
+      }
+    ]
+  },
+  "causal-inference": {
+    "essential": [
+      {
+        "id": "conditional-probability",
+        "reason": "Distinguish comparing outcomes across observed groups from comparing outcomes under an intervention.",
+        "zh": "理解分组后的条件概率，有助于区分按观测分组和实施干预后的结果比较。",
+        "sourceIds": [
+          "learn-isl",
+          "sc-causality"
+        ]
+      }
+    ]
+  },
+  "deep-learning": {
+    "essential": [
+      {
+        "id": "neural-networks",
+        "reason": "Trace one learned layer before composing many layers into a hierarchy of representations.",
+        "zh": "先追踪一个可学习层，再把许多层组合成逐级形成的表示。",
+        "sourceIds": [
+          "learn-d2l"
+        ]
+      }
+    ]
+  },
+  "transformers": {
+    "essential": [
+      {
+        "id": "attention-mechanisms",
+        "reason": "Trace how a token gathers information from other tokens before stacking attention blocks.",
+        "zh": "先追踪一个词元怎样汇集其他词元的信息，再把注意力模块逐层叠加。",
+        "sourceIds": [
+          "learn-d2l"
+        ]
+      }
+    ]
+  },
+  "diffusion-models": {
+    "essential": [
+      {
+        "id": "random-variables",
+        "reason": "A forward process adds random noise and a learned reverse process models conditional denoising steps.",
+        "zh": "前向过程加入随机噪声，学习得到的反向过程则描述逐步去噪的条件分布。",
+        "sourceIds": [
+          "learn-d2l",
+          "sc-diffusion"
+        ]
+      },
+      {
+        "id": "neural-networks",
+        "reason": "Identify the function trained to predict a denoising update at each noise level.",
+        "zh": "找出模型在每个噪声水平学习的函数，理解它怎样预测去噪更新。",
+        "sourceIds": [
+          "learn-d2l",
+          "sc-diffusion"
+        ]
+      }
+    ]
+  },
+  "algorithmic-information": {
+    "essential": [
+      {
+        "id": "turing-machine",
+        "reason": "Measure the length of a program that produces a string on a fixed universal machine.",
+        "zh": "先理解通用机怎样执行程序并输出字符串，再比较这些程序的长度。",
+        "sourceIds": [
+          "learn-tcs",
+          "sc-algorithmic"
+        ]
+      }
+    ]
+  },
+  "formal-verification": {
+    "essential": [
+      {
+        "id": "formal-logic",
+        "reason": "State the property to be proved in logic before checking whether a system satisfies it.",
+        "zh": "先用逻辑写出要证明的性质，再检查系统是否满足该性质。",
+        "sourceIds": [
+          "sc-hoare",
+          "learn-code"
+        ]
+      }
+    ]
+  },
+  "programming-languages": {
+    "essential": [
+      {
+        "id": "algorithms",
+        "reason": "Express the steps of a procedure before exploring the syntax and meaning of the language encoding it.",
+        "zh": "先表达一个过程的步骤，再研究编写这些步骤所用语言的语法和语义。",
+        "sourceIds": [
+          "learn-code"
+        ]
+      }
+    ]
+  },
+  "support-vector-machines": {
+    "essential": [
+      {
+        "id": "statistical-classification",
+        "reason": "A separating boundary assigns classes, so first identify labels and the errors a boundary can make.",
+        "zh": "分隔边界会给样本分配类别，因此先辨认标签以及边界可能造成的分类错误。",
+        "sourceIds": [
+          "l22-cs229"
+        ]
+      },
+      {
+        "id": "optimization",
+        "reason": "The margin criterion defines which separating boundary the training procedure prefers.",
+        "zh": "间隔准则定义了训练过程要优先选择哪条分隔边界。",
+        "sourceIds": [
+          "l22-cs229"
+        ]
+      }
+    ]
+  }
+}

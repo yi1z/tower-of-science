@@ -1,0 +1,122 @@
+[
+  {
+    "id": "lg-physical-lectures",
+    "title": "The Feynman Lectures on Physics",
+    "publisher": "Richard P. Feynman, Robert B. Leighton and Matthew Sands / California Institute of Technology",
+    "url": "https://www.feynmanlectures.caltech.edu/"
+  },
+  {
+    "id": "lg-physical-fluids",
+    "title": "Fluid Mechanics",
+    "publisher": "David Tong / University of Cambridge",
+    "url": "https://www.damtp.cam.ac.uk/user/tong/fluids.html"
+  },
+  {
+    "id": "lg-physical-dynamics",
+    "title": "Classical Dynamics",
+    "publisher": "David Tong / University of Cambridge",
+    "url": "https://www.damtp.cam.ac.uk/user/tong/dynamics.html"
+  },
+  {
+    "id": "lg-physical-statphys",
+    "title": "Statistical Physics",
+    "publisher": "David Tong / University of Cambridge",
+    "url": "https://www.damtp.cam.ac.uk/user/tong/statphys.html"
+  },
+  {
+    "id": "lg-physical-qft",
+    "title": "Quantum Field Theory",
+    "publisher": "David Tong / University of Cambridge",
+    "url": "https://www.damtp.cam.ac.uk/user/tong/qft.html"
+  },
+  {
+    "id": "lg-physical-field",
+    "title": "Statistical Field Theory",
+    "publisher": "David Tong / University of Cambridge",
+    "url": "https://www.damtp.cam.ac.uk/user/tong/sft.html"
+  },
+  {
+    "id": "lg-physical-solid",
+    "title": "Solid State Physics",
+    "publisher": "David Tong / University of Cambridge",
+    "url": "https://www.damtp.cam.ac.uk/user/tong/solidstate.html"
+  },
+  {
+    "id": "lg-physical-gr",
+    "title": "General Relativity",
+    "publisher": "David Tong / University of Cambridge",
+    "url": "https://www.damtp.cam.ac.uk/user/tong/gr.html"
+  },
+  {
+    "id": "lg-physical-chem",
+    "title": "Chemistry 2e",
+    "publisher": "Paul Flowers et al. / OpenStax, Rice University",
+    "url": "https://openstax.org/details/books/chemistry-2e"
+  },
+  {
+    "id": "lg-physical-organic",
+    "title": "Organic Chemistry",
+    "publisher": "John McMurry / OpenStax, Rice University",
+    "url": "https://openstax.org/details/books/organic-chemistry"
+  },
+  {
+    "id": "lg-physical-bio",
+    "title": "Biology 2e",
+    "publisher": "Mary Ann Clark, Matthew Douglas and Jung Choi / OpenStax, Rice University",
+    "url": "https://openstax.org/details/books/biology-2e"
+  },
+  {
+    "id": "lg-physical-signals",
+    "title": "Signals and Systems",
+    "publisher": "Dennis Freeman / MIT OpenCourseWare, 6.003",
+    "url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/"
+  },
+  {
+    "id": "lg-physical-matched",
+    "title": "Signals, Systems and Inference, lecture 24: Matched Filtering",
+    "publisher": "George Verghese, Alan V. Oppenheim and Peter Hagelstein / MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-011-signals-systems-and-inference-spring-2018/resources/mit6_011s18lec24/"
+  },
+  {
+    "id": "lg-physical-statics",
+    "title": "Engineering Statics: Open and Interactive, section 5.2: Free-Body Diagrams",
+    "publisher": "Daniel Baker and William Haynes",
+    "url": "https://engineeringstatics.org/Chapter_05-free-body-diagrams.html"
+  },
+  {
+    "id": "lg-physical-materials",
+    "title": "Teaching and Learning Packages, TLP Library I",
+    "publisher": "DoITPoMS, University of Cambridge / Engineering LibreTexts",
+    "url": "https://eng.libretexts.org/Bookshelves/Materials_Science/TLP_Library_I"
+  },
+  {
+    "id": "lg-physical-mechanics",
+    "title": "Mechanics of Materials: online modules",
+    "publisher": "David Roylance / MIT OpenCourseWare, 3.11",
+    "url": "https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/pages/modules/"
+  },
+  {
+    "id": "lg-physical-econ",
+    "title": "Principles of Economics 3e",
+    "publisher": "David Shapiro, Daniel MacDonald and Steven A. Greenlaw / OpenStax, Rice University",
+    "url": "https://openstax.org/details/books/principles-economics-3e"
+  },
+  {
+    "id": "lg-physical-psych",
+    "title": "Psychology 2e",
+    "publisher": "Rose M. Spielman, William J. Jenkins and Marilyn D. Lovett / OpenStax, Rice University",
+    "url": "https://openstax.org/books/psychology-2e/pages/preface"
+  },
+  {
+    "id": "lg-physical-ling",
+    "title": "Essentials of Linguistics, 2nd edition",
+    "publisher": "Catherine Anderson et al. / eCampusOntario",
+    "url": "https://ecampusontario.pressbooks.pub/essentialsoflinguistics2/"
+  },
+  {
+    "id": "lg-physical-networks",
+    "title": "Networks, Crowds, and Markets: Reasoning About a Highly Connected World",
+    "publisher": "David Easley and Jon Kleinberg / Cambridge University Press",
+    "url": "https://www.cs.cornell.edu/home/kleinber/networks-book/"
+  }
+]

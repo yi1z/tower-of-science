@@ -11,6 +11,8 @@ import spaceComputing from '../data/zh-CN/space-computing.json';
 import expansionSystems from '../data/zh-CN/expansion-systems.json';
 import expansionPhysical from '../data/zh-CN/expansion-physical.json';
 import expansionLife from '../data/zh-CN/expansion-life.json';
+import learningStatistics from '../data/zh-CN/learning-statistics.json';
+import learningDisciplines from '../data/zh-CN/learning-disciplines.json';
 import tours from '../data/zh-CN/tours.json';
 
 export interface ConceptTranslation {
@@ -23,7 +25,7 @@ export interface ContentTranslation {
  relationships:Record<string,{sourceDigest:string;explanation:string}>;
 }
 export interface TourTranslation {sourceDigest:string;title:string;subtitle:string;steps:string[]}
-export const translationParts:ContentTranslation[]=[foundations,physical,lifeEarth,spaceComputing,expansionSystems,expansionPhysical,expansionLife];
+export const translationParts:ContentTranslation[]=[foundations,physical,lifeEarth,spaceComputing,expansionSystems,expansionPhysical,expansionLife,learningStatistics,learningDisciplines];
 export const conceptTranslations=Object.assign({},...translationParts.map(p=>p.concepts)) as Record<string,ConceptTranslation>;
 export const relationshipTranslations=Object.assign({},...translationParts.map(p=>p.relationships)) as ContentTranslation['relationships'];
 export const tourTranslations:Record<string,TourTranslation>=tours;

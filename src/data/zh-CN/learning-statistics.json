@@ -1,0 +1,755 @@
+{
+  "concepts": {
+    "random-variables": {
+      "title": "随机变量",
+      "aliases": [
+        "随机量"
+      ],
+      "tags": [],
+      "summary": "随机变量给每一种可能结果赋予数值。它的分布描述这些数值及其出现的概率。",
+      "problem": "怎样用同一概率模型描述一次抛掷的结果和多次抛掷的总数？",
+      "development": "原始结果可以是序列或物体。把它映为数值后，原有事件的概率便决定了这个量的分布。",
+      "limitations": "不同变量即使分布相同，在同一结果上也可能取不同的值。",
+      "example": "独立抛两枚均匀硬币。正面数在一正一反的两种排列中都等于一，因此取一的概率为二分之一。",
+      "date": {
+        "label": "1933年",
+        "note": "柯尔莫哥洛夫在1933年的著作中给出了随机变量在概率论中的严格表述。"
+      },
+      "contributors": [
+        {
+          "name": "安德雷·柯尔莫哥洛夫",
+          "role": "在测度论框架中严格表述了结果的数值函数。"
+        }
+      ],
+      "representation": {
+        "explanation": "X 把结果 ω 映为实数。形如 {ω : X(ω) ≤ x} 的集合必须是可赋予概率的事件。"
+      },
+      "sourceDigest": "9c5f3f824002f31dff64764632f16158865090c6d1cd9f64e21a404db92f827f"
+    },
+    "expectation-variance": {
+      "title": "期望与方差",
+      "aliases": [
+        "数学期望与方差"
+      ],
+      "tags": [],
+      "summary": "期望是数值结果按概率加权的中心；方差是结果与该中心之差的平方的平均值。",
+      "problem": "两种游戏的平均收益相同，怎样区分稳定收益与大起大落的收益？",
+      "development": "不确定收益的公平定价提供了期望的早期模型。现代概率论还通过对偏差平方取平均来描述分散程度。",
+      "limitations": "重尾分布的方差甚至均值可能不存在；仅凭这两个矩通常不能确定分布。",
+      "example": "固定收益5与等可能地获得0或10的平均值都是5，但方差分别是0和25。",
+      "date": {
+        "label": "1657年",
+        "note": "惠更斯在1657年发表了关于机会的公平价值的分析。"
+      },
+      "contributors": [
+        {
+          "name": "克里斯蒂安·惠更斯",
+          "role": "计算了随机游戏的公平赌注。"
+        }
+      ],
+      "representation": {
+        "explanation": "离散取值 xᵢ 的概率 pᵢ 之和为一；μ 是均值。在求和收敛时，方差的单位是原单位的平方。"
+      },
+      "sourceDigest": "5ab4e0bdf9c654d790815c772e9e9d332781f892e911ff704df8143f82a09337"
+    },
+    "conditional-probability": {
+      "title": "条件概率",
+      "aliases": [
+        "给定事件的概率"
+      ],
+      "tags": [],
+      "summary": "获知某事件发生后，可能结果的范围会缩小。条件概率衡量在剩余概率中，同时满足第二个事件的份额。",
+      "problem": "已知抽到的是红色牌，其中红桃的概率是多少？",
+      "development": "事件概率之比的用法远早于公理体系。它是贝叶斯定理的基础，该定理联系交换条件方向后的两种概率。",
+      "limitations": "基本比值要求条件事件的概率大于零。对连续变量的某个精确取值进行条件化需要其他工具。",
+      "example": "一副标准牌中26张红牌有13张红桃。给定红色，抽到红桃的概率是二分之一。",
+      "date": {
+        "label": "1933年",
+        "note": "柯尔莫哥洛夫在1933年的论著中用公理体系表述了条件概率。"
+      },
+      "contributors": [
+        {
+          "name": "安德雷·柯尔莫哥洛夫",
+          "role": "将条件化纳入一般概率论框架。"
+        }
+      ],
+      "representation": {
+        "explanation": "A、B 是事件，且 P(B) > 0。分子保留两事件同时发生的结果，分母则按限定后的总体重新归一化。"
+      },
+      "sourceDigest": "df31a6457e9adb79f6b7d994818acac1f56734bcd3a2f1cdc8c085172fb77c41"
+    },
+    "covariance-correlation": {
+      "title": "协方差与相关",
+      "aliases": [
+        "皮尔逊相关系数"
+      ],
+      "tags": [],
+      "summary": "协方差描述两个量是否倾向于同时高于或低于各自的均值；皮尔逊相关系数把这种线性关联缩放成无量纲数。",
+      "problem": "把厘米改成米后，怎样比较线性关联的强弱？",
+      "development": "协方差对成对的偏差乘积取平均。除以两个标准差可消除单位，也把概率变化同回归、主成分联系起来。",
+      "limitations": "零相关不一定意味着独立；极端值与不同群体的混合均可显著改变相关系数。",
+      "example": "把一台仪器的所有摄氏读数换成华氏读数，保留另一台仪器的配对数据；协方差会变，相关系数不变。",
+      "date": {
+        "label": "1896年",
+        "note": "皮尔逊在1896年的论文中对遗传研究中的回归与相关进行了数学分析。"
+      },
+      "contributors": [
+        {
+          "name": "卡尔·皮尔逊",
+          "role": "发展了相关与回归的定量分析方法。"
+        }
+      ],
+      "representation": {
+        "explanation": "分子是协方差。X、Y 的均值分别为 μₓ、μᵧ，标准差 σₓ、σᵧ 必须有限且大于零。"
+      },
+      "sourceDigest": "6e8b541b9f152523f7beace9f6a2080ac9cb18e5f4585322fe6cf8b738ea343f"
+    },
+    "multivariable-calculus": {
+      "title": "多元微积分",
+      "aliases": [
+        "偏微分",
+        "多变量微积分"
+      ],
+      "tags": [],
+      "summary": "多元微积分研究多个输入共同决定一个量时的变化。偏导数考察单个输入，梯度则将它们合成局部变化方向。",
+      "problem": "在山坡上，知道向东的坡度后，如何求一条斜向小路的坡度？",
+      "development": "一元微积分沿曲线考察变化。偏导数、方向导数及多重积分把这种推理推广到曲面和更高维空间。",
+      "limitations": "仅有偏导数并不能保证曲面可微；梯度只给出局部信息。",
+      "example": "高度 h = x² + 3y 的向北坡度处处为3，而向东坡度随 x 改变。",
+      "date": {
+        "label": "1755年",
+        "note": "欧拉1755年的微分学著作讨论了多变量函数的求导。"
+      },
+      "contributors": [
+        {
+          "name": "莱昂哈德·欧拉",
+          "role": "系统整理了多变量函数的微分计算。"
+        }
+      ],
+      "representation": {
+        "explanation": "在 f 的可微点，梯度与单位向量 u 的内积给出沿该方向每单位距离的变化率。"
+      },
+      "sourceDigest": "61a4454216d458356962670fff8f5553bb8d72aac68ce8f1d7679d6dead0cf12"
+    },
+    "convex-optimization": {
+      "title": "凸优化",
+      "aliases": [
+        "凸规划"
+      ],
+      "tags": [],
+      "summary": "凸优化在凸集合中最小化凸函数。集合包含任意两点间的线段，而目标函数在这条线段上不高于两端函数值的连线，因此每个局部极小值都是全局极小值。",
+      "problem": "在什么条件下，改善邻近解就足以找到可达到的最优目标值？",
+      "development": "凸性使一般优化得到一类特别易分析的问题。在适当的正则条件下，乘子可描述约束如何决定最优解。",
+      "limitations": "仅有凸性不保证最优解唯一，甚至不保证能取到最小值。",
+      "example": "通过最小化残差平方和拟合直线。任何局部最优的系数向量都是全局最优的。",
+      "date": {
+        "label": "1951年",
+        "note": "库恩与塔克1951年的非线性规划论文研究了约束问题的最优性条件。"
+      },
+      "contributors": [
+        {
+          "name": "哈罗德·库恩",
+          "role": "发展了约束非线性优化的乘子条件。"
+        },
+        {
+          "name": "阿尔伯特·塔克",
+          "role": "发展了约束非线性优化的乘子条件。"
+        }
+      ],
+      "representation": {
+        "explanation": "对可行点 x、y 及 0 ≤ t ≤ 1，线段须保持可行，且目标函数 f 须满足该不等式。"
+      },
+      "sourceDigest": "b3b9530cb1a08d13cbbb9a4962f97e1398212dfd79f231e8cc63e6382d7faa26"
+    },
+    "vector-norms": {
+      "title": "向量范数",
+      "aliases": [
+        "向量长度"
+      ],
+      "tags": [],
+      "summary": "范数为向量赋予长度。对两个向量的差取范数，就能度量两点的距离。",
+      "problem": "搜索程序如何判断哪两个特征向量最近？",
+      "development": "熟悉的欧氏长度可以推广为满足正定性、绝对齐次性与三角不等式的其他长度。范数的选择能改变哪些样本算作近邻。",
+      "limitations": "量纲或尺度不同的特征可能支配距离。选择范数时要判断哪些差异具有实际意义。",
+      "example": "向东三格、向北四格的欧氏长度为五；若只能沿方格行走，长度则为七。",
+      "date": {
+        "label": "1922年",
+        "note": "巴拿赫在1922年的论文中研究了配有范数并满足完备条件的抽象空间。"
+      },
+      "contributors": [
+        {
+          "name": "斯特凡·巴拿赫",
+          "role": "用公理刻画了一类完备赋范向量空间。"
+        }
+      ],
+      "representation": {
+        "explanation": "此欧氏范数对实坐标 xᵢ 的平方求和后开方。u、v 两点的距离为 ‖u − v‖₂。"
+      },
+      "sourceDigest": "a241eeff4fd7a867a9adf4042955b05de2c371c17721b97c89e924c1c4e2492e"
+    },
+    "bayesian-inference": {
+      "title": "贝叶斯推断",
+      "aliases": [
+        "贝叶斯统计"
+      ],
+      "tags": [],
+      "summary": "贝叶斯推断把对未知量的先验不确定性与观测数据的生成模型结合起来，得到后验分布，描述在这些假设下数据支持哪些取值。",
+      "problem": "一枚可能不均匀的硬币抛了几次后，它朝上的概率有哪些合理取值？",
+      "development": "贝叶斯定理给出一个恒等式。作推断还要选择先验与似然并取得观测。后验预测把未知量剩余的不确定性也计入预测结果。",
+      "limitations": "数据模型不合适时，看似精确的后验也会误导。信息很少时，改变先验会明显影响结论。",
+      "example": "若硬币正面概率的先验为均匀分布，四次独立抛掷得到三正一反后，后验为 Beta(4, 2)。",
+      "date": {
+        "label": "1774年",
+        "note": "拉普拉斯1774年的论文探讨了给定所观测事件时各种原因的概率。"
+      },
+      "contributors": [
+        {
+          "name": "皮埃尔-西蒙·拉普拉斯",
+          "role": "研究了如何由已观测事件推断不确定的原因。"
+        }
+      ],
+      "representation": {
+        "explanation": "给定观测 y 与未知量 θ，后验正比于似然乘以先验。用有限且为正的归一化常数使其积分或求和为一。"
+      },
+      "sourceDigest": "be23817c86b38bcb4d1dcd62bc1dd5094b1d3d4bc691a746fb2e05b7ab17a131"
+    },
+    "linear-regression": {
+      "title": "线性回归",
+      "aliases": [
+        "线性回归模型"
+      ],
+      "tags": [],
+      "summary": "线性回归把数值响应的条件均值表示为预测变量的加权组合。残差衡量各次观测偏离拟合值的程度。",
+      "problem": "每增加一公里，预计行程时间会变化多少？",
+      "development": "回归后来成为分析条件均值的一般方法。可用最小二乘法选择系数，使残差平方和最小。",
+      "limitations": "拟合斜率不一定代表因果效应。过度外推或忽略非线性都可能让看似合理的直线失准。",
+      "example": "若行程时间拟合为 4 + 2d 分钟，截距就是四分钟，距离 d 每增加一公里则增加两分钟。",
+      "date": {
+        "label": "1886年",
+        "note": "高尔顿1886年关于家庭成员身高的论文描述了向总体均值回归的现象。"
+      },
+      "contributors": [
+        {
+          "name": "弗朗西斯·高尔顿",
+          "role": "通过配对身高数据分析了向均值回归现象。"
+        }
+      ],
+      "representation": {
+        "explanation": "数值响应 Y 的条件均值用截距 β₀ 加上各系数 βⱼ 与预测变量 xⱼ 的乘积之和表示。这里的线性是指对系数而言。"
+      },
+      "sourceDigest": "24dc2d1a89851b0b7c037a010bef46c9533517790fe07ebcca98dd259fbdb8c0"
+    },
+    "statistical-classification": {
+      "title": "统计分类",
+      "aliases": [
+        "分类预测"
+      ],
+      "tags": [],
+      "summary": "分类器用观测特征预测类别。有标签样本可帮助学习者找出区分类别的特征模式，并用新样本检验预测。",
+      "problem": "已知一批鉴定过的花及其测量数据，能否仅用新花的测量值预测其物种？",
+      "development": "判别分析给出了一种早期规则。近邻法由相似的有标签样本投票，逻辑回归则先估计类别概率再作决定。",
+      "limitations": "预测类别取决于标签、总体和出错代价。仅凭训练样本上的准确率难以判断对新样本的表现。",
+      "example": "离新花最近的三朵有标签的花中，两朵是 A 种，一朵是 B 种。三近邻多数投票预测它为 A 种。",
+      "date": {
+        "label": "1936年",
+        "note": "费舍尔1936年的分类学研究利用多项花部测量值区分群体。"
+      },
+      "contributors": [
+        {
+          "name": "罗纳德·费舍尔",
+          "role": "用花的测量数据展示了多变量判别规则。"
+        }
+      ],
+      "representation": {
+        "explanation": "决策规则 g 将特征 x 映射为 K 个类别标签之一。规则可以比较概率、沿决策树分支判断，也可以让近邻投票。"
+      },
+      "sourceDigest": "f1a0d5414c3d32c20436b3b24b4d18d394f1d42bce4042b5108685ad6ad63a89"
+    },
+    "logistic-regression": {
+      "title": "逻辑回归",
+      "aliases": [
+        "对数几率模型"
+      ],
+      "tags": [],
+      "summary": "逻辑回归对二元事件的对数几率建立线性模型，从而预测概率；再通过单独选择的阈值作出分类决策。",
+      "problem": "如何根据特征预测概率，又保证每个输入的预测都落在零与一之间？",
+      "development": "可用最大似然法拟合系数。与预测数值响应的普通线性回归不同，逆对数几率变换将拟合值转为概率。",
+      "limitations": "线性对数几率关系可能遗漏交互作用。完全分离可能使无惩罚估计趋于无穷。",
+      "example": "其他输入固定时，若系数是 ln 2，输入增加一单位会让几率加倍，此时原为二分之一的概率升为三分之二。",
+      "date": {
+        "label": "1958年",
+        "note": "考克斯1958年的论文使用逻辑概率研究了二元序列的回归模型。"
+      },
+      "contributors": [
+        {
+          "name": "戴维·考克斯",
+          "role": "分析了二元响应的逻辑回归。"
+        }
+      ],
+      "representation": {
+        "explanation": "p 是给定特征 x 时属于类别1的概率，且 0 < p < 1。系数 β 描述对数几率的加性变化。"
+      },
+      "sourceDigest": "03a698d8b1d1fcf8bcdf27aa645e7485a5518cc6861f3c14897f188aca915605"
+    },
+    "classification-metrics": {
+      "title": "分类评估指标",
+      "aliases": [
+        "精确率与召回率"
+      ],
+      "tags": [],
+      "summary": "混淆矩阵按实际与预测类别交叉计数。精确率、召回率等指标用不同分母回答关于错误的不同问题。",
+      "problem": "被标记的消息中有多少确实应被标记？应被标记的消息中又找出了多少？",
+      "development": "二元表格将预测分为真正例、假正例、真负例和假负例。这些计数可计算多种指标，包括特别关注稀少正例的指标。",
+      "limitations": "指标取决于正类定义和阈值；分母为零时须明确说明报告方式。",
+      "example": "八个正确标记、四个错误标记和两个漏掉的正例，对应的精确率为 8/12，召回率为 8/10。",
+      "date": {
+        "label": "1971年",
+        "note": "汤森在1971年分析了字母混淆矩阵，研究识别字母时的错误模式。"
+      },
+      "contributors": [
+        {
+          "name": "詹姆斯·汤森",
+          "role": "利用混淆矩阵分析实验中的辨认错误。"
+        }
+      ],
+      "representation": {
+        "explanation": "在指定正类下，TP、FP、FN 分别是真正例、假正例和假负例的数量。此处假定两个分母均非零。"
+      },
+      "sourceDigest": "c59df0305e8bb2ff1ded367573df8cf3869f0ec81f36101e13f23a45b29a0104"
+    },
+    "cross-validation": {
+      "title": "交叉验证",
+      "aliases": [
+        "K 折交叉验证"
+      ],
+      "tags": [],
+      "summary": "交叉验证轮流留出不同样本，让每一折检验用其他折训练的模型。汇总误差可估计模型在该划分方案下的表现。",
+      "problem": "数据有限时，怎样用未参与拟合的样本评估模型？",
+      "development": "在多种数据划分上重新拟合，可减少对单次训练测试划分的依赖。需要从数据估计的预处理步骤都应在各训练折内部完成。",
+      "limitations": "随机分折可能泄漏时间信息或同一个体重复观测的信息。反复用同一组分数选模型也可能高估性能。",
+      "example": "将100个独立的有标签样本均分成五折，可进行五次各含20个样本的测试。每次都用其余80个样本拟合模型。",
+      "date": {
+        "label": "1974年",
+        "note": "斯通1974年的论文分析了如何用交叉验证选择与评估统计预测。"
+      },
+      "contributors": [
+        {
+          "name": "默文·斯通",
+          "role": "分析了如何用留出预测评估和选择模型。"
+        }
+      ],
+      "representation": {
+        "explanation": "n 个观测中的每一个都计算一次损失 L。所用模型 f 在拟合时排除了该观测所在的折 k(i)。分折方式应符合预期预测场景。"
+      },
+      "sourceDigest": "84e8ce47eb44dc1a19c7700aafb8755e4d05524dc25d2d107c38ac1755608647"
+    },
+    "probability-calibration": {
+      "title": "概率校准",
+      "aliases": [
+        "分类器概率校准"
+      ],
+      "tags": [],
+      "summary": "若事件的实际发生频率与预测概率相符，就称概率预测经过良好校准。即使预测导致同一决策，也可以比较其置信程度是否准确。",
+      "problem": "当预测者反复给出70%的概率时，事件应当多常发生？",
+      "development": "可靠性图把各组预测概率与观测频率对照。校准方法使用独立数据调整模型分数。",
+      "limitations": "分组样本少时估计不稳定。一直预测总体发生率也可能满足校准要求，却无法区分个体。",
+      "example": "在被预测有70%降雨概率的100天里，若大约70天下雨，这组数据便与校准良好相符。",
+      "date": {
+        "label": "1973年",
+        "note": "墨菲在1973年对概率评分作了分解，将可靠性与预测质量的其他方面区分开来。"
+      },
+      "contributors": [
+        {
+          "name": "艾伦·墨菲",
+          "role": "把概率预测的可靠性同分辨能力及不确定性区分开来。"
+        }
+      ],
+      "representation": {
+        "explanation": "对于取0或1的结果 Y 及预测概率 S，完美校准要求给定预测值后的事件频率恰等于所报概率。"
+      },
+      "sourceDigest": "bd2525226495d49b04b8ed436f3408ed1469d23560e39096c525f7b9d624c055"
+    },
+    "roc-analysis": {
+      "title": "受试者工作特征曲线分析",
+      "aliases": [
+        "ROC 分析"
+      ],
+      "tags": [],
+      "summary": "受试者工作特征曲线描述二分类分数的决策阈值变化时，找出的正例比例与误报的负例比例之间的权衡。",
+      "problem": "哪些阈值能发现更多事件，代价又是多高的误报率？",
+      "development": "信号检测中的推理把分数的区分能力与某个阈值的选择分开。扫描全部阈值可比较采用不同分数尺度的分类器。",
+      "limitations": "ROC 曲线并未指定哪种错误代价更高。负类总体很大时，低假正率仍可能造成许多误报。",
+      "example": "降低筛查阈值后，100个正例中标出90个，200个负例中标出20个，图上便得到点 (0.10, 0.90)。",
+      "date": {
+        "label": "1988年",
+        "note": "斯韦茨1988年的综述展示了 ROC 分析在诊断与检测系统中的应用。"
+      },
+      "contributors": [
+        {
+          "name": "约翰·斯韦茨",
+          "role": "运用信号检测度量比较诊断系统的准确性。"
+        }
+      ],
+      "representation": {
+        "explanation": "Y 为二元标签，S 为分数，t 为阈值，分数越大表示越倾向于正类。改变 t 即描出曲线。"
+      },
+      "sourceDigest": "37561f4e28354b2425c2111112f38284d693d38a61123ba8b49b1cf1e4ed391e"
+    },
+    "bias-variance": {
+      "title": "偏差与方差分解",
+      "aliases": [
+        "偏差与方差权衡"
+      ],
+      "tags": [],
+      "summary": "预测出错可能是拟合程序系统性地偏离目标，也可能是换一批训练样本就变化过大。平方预测误差可将这两种效应与结果本身的噪声分开。",
+      "problem": "为什么更灵活的曲线能更好地拟合今天的数据，却更难预测明天的数据？",
+      "development": "设想反复抽取新的训练样本，可以分辨平均预测与真值相差多少，以及不同拟合围绕该均值波动多大。",
+      "limitations": "标准的加法分解适用于平方误差。分类错误率并不能直接按相同三项分解。",
+      "example": "对同一弯曲趋势反复抽取含噪样本并拟合直线和灵活曲线。直线可能总是错过弯曲处，而灵活曲线的拟合结果波动更大。",
+      "date": {
+        "label": "1992年",
+        "note": "格曼、比嫩斯托克和杜尔萨在1992年分析了神经网络中的偏差与方差难题。"
+      },
+      "contributors": [
+        {
+          "name": "斯图尔特·格曼",
+          "role": "研究了估计量的偏差与方差对神经网络学习的影响。"
+        },
+        {
+          "name": "埃利·比嫩斯托克",
+          "role": "研究了估计量的偏差与方差对神经网络学习的影响。"
+        },
+        {
+          "name": "勒内·杜尔萨",
+          "role": "研究了估计量的偏差与方差对神经网络学习的影响。"
+        }
+      ],
+      "representation": {
+        "explanation": "在固定输入 x 处，对重复抽取的训练样本和独立测试结果 Y 取期望。偏差等于平均预测减去真实条件均值。"
+      },
+      "sourceDigest": "28c0843a0ac854b07538afc94f0a7f748d1f544f7795c324789b713812485c12"
+    },
+    "supervised-learning": {
+      "title": "监督学习",
+      "aliases": [
+        "有监督学习"
+      ],
+      "tags": [],
+      "summary": "监督学习利用附有目标答案的样本拟合从输入到输出的规则，目的是为目标场景中的新输入预测答案。",
+      "problem": "怎样通过已有行程及其耗时教会系统预测下一次行程的时间？",
+      "development": "早期模式识别器通过训练调整响应。现代监督方法都使用输入与目标配对的数据，既可预测数值，也可预测类别。",
+      "limitations": "训练标签可能不准确，训练数据所代表的总体也可能不同于实际使用时的总体。",
+      "example": "用附有数字标签的手写图像学习每幅图属于哪个数字，再用预先留出的其他有标签图像检查预测。",
+      "date": {
+        "label": "1958年",
+        "note": "罗森布拉特1958年的感知机论文分析了一种可以训练的识别模型。"
+      },
+      "contributors": [
+        {
+          "name": "弗兰克·罗森布拉特",
+          "role": "分析了感知机中的可训练模式识别。"
+        }
+      ],
+      "representation": {
+        "explanation": "n 个样本各由特征 xᵢ 与已知目标 yᵢ 配对组成。拟合函数 f 为新输入 x 预测目标 ŷ。"
+      },
+      "sourceDigest": "733906901ebaef0b0e67e95494af16fb3805c15c7d0b98462142a8cfaa6630ab"
+    },
+    "empirical-risk-minimization": {
+      "title": "经验风险最小化",
+      "aliases": [
+        "经验风险最小原则"
+      ],
+      "tags": [],
+      "summary": "经验风险最小化选择使训练样本上的平均损失最小的预测规则。损失函数规定每种错误的代价。",
+      "problem": "未来样本的真实分布未知时，学习算法可以从当前样本计算什么目标？",
+      "development": "总体风险是一个期望。经验风险用样本平均值代替该期望，并在给定的规则族中搜索。",
+      "limitations": "过大的规则族可能拟合样本的偶然特征，此时低经验风险并不能很好地估计新样本表现。",
+      "example": "对四个有标签样本，错分一个的分类器的经验零一损失为 1/4；另一规则错分两个则为 1/2。",
+      "date": {
+        "label": "1991年",
+        "note": "瓦普尼克1991年的论文探讨了统计学习理论中的风险最小化原则。"
+      },
+      "contributors": [
+        {
+          "name": "弗拉基米尔·瓦普尼克",
+          "role": "分析了最小化样本风险在何种条件下有助于泛化。"
+        }
+      ],
+      "representation": {
+        "explanation": "若存在最小值，就在候选函数 f 中，选择使 n 对输入与目标 (xᵢ, yᵢ) 的平均损失 L 最小的函数。"
+      },
+      "sourceDigest": "edd02d9a768cb392bb0d27e75efb2fba1aa0d8354c375f0e164f6222345a8be0"
+    },
+    "naive-bayes": {
+      "title": "朴素贝叶斯分类",
+      "aliases": [
+        "朴素贝叶斯"
+      ],
+      "tags": [],
+      "summary": "朴素贝叶斯结合类别的先验概率与各观测特征的似然来预测类别。它假定给定类别后各特征条件独立，以简化计算。",
+      "problem": "从已标注文本学到的词频能否帮助判定新文本的主题？",
+      "development": "贝叶斯定理把类别条件下的证据转为类别概率。乘积分解减少了需要估计频数的特征组合数量。",
+      "limitations": "相关特征可能重复计入同一证据。不作平滑处理时，从未出现的特征值可能使整个类别的分数为零。",
+      "example": "先估计“进球”等词在体育与旅行文章中的出现频率，再用这些频率为新文章的主题打分。",
+      "date": {
+        "label": "1961年",
+        "note": "马龙1961年的论文展示了用概率方法给文献自动标引。"
+      },
+      "contributors": [
+        {
+          "name": "M. E. 马龙",
+          "role": "研究了文献的概率自动标引。"
+        }
+      ],
+      "representation": {
+        "explanation": "对候选类别 c，将其先验乘以各特征 xⱼ 给定 c 的条件似然。此乘积假设给定 c 后各特征条件独立。"
+      },
+      "sourceDigest": "e3c945bb8ef8182d1492593fbff7d64e68086184720ae2fc8da1c09384b2a27e"
+    },
+    "nearest-neighbor-classification": {
+      "title": "近邻分类",
+      "aliases": [
+        "K 近邻分类"
+      ],
+      "tags": [],
+      "summary": "近邻分类器查找最相似的有标签样本并预测标签。距离规则和近邻数决定哪些样本可以投票。",
+      "problem": "能否直接根据已有样本作出分类决定，而无需先拟合系数？",
+      "development": "单近邻规则直接复制标签；多个近邻投票可平滑局部波动。此处只需比较和计数就能作出预测。",
+      "limitations": "无关或尺度差异大的特征可能淹没有意义的距离。平局需约定处理方式，搜索大量存储样本也有成本。",
+      "example": "三个最近的水果样本中，两个标为梨，一个标为苹果。多数投票将新样本判为梨。",
+      "date": {
+        "label": "1967年",
+        "note": "科弗和哈特在1967年分析了近邻模式分类的错误率。"
+      },
+      "contributors": [
+        {
+          "name": "托马斯·科弗",
+          "role": "分析了近邻规则的分类误差。"
+        },
+        {
+          "name": "彼得·哈特",
+          "role": "分析了近邻规则的分类误差。"
+        }
+      ],
+      "representation": {
+        "explanation": "Nₖ(x) 包含按所选距离离 x 最近的 k 个训练样本。仅当近邻 i 的标签是 c 时，示性函数才计一票。"
+      },
+      "sourceDigest": "466feac407d29f5a4b0a371026da7e33a18a795d955fa45e868e30879f95a8cb"
+    },
+    "linear-discriminant-analysis": {
+      "title": "线性判别分析",
+      "aliases": [
+        "费舍尔判别"
+      ],
+      "tags": [],
+      "summary": "线性判别分析寻找能够分开有标签群体的测量值组合。在费舍尔的两组表述中，好的投影会让两组均值之差相对组内变异更大。",
+      "problem": "两种花仅按花瓣长度或宽度看都互有重叠，能否用加权和更好地区分它们？",
+      "development": "费舍尔利用类别标签选择投影。与之相关的概率分类器假设各类都服从协方差相同的高斯分布，从而得到线性边界。",
+      "limitations": "重叠群体在投影后仍可能无法分离。形状差异很大的类别未必适合使用协方差相同的高斯模型。",
+      "example": "分别为花瓣长度和宽度赋权，将物种平均分数之差与各物种内部的分数离散程度作比较。",
+      "date": {
+        "label": "1936年",
+        "note": "费舍尔1936年的论文为生物分类测量数据构造了线性判别函数。"
+      },
+      "contributors": [
+        {
+          "name": "罗纳德·费舍尔",
+          "role": "建立了用线性投影判别被测群体的方法。"
+        }
+      ],
+      "representation": {
+        "explanation": "w 为投影方向，μ₁、μ₂ 为组均值，S𝑤 为组内散布矩阵。分母必须大于零。"
+      },
+      "sourceDigest": "b9082a4c08448bbbd36e3ac56055a86f5ffb0121e35ab97a986d14e5bbfbcbbb"
+    },
+    "regularization": {
+      "title": "正则化",
+      "aliases": [
+        "惩罚估计"
+      ],
+      "tags": [],
+      "summary": "正则化控制模型拟合观测数据的自由程度。惩罚项或约束使某些解优先，经常以牺牲少许训练拟合度换取更稳定的预测。",
+      "problem": "如果很多系数组合拟合得几乎一样好，怎样避免数据略有变化就使系数剧烈波动？",
+      "development": "岭回归给最小二乘目标加入系数平方惩罚。其他惩罚可鼓励系数恰为零或变化平滑等性质。",
+      "limitations": "惩罚过大会掩盖真实结构。惩罚强度和特征尺度都会影响系数的收缩程度。",
+      "example": "当两个预测变量几乎相同时，岭惩罚会抑制那些符号相反、相互抵消的大系数。",
+      "date": {
+        "label": "1970年",
+        "note": "赫尔和肯纳德1970年的论文研究了预测变量不正交时的岭回归。"
+      },
+      "contributors": [
+        {
+          "name": "阿瑟·赫尔",
+          "role": "发展了处理相关预测变量的岭估计。"
+        },
+        {
+          "name": "罗伯特·肯纳德",
+          "role": "发展了处理相关预测变量的岭估计。"
+        }
+      ],
+      "representation": {
+        "explanation": "对数值目标 yᵢ 和特征 xᵢ，以 λ ≥ 0 为惩罚权重拟合截距 β₀ 及系数 β。通常不给截距加惩罚。"
+      },
+      "sourceDigest": "9be7ee79d359d166158a0db2ec801fc9b283acb583d7d0dff5f6dcb9e1cd04dc"
+    },
+    "feature-scaling": {
+      "title": "特征缩放",
+      "aliases": [
+        "特征标准化"
+      ],
+      "tags": [],
+      "summary": "特征缩放变换模型所用的数值坐标。用训练集均值居中后再除以训练集标准差，一单位便代表训练集中的一个标准差。",
+      "problem": "如果距离同时使用以厘米计的身高和以千克计的体重，两个坐标各自的变化应占多少分量？",
+      "development": "标准化预测变量便于在不同单位下解释统一的系数惩罚。在距离方法中，缩放方式能改变哪些观测最接近。",
+      "limitations": "极端值会影响均值和标准差。应在训练数据上估计这些量，再用于新输入。常数特征的标准差为零。",
+      "example": "若训练集身高均值为170厘米、标准差为10厘米，那么185厘米会转换为1.5。",
+      "date": {
+        "label": "1970年",
+        "note": "赫尔和肯纳德1970年的岭回归分析采用了预测变量叉积矩阵的相关矩阵形式。"
+      },
+      "contributors": [
+        {
+          "name": "阿瑟·赫尔",
+          "role": "在岭估计分析中采用了标准化预测变量的几何表示。"
+        },
+        {
+          "name": "罗伯特·肯纳德",
+          "role": "在岭估计分析中采用了标准化预测变量的几何表示。"
+        }
+      ],
+      "representation": {
+        "explanation": "从第 j 个特征值 xⱼ 减去训练均值 μⱼ，再除以正的训练标准差 sⱼ。其他缩放约定可使用不同分母。"
+      },
+      "sourceDigest": "ab12476509a0a1727d76a97c8aabd643303d1072485112b7b98dbeac9a886d2f"
+    },
+    "stochastic-gradient-descent": {
+      "title": "随机梯度下降",
+      "aliases": [
+        "小批量梯度下降"
+      ],
+      "tags": [],
+      "summary": "随机梯度下降利用一个样本或一个小批量估计梯度并更新参数。即使遍历全部数据的成本很高，单次更新仍足够便宜，可以反复进行。",
+      "problem": "是否必须先计算一百万个样本的损失，才能向下走一步？",
+      "development": "随机逼近原先用于求未知均值函数的根。把期望损失的梯度作为这个函数，就能与现代随机梯度方法联系起来。",
+      "limitations": "含噪更新可能增大损失。抽样偏差或不合适的步长都会妨碍收敛。",
+      "example": "每次取32条训练行程，将其预测损失的梯度取平均，再把行程时间模型更新一次。",
+      "date": {
+        "label": "1951年",
+        "note": "罗宾斯与门罗1951年的随机逼近论文分析了根据含噪观测逐步更新的方法。"
+      },
+      "contributors": [
+        {
+          "name": "赫伯特·罗宾斯",
+          "role": "建立了利用含噪观测的随机逼近方案。"
+        },
+        {
+          "name": "萨顿·门罗",
+          "role": "建立了利用含噪观测的随机逼近方案。"
+        }
+      ],
+      "representation": {
+        "explanation": "θₜ 是当前参数向量，ηₜ > 0 为步长，gₜ 为抽样梯度估计。对于有限个可微损失的平均值，均匀抽样可给出无偏估计。"
+      },
+      "sourceDigest": "37c2beb3dbf5965447be8b4c89945d18766cc1d835e87a1b44cf046bca382bf9"
+    }
+  },
+  "relationships": {
+    "probability--random-variables": {
+      "explanation": "概率为事件赋予权重；随机变量按数值把结果归入不同事件。",
+      "sourceDigest": "1020e353c5dd6ad2b523617f0170763f57d390d2358f20d6c00a307901309425"
+    },
+    "probability--expectation-variance": {
+      "explanation": "概率既是计算公平价值的权重，也是计算现代概率矩的权重。",
+      "sourceDigest": "1480b2faa8b3d5b4233444edec48f16879341e4c73a1ec3468c27be013036ced"
+    },
+    "probability--conditional-probability": {
+      "explanation": "条件化把事件模型限制到与已知信息相符的结果上，再重新归一化概率。",
+      "sourceDigest": "9a62ccc53421fe978a09632a47ca292a37e279395cfb1365fe318cd3f166868e"
+    },
+    "expectation-variance--covariance-correlation": {
+      "explanation": "协方差推广了方差，把一个量的偏差与另一个量的偏差配对。",
+      "sourceDigest": "f2223ece9c061333bad0a2271e0f63d78a361beee36de1783dd9cba3320b8539"
+    },
+    "calculus--multivariable-calculus": {
+      "explanation": "求偏导数时固定其他坐标，对剩下的一个输入使用一元求导。",
+      "sourceDigest": "31bc4d0bd123d62a673675834e79ddf33952636d68478c3cca8eb387eb7713f8"
+    },
+    "optimization--convex-optimization": {
+      "explanation": "凸优化为带约束的目标最小化问题增加了关于形状的条件。",
+      "sourceDigest": "73b2aca1c41f6ce950cb7a3871281b789261f514e59520dba9633754ee21e125"
+    },
+    "vectors--vector-norms": {
+      "explanation": "范数为向量表示的位移赋予长度。",
+      "sourceDigest": "b54a871c03e4e49603b605250d004d1faf94bd31cbd7d3082f1a0807bf2866dc"
+    },
+    "bayes-theorem--bayesian-inference": {
+      "explanation": "指定先验与抽样模型后，条件概率恒等式就能用于推断。",
+      "sourceDigest": "cf382436a8fadb8012aee9cb4b0be2968f29919f33bb8c834b43ea61709ad74e"
+    },
+    "least-squares--linear-regression": {
+      "explanation": "最小二乘法通过最小化纵向残差平方和选择回归直线。",
+      "sourceDigest": "04fcc05f101e597c10098937e7bd946f8cd5ba394f5b4ab15e5a4a5580c2fa58"
+    },
+    "statistics--statistical-classification": {
+      "explanation": "分类规则利用有标签群体内部及群体之间的变异预测新观测属于哪一组。",
+      "sourceDigest": "3b3ba947d9a6d4419e9d23a591370a8b9e536bec5dc1ffd21515ff79e41fe3fe"
+    },
+    "statistical-classification--logistic-regression": {
+      "explanation": "选定决策阈值后，逻辑概率估计就给出分类规则。",
+      "sourceDigest": "dfd9e4bb8a0830344f31ded1ef556491320a23a8c07f8c11a686f0bf7203c281"
+    },
+    "statistical-classification--classification-metrics": {
+      "explanation": "将预测类别与已知标签对照，就能把分类决策转化为可计量的正确与错误次数。",
+      "sourceDigest": "00ca712e25d28bfeee8e35b272ccff1c2e0eb62bfaf9922e43f2c2ca85f48188"
+    },
+    "statistics--cross-validation": {
+      "explanation": "交叉验证在不同子集上重复拟合，以估计模型对未参与拟合观测的预测误差。",
+      "sourceDigest": "1f3281e22b71a21156a4fa8600f5b2bd899b2a98739d37b0b671fbc690169ad7"
+    },
+    "conditional-probability--probability-calibration": {
+      "explanation": "可靠性比较考察的是给定所报概率时事件的发生频率。",
+      "sourceDigest": "27c1481b52566c841c6f4d1077b4f16f31eb09163d5aa0aee380e5ee776777ff"
+    },
+    "classification-metrics--roc-analysis": {
+      "explanation": "ROC 曲线在多个阈值下重复计算一对来自混淆矩阵的比率。",
+      "sourceDigest": "9111aae918caa73d74c7ce70b2d9617f6107e84713bdb594d27dfad9fdba867a"
+    },
+    "expectation-variance--bias-variance": {
+      "explanation": "在不同训练样本间取期望和方差，有助于分开系统性误差与样本波动。",
+      "sourceDigest": "2663643cd8737a8376aadaacfe58dc1bb3954c8769e25b70f5ccf0bce1baf2aa"
+    },
+    "measurement--supervised-learning": {
+      "explanation": "监督数据集把测得的特征与记录下来的目标数值或类别配对。",
+      "sourceDigest": "2f3605c6cd960ed4a634b56cae30b23a30570297c365a554b4760cb0e2377ed0"
+    },
+    "supervised-learning--empirical-risk-minimization": {
+      "explanation": "在有标签样本上定义损失后，监督预测便有了可在候选规则间最小化的目标。",
+      "sourceDigest": "2f32522dfd62986dd61649f107e5ffd2f997b19607297f542ab58b270d1b44fe"
+    },
+    "bayes-theorem--naive-bayes": {
+      "explanation": "把贝叶斯定理与分解为乘积的类别条件似然结合起来，就得到朴素贝叶斯决策规则。",
+      "sourceDigest": "717562f0808cef74e2493b9639460e2d84660fe97b4970217bb5d968b8b978f1"
+    },
+    "vector-norms--nearest-neighbor-classification": {
+      "explanation": "对特征向量之差取范数，是为近邻查找排序距离的一种常见方法。",
+      "sourceDigest": "e5cddbdcc2b590725355bac34a6e16fc23fc47f36c8093dbcefa2f223e1e9018"
+    },
+    "covariance-correlation--linear-discriminant-analysis": {
+      "explanation": "组内协变程度决定了哪些方向的组内离散相对于组均值间距较小。",
+      "sourceDigest": "ca38e3e0ac0ebcb640aecaf2b09fc6237e08be7045fcfe287fc45312f6170c33"
+    },
+    "linear-regression--regularization": {
+      "explanation": "岭正则化为线性回归的拟合目标添加限制系数大小的惩罚项。",
+      "sourceDigest": "b7523aa8a25299640e90cfe5f7b914b725a37a9d9a61e12565c113a8bf3f3797"
+    },
+    "expectation-variance--feature-scaling": {
+      "explanation": "特征的居中与标准化使用该特征均值和标准差的样本估计。",
+      "sourceDigest": "aae074107edfe505c2a5eadcf8af8ccf52fa32c5884a896724c874f1fdf7ae1d"
+    },
+    "gradient-descent--stochastic-gradient-descent": {
+      "explanation": "用抽样估计取代完整梯度，可保留向下更新的形式，同时引入抽样噪声。",
+      "sourceDigest": "d2cc70916e6fdaf9c0f95cabe0ba8f500f5aed4519629df59e7a14f0fa350e7b"
+    }
+  }
+}

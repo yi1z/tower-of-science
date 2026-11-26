@@ -1,0 +1,2606 @@
+{
+  "free-body-diagrams": {
+    "essential": [
+      {
+        "id": "vectors",
+        "reason": "Each force has both direction and magnitude. Resolve its vector along a chosen axis before adding the forces.",
+        "zh": "每个力都有方向和大小。先沿选定坐标轴分解力矢量，再求合力。",
+        "sourceIds": [
+          "ld22-forces"
+        ]
+      }
+    ]
+  },
+  "control-volume-mass-balance": {
+    "essential": [
+      {
+        "id": "conservation-of-mass",
+        "reason": "Inventory the mass that crosses the boundary so the difference can be assigned to storage inside.",
+        "zh": "先清点穿过边界的质量，再把流入与流出之差计入内部储存。",
+        "sourceIds": [
+          "ld22-flow"
+        ]
+      }
+    ]
+  },
+  "signal-convolution": {
+    "essential": [
+      {
+        "id": "arithmetic",
+        "reason": "A discrete convolution sample is a sum of products. Work one short finite sum before interpreting a whole signal.",
+        "zh": "离散卷积的每个样本都是乘积之和。先算一个短的有限和，再理解整个输出信号。",
+        "sourceIds": [
+          "ld22-signals"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "fourier-analysis",
+        "reason": "Multiplication of spectra explains how the same filter changes different frequency components.",
+        "zh": "频谱相乘可解释同一滤波器如何改变不同频率成分。",
+        "sourceIds": [
+          "ld22-signals"
+        ],
+        "goal": "Analyze frequency response",
+        "goalZh": "分析频率响应"
+      }
+    ]
+  },
+  "normal-modes": {
+    "essential": [
+      {
+        "id": "oscillations",
+        "reason": "Identify the frequency and amplitude of a single oscillator before describing an entire assembly moving with one shared frequency.",
+        "zh": "先辨认单个振子的频率与振幅，再描述整个系统以同一频率运动的振型。",
+        "sourceIds": [
+          "ld22-modes"
+        ]
+      }
+    ]
+  },
+  "angular-momentum": {
+    "essential": [
+      {
+        "id": "vectors",
+        "reason": "The direction of angular momentum depends on the orientation of the position and momentum vectors relative to each other.",
+        "zh": "角动量的方向取决于位置矢量和动量矢量彼此的取向。",
+        "sourceIds": [
+          "ld22-angular"
+        ]
+      }
+    ]
+  },
+  "work-energy-theorem": {
+    "essential": [
+      {
+        "id": "free-body-diagrams",
+        "reason": "Identify all external forces on the moving body to decide which contributions enter the net work.",
+        "zh": "先辨认运动物体所受的全部外力，再判断哪些力对总功有贡献。",
+        "sourceIds": [
+          "ld22-work"
+        ]
+      }
+    ]
+  },
+  "mole": {
+    "essential": [
+      {
+        "id": "counting",
+        "reason": "Think of a dozen as a fixed count of named objects before interpreting a mole as a much larger counting unit.",
+        "zh": "先把一打理解为特定对象的固定数目，再把摩尔理解为大得多的计数单位。",
+        "sourceIds": [
+          "ld22-moleunit"
+        ]
+      }
+    ]
+  },
+  "reaction-quotient": {
+    "essential": [
+      {
+        "id": "stoichiometry",
+        "reason": "Read the coefficients of a balanced reaction. They determine the powers of reactant and product activities in Q.",
+        "zh": "先读懂配平反应式的系数，再据此确定 Q 中各产物和反应物活度的指数。",
+        "sourceIds": [
+          "ld22-quotient"
+        ]
+      }
+    ]
+  },
+  "gibbs-free-energy": {
+    "essential": [
+      {
+        "id": "entropy",
+        "reason": "The product of temperature and entropy explains why a change favored at high temperature can be unfavorable at low temperature.",
+        "zh": "了解温度与熵的乘积，才能看出同一变化为何在高温下有利，在低温下却可能不利。",
+        "sourceIds": [
+          "ld22-gibbs"
+        ]
+      }
+    ]
+  },
+  "stress-strain": {
+    "essential": [
+      {
+        "id": "measurement",
+        "reason": "Use a common reference length and area to convert raw extension and force readings into quantities comparable across specimens.",
+        "zh": "利用参考长度和截面积把伸长量和拉力读数换算为可跨试样比较的量。",
+        "sourceIds": [
+          "ld22-stress"
+        ]
+      }
+    ]
+  },
+  "yield-strength": {
+    "essential": [
+      {
+        "id": "stress-strain",
+        "reason": "Read a tensile curve and distinguish unloading from continued loading to identify permanent elongation.",
+        "zh": "先会读拉伸曲线并区分卸载与继续加载，才能根据永久伸长判断是否屈服。",
+        "sourceIds": [
+          "ld22-yield"
+        ]
+      }
+    ]
+  },
+  "miller-indices": {
+    "essential": [
+      {
+        "id": "geometry",
+        "reason": "Identify where a plane cuts each axis and what parallelism means before taking reciprocals of the intercepts.",
+        "zh": "先找出平面与各轴的截距并理解平行关系，再对截距取倒数。",
+        "sourceIds": [
+          "ld22-miller"
+        ]
+      }
+    ]
+  },
+  "atmospheric-lapse-rate": {
+    "essential": [
+      {
+        "id": "measurement",
+        "reason": "Pair each temperature reading with its height and keep height units consistent when comparing layers.",
+        "zh": "将每个气温读数与对应高度配对，比较不同气层时统一高度单位。",
+        "sourceIds": [
+          "ld22-theta"
+        ]
+      }
+    ]
+  },
+  "potential-temperature": {
+    "essential": [
+      {
+        "id": "thermodynamics",
+        "reason": "Track how a parcel exchanges work during reversible adiabatic compression to understand its reference-pressure temperature.",
+        "zh": "先理解气块在可逆绝热压缩过程中如何交换功，再理解它在参考气压下所达的温度。",
+        "sourceIds": [
+          "ld22-theta"
+        ]
+      }
+    ]
+  },
+  "radiative-forcing": {
+    "essential": [
+      {
+        "id": "greenhouse-effect",
+        "reason": "Follow incoming sunlight and outgoing infrared radiation to identify which part of the energy budget a greenhouse gas perturbs.",
+        "zh": "追踪入射阳光和出射红外辐射，可辨认温室气体扰动了能量收支中的哪一项。",
+        "sourceIds": [
+          "ld22-forcing"
+        ]
+      }
+    ]
+  },
+  "membrane-potential": {
+    "essential": [
+      {
+        "id": "lipid-bilayer",
+        "reason": "A membrane separates two ion-containing solutions. Its selective permeability allows their electrical potentials to differ.",
+        "zh": "膜将两侧的离子溶液分开；膜的选择性通透性使两侧的电势可以不同。",
+        "sourceIds": [
+          "ld22-membrane"
+        ]
+      }
+    ]
+  },
+  "active-transport": {
+    "essential": [
+      {
+        "id": "lipid-bilayer",
+        "reason": "Identify the membrane boundary across which concentrations differ before interpreting uphill transport.",
+        "zh": "先找出分隔两侧不同浓度溶液的膜，再判断物质何时在逆梯度运输。",
+        "sourceIds": [
+          "ld22-transport"
+        ]
+      },
+      {
+        "id": "atp-energy-coupling",
+        "reason": "An ATP-driven pump links an energy-releasing reaction to ion movement against a gradient.",
+        "zh": "ATP 驱动的泵把放能反应与逆梯度离子运输联系起来。",
+        "sourceIds": [
+          "ld22-transport"
+        ]
+      }
+    ]
+  },
+  "ecological-succession": {
+    "essential": [
+      {
+        "id": "ecology",
+        "reason": "Recognize a community as interacting species in a place before comparing its membership at different times.",
+        "zh": "先将群落理解为同一地点相互作用的多个物种，再比较其组成如何随时间改变。",
+        "sourceIds": [
+          "ld22-community"
+        ]
+      }
+    ]
+  },
+  "stellar-magnitudes": {
+    "essential": [
+      {
+        "id": "logarithms",
+        "reason": "A fixed flux ratio gives the same magnitude difference at any brightness because the scale takes a logarithm.",
+        "zh": "相同通量比在不同亮度水平下都对应相同星等差，这是因为星等采用对数尺度。",
+        "sourceIds": [
+          "ld22-mag"
+        ]
+      }
+    ]
+  },
+  "transit-photometry": {
+    "essential": [
+      {
+        "id": "geometry",
+        "reason": "Relate the light blocked during a full transit to the area of the planet's silhouette relative to the stellar disk.",
+        "zh": "把完整凌星期间的遮光量与行星剪影和恒星圆盘的面积比联系起来。",
+        "sourceIds": [
+          "ld22-planet"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "kepler-laws",
+        "reason": "Transit timing measures an orbital period, which Kepler's relation connects to orbital size given the stellar mass.",
+        "zh": "凌星时序给出轨道周期；已知恒星质量时，开普勒关系可把周期与轨道尺度联系起来。",
+        "sourceIds": [
+          "ld22-planet"
+        ],
+        "goal": "Infer an orbital scale",
+        "goalZh": "推断轨道尺度"
+      }
+    ]
+  },
+  "incidence-prevalence": {
+    "essential": [
+      {
+        "id": "fractions",
+        "reason": "Identify the numerator and its matching population denominator before comparing the frequency of a condition in two groups.",
+        "zh": "先辨认分子及与之对应的人群分母，再比较两组人群中某种疾病的出现频率。",
+        "sourceIds": [
+          "ld22-freq"
+        ]
+      }
+    ]
+  },
+  "blood-pressure-resistance": {
+    "essential": [
+      {
+        "id": "blood-circulation",
+        "reason": "Trace a vascular bed from its inlet to its outlet so the pressure difference is taken along the direction of flow.",
+        "zh": "从血管床入口追踪至出口，才能沿血流方向选取计算压差的两处位置。",
+        "sourceIds": [
+          "ld22-pressure"
+        ]
+      }
+    ]
+  },
+  "price-elasticity-demand": {
+    "essential": [
+      {
+        "id": "fractions",
+        "reason": "Compare the change with the original level for price and quantity separately before taking their ratio.",
+        "zh": "先分别求出价格与需求量相对于原值的变化，再计算两者之比。",
+        "sourceIds": [
+          "ld22-elasticd"
+        ]
+      }
+    ]
+  },
+  "budget-constraints": {
+    "essential": [
+      {
+        "id": "arithmetic",
+        "reason": "Multiply each unit price by the quantity bought and add the expenditures before comparing with available income.",
+        "zh": "先把各商品的单价乘以购买数量，再将支出相加并与可用收入比较。",
+        "sourceIds": [
+          "ld22-budget"
+        ]
+      }
+    ]
+  },
+  "photosynthesis": {
+    "essential": [
+      {
+        "id": "energy-conservation",
+        "reason": "Trace light energy into stored chemical energy when balancing the inputs and products of photosynthesis.",
+        "zh": "理解能量守恒后，就能在考察光合作用的输入与产物时追踪光能如何转化为化学能。",
+        "sourceIds": [
+          "ld22-bio",
+          "xl-photosynthesis-history"
+        ]
+      }
+    ]
+  },
+  "cellular-respiration": {
+    "essential": [
+      {
+        "id": "atp-energy-coupling",
+        "reason": "ATP explains how some energy from breaking down nutrients can be transferred to work elsewhere in the cell.",
+        "zh": "ATP 解释了分解营养物质释放的部分能量如何被转移，用于细胞内其他过程做功。",
+        "sourceIds": [
+          "ld22-bio",
+          "xl-krebs"
+        ]
+      }
+    ]
+  },
+  "osmosis": {
+    "essential": [
+      {
+        "id": "lipid-bilayer",
+        "reason": "Distinguish a membrane that lets water cross from one that also lets the dissolved substance cross.",
+        "zh": "先区分能让水通过的膜与也允许溶质通过的膜，才能判断能否产生持续的渗透效应。",
+        "sourceIds": [
+          "ld22-bio",
+          "xl-osmosis-history"
+        ]
+      }
+    ]
+  },
+  "lipid-bilayer": {
+    "essential": [
+      {
+        "id": "cell-theory",
+        "reason": "Locating the boundary of an individual cell gives a physical setting for the two-layer arrangement of lipids.",
+        "zh": "先辨认单个细胞与外界的边界，才能理解脂质双层排列所在的位置。",
+        "sourceIds": [
+          "ld22-bio",
+          "xl-membranes"
+        ]
+      }
+    ]
+  },
+  "fluid-mosaic": {
+    "essential": [
+      {
+        "id": "lipid-bilayer",
+        "reason": "The bilayer provides the mobile matrix in which many membrane proteins are embedded.",
+        "zh": "脂质双层形成可流动的基质，许多膜蛋白嵌在其中。",
+        "sourceIds": [
+          "ld22-bio",
+          "xl-fluid-mosaic"
+        ]
+      }
+    ]
+  },
+  "mitosis": {
+    "essential": [
+      {
+        "id": "cell-theory",
+        "reason": "Follow one parent cell and its two descendants before tracing the distribution of chromosomes between nuclei.",
+        "zh": "先区分一个母细胞及其两个子代，再追踪染色体在细胞核间的分配。",
+        "sourceIds": [
+          "ld22-bio",
+          "xl-mitosis"
+        ]
+      }
+    ]
+  },
+  "meiosis": {
+    "essential": [
+      {
+        "id": "mitosis",
+        "reason": "Use the familiar separation of sister chromatids to see what is distinctive about the earlier separation of homologs in meiosis.",
+        "zh": "先熟悉姐妹染色单体的分离，再理解减数分裂中同源染色体先行分离的特点。",
+        "sourceIds": [
+          "ld22-bio",
+          "xl-meiosis"
+        ]
+      }
+    ]
+  },
+  "spontaneous-mutation": {
+    "essential": [
+      {
+        "id": "dna-as-genetic-material",
+        "reason": "A heritable change must persist in genetic material through copying, which explains why descendants can share a mutation.",
+        "zh": "遗传变化必须在遗传物质复制时得以保留，这解释了子代为何可能共有同一突变。",
+        "sourceIds": [
+          "ld22-bio",
+          "xl-mutation"
+        ]
+      }
+    ]
+  },
+  "semiconservative-replication": {
+    "essential": [
+      {
+        "id": "dna-structure",
+        "reason": "The two complementary strands can separate and each specify a partner, giving one old strand in every daughter duplex.",
+        "zh": "互补双链可解开，每条旧链都指定一条新互补链，因此每个子代双链都有一条旧链。",
+        "sourceIds": [
+          "ld22-bio",
+          "xl-replication"
+        ]
+      }
+    ]
+  },
+  "genetic-recombination": {
+    "essential": [
+      {
+        "id": "meiosis",
+        "reason": "Pairing of homologous chromosomes provides the setting for crossing over and new combinations of inherited variants.",
+        "zh": "同源染色体的配对为交换及遗传变异的新组合提供了条件。",
+        "sourceIds": [
+          "ld22-bio",
+          "xl-recombination"
+        ]
+      }
+    ]
+  },
+  "epigenetic-regulation": {
+    "essential": [
+      {
+        "id": "gene-regulation",
+        "reason": "Distinguish the inherited DNA letters from whether a gene is accessible and expressed in a particular cell.",
+        "zh": "先区分遗传下来的 DNA 序列与基因在特定细胞中是否可接近、是否表达。",
+        "sourceIds": [
+          "ld22-bio",
+          "xl-epigenetics"
+        ]
+      }
+    ]
+  },
+  "horizontal-gene-transfer": {
+    "essential": [
+      {
+        "id": "dna-as-genetic-material",
+        "reason": "Recognize that inheritance normally follows cell division before considering a gene whose history crosses between lineages.",
+        "zh": "先理解遗传通常伴随细胞分裂发生，再考虑某个基因的历史如何跨越谱系。",
+        "sourceIds": [
+          "ld22-bio",
+          "xl-hgt"
+        ]
+      }
+    ]
+  },
+  "sexual-selection": {
+    "essential": [
+      {
+        "id": "evolution",
+        "reason": "Selection can change trait frequencies through differences in mating success as well as survival.",
+        "zh": "先理解选择如何改变性状频率，再区分交配成功率差异和存活率差异的作用。",
+        "sourceIds": [
+          "ld22-bio",
+          "xl-sexual-selection"
+        ]
+      }
+    ]
+  },
+  "kin-selection": {
+    "essential": [
+      {
+        "id": "evolution",
+        "reason": "Track inherited variation across generations before considering fitness effects on relatives sharing that variation.",
+        "zh": "先追踪可遗传变异如何跨代传递，再考虑亲属共享这种变异时产生的适合度效应。",
+        "sourceIds": [
+          "ld22-bio",
+          "xl-kin-selection"
+        ]
+      }
+    ]
+  },
+  "logistic-growth": {
+    "essential": [
+      {
+        "id": "arithmetic",
+        "reason": "Compare additions to a population with its current size before interpreting a growth rate that falls as crowding increases.",
+        "zh": "先比较种群新增个体数与现有规模，再理解随拥挤程度增加而下降的增长率。",
+        "sourceIds": [
+          "ld22-bio",
+          "xl-logistic"
+        ]
+      }
+    ]
+  },
+  "predator-prey": {
+    "essential": [
+      {
+        "id": "ecology",
+        "reason": "Track which population consumes which resource so the two directions of biological interaction have the correct signs.",
+        "zh": "先判断哪一方消耗哪一方，才能为两个种群之间的相互作用赋予正确的正负号。",
+        "sourceIds": [
+          "ld22-bio",
+          "xl-predation"
+        ]
+      }
+    ]
+  },
+  "competitive-exclusion": {
+    "essential": [
+      {
+        "id": "ecological-niche",
+        "reason": "Identify the limiting resource that two species use in the same way before assessing whether they can coexist.",
+        "zh": "先找出两种生物以相同方式利用的限制性资源，再判断它们能否共存。",
+        "sourceIds": [
+          "ld22-bio",
+          "xl-competition"
+        ]
+      }
+    ]
+  },
+  "island-biogeography": {
+    "essential": [
+      {
+        "id": "ecology",
+        "reason": "Separate local habitat from the surrounding source of immigrants before interpreting changes in island species richness.",
+        "zh": "先区分岛上的局部生境与周边迁入物种的来源，再解读岛上物种丰富度的变化。",
+        "sourceIds": [
+          "ld22-bio",
+          "xl-islands"
+        ]
+      }
+    ]
+  },
+  "trophic-dynamics": {
+    "essential": [
+      {
+        "id": "ecosystem",
+        "reason": "Identify producers, consumers and their surroundings before tracking energy transfers across feeding levels.",
+        "zh": "先辨认生产者、消费者及其环境，再追踪能量如何跨营养级传递。",
+        "sourceIds": [
+          "ld22-bio",
+          "xl-trophic"
+        ]
+      }
+    ]
+  },
+  "ecological-niche": {
+    "essential": [
+      {
+        "id": "ecology",
+        "reason": "Consider the conditions a species tolerates and the resources it uses to distinguish its niche from its location.",
+        "zh": "先考察物种能耐受的条件与使用的资源，才能区分生态位与地理位置。",
+        "sourceIds": [
+          "ld22-bio",
+          "xl-niche"
+        ]
+      }
+    ]
+  },
+  "atp-energy-coupling": {
+    "essential": [
+      {
+        "id": "energy-conservation",
+        "reason": "Cellular work needs an energy source. Accounting for a coupled reaction explains how ATP hydrolysis can supply it.",
+        "zh": "细胞做功需要能量来源。对耦联反应进行能量核算，可以解释 ATP 水解如何供能。",
+        "sourceIds": [
+          "ld22-bio",
+          "e21-atp-energy-coupling"
+        ]
+      }
+    ]
+  },
+  "apoptosis": {
+    "essential": [
+      {
+        "id": "cell-theory",
+        "reason": "A tissue contains many cells. Removing individual cells in an organized way can help maintain the tissue as a whole.",
+        "zh": "组织由许多细胞组成。理解这一层次关系，才能看出有序清除个别细胞如何维持整体组织。",
+        "sourceIds": [
+          "ld22-bio",
+          "e21-apoptosis"
+        ]
+      }
+    ]
+  },
+  "autophagy": {
+    "essential": [
+      {
+        "id": "cell-theory",
+        "reason": "Recognize components inside a living cell before following how some are delivered for breakdown and recycling.",
+        "zh": "先辨认活细胞的内部成分，再追踪部分成分怎样被送去分解和回收。",
+        "sourceIds": [
+          "ld22-bio",
+          "e21-autophagy"
+        ]
+      }
+    ]
+  },
+  "cell-cycle-checkpoints": {
+    "essential": [
+      {
+        "id": "mitosis",
+        "reason": "Know what must be copied and separated at division to see why cells pause the cycle when a task is incomplete.",
+        "zh": "先理解细胞分裂时必须复制和分配哪些成分，才能理解任务未完成时暂停周期的原因。",
+        "sourceIds": [
+          "ld22-bio",
+          "e21-cell-cycle-checkpoints"
+        ]
+      }
+    ]
+  },
+  "alternative-rna-splicing": {
+    "essential": [
+      {
+        "id": "molecular-biology",
+        "reason": "Distinguish a primary RNA transcript from the mature message translated into protein before comparing splice variants.",
+        "zh": "先区分初级转录本和用于翻译蛋白质的成熟信使 RNA，再比较不同的剪接产物。",
+        "sourceIds": [
+          "ld22-bio",
+          "e21-alternative-rna-splicing-2"
+        ]
+      }
+    ]
+  },
+  "rna-interference": {
+    "essential": [
+      {
+        "id": "molecular-biology",
+        "reason": "Follow the usual route from messenger RNA to protein to understand why changing messenger availability changes expression.",
+        "zh": "先理解信使 RNA 如何参与蛋白质合成，再理解改变可用信使数量为何会影响表达。",
+        "sourceIds": [
+          "ld22-bio",
+          "e21-rna-interference"
+        ]
+      }
+    ]
+  },
+  "transposable-elements": {
+    "essential": [
+      {
+        "id": "dna-as-genetic-material",
+        "reason": "Thinking of a chromosome as inherited DNA gives a reference for describing an element at different genomic locations.",
+        "zh": "先把染色体理解为可遗传的 DNA，才有参照系来描述某个元件在基因组中的不同位置。",
+        "sourceIds": [
+          "ld22-bio",
+          "e21-transposable-elements"
+        ]
+      }
+    ]
+  },
+  "stem-cell-pluripotency": {
+    "essential": [
+      {
+        "id": "gene-regulation",
+        "reason": "Cells with a common genome can express different sets of genes, enabling one cell lineage to specialize in several directions.",
+        "zh": "具有相同基因组的细胞可以表达不同基因组合，这使一个细胞谱系能向多种方向分化。",
+        "sourceIds": [
+          "ld22-bio",
+          "e21-stem-cell-pluripotency"
+        ]
+      }
+    ]
+  },
+  "hebbian-plasticity": {
+    "essential": [
+      {
+        "id": "synaptic-transmission",
+        "reason": "Understand how one neuron affects another across a synapse before studying how their activity can change that connection.",
+        "zh": "先理解一个神经元如何通过突触影响另一个，再考察双方活动如何改变这种连接。",
+        "sourceIds": [
+          "ld22-bio",
+          "e21-hebbian-plasticity"
+        ]
+      }
+    ]
+  },
+  "ecological-resilience": {
+    "essential": [
+      {
+        "id": "ecosystem",
+        "reason": "Identify the functions and interactions of a system before asking which of them persist after a disturbance.",
+        "zh": "先辨认生态系统的功能与相互作用，再判断受到干扰后哪些能够持续。",
+        "sourceIds": [
+          "ld22-bio",
+          "e21-ecological-resilience"
+        ]
+      }
+    ]
+  },
+  "natural-classification": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "comparative-anatomy": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "blood-circulation": {
+    "essential": [
+      {
+        "id": "comparative-anatomy",
+        "reason": "Locate the heart, vessels and connecting chambers so a proposed closed path for blood can be followed.",
+        "zh": "先分辨心脏、血管及相连的腔室，才能沿假定的封闭路径追踪血液。",
+        "sourceIds": [
+          "ld22-bio",
+          "le-circulation"
+        ]
+      }
+    ]
+  },
+  "cell-observation": {
+    "essential": [
+      {
+        "id": "microscope",
+        "reason": "Distinguish the magnification of a specimen from the resolution needed to see its boundaries.",
+        "zh": "先区分标本放大倍数与分辨边界所需的分辨率，再解读细胞观察结果。",
+        "sourceIds": [
+          "ld22-bio",
+          "le-hooke"
+        ]
+      }
+    ]
+  },
+  "microorganisms": {
+    "essential": [
+      {
+        "id": "microscope",
+        "reason": "Conventional light microscopy makes many individual microbes visible and gives scale to drawings of them.",
+        "zh": "普通光学显微镜能使许多单个微生物可见，也为解读其图像提供尺度。",
+        "sourceIds": [
+          "ld22-bio",
+          "le-leeuwenhoek"
+        ]
+      }
+    ]
+  },
+  "cell-theory": {
+    "essential": [
+      {
+        "id": "cell-observation",
+        "reason": "Compare the bounded units seen in different tissues before generalizing that cells are basic units of living things.",
+        "zh": "先比较不同组织中有边界的单元，再概括细胞是生物体的基本单位。",
+        "sourceIds": [
+          "ld22-bio",
+          "le-cells"
+        ]
+      }
+    ]
+  },
+  "evolution": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "mendelian-genetics": {
+    "essential": [
+      {
+        "id": "fractions",
+        "reason": "Compare the fraction of offspring in each trait class across crosses before interpreting segregation ratios.",
+        "zh": "先比较不同杂交中各性状类别所占的子代比例，再理解分离比。",
+        "sourceIds": [
+          "ld22-bio",
+          "le-mendel"
+        ]
+      }
+    ]
+  },
+  "ecology": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "neuron-doctrine": {
+    "essential": [
+      {
+        "id": "cell-theory",
+        "reason": "Identify a neuron as one cell before asking how separate cells can form a connected nervous system.",
+        "zh": "先把神经元辨认为一个细胞，再理解这些独立细胞如何构成相互联系的神经系统。",
+        "sourceIds": [
+          "ld22-bio",
+          "le-neuron"
+        ]
+      }
+    ]
+  },
+  "chromosome-theory": {
+    "essential": [
+      {
+        "id": "mendelian-genetics",
+        "reason": "Mendelian segregation provides a pattern that the separation of paired chromosomes can explain.",
+        "zh": "孟德尔分离规律提供了可由成对染色体分离来解释的遗传模式。",
+        "sourceIds": [
+          "ld22-bio",
+          "le-chromosomes"
+        ]
+      }
+    ]
+  },
+  "synaptic-transmission": {
+    "essential": [
+      {
+        "id": "neuron-doctrine",
+        "reason": "Know that neighboring neurons are distinct cells so that a signal has to pass between them at a junction.",
+        "zh": "先理解相邻神经元是不同细胞，才能理解信号为何必须在连接处跨细胞传递。",
+        "sourceIds": [
+          "ld22-bio",
+          "le-synapse"
+        ]
+      }
+    ]
+  },
+  "homeostasis": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "population-genetics": {
+    "essential": [
+      {
+        "id": "mendelian-genetics",
+        "reason": "Alleles inherited by individual offspring are the variants whose frequencies are later counted across a population.",
+        "zh": "子代继承的等位基因，就是随后在整个种群中统计频率的变异单位。",
+        "sourceIds": [
+          "ld22-bio",
+          "le-population"
+        ]
+      }
+    ]
+  },
+  "modern-synthesis": {
+    "essential": [
+      {
+        "id": "population-genetics",
+        "reason": "Changing allele frequencies connect inheritance at the individual level to evolutionary change in populations.",
+        "zh": "等位基因频率的变化把个体层面的遗传与种群层面的演化联系起来。",
+        "sourceIds": [
+          "ld22-bio",
+          "le-synthesis"
+        ]
+      }
+    ]
+  },
+  "dna-as-genetic-material": {
+    "essential": [
+      {
+        "id": "mendelian-genetics",
+        "reason": "Define what has to be inherited across generations before assessing evidence that DNA carries that information.",
+        "zh": "先明确什么信息必须跨代传递，再判断 DNA 携带这些信息的证据。",
+        "sourceIds": [
+          "ld22-bio",
+          "le-dna-material"
+        ]
+      }
+    ]
+  },
+  "phylogenetics": {
+    "essential": [
+      {
+        "id": "evolution",
+        "reason": "A branching tree represents hypotheses about common ancestors, so first distinguish ancestry from superficial resemblance.",
+        "zh": "分支树表达关于共同祖先的假说，先要区分共同祖源与表面相似。",
+        "sourceIds": [
+          "ld22-bio",
+          "le-phylogeny"
+        ]
+      }
+    ]
+  },
+  "action-potential": {
+    "essential": [
+      {
+        "id": "membrane-potential",
+        "reason": "A spike is a time-dependent change from the initial membrane voltage, so define the inside–outside reference first.",
+        "zh": "动作电位是膜电压随时间相对于初值的变化，应先确定膜内外电位的参照关系。",
+        "sourceIds": [
+          "ld22-bio",
+          "le-action"
+        ]
+      }
+    ]
+  },
+  "dna-structure": {
+    "essential": [
+      {
+        "id": "chemical-bonding",
+        "reason": "Distinguish bonds along a nucleotide strand from attractions between strands to interpret a double helix.",
+        "zh": "先区分核苷酸链内的化学键与两链间的相互作用，再解读双螺旋结构。",
+        "sourceIds": [
+          "ld22-bio",
+          "le-dna"
+        ]
+      }
+    ]
+  },
+  "molecular-biology": {
+    "essential": [
+      {
+        "id": "dna-structure",
+        "reason": "Complementary nucleotide sequences explain why one nucleic-acid strand can specify the sequence of another.",
+        "zh": "核苷酸序列互补解释了一条核酸链为何能够指定另一条链的序列。",
+        "sourceIds": [
+          "ld22-bio",
+          "le-dogma"
+        ]
+      }
+    ]
+  },
+  "gene-regulation": {
+    "essential": [
+      {
+        "id": "molecular-biology",
+        "reason": "Locate transcription and translation in gene expression before considering which steps a cell can regulate.",
+        "zh": "先在基因表达中定位转录与翻译，再考虑细胞可以在哪些环节调节表达。",
+        "sourceIds": [
+          "ld22-bio",
+          "le-regulation"
+        ]
+      }
+    ]
+  },
+  "genetic-code": {
+    "essential": [
+      {
+        "id": "molecular-biology",
+        "reason": "Distinguish the alphabet of an RNA message from that of a protein to see why a translation rule is needed.",
+        "zh": "先区分 RNA 信息与蛋白质各自使用的基本单位，再理解为什么需要翻译规则。",
+        "sourceIds": [
+          "ld22-bio",
+          "le-code"
+        ]
+      }
+    ]
+  },
+  "endosymbiosis": {
+    "essential": [
+      {
+        "id": "cell-theory",
+        "reason": "Recognize a cell as a bounded living unit before considering how descendants of one cell might become organelles in another.",
+        "zh": "先把细胞理解为有边界的生命单元，再考虑一个细胞的后代如何成为另一个细胞中的细胞器。",
+        "sourceIds": [
+          "ld22-bio",
+          "le-endosymbiosis"
+        ]
+      }
+    ]
+  },
+  "neutral-theory": {
+    "essential": [
+      {
+        "id": "population-genetics",
+        "reason": "Track the fate of inherited variants in finite populations to understand how random sampling can change their frequencies.",
+        "zh": "先追踪有限种群中的遗传变异，再理解随机抽样如何改变变异频率。",
+        "sourceIds": [
+          "ld22-bio",
+          "le-neutral"
+        ]
+      }
+    ]
+  },
+  "recombinant-dna": {
+    "essential": [
+      {
+        "id": "dna-structure",
+        "reason": "Understanding a DNA molecule as a sequence of nucleotides makes the idea of DNA with more than one origin intelligible.",
+        "zh": "理解 DNA 是由核苷酸构成的序列，有助于理解一段 DNA 为何可含有不同来源的部分。",
+        "sourceIds": [
+          "ld22-bio",
+          "le-recombinant"
+        ]
+      }
+    ]
+  },
+  "evolutionary-developmental-biology": {
+    "essential": [
+      {
+        "id": "gene-regulation",
+        "reason": "Changes in where or when genes are expressed can alter development even when their protein sequences are similar.",
+        "zh": "即便蛋白质序列相近，基因表达位置或时间的变化仍可能改变发育过程。",
+        "sourceIds": [
+          "ld22-bio",
+          "le-homeobox"
+        ]
+      }
+    ]
+  },
+  "pcr": {
+    "essential": [
+      {
+        "id": "semiconservative-replication",
+        "reason": "Complementary copying explains why the amount of a measured DNA segment can increase across repeated copying cycles.",
+        "zh": "互补复制造成副本的增加，有助于理解待测 DNA 片段的数量为何能随复制循环而增长。",
+        "sourceIds": [
+          "ld22-bio",
+          "le-pcr"
+        ]
+      }
+    ]
+  },
+  "genomics": {
+    "essential": [
+      {
+        "id": "dna-as-genetic-material",
+        "reason": "A genome is the inherited DNA complement of an organism. This sets the scale for comparing whole genomes.",
+        "zh": "基因组是一个生物体整套遗传 DNA。先明确这一尺度，再理解全基因组比较。",
+        "sourceIds": [
+          "ld22-bio",
+          "le-genomics"
+        ]
+      }
+    ]
+  },
+  "systems-biology": {
+    "essential": [
+      {
+        "id": "gene-regulation",
+        "reason": "A regulatory relationship between two genes supplies a simple example of the interactions assembled into a larger network.",
+        "zh": "两个基因之间的调控关系，是理解较大生物网络中相互作用的简单起点。",
+        "sourceIds": [
+          "ld22-bio",
+          "le-systems"
+        ]
+      }
+    ]
+  },
+  "crispr": {
+    "essential": [
+      {
+        "id": "dna-as-genetic-material",
+        "reason": "Recognize inherited DNA and distinguish the host's genetic material from a record of an earlier encounter in microbial immunity.",
+        "zh": "先认识遗传物质 DNA，再理解微生物免疫中宿主遗传信息与记录先前接触事件的序列有何区别。",
+        "sourceIds": [
+          "ld22-bio",
+          "le-crispr"
+        ]
+      }
+    ]
+  },
+  "ecosystem": {
+    "essential": [
+      {
+        "id": "ecology",
+        "reason": "Combine a community of interacting organisms with its nonliving environment to identify an ecosystem's boundary.",
+        "zh": "将相互作用的生物群落及其非生物环境一并考虑，据此划定生态系统的边界。",
+        "sourceIds": [
+          "ld22-bio",
+          "le-ecosystem"
+        ]
+      }
+    ]
+  },
+  "anatomical-pathology": {
+    "essential": [
+      {
+        "id": "comparative-anatomy",
+        "reason": "Identify an organ's ordinary structures before comparing them with changes seen in disease.",
+        "zh": "先辨认器官的正常结构，再比较疾病中出现的结构变化。",
+        "sourceIds": [
+          "ld22-anatomy",
+          "xl-pathology"
+        ]
+      }
+    ]
+  },
+  "miasma-theory": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "epidemiology": {
+    "essential": [
+      {
+        "id": "incidence-prevalence",
+        "reason": "Choose a measure of new cases or existing cases before comparing disease occurrence across places or times.",
+        "zh": "先选定新发或现患病例指标，再比较不同地点或时间的疾病分布。",
+        "sourceIds": [
+          "ld22-freq",
+          "xl-epidemiology"
+        ]
+      }
+    ]
+  },
+  "antisepsis": {
+    "essential": [
+      {
+        "id": "germ-theory",
+        "reason": "Understanding that some infections involve microorganisms explains why reducing their presence at a wound can matter.",
+        "zh": "知道某些感染与微生物有关，才能理解减少伤口处的微生物为什么有意义。",
+        "sourceIds": [
+          "ld22-micro",
+          "xl-antisepsis"
+        ]
+      }
+    ]
+  },
+  "anesthesia": {
+    "essential": [
+      {
+        "id": "synaptic-transmission",
+        "reason": "Recognize that sensation and conscious responses depend on communication among neurons before considering its reversible alteration.",
+        "zh": "先理解感觉和意识反应依赖神经元之间的通信，再考虑这些过程如何被可逆地改变。",
+        "sourceIds": [
+          "ld22-anatomy",
+          "xl-anesthesia"
+        ]
+      }
+    ]
+  },
+  "antibiotics": {
+    "essential": [
+      {
+        "id": "microorganisms",
+        "reason": "Distinguish bacteria from other microbes to understand why drugs that act on bacterial structures have a restricted spectrum.",
+        "zh": "先区分细菌与其他微生物，再理解作用于细菌结构的药物为何具有特定的抗菌谱。",
+        "sourceIds": [
+          "ld22-micro",
+          "xl-penicillin"
+        ]
+      }
+    ]
+  },
+  "antimicrobial-resistance": {
+    "essential": [
+      {
+        "id": "evolution",
+        "reason": "Distinguish changes in the frequency of inherited traits in a microbial population from changes in an individual patient.",
+        "zh": "先区分微生物种群中遗传性状频率的改变与单个患者自身的改变。",
+        "sourceIds": [
+          "ld22-micro",
+          "xl-resistance"
+        ]
+      }
+    ]
+  },
+  "receptor-theory": {
+    "essential": [
+      {
+        "id": "chemical-bonding",
+        "reason": "Reversible molecular interactions help explain why binding depends on both the ligand and the receptor.",
+        "zh": "可逆的分子间相互作用有助于理解结合为何同时取决于配体和受体。",
+        "sourceIds": [
+          "ld22-anatomy",
+          "xl-receptors"
+        ]
+      }
+    ]
+  },
+  "dose-response": {
+    "essential": [
+      {
+        "id": "measurement",
+        "reason": "Define an exposure and a measurable response before interpreting how the response changes across exposure levels.",
+        "zh": "先定义暴露量和可测量的反应，再解读反应如何随暴露水平变化。",
+        "sourceIds": [
+          "ld22-anatomy",
+          "xl-hill-history"
+        ]
+      }
+    ]
+  },
+  "pharmacokinetics": {
+    "essential": [
+      {
+        "id": "control-volume-mass-balance",
+        "reason": "Treat a body compartment as an inventory. The amount in it changes through entry, exit and chemical conversion.",
+        "zh": "将体内区室看作一个储存单元，其中的药物量会随进入、移出和化学转化而变化。",
+        "sourceIds": [
+          "ld22-anatomy",
+          "xl-pharmacokinetics"
+        ]
+      }
+    ]
+  },
+  "insulin-therapy": {
+    "essential": [
+      {
+        "id": "homeostasis",
+        "reason": "Identify the feedback that regulates blood glucose to see where insulin acts in restoring glucose control.",
+        "zh": "先辨认调节血糖的反馈机制，再理解胰岛素在血糖调控中的作用位置。",
+        "sourceIds": [
+          "ld22-anatomy",
+          "xl-insulin"
+        ]
+      }
+    ]
+  },
+  "vitamin-deficiency": {
+    "essential": [
+      {
+        "id": "biochemistry",
+        "reason": "Some essential nutrients support enzyme reactions. Linking a missing nutrient to its biochemical role helps explain deficiency symptoms.",
+        "zh": "一些必需营养素参与酶促反应。将缺乏的营养素与其生化作用相联系，有助于解释缺乏症状。",
+        "sourceIds": [
+          "ld22-anatomy",
+          "xl-vitamins"
+        ]
+      }
+    ]
+  },
+  "blood-groups": {
+    "essential": [
+      {
+        "id": "adaptive-immunity",
+        "reason": "A specific antibody can recognize a matching surface antigen, which explains the basis of blood-group reactions.",
+        "zh": "特异性抗体能够识别匹配的细胞表面抗原，这解释了血型反应的基础。",
+        "sourceIds": [
+          "ld22-anatomy",
+          "xl-blood-groups"
+        ]
+      }
+    ]
+  },
+  "clonal-selection": {
+    "essential": [
+      {
+        "id": "adaptive-immunity",
+        "reason": "Identify lymphocytes with different recognition specificities before tracing the selective expansion of a matching clone.",
+        "zh": "先辨认具有不同识别特异性的淋巴细胞，再追踪匹配克隆的选择性扩增。",
+        "sourceIds": [
+          "ld22-anatomy",
+          "xl-clonal-selection"
+        ]
+      }
+    ]
+  },
+  "immune-tolerance": {
+    "essential": [
+      {
+        "id": "adaptive-immunity",
+        "reason": "Specific recognition creates the possibility of responding to self. Tolerance explains how such responses are limited.",
+        "zh": "特异性识别使针对自身的反应成为可能，免疫耐受解释这些反应如何受到限制。",
+        "sourceIds": [
+          "ld22-anatomy",
+          "xl-tolerance"
+        ]
+      }
+    ]
+  },
+  "monoclonal-antibodies": {
+    "essential": [
+      {
+        "id": "clonal-selection",
+        "reason": "A single B-cell lineage shares a recognition specificity, giving meaning to the term monoclonal.",
+        "zh": "一个 B 细胞谱系共享一种识别特异性，这解释了“单克隆”一词的含义。",
+        "sourceIds": [
+          "ld22-anatomy",
+          "xl-antibodies"
+        ]
+      }
+    ]
+  },
+  "sir-model": {
+    "essential": [
+      {
+        "id": "incidence-prevalence",
+        "reason": "Distinguish the stock of currently infectious people from new infections that enter that stock over a time interval.",
+        "zh": "先区分当前具有传染性的人数与一段时间内新进入该群体的感染人数。",
+        "sourceIds": [
+          "ld22-freq",
+          "xl-sir"
+        ]
+      }
+    ]
+  },
+  "evidence-based-medicine": {
+    "essential": [
+      {
+        "id": "controlled-trials",
+        "reason": "Comparing an intervention group with a suitable comparator helps separate treatment effects from background changes.",
+        "zh": "将干预组与适当对照组比较，有助于区分干预效应和背景变化。",
+        "sourceIds": [
+          "ld22-freq",
+          "xl-ebm"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "confidence-intervals",
+        "reason": "An interval around an effect estimate helps judge which sizes of benefit are compatible with trial data.",
+        "zh": "效应估计周围的区间有助于判断哪些获益幅度与试验数据相容。",
+        "sourceIds": [
+          "ld22-freq",
+          "xl-ebm"
+        ],
+        "goal": "Interpret trial precision",
+        "goalZh": "解读试验估计的精度"
+      }
+    ]
+  },
+  "cancer-clonal-evolution": {
+    "essential": [
+      {
+        "id": "evolution",
+        "reason": "Apply heritable variation and unequal reproductive success to cells within one body to understand clonal change.",
+        "zh": "把可遗传变异与繁殖成功率差异应用于同一个体内部的细胞，就能理解克隆组成的变化。",
+        "sourceIds": [
+          "ld22-anatomy",
+          "xl-cancer-evolution"
+        ]
+      }
+    ]
+  },
+  "immune-checkpoints": {
+    "essential": [
+      {
+        "id": "adaptive-immunity",
+        "reason": "Identify the role of activated lymphocytes before asking how inhibitory signals regulate their responses.",
+        "zh": "先认识活化淋巴细胞的作用，再理解抑制性信号如何调节其反应。",
+        "sourceIds": [
+          "ld22-anatomy",
+          "xl-checkpoints"
+        ]
+      }
+    ]
+  },
+  "innate-pattern-recognition": {
+    "essential": [
+      {
+        "id": "cell-theory",
+        "reason": "A cell can detect external chemical features. Identify the responding cell before examining the kinds of pattern it recognizes.",
+        "zh": "细胞能检测外界的化学特征。先辨认作出反应的细胞，再考察它识别哪类模式。",
+        "sourceIds": [
+          "ld22-anatomy",
+          "e21-innate-pattern-recognition"
+        ]
+      }
+    ]
+  },
+  "antigen-presentation": {
+    "essential": [
+      {
+        "id": "adaptive-immunity",
+        "reason": "Distinguish T cells from antibodies to understand why some immune recognition requires a fragment displayed on another cell.",
+        "zh": "先区分 T 细胞与抗体，再理解为何有些免疫识别需要另一细胞展示抗原片段。",
+        "sourceIds": [
+          "ld22-anatomy",
+          "e21-antigen-presentation"
+        ]
+      }
+    ]
+  },
+  "complement-system": {
+    "essential": [
+      {
+        "id": "biochemistry",
+        "reason": "Proteins can activate other proteins in sequence. This gives a biochemical model for a cascade in circulating fluid.",
+        "zh": "蛋白质能够依次激活其他蛋白质，这为理解循环体液中的级联反应提供生化模型。",
+        "sourceIds": [
+          "ld22-anatomy",
+          "e21-complement-system"
+        ]
+      }
+    ]
+  },
+  "mrna-vaccines": {
+    "essential": [
+      {
+        "id": "adaptive-immunity",
+        "reason": "An immune response can retain antigen-specific memory, explaining the intended protective effect of vaccination.",
+        "zh": "免疫反应可留下抗原特异性记忆，由此可以理解疫苗接种所期望的保护作用。",
+        "sourceIds": [
+          "ld22-anatomy",
+          "e21-mrna-vaccines"
+        ]
+      },
+      {
+        "id": "molecular-biology",
+        "reason": "Distinguishing a temporary RNA message from the protein it specifies explains how an antigen can appear after vaccination.",
+        "zh": "区分暂时存在的 RNA 信息与其编码的蛋白质，可解释接种后抗原如何出现。",
+        "sourceIds": [
+          "ld22-anatomy",
+          "e21-mrna-vaccines"
+        ]
+      }
+    ]
+  },
+  "two-hit-hypothesis": {
+    "essential": [
+      {
+        "id": "mendelian-genetics",
+        "reason": "Recognize that a cell commonly carries two copies of a gene before reasoning about loss of both functional copies.",
+        "zh": "先理解一个细胞通常有两份基因，再推理两份功能拷贝均丧失的后果。",
+        "sourceIds": [
+          "ld22-anatomy",
+          "e21-two-hit-hypothesis"
+        ]
+      }
+    ]
+  },
+  "oncogenes": {
+    "essential": [
+      {
+        "id": "cell-cycle-checkpoints",
+        "reason": "Understand how ordinary growth signals and division controls regulate cell number before examining a persistent growth-driving change.",
+        "zh": "先理解正常生长信号和分裂调控如何影响细胞数量，再考察持续驱动生长的改变。",
+        "sourceIds": [
+          "ld22-anatomy",
+          "e21-oncogenes"
+        ]
+      }
+    ]
+  },
+  "pharmacogenomics": {
+    "essential": [
+      {
+        "id": "mendelian-genetics",
+        "reason": "Inherited variants can differ between people. That variation can contribute to differences in responses to the same medicine.",
+        "zh": "不同个体携带的遗传变异不同，这种差异可能影响对同一种药物的反应。",
+        "sourceIds": [
+          "ld22-anatomy",
+          "e21-pharmacogenomics"
+        ]
+      }
+    ]
+  },
+  "oral-rehydration": {
+    "essential": [
+      {
+        "id": "active-transport",
+        "reason": "Understand how movement down one solute's gradient can drive uptake of another before following salt and water absorption in the gut.",
+        "zh": "先理解一种溶质顺梯度移动如何带动另一种溶质被吸收，再追踪肠道对盐和水的吸收。",
+        "sourceIds": [
+          "ld22-anatomy",
+          "e21-oral-rehydration"
+        ]
+      }
+    ]
+  },
+  "hippocratic-medicine": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "humoral-theory": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "vaccination": {
+    "essential": [
+      {
+        "id": "adaptive-immunity",
+        "reason": "Specific immune memory helps explain why a later encounter can prompt a faster protective response.",
+        "zh": "特异性免疫记忆有助于解释再次接触时为何可更快地产生保护性反应。",
+        "sourceIds": [
+          "ld22-micro",
+          "le-vaccination"
+        ]
+      }
+    ]
+  },
+  "germ-theory": {
+    "essential": [
+      {
+        "id": "microorganisms",
+        "reason": "Recognize microorganisms as observable living entities before assessing claims that particular ones cause particular diseases.",
+        "zh": "先认识到微生物是可观测的生命实体，再评估特定微生物引起特定疾病的证据。",
+        "sourceIds": [
+          "ld22-micro",
+          "le-germs"
+        ]
+      }
+    ]
+  },
+  "adaptive-immunity": {
+    "essential": [
+      {
+        "id": "cell-theory",
+        "reason": "Identify cells as units that can receive signals, divide and leave descendants before following a specific immune response.",
+        "zh": "先理解细胞能够接收信号、分裂并留下子代，再追踪特异性免疫反应。",
+        "sourceIds": [
+          "ld22-anatomy",
+          "le-immunity"
+        ]
+      }
+    ]
+  },
+  "rock-cycle": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "elastic-rebound": {
+    "essential": [
+      {
+        "id": "stress-strain",
+        "reason": "Relate slow elastic deformation to stored energy before interpreting a sudden displacement along a fault.",
+        "zh": "先将缓慢弹性形变与储能联系起来，再解读沿断层的突然位移。",
+        "sourceIds": [
+          "ld22-geology",
+          "xl-rebound"
+        ]
+      }
+    ]
+  },
+  "mantle-convection": {
+    "essential": [
+      {
+        "id": "thermodynamics",
+        "reason": "Follow the transfer of heat and the associated density differences before interpreting circulation in slowly deforming mantle rock.",
+        "zh": "先追踪热传递及相伴的密度差，再理解缓慢变形的地幔岩石如何产生对流。",
+        "sourceIds": [
+          "ld22-geology",
+          "xl-mantle"
+        ]
+      }
+    ]
+  },
+  "magnetic-dynamo": {
+    "essential": [
+      {
+        "id": "electromagnetic-induction",
+        "reason": "Moving conductive material can induce electrical currents, giving a mechanism for maintaining a planetary magnetic field.",
+        "zh": "运动的导电物质能感生电流，从而为行星磁场的维持提供机制。",
+        "sourceIds": [
+          "ld22-geology",
+          "xl-dynamo"
+        ]
+      }
+    ]
+  },
+  "groundwater-flow": {
+    "essential": [
+      {
+        "id": "water-cycle",
+        "reason": "Place underground storage and flow between infiltration and discharge to see what feeds an aquifer.",
+        "zh": "将地下储存与地下流动放在入渗和排泄之间，便能理解含水层的补给来源。",
+        "sourceIds": [
+          "ld22-geology",
+          "xl-darcy"
+        ]
+      }
+    ]
+  },
+  "ekman-transport": {
+    "essential": [
+      {
+        "id": "coriolis-effect",
+        "reason": "Account for deflection in a rotating frame before adding up the flow in wind-driven surface layers.",
+        "zh": "先考虑旋转参考系中的偏转，再将风驱动表层各深度的水流相加。",
+        "sourceIds": [
+          "ld22-ocean",
+          "xl-ekman"
+        ]
+      }
+    ]
+  },
+  "ocean-gyres": {
+    "essential": [
+      {
+        "id": "coriolis-effect",
+        "reason": "Identify how rotation turns moving water in each hemisphere before tracing large wind-driven circulation loops.",
+        "zh": "先判断地球自转在两半球如何使水流偏转，再追踪由风驱动的大尺度环流。",
+        "sourceIds": [
+          "ld22-ocean",
+          "xl-gyres"
+        ]
+      }
+    ]
+  },
+  "thermohaline-circulation": {
+    "essential": [
+      {
+        "id": "ocean-circulation",
+        "reason": "Distinguish near-surface flow from deep pathways before tracing how water masses of different density connect them.",
+        "zh": "先区分近表层水流和深层通道，再理解不同密度的水团如何将两者连接起来。",
+        "sourceIds": [
+          "ld22-ocean",
+          "xl-thermohaline"
+        ]
+      }
+    ]
+  },
+  "enso": {
+    "essential": [
+      {
+        "id": "ocean-circulation",
+        "reason": "Locate the usual tropical Pacific surface flow and upwelling before comparing an anomalous ocean–atmosphere state.",
+        "zh": "先辨认热带太平洋通常的表层流向与上升流，再比较海气系统的异常状态。",
+        "sourceIds": [
+          "ld22-ocean",
+          "xl-enso"
+        ]
+      }
+    ]
+  },
+  "ice-albedo-feedback": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "paleoclimate-proxies": {
+    "essential": [
+      {
+        "id": "measurement",
+        "reason": "Distinguish the observed property of a sample from the past climate variable inferred through calibration.",
+        "zh": "先区分样品的可测性质与借助校准推断的过去气候变量。",
+        "sourceIds": [
+          "ld22-climate",
+          "xl-proxies"
+        ]
+      }
+    ]
+  },
+  "ocean-acidification": {
+    "essential": [
+      {
+        "id": "acid-base-theories",
+        "reason": "Relate pH to hydrogen-ion activity before interpreting changes in seawater chemistry as CO₂ dissolves.",
+        "zh": "先把 pH 与氢离子活度联系起来，再解读二氧化碳溶解引起的海水化学变化。",
+        "sourceIds": [
+          "ld22-ocean",
+          "xl-acidification"
+        ]
+      }
+    ]
+  },
+  "geostrophic-balance": {
+    "essential": [
+      {
+        "id": "coriolis-effect",
+        "reason": "Determine the rotational deflection of horizontal motion before balancing it against a sideways pressure gradient.",
+        "zh": "先判断旋转对水平运动的偏转，再考虑它怎样与侧向气压梯度力平衡。",
+        "sourceIds": [
+          "ld22-ocean",
+          "e21-geostrophic-balance-reference"
+        ]
+      }
+    ]
+  },
+  "radiative-transfer": {
+    "essential": [
+      {
+        "id": "electromagnetic-waves",
+        "reason": "Radiation carries energy through space. Keep its direction and wavelength in view while accounting for absorption, scattering and emission.",
+        "zh": "辐射在空间中携带能量。计算吸收、散射和发射时，需要区分辐射的方向和波长。",
+        "sourceIds": [
+          "ld22-climate",
+          "e21-radiative-transfer"
+        ]
+      }
+    ]
+  },
+  "numerical-weather-prediction": {
+    "essential": [
+      {
+        "id": "numerical-analysis",
+        "reason": "Approximating continuous changes by time steps and grid values makes it possible to advance an atmospheric state on a computer.",
+        "zh": "用时间步长和网格值逼近连续变化，计算机才能将大气状态向前推演。",
+        "sourceIds": [
+          "ld22-climate",
+          "e21-numerical-weather-prediction"
+        ]
+      }
+    ]
+  },
+  "carbon-silicate-cycle": {
+    "essential": [
+      {
+        "id": "rock-cycle",
+        "reason": "Weathering, sediment formation and return through Earth's interior supply the long pathways that move carbon among reservoirs.",
+        "zh": "风化、沉积物形成以及经地球内部的返回过程，构成碳在各储库间迁移的漫长路径。",
+        "sourceIds": [
+          "ld22-climate",
+          "e21-carbon-silicate-cycle"
+        ]
+      }
+    ]
+  },
+  "sequence-stratigraphy": {
+    "essential": [
+      {
+        "id": "stratigraphy",
+        "reason": "Identify the relative order of strata and gaps in deposition before interpreting packages laid down as accommodation changes.",
+        "zh": "先辨认地层的先后次序和沉积间断，再解读可容空间变化时形成的地层序列。",
+        "sourceIds": [
+          "ld22-geology",
+          "e21-sequence-stratigraphy"
+        ]
+      }
+    ]
+  },
+  "sediment-transport": {
+    "essential": [
+      {
+        "id": "fluid-dynamics",
+        "reason": "Distinguish drag exerted by moving water from the weight of a grain before reasoning about entrainment and settling.",
+        "zh": "先区分流水施加的阻力与颗粒重力，再推理起动和沉降过程。",
+        "sourceIds": [
+          "ld22-geology",
+          "e21-sediment-transport"
+        ]
+      }
+    ]
+  },
+  "reactive-transport": {
+    "essential": [
+      {
+        "id": "control-volume-mass-balance",
+        "reason": "Balance what enters and leaves a region before adding local chemical production or consumption of a dissolved species.",
+        "zh": "先对区域的流入和流出进行衡算，再加入溶解组分的局地化学生成和消耗。",
+        "sourceIds": [
+          "ld22-geology",
+          "e21-reactive-transport"
+        ]
+      }
+    ]
+  },
+  "climate-tipping-elements": {
+    "essential": [
+      {
+        "id": "ice-albedo-feedback",
+        "reason": "A reinforcing feedback provides a concrete way to understand why a change may accelerate after a threshold.",
+        "zh": "正反馈提供了具体例子，有助于理解为什么越过阈值后变化可能加速。",
+        "sourceIds": [
+          "ld22-climate",
+          "e21-climate-tipping-elements"
+        ]
+      }
+    ]
+  },
+  "earth-measurement": {
+    "essential": [
+      {
+        "id": "geometry",
+        "reason": "Relate a measured distance and an angular separation to a fraction of a circle before estimating Earth's circumference.",
+        "zh": "先把测得的距离与角度差对应到圆周的一部分，再估算地球周长。",
+        "sourceIds": [
+          "ld22-geology",
+          "le-earth-size"
+        ]
+      }
+    ]
+  },
+  "water-cycle": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "stratigraphy": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "fossil-organisms": {
+    "essential": [
+      {
+        "id": "stratigraphy",
+        "reason": "The host rock's position in a succession helps put the preserved remains into relative time order.",
+        "zh": "根据围岩在地层序列中的位置，可将保存下来的遗骸按相对年代排列。",
+        "sourceIds": [
+          "ld22-geology",
+          "le-fossils"
+        ]
+      }
+    ]
+  },
+  "geological-time": {
+    "essential": [
+      {
+        "id": "stratigraphy",
+        "reason": "Practice reading older and younger relations in undisturbed layers before comparing events across long intervals.",
+        "zh": "先练习识别未扰动地层的新老关系，再比较相距漫长年代的地质事件。",
+        "sourceIds": [
+          "ld22-geology",
+          "le-deep-time"
+        ]
+      }
+    ]
+  },
+  "greenhouse-effect": {
+    "essential": [
+      {
+        "id": "energy-conservation",
+        "reason": "Balance absorbed sunlight and outgoing thermal radiation to understand the effect of infrared-absorbing gases on temperature.",
+        "zh": "先平衡吸收的太阳辐射与向外发射的热辐射，再理解吸收红外线的气体如何影响温度。",
+        "sourceIds": [
+          "ld22-climate",
+          "le-greenhouse"
+        ]
+      }
+    ]
+  },
+  "uniformitarianism": {
+    "essential": [
+      {
+        "id": "rock-cycle",
+        "reason": "Present-day erosion, deposition and rock formation provide observable processes with which to interpret older rocks.",
+        "zh": "今天仍能观察的侵蚀、沉积和成岩作用，为解读古老岩石提供过程参照。",
+        "sourceIds": [
+          "ld22-geology",
+          "le-uniformity"
+        ]
+      }
+    ]
+  },
+  "ice-age-theory": {
+    "essential": [
+      {
+        "id": "uniformitarianism",
+        "reason": "Compare deposits and scratches made by ice today with similar traces far from present-day glaciers.",
+        "zh": "把现代冰川留下的沉积物和擦痕与远离现存冰川的相似遗迹比较。",
+        "sourceIds": [
+          "ld22-geology",
+          "le-ice-age"
+        ]
+      }
+    ]
+  },
+  "isostasy": {
+    "essential": [
+      {
+        "id": "hydrostatics",
+        "reason": "Buoyancy balances weight in a floating system. This provides the initial model for comparing columns of crust and mantle.",
+        "zh": "漂浮系统中的浮力与重量平衡，为比较不同地壳与地幔柱提供了初始模型。",
+        "sourceIds": [
+          "ld22-geology",
+          "le-isostasy"
+        ]
+      }
+    ]
+  },
+  "ocean-circulation": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "seismology": {
+    "essential": [
+      {
+        "id": "wave-equation",
+        "reason": "Travel time depends on wave speed and distance. This relation is needed to interpret arrivals at a seismic station.",
+        "zh": "传播时间取决于波速和距离，这是解读地震台站到时记录的基础。",
+        "sourceIds": [
+          "ld22-geology",
+          "le-seismic"
+        ]
+      }
+    ]
+  },
+  "radiometric-dating": {
+    "essential": [
+      {
+        "id": "radioactivity",
+        "reason": "Decay of a parent isotope provides the clock; its known decay constant connects a measured isotope ratio to elapsed time.",
+        "zh": "母体同位素的衰变提供计时机制，已知衰变常数可将测得的同位素比值与经过时间联系起来。",
+        "sourceIds": [
+          "ld22-geology",
+          "le-radiometric"
+        ]
+      }
+    ]
+  },
+  "continental-drift": {
+    "essential": [
+      {
+        "id": "geological-time",
+        "reason": "Place matching rocks and fossils on a common time scale before inferring that separated continents were once joined.",
+        "zh": "先把可对应的岩石与化石放在同一时间尺度上，再推断今天分离的大陆是否曾相连。",
+        "sourceIds": [
+          "ld22-geology",
+          "le-drift"
+        ]
+      }
+    ]
+  },
+  "biogeochemical-cycles": {
+    "essential": [
+      {
+        "id": "conservation-of-mass",
+        "reason": "Conservation allows an element leaving one reservoir to be tracked into another through chemical or biological changes.",
+        "zh": "质量守恒使人能够追踪一种元素如何经由化学或生物过程从一个储库转移到另一个。",
+        "sourceIds": [
+          "ld22-geology",
+          "le-biosphere"
+        ]
+      }
+    ]
+  },
+  "earth-interior": {
+    "essential": [
+      {
+        "id": "seismology",
+        "reason": "Changes in seismic travel times and the absence of particular waves provide evidence about Earth's inaccessible layers.",
+        "zh": "地震波到时的变化及某些波的缺失，为认识无法直接到达的地球内部层次提供证据。",
+        "sourceIds": [
+          "ld22-geology",
+          "le-core"
+        ]
+      }
+    ]
+  },
+  "anthropogenic-warming": {
+    "essential": [
+      {
+        "id": "radiative-forcing",
+        "reason": "Identify how added greenhouse gases change the energy entering or leaving the climate system before attributing warming.",
+        "zh": "先辨认新增温室气体如何改变气候系统的能量收支，再讨论增暖的归因。",
+        "sourceIds": [
+          "ld22-climate",
+          "le-warming"
+        ]
+      }
+    ]
+  },
+  "milankovitch-cycles": {
+    "essential": [
+      {
+        "id": "kepler-laws",
+        "reason": "An orbit has an eccentricity and a changing Earth–Sun distance. These ideas help explain orbital contributions to seasonal insolation.",
+        "zh": "先理解轨道偏心率与日地距离变化，再分析轨道变化对季节性日照的贡献。",
+        "sourceIds": [
+          "ld22-climate",
+          "le-milankovitch"
+        ]
+      }
+    ]
+  },
+  "paleomagnetism": {
+    "essential": [
+      {
+        "id": "magnetic-dynamo",
+        "reason": "A persistent geomagnetic field provides the reference whose past directions can be recorded in cooling or deposited minerals.",
+        "zh": "持续存在的地磁场提供了参照，其过去的方向能被冷却或沉积中的矿物记录。",
+        "sourceIds": [
+          "ld22-geology",
+          "le-paleomagnetic"
+        ]
+      }
+    ]
+  },
+  "seafloor-spreading": {
+    "essential": [
+      {
+        "id": "paleomagnetism",
+        "reason": "Read the polarity recorded in ocean-floor rock before interpreting corresponding stripes on both sides of a ridge.",
+        "zh": "先学会解读洋底岩石记录的磁极性，再理解洋脊两侧相互对应的磁条带。",
+        "sourceIds": [
+          "ld22-geology",
+          "le-spreading"
+        ]
+      }
+    ]
+  },
+  "plate-tectonics": {
+    "essential": [
+      {
+        "id": "seafloor-spreading",
+        "reason": "The creation and lateral movement of oceanic crust at ridges provide a concrete example of a boundary between moving plates.",
+        "zh": "洋脊处洋壳的生成与横向移动，是理解运动板块边界的具体实例。",
+        "sourceIds": [
+          "ld22-geology",
+          "le-plates"
+        ]
+      }
+    ]
+  },
+  "climate-modeling": {
+    "essential": [
+      {
+        "id": "energy-conservation",
+        "reason": "A model climate must account for energy stored, transported and radiated away. Start by balancing these terms globally.",
+        "zh": "气候模型需要核算储存、输送和向外辐射的能量，可以先从全球能量平衡入手。",
+        "sourceIds": [
+          "ld22-climate",
+          "le-climate-models"
+        ]
+      }
+    ]
+  },
+  "remote-sensing": {
+    "essential": [
+      {
+        "id": "electromagnetic-waves",
+        "reason": "Different wavelength bands carry different information about a surface, so distinguish the measured radiation from the property inferred.",
+        "zh": "不同波段携带不同地表信息，先区分实测辐射与借此推断的地表性质。",
+        "sourceIds": [
+          "ld22-climate",
+          "le-landsat"
+        ]
+      }
+    ]
+  },
+  "ozone-depletion": {
+    "essential": [
+      {
+        "id": "catalysis",
+        "reason": "A catalyst can participate repeatedly in reactions. That idea explains how comparatively small amounts of certain species can affect ozone.",
+        "zh": "催化剂可重复参与反应，这有助于解释相对少量的某些物质如何影响臭氧。",
+        "sourceIds": [
+          "ld22-climate",
+          "le-ozone"
+        ]
+      }
+    ]
+  },
+  "earth-system-science": {
+    "essential": [
+      {
+        "id": "biogeochemical-cycles",
+        "reason": "Follow one element among air, water, rocks and living things before examining feedbacks among entire Earth subsystems.",
+        "zh": "先追踪一种元素如何在空气、水、岩石和生物之间迁移，再分析地球各子系统间的反馈。",
+        "sourceIds": [
+          "ld22-climate",
+          "le-earth-system"
+        ]
+      }
+    ]
+  },
+  "spherical-astronomy": {
+    "essential": [
+      {
+        "id": "geometry",
+        "reason": "Treat positions on the sky as directions on a sphere, so that their separation is measured by an angle.",
+        "zh": "把天体位置视为球面上的方向，从而用角度表示它们之间的间隔。",
+        "sourceIds": [
+          "ld22-astro",
+          "xs-spherical-astronomy"
+        ]
+      }
+    ]
+  },
+  "astronomical-tables": {
+    "essential": [
+      {
+        "id": "sky-cycles",
+        "reason": "Identify repeatable positions and phases before organizing those observations into predictions for future dates.",
+        "zh": "先找出会重复出现的位置与相位，再把观测整理成能预测未来日期的表格。",
+        "sourceIds": [
+          "ld22-astro",
+          "xs-astronomical-tables"
+        ]
+      }
+    ]
+  },
+  "astronomical-photography": {
+    "essential": [
+      {
+        "id": "telescope",
+        "reason": "A telescope forms an image at its focus. A recording surface placed there can accumulate light from faint sources.",
+        "zh": "望远镜在焦面成像，将记录介质置于该处就能累积微弱天体发出的光。",
+        "sourceIds": [
+          "ld22-astro",
+          "xs-astronomical-photography"
+        ]
+      }
+    ]
+  },
+  "nebular-hypothesis": {
+    "essential": [
+      {
+        "id": "angular-momentum",
+        "reason": "An initially rotating cloud carries angular momentum that must be redistributed as matter collects nearer its center.",
+        "zh": "初始旋转的云团带有角动量，物质向中心聚集时需要重新分配角动量。",
+        "sourceIds": [
+          "ld22-astro",
+          "xs-nebular-hypothesis"
+        ]
+      }
+    ]
+  },
+  "stellar-evolution": {
+    "essential": [
+      {
+        "id": "stellar-fusion",
+        "reason": "A star's supply of nuclear energy changes with its composition and core conditions, helping explain movement between evolutionary stages.",
+        "zh": "恒星的核能源随组成和核心条件而变，这有助于解释恒星为何跨入不同演化阶段。",
+        "sourceIds": [
+          "ld22-astro",
+          "xs-stellar-evolution"
+        ]
+      }
+    ]
+  },
+  "galaxy-classification": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "stellar-populations": {
+    "essential": [
+      {
+        "id": "stellar-evolution",
+        "reason": "Recognize how stellar age affects color and luminosity before using a mixture of stars to characterize a population.",
+        "zh": "先认识恒星年龄如何影响颜色与光度，再用一群恒星的组合特征刻画星族。",
+        "sourceIds": [
+          "ld22-astro",
+          "xs-stellar-populations"
+        ]
+      }
+    ]
+  },
+  "quasars": {
+    "essential": [
+      {
+        "id": "accretion-disks",
+        "reason": "Accreting gas can convert gravitational energy into intense radiation. This gives a power source for a compact galactic nucleus.",
+        "zh": "吸积气体可把引力能转化为强辐射，这为紧致的星系核提供了能源。",
+        "sourceIds": [
+          "ld22-astro",
+          "xs-quasars"
+        ]
+      }
+    ]
+  },
+  "reionization": {
+    "essential": [
+      {
+        "id": "atomic-theory",
+        "reason": "Distinguish a neutral atom from an ion before following the changing state of intergalactic hydrogen.",
+        "zh": "先区分中性原子与离子，再追踪星系际氢的电离状态如何变化。",
+        "sourceIds": [
+          "ld22-astro",
+          "xs-reionization"
+        ]
+      }
+    ]
+  },
+  "modified-newtonian-dynamics": {
+    "essential": [
+      {
+        "id": "universal-gravitation",
+        "reason": "Predict orbital speeds from visible mass under Newtonian gravity before considering a proposed change at weak accelerations.",
+        "zh": "先按牛顿引力由可见质量预测轨道速度，再考虑弱加速度条件下修改规律的提议。",
+        "sourceIds": [
+          "ld22-astro",
+          "xs-modified-newtonian-dynamics"
+        ]
+      }
+    ]
+  },
+  "gravitational-microlensing": {
+    "essential": [
+      {
+        "id": "gravitational-lensing",
+        "reason": "A foreground mass deflects light. If the images cannot be resolved, their combined brightness can still vary during alignment.",
+        "zh": "前景质量会偏折光线。即使不能分辨多个像，在对准过程中仍可观测到总亮度变化。",
+        "sourceIds": [
+          "ld22-astro",
+          "xs-gravitational-microlensing"
+        ]
+      }
+    ]
+  },
+  "baryon-acoustic-oscillations": {
+    "essential": [
+      {
+        "id": "acoustics",
+        "reason": "Sound waves propagate pressure disturbances. Apply that idea to the early plasma before interpreting a preferred separation of galaxies.",
+        "zh": "声波可以传播压力扰动。先把这一概念用于早期等离子体，再解读星系分布中的特征间距。",
+        "sourceIds": [
+          "ld22-astro",
+          "xs-baryon-acoustic-oscillations"
+        ]
+      }
+    ]
+  },
+  "jeans-instability": {
+    "essential": [
+      {
+        "id": "universal-gravitation",
+        "reason": "A density enhancement attracts nearby matter. Compare that tendency with pressure support to see whether a perturbation grows.",
+        "zh": "密度偏高区吸引附近物质。将这种作用与压力支撑相比较，才能判断扰动是否会增长。",
+        "sourceIds": [
+          "ld22-astro",
+          "e21-jeans-instability"
+        ]
+      }
+    ]
+  },
+  "accretion-disks": {
+    "essential": [
+      {
+        "id": "angular-momentum",
+        "reason": "Orbiting material must transfer angular momentum elsewhere to move appreciably inward in a disk.",
+        "zh": "盘中绕转的物质要明显向内迁移，需要将角动量转移到其他地方。",
+        "sourceIds": [
+          "ld22-astro",
+          "e21-accretion-disks"
+        ]
+      }
+    ]
+  },
+  "eddington-luminosity": {
+    "essential": [
+      {
+        "id": "universal-gravitation",
+        "reason": "Identify the inward gravitational force on gas before comparing it with the outward force due to radiation.",
+        "zh": "先辨认气体受到的向内引力，再将它与辐射造成的向外作用力比较。",
+        "sourceIds": [
+          "ld22-astro",
+          "e21-eddington-luminosity"
+        ]
+      }
+    ]
+  },
+  "core-accretion": {
+    "essential": [
+      {
+        "id": "nebular-hypothesis",
+        "reason": "Place solids in the gas and dust disk around a young star before following their growth into a planetary core.",
+        "zh": "先把固体颗粒放在年轻恒星周围的气尘盘中，再考察它们如何增长并形成行星核。",
+        "sourceIds": [
+          "ld22-astro",
+          "e21-core-accretion"
+        ]
+      }
+    ]
+  },
+  "asteroseismology": {
+    "essential": [
+      {
+        "id": "normal-modes",
+        "reason": "A star can oscillate in distinct patterns. Their different frequencies sample different aspects of its interior.",
+        "zh": "恒星能以不同振型振动，各自的频率反映其内部不同方面的性质。",
+        "sourceIds": [
+          "ld22-astro",
+          "e21-asteroseismology"
+        ]
+      }
+    ]
+  },
+  "type-ia-standardization": {
+    "essential": [
+      {
+        "id": "stellar-magnitudes",
+        "reason": "Compare apparent and absolute magnitudes to understand why correcting a supernova's intrinsic brightness improves its distance estimate.",
+        "zh": "先比较视星等与绝对星等，再理解修正超新星的内禀亮度为何能改进距离估计。",
+        "sourceIds": [
+          "ld22-astro",
+          "e21-type-ia-standardization"
+        ]
+      }
+    ]
+  },
+  "cosmic-distance-ladder": {
+    "essential": [
+      {
+        "id": "stellar-magnitudes",
+        "reason": "Comparing apparent with calibrated absolute magnitude turns a measured brightness into a distance estimate for the next rung.",
+        "zh": "比较视星等与校准后的绝对星等，才能把实测亮度转换为阶梯下一级所用的距离估计。",
+        "sourceIds": [
+          "ld22-astro",
+          "e21-cosmic-distance-ladder"
+        ]
+      },
+      {
+        "id": "stellar-parallax",
+        "reason": "Nearby parallaxes supply geometric distances with which to calibrate more distant indicators.",
+        "zh": "近邻恒星的视差提供几何距离，可据此校准用于更遥远天体的测距指标。",
+        "sourceIds": [
+          "ld22-astro",
+          "e21-cosmic-distance-ladder"
+        ]
+      }
+    ]
+  },
+  "primordial-black-holes": {
+    "essential": [
+      {
+        "id": "black-holes",
+        "reason": "Distinguish an event horizon from the mechanism that made it before considering possible black holes formed in the early universe.",
+        "zh": "先区分事件视界与形成它的机制，再讨论可能在早期宇宙形成的黑洞。",
+        "sourceIds": [
+          "ld22-astro",
+          "e21-primordial-black-holes"
+        ]
+      }
+    ]
+  },
+  "sky-cycles": {
+    "essential": [],
+    "startingPoint": true
+  },
+  "geocentrism": {
+    "essential": [
+      {
+        "id": "sky-cycles",
+        "reason": "Track apparent daily and planetary motions before asking how an Earth-centered model represented them.",
+        "zh": "先追踪天体的视周日运动和行星视运动，再理解地心模型如何表示它们。",
+        "sourceIds": [
+          "ld22-astro",
+          "sc-ancient"
+        ]
+      }
+    ]
+  },
+  "heliocentrism": {
+    "essential": [
+      {
+        "id": "sky-cycles",
+        "reason": "Repeated changes in planetary positions are the observations that a Sun-centered orbital arrangement seeks to explain.",
+        "zh": "行星位置反复发生的变化，正是日心轨道布局力图解释的观测现象。",
+        "sourceIds": [
+          "ld22-astro",
+          "sc-copernicus"
+        ]
+      }
+    ]
+  },
+  "kepler-laws": {
+    "essential": [
+      {
+        "id": "geometry",
+        "reason": "Distinguish an ellipse's focus from its center and relate swept areas to orbital positions.",
+        "zh": "先区分椭圆焦点与中心，再把扫过的面积与轨道位置联系起来。",
+        "sourceIds": [
+          "ld22-astro",
+          "sc-kepler"
+        ]
+      }
+    ]
+  },
+  "stellar-parallax": {
+    "essential": [
+      {
+        "id": "geometry",
+        "reason": "Two viewing positions and the star form a triangle whose small angle constrains distance.",
+        "zh": "两个观测位置与恒星构成三角形，其微小夹角可用于约束距离。",
+        "sourceIds": [
+          "ld22-astro",
+          "sc-parallax"
+        ]
+      }
+    ]
+  },
+  "stellar-classification": {
+    "essential": [
+      {
+        "id": "spectroscopy",
+        "reason": "Absorption patterns in a star's spectrum provide criteria for assigning its spectral type.",
+        "zh": "恒星光谱的吸收特征为判定其光谱型提供了依据。",
+        "sourceIds": [
+          "ld22-astro",
+          "sc-spectra"
+        ]
+      }
+    ]
+  },
+  "period-luminosity": {
+    "essential": [
+      {
+        "id": "stellar-magnitudes",
+        "reason": "Read a variable star's brightness curve before relating its period to an inferred luminosity or absolute magnitude.",
+        "zh": "先学会读取变星的亮度曲线，再把其周期与推断出的光度或绝对星等联系起来。",
+        "sourceIds": [
+          "ld22-astro",
+          "sc-cepheid"
+        ]
+      }
+    ]
+  },
+  "hertzsprung-russell": {
+    "essential": [
+      {
+        "id": "stellar-classification",
+        "reason": "Spectral type tracks stellar temperature and supplies one coordinate of a Hertzsprung–Russell diagram.",
+        "zh": "光谱型反映恒星温度，为赫罗图提供一个坐标。",
+        "sourceIds": [
+          "ld22-astro",
+          "sc-hr"
+        ]
+      }
+    ]
+  },
+  "cosmic-expansion": {
+    "essential": [
+      {
+        "id": "spectroscopy",
+        "reason": "Identify shifted spectral lines before interpreting redshifts in relation to galaxy distances.",
+        "zh": "先辨认发生位移的谱线，再解读红移与星系距离之间的关系。",
+        "sourceIds": [
+          "ld22-astro",
+          "sc-expansion"
+        ]
+      }
+    ]
+  },
+  "big-bang": {
+    "essential": [
+      {
+        "id": "cosmic-expansion",
+        "reason": "A changing cosmic scale factor lets us reason backward to a denser, hotter observable universe.",
+        "zh": "宇宙尺度因子会变化，这使我们能够向过去推断出更稠密、更热的可观测宇宙。",
+        "sourceIds": [
+          "ld22-astro",
+          "sc-bigbang"
+        ]
+      }
+    ]
+  },
+  "stellar-fusion": {
+    "essential": [
+      {
+        "id": "nuclear-atom",
+        "reason": "Identify the nucleus and distinguish nuclear rearrangements from ordinary chemical bonding before accounting for stellar energy.",
+        "zh": "先认识原子核并区分核重组与通常的化学成键，再解释恒星能量来源。",
+        "sourceIds": [
+          "ld22-astro",
+          "sc-fusion"
+        ]
+      }
+    ]
+  },
+  "stellar-nucleosynthesis": {
+    "essential": [
+      {
+        "id": "stellar-fusion",
+        "reason": "Follow how light nuclei combine and release energy before tracing the formation of additional elements in stars.",
+        "zh": "先理解轻核如何聚合并释放能量，再追踪恒星内部其他元素的形成。",
+        "sourceIds": [
+          "ld22-astro",
+          "sc-supernova"
+        ]
+      }
+    ]
+  },
+  "white-dwarfs": {
+    "essential": [
+      {
+        "id": "pauli-exclusion",
+        "reason": "The restriction on allowed electron states explains why densely packed electrons can support a cold stellar remnant.",
+        "zh": "电子可占据状态受到的限制，解释了致密电子为何能支撑冷却中的恒星遗骸。",
+        "sourceIds": [
+          "ld22-astro",
+          "sc-dwarfs"
+        ]
+      }
+    ]
+  },
+  "neutron-stars": {
+    "essential": [
+      {
+        "id": "universal-gravitation",
+        "reason": "Understand the inward pull on a compact mass to see why the pressure needed to support a neutron star is extreme.",
+        "zh": "先理解紧致质量体受到的向内引力，再认识支撑中子星所需压力为何如此之大。",
+        "sourceIds": [
+          "ld22-astro",
+          "sc-neutron"
+        ]
+      }
+    ]
+  },
+  "black-holes": {
+    "essential": [
+      {
+        "id": "general-relativity",
+        "reason": "Curved spacetime defines which future paths light can take, giving meaning to the boundary called an event horizon.",
+        "zh": "弯曲时空决定光能够沿哪些路径走向未来，由此才能理解被称为事件视界的边界。",
+        "sourceIds": [
+          "ld22-astro",
+          "sc-blackholes"
+        ]
+      }
+    ]
+  },
+  "cosmic-microwave-background": {
+    "essential": [
+      {
+        "id": "big-bang",
+        "reason": "The cooling of an initially hot universe explains why radiation once coupled to matter can reach us from all directions.",
+        "zh": "早期热宇宙的冷却解释了曾与物质耦合的辐射何以能从各方向抵达观测者。",
+        "sourceIds": [
+          "ld22-astro",
+          "sc-cmb"
+        ]
+      }
+    ]
+  },
+  "dark-matter": {
+    "essential": [
+      {
+        "id": "universal-gravitation",
+        "reason": "Use motions to infer gravitating mass before comparing it with the mass visible in stars and gas.",
+        "zh": "先利用运动推断产生引力的质量，再与恒星和气体中的可见质量比较。",
+        "sourceIds": [
+          "ld22-astro",
+          "sc-darkmatter"
+        ]
+      }
+    ]
+  },
+  "inflation": {
+    "essential": [
+      {
+        "id": "big-bang",
+        "reason": "Know what the hot expanding model accounts for before examining a proposed earlier period of accelerated expansion.",
+        "zh": "先了解炽热膨胀模型解释了什么，再考察更早加速膨胀阶段的提议。",
+        "sourceIds": [
+          "ld22-astro",
+          "sc-inflation"
+        ]
+      }
+    ]
+  },
+  "dark-energy": {
+    "essential": [
+      {
+        "id": "cosmic-expansion",
+        "reason": "Differentiate expansion itself from a change in its rate to understand the evidence for accelerated expansion.",
+        "zh": "先区分膨胀本身与膨胀速率的改变，再理解加速膨胀的证据。",
+        "sourceIds": [
+          "ld22-astro",
+          "sc-darkenergy"
+        ]
+      }
+    ]
+  },
+  "exoplanets": {
+    "essential": [
+      {
+        "id": "kepler-laws",
+        "reason": "Regular orbital motion produces repeating signatures in light or stellar velocity that suggest a companion planet.",
+        "zh": "有规律的轨道运动会在星光或恒星速度中产生重复信号，提示可能存在行星伴星。",
+        "sourceIds": [
+          "ld22-astro",
+          "sc-exoplanets"
+        ]
+      }
+    ]
+  },
+  "gravitational-lensing": {
+    "essential": [
+      {
+        "id": "general-relativity",
+        "reason": "Light follows paths shaped by spacetime curvature, giving a mechanism for a foreground mass to distort a distant image.",
+        "zh": "光的路径受时空曲率影响，由此前景质量能够使远处天体的像畸变。",
+        "sourceIds": [
+          "ld22-astro",
+          "sc-lensing"
+        ]
+      }
+    ]
+  },
+  "gravitational-wave-astronomy": {
+    "essential": [
+      {
+        "id": "general-relativity",
+        "reason": "Time-dependent changes in spacetime can travel outward, providing a signal distinct from light emitted by a source.",
+        "zh": "时空中随时间变化的扰动可以向外传播，提供不同于天体所发光线的观测信号。",
+        "sourceIds": [
+          "ld22-astro",
+          "sc-waves"
+        ]
+      }
+    ]
+  },
+  "radio-astronomy": {
+    "essential": [
+      {
+        "id": "electromagnetic-waves",
+        "reason": "Place radio waves on the electromagnetic spectrum before comparing antenna measurements with optical observations.",
+        "zh": "先确定无线电波在电磁波谱中的位置，再比较天线测量与光学观测。",
+        "sourceIds": [
+          "ld22-astro",
+          "sc-radio"
+        ]
+      }
+    ]
+  },
+  "large-scale-structure": {
+    "essential": [
+      {
+        "id": "cosmic-expansion",
+        "reason": "Use the relationship between redshift and cosmic scale when interpreting three-dimensional maps of galaxy positions.",
+        "zh": "解读星系位置的三维地图时，需要理解红移与宇宙尺度之间的关系。",
+        "sourceIds": [
+          "ld22-astro",
+          "sc-structure"
+        ]
+      }
+    ]
+  },
+  "lcdm": {
+    "essential": [
+      {
+        "id": "dark-matter",
+        "reason": "Cold dark matter supplies a gravitating component whose clustering helps explain the distribution of galaxies.",
+        "zh": "冷暗物质提供会聚集的引力成分，其聚集有助于解释星系的分布。",
+        "sourceIds": [
+          "ld22-astro",
+          "sc-wmap"
+        ]
+      },
+      {
+        "id": "dark-energy",
+        "reason": "The cosmological constant in ΛCDM represents a particular model for the component associated with late accelerated expansion.",
+        "zh": "ΛCDM 中的宇宙学常数代表一种特定模型，用于描述与晚期加速膨胀有关的成分。",
+        "sourceIds": [
+          "ld22-astro",
+          "sc-wmap"
+        ]
+      }
+    ]
+  }
+}

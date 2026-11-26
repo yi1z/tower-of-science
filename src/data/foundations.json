@@ -1201,7 +1201,9 @@
     {
       "id": "optimization",
       "title": "Maxima & minima",
-      "aliases": [],
+      "aliases": [
+        "Mathematical optimization"
+      ],
       "discipline": "mathematics",
       "tags": [],
       "kind": "mathematics",
@@ -1496,8 +1498,7 @@
       "id": "bayes-theorem",
       "title": "Bayesian updating",
       "aliases": [
-        "Bayes theorem",
-        "conditional probability"
+        "Bayes theorem"
       ],
       "discipline": "mathematics",
       "tags": [],
