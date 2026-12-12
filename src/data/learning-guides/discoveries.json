@@ -1,0 +1,553 @@
+{
+  "ice-density": {
+    "essential": [
+      {
+        "id": "hydrostatics",
+        "reason": "Compare the weights of equal volumes of ice and water to predict which will float.",
+        "zh": "比较等体积冰和水的重量，判断谁能浮在上面。",
+        "sourceIds": [
+          "paths-ice-structure",
+          "ph-buoyancy"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "chemical-bonding",
+        "reason": "Look for the attractions that let one water molecule connect to its neighbors.",
+        "zh": "找出水分子与邻近分子相互吸引的原因。",
+        "sourceIds": [
+          "paths-ice-structure",
+          "ph-lewis"
+        ],
+        "goal": "Explain the crystal structure",
+        "goalZh": "解释晶体结构"
+      }
+    ]
+  },
+  "seismic-waves": {
+    "essential": [
+      {
+        "id": "seismology",
+        "reason": "Identify the time axis and the onset of shaking on a seismogram.",
+        "zh": "先找到地震记录的时间轴和振动开始的位置。",
+        "sourceIds": [
+          "paths-body-waves",
+          "paths-seismic-shadow",
+          "paths-oldham"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "elasticity",
+        "reason": "Compare the effects of squeezing a block and pushing its top sideways.",
+        "zh": "比较压缩物块和横向推动物块顶部的不同效果。",
+        "sourceIds": [
+          "paths-body-waves",
+          "xp-Hooke"
+        ],
+        "goal": "Distinguish compression from shear",
+        "goalZh": "区分压缩与剪切"
+      }
+    ]
+  },
+  "seismic-tomography": {
+    "essential": [
+      {
+        "id": "seismic-waves",
+        "reason": "Understand which arrival is being timed before comparing stations.",
+        "zh": "先明确测量的是哪种波的到达时间，再比较各台站的记录。",
+        "sourceIds": [
+          "paths-aki-lee"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "linear-algebra",
+        "reason": "Use a matrix to track how much of each path lies in each block.",
+        "zh": "用矩阵记录每条路径在各块体中的长度。",
+        "sourceIds": [
+          "paths-aki-lee",
+          "f-matrix"
+        ],
+        "goal": "Read a travel-time inversion",
+        "goalZh": "理解走时反演"
+      }
+    ]
+  },
+  "eclipse-geometry": {
+    "essential": [
+      {
+        "id": "sky-cycles",
+        "reason": "Picture the Sun, Earth and Moon at new moon and at full moon.",
+        "zh": "想一想朔和望时太阳、地球和月球各在什么位置。",
+        "sourceIds": [
+          "paths-eclipses",
+          "sc-ancient"
+        ]
+      }
+    ]
+  },
+  "heart-rhythm": {
+    "essential": [
+      {
+        "id": "blood-circulation",
+        "reason": "Trace where blood goes when the upper and lower chambers contract in turn.",
+        "zh": "沿着心房和心室依次收缩时的血流方向追踪血液。",
+        "sourceIds": [
+          "paths-heartbeat",
+          "le-circulation"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "membrane-potential",
+        "reason": "Connect the voltage across a membrane with the electrical activity of each beat.",
+        "zh": "把膜两侧的电位差与每次心跳的电活动联系起来。",
+        "sourceIds": [
+          "paths-heartbeat",
+          "ld22-bernstein"
+        ],
+        "goal": "Explore electrical timing",
+        "goalZh": "探究电活动的节律"
+      }
+    ]
+  },
+  "retina": {
+    "essential": [
+      {
+        "id": "membrane-potential",
+        "reason": "Track how closing a membrane channel changes the cell’s voltage.",
+        "zh": "追踪膜通道关闭如何改变细胞电位。",
+        "sourceIds": [
+          "paths-eyes",
+          "ld22-bernstein"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "synaptic-transmission",
+        "reason": "Follow the chemical message to the next retinal cell.",
+        "zh": "沿着化学信号追踪到下一个视网膜细胞。",
+        "sourceIds": [
+          "paths-eyes",
+          "le-synapse"
+        ],
+        "goal": "Follow a retinal circuit",
+        "goalZh": "追踪视网膜回路"
+      }
+    ]
+  },
+  "visual-cortex": {
+    "essential": [
+      {
+        "id": "retina",
+        "reason": "Start with how the eye turns light into a spatial pattern of signals.",
+        "zh": "从眼睛如何把光转化为具有空间分布的信号开始。",
+        "sourceIds": [
+          "paths-hubel",
+          "paths-eyes"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "action-potential",
+        "reason": "Read a train of spikes as evidence of changes in neural activity.",
+        "zh": "从一串尖峰脉冲判断神经活动的变化。",
+        "sourceIds": [
+          "paths-hubel",
+          "le-action"
+        ],
+        "goal": "Read a response curve",
+        "goalZh": "解读响应曲线"
+      }
+    ]
+  },
+  "pinhole": {
+    "essential": [
+      {
+        "id": "geometry",
+        "reason": "Trace two straight lines from opposite ends of an object through one point.",
+        "zh": "从物体的两端各画一条穿过同一点的直线。",
+        "sourceIds": [
+          "paths-pinhole",
+          "f-egypt"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "geometric-optics",
+        "reason": "Use rays to explain why the image is inverted.",
+        "zh": "用光线解释像为何倒立。",
+        "sourceIds": [
+          "paths-pinhole",
+          "ph-optics"
+        ],
+        "goal": "Predict image size and orientation",
+        "goalZh": "预测像的大小与方向"
+      }
+    ]
+  },
+  "digital-image-sensors": {
+    "essential": [
+      {
+        "id": "photoelectric-effect",
+        "reason": "Connect the energy of absorbed light with a measurable change in charge.",
+        "zh": "把吸收的光能和可测量的电荷变化联系起来。",
+        "sourceIds": [
+          "paths-nobel-2009",
+          "ph-photoelectric"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "semiconductor-band-theory",
+        "reason": "Compare a photon’s energy with the energy gap of the sensor material.",
+        "zh": "比较光子能量和传感器材料的带隙。",
+        "sourceIds": [
+          "paths-nobel-2009",
+          "ph-bands"
+        ],
+        "goal": "Investigate sensitivity to wavelength",
+        "goalZh": "研究对波长的敏感性"
+      }
+    ]
+  },
+  "color-reconstruction": {
+    "essential": [
+      {
+        "id": "digital-image-sensors",
+        "reason": "Separate the value recorded by a single site from the color of the final pixel.",
+        "zh": "区分单个位置记录的数值与最终像素的颜色。",
+        "sourceIds": [
+          "paths-demosaicing",
+          "paths-nobel-2009"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "sampling-theorem",
+        "reason": "Compare the spacing of color samples with the width of a stripe.",
+        "zh": "比较同色采样点的间距与条纹宽度。",
+        "sourceIds": [
+          "paths-demosaicing",
+          "xs-sampling-theorem"
+        ],
+        "goal": "Explain false colors in fine patterns",
+        "goalZh": "解释细密图案中的伪色"
+      }
+    ]
+  },
+  "lossy-compression": {
+    "essential": [
+      {
+        "id": "information-theory",
+        "reason": "Compare how many distinct values can be described by different numbers of bits.",
+        "zh": "比较不同比特数能表示多少种不同的值。",
+        "sourceIds": [
+          "paths-jpeg",
+          "sc-shannon"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "fourier-analysis",
+        "reason": "Picture spatial patterns as combinations of waves with different frequencies.",
+        "zh": "把空间图案看作不同频率的波的组合。",
+        "sourceIds": [
+          "paths-jpeg",
+          "f-fourier"
+        ],
+        "goal": "Understand the cosine transform",
+        "goalZh": "理解余弦变换"
+      }
+    ]
+  },
+  "timbre": {
+    "essential": [
+      {
+        "id": "oscillations",
+        "reason": "Compare a slow vibration with one that repeats twice as often.",
+        "zh": "比较一次缓慢的振动与频率是它两倍的振动。",
+        "sourceIds": [
+          "paths-timbre",
+          "xp-Huygens"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "fourier-analysis",
+        "reason": "Connect a peak in a spectrum with one component of a musical note.",
+        "zh": "把频谱中的一个峰与乐音的一个成分联系起来。",
+        "sourceIds": [
+          "paths-timbre",
+          "f-fourier"
+        ],
+        "goal": "Read a sound spectrum",
+        "goalZh": "解读声音频谱"
+      }
+    ]
+  },
+  "microphones": {
+    "essential": [
+      {
+        "id": "circuit-laws",
+        "reason": "Predict what happens to current as a resistance changes at fixed voltage.",
+        "zh": "判断电压固定时，电阻变化怎样影响电流。",
+        "sourceIds": [
+          "paths-recording",
+          "xs-circuit-laws"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "electromagnetic-induction",
+        "reason": "Follow the diaphragm’s movement through to a voltage in the coil.",
+        "zh": "从振膜运动追踪到线圈中的电压。",
+        "sourceIds": [
+          "paths-recording",
+          "ph-induction"
+        ],
+        "goal": "Explain a moving-coil microphone",
+        "goalZh": "解释动圈麦克风"
+      }
+    ]
+  },
+  "digital-audio": {
+    "essential": [
+      {
+        "id": "microphones",
+        "reason": "Identify what changes with time before choosing when to measure it.",
+        "zh": "先弄清什么量随时间变化，再确定何时测量。",
+        "sourceIds": [
+          "paths-pcm",
+          "paths-recording"
+        ]
+      },
+      {
+        "id": "binary-numbers",
+        "reason": "Count the levels available with two bits, then with three.",
+        "zh": "分别数一数两位和三位二进制数能表示多少级。",
+        "sourceIds": [
+          "paths-pcm",
+          "f-leibniz"
+        ]
+      }
+    ]
+  },
+  "optical-fibers": {
+    "essential": [
+      {
+        "id": "geometric-optics",
+        "reason": "Compare refraction and reflection at the boundary between two transparent materials.",
+        "zh": "比较两种透明介质交界处的折射和反射。",
+        "sourceIds": [
+          "paths-nobel-fibers",
+          "ph-optics"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "electromagnetic-waves",
+        "reason": "Consider how a wave fits across a narrow glass core.",
+        "zh": "思考波在狭窄玻璃纤芯横截面内如何分布。",
+        "sourceIds": [
+          "paths-nobel-fibers",
+          "xp-hertz"
+        ],
+        "goal": "Explore guided modes",
+        "goalZh": "探究导模"
+      }
+    ]
+  },
+  "resistive-heating": {
+    "essential": [
+      {
+        "id": "electric-charge",
+        "reason": "Distinguish the amount of charge from the rate at which it flows.",
+        "zh": "区分电荷量和电荷流动的速率。",
+        "sourceIds": [
+          "paths-joule-heating",
+          "ph-coulomb"
+        ]
+      }
+    ]
+  },
+  "incandescent-lamp": {
+    "essential": [
+      {
+        "id": "resistive-heating",
+        "reason": "Compare the power dissipated in a thin filament and a thick connecting wire.",
+        "zh": "比较细灯丝和粗连接导线的耗散功率。",
+        "sourceIds": [
+          "paths-light-bulb",
+          "paths-joule-heating"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "combustion-oxygen",
+        "reason": "Explain what would happen to a hot carbon thread exposed to air.",
+        "zh": "解释炽热碳丝暴露在空气中会怎样。",
+        "sourceIds": [
+          "paths-light-bulb",
+          "ph-oxygen-history"
+        ],
+        "goal": "Explain the sealed bulb",
+        "goalZh": "解释灯泡为何要密封"
+      }
+    ]
+  },
+  "photovoltaic-cells": {
+    "essential": [
+      {
+        "id": "semiconductor-band-theory",
+        "reason": "See why some wavelengths can generate charge carriers and others pass through.",
+        "zh": "理解为什么某些波长能产生载流子，另一些却会透过材料。",
+        "sourceIds": [
+          "paths-solar",
+          "ph-bands"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "energy-conservation",
+        "reason": "Trace energy from sunlight to useful electrical output and losses.",
+        "zh": "追踪阳光能量如何变成有用电能和各种损耗。",
+        "sourceIds": [
+          "paths-solar",
+          "ph-energy"
+        ],
+        "goal": "Calculate cell efficiency",
+        "goalZh": "计算电池效率"
+      }
+    ]
+  },
+  "map-projections": {
+    "essential": [
+      {
+        "id": "geometry",
+        "reason": "Draw meridians on a globe and notice how their spacing changes.",
+        "zh": "在球面上画经线，观察它们的间距如何变化。",
+        "sourceIds": [
+          "paths-projections",
+          "f-egypt"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "trigonometry",
+        "reason": "Use a right triangle through Earth’s center to compare the radii of latitude circles.",
+        "zh": "利用通过地心的直角三角形比较各纬线圈的半径。",
+        "sourceIds": [
+          "paths-projections",
+          "f-trig"
+        ],
+        "goal": "Calculate map scale",
+        "goalZh": "计算地图比例尺"
+      }
+    ]
+  },
+  "qr-codes": {
+    "essential": [
+      {
+        "id": "binary-numbers",
+        "reason": "Try representing a short number with a row of dark and light squares.",
+        "zh": "试着用一排深浅色方格表示一个小整数。",
+        "sourceIds": [
+          "paths-qr-history",
+          "f-leibniz"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "reed-solomon",
+        "reason": "Find out how extra symbols let a reader recover some missing information.",
+        "zh": "了解额外的符号怎样帮助读取设备找回部分缺失信息。",
+        "sourceIds": [
+          "paths-qr-history",
+          "paths-qr-recovery"
+        ],
+        "goal": "Investigate scratches on a label",
+        "goalZh": "研究标签上的划痕"
+      }
+    ]
+  },
+  "reed-solomon": {
+    "essential": [
+      {
+        "id": "error-correction",
+        "reason": "Compare detecting a wrong symbol with identifying its correct value.",
+        "zh": "比较发现一个符号有误与找出它的正确值有何不同。",
+        "sourceIds": [
+          "paths-reed-solomon",
+          "sc-hamming"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "algebra",
+        "reason": "Start with a line fixed by two points, then extend that reasoning to higher degrees.",
+        "zh": "先想象两点确定一条直线，再把思路推广到更高次多项式。",
+        "sourceIds": [
+          "paths-reed-solomon",
+          "f-khwarizmi"
+        ],
+        "goal": "Reconstruct a polynomial",
+        "goalZh": "重建多项式"
+      }
+    ]
+  },
+  "pagerank": {
+    "essential": [
+      {
+        "id": "graph-theory",
+        "reason": "Sketch a few pages and distinguish links coming in from links going out.",
+        "zh": "画出几个网页，区分指向它们的链接和从它们发出的链接。",
+        "sourceIds": [
+          "paths-pagerank",
+          "f-euler"
+        ]
+      },
+      {
+        "id": "probability",
+        "reason": "Work out the probability of following one of several equally likely links.",
+        "zh": "求出若干个等可能的链接中某个链接被点击的概率。",
+        "sourceIds": [
+          "paths-pagerank",
+          "f-pascal"
+        ]
+      }
+    ],
+    "optional": [
+      {
+        "id": "linear-algebra",
+        "reason": "Write each page’s outgoing fractions in a column and multiply by the vector of current scores.",
+        "zh": "把每个网页分出的比例写成一列，再乘以当前的分数向量。",
+        "sourceIds": [
+          "paths-pagerank",
+          "f-matrix"
+        ],
+        "goal": "Compute repeated updates",
+        "goalZh": "计算多轮更新"
+      }
+    ]
+  }
+}

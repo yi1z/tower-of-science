@@ -1,0 +1,2222 @@
+{
+  "concepts": [
+    {
+      "id": "ice-density",
+      "title": "Ice structure and density",
+      "aliases": [
+        "Why ice floats"
+      ],
+      "discipline": "chemistry",
+      "branchId": "chemistry-structure",
+      "tags": [
+        "hydrogen bonds"
+      ],
+      "kind": "concept",
+      "date": {
+        "year": 1935,
+        "label": "1935",
+        "precision": "exact",
+        "note": "Pauling’s account of how hydrogen atoms can be arranged in ice marks one step in explaining its structure."
+      },
+      "summary": "In ordinary ice, hydrogen bonds hold water molecules in an open framework. The same mass of liquid water near freezing occupies less space, so ice floats.",
+      "problem": "Why does a pond freeze at the surface while fish still swim below?",
+      "development": "Fresh water sinks as it cools toward 4 °C. Below that temperature further cooling makes it less dense. At the surface, freezing locks each molecule into a pattern with four neighbors. Pauling showed that many arrangements of the hydrogens can fit the same oxygen framework.",
+      "limitations": "Pressure can stabilize other forms of ice with much closer packing. Dissolved salts also change the freezing point.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Linus Pauling",
+          "role": "Used the possible arrangements of hydrogen atoms to explain a puzzle about the entropy of ice."
+        }
+      ],
+      "sourceIds": [
+        "paths-ice-structure",
+        "paths-pauling"
+      ],
+      "claimSources": {
+        "summary": [
+          "paths-ice-structure"
+        ],
+        "history": [
+          "paths-ice-structure",
+          "paths-pauling"
+        ]
+      },
+      "example": "An ice cube with 92% of the density of fresh water settles with about 92% of its volume submerged. That much displaced water balances its weight.",
+      "representation": {
+        "kind": "formula",
+        "expression": "ρ = m / V",
+        "explanation": "Density ρ is the mass m in a volume V. Increasing volume at the same mass lowers density.",
+        "sourceIds": [
+          "paths-ice-structure"
+        ]
+      },
+      "relatedBranchIds": [
+        "physics-mechanics",
+        "earth-water"
+      ],
+      "historicalSetting": "Ice behaves oddly for a solid. At ordinary pressure it expands on forming, while many familiar liquids shrink as they freeze. Researchers worked out how its molecules fit together to explain that observation."
+    },
+    {
+      "id": "seismic-waves",
+      "title": "Seismic P and S waves",
+      "aliases": [
+        "Body waves",
+        "P waves",
+        "S waves",
+        "P and S waves"
+      ],
+      "discipline": "earth",
+      "branchId": "earth-geology",
+      "tags": [
+        "earthquakes"
+      ],
+      "kind": "discovery",
+      "date": {
+        "year": 1897,
+        "label": "1897",
+        "precision": "exact",
+        "note": "The date marks Oldham’s recognition of distinct arrivals in seismograms. Elastic wave theory came earlier."
+      },
+      "summary": "P waves squeeze and stretch rock along their path. S waves move it sideways relative to the path. In the same solid rock P waves travel faster.",
+      "problem": "Why can a single earthquake leave several distinct bursts on one recorder?",
+      "development": "Comparing distant seismograms, Oldham picked out two early arrivals. The first fits compression, the second shear. Liquids resist compression but cannot sustain the shear needed to carry ordinary S waves. Missing arrivals thus tell us something about the material in the way.",
+      "limitations": "Waves bend and can change type at layer boundaries. A single arrival time rarely identifies a unique route.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Richard Dixon Oldham",
+          "role": "Distinguished two sets of early tremors from the later large waves on earthquake records."
+        }
+      ],
+      "sourceIds": [
+        "paths-body-waves",
+        "paths-seismic-shadow",
+        "paths-oldham"
+      ],
+      "claimSources": {
+        "summary": [
+          "paths-body-waves",
+          "paths-seismic-shadow"
+        ],
+        "history": [
+          "paths-oldham"
+        ]
+      },
+      "example": "Over 60 km of uniform rock, a P wave at 6 km/s arrives in 10 seconds. An S wave at 3 km/s arrives 10 seconds later.",
+      "representation": {
+        "kind": "formula",
+        "expression": "t = d / v",
+        "explanation": "For a straight path of length d at constant speed v, travel time t grows with distance.",
+        "sourceIds": [
+          "paths-body-waves"
+        ]
+      },
+      "relatedBranchIds": [
+        "physics-mechanics",
+        "methods-instruments"
+      ],
+      "historicalSetting": "Once instruments could record distant earthquakes, observers could compare the order and spacing of arrivals across stations instead of relying on accounts of shaking."
+    },
+    {
+      "id": "seismic-tomography",
+      "title": "Seismic tomography",
+      "aliases": [
+        "Travel-time tomography"
+      ],
+      "discipline": "earth",
+      "branchId": "earth-geology",
+      "tags": [
+        "Earth imaging"
+      ],
+      "kind": "method",
+      "date": {
+        "year": 1976,
+        "label": "1976",
+        "precision": "exact",
+        "note": "Aki and Lee published an early three-dimensional reconstruction using local earthquakes in California."
+      },
+      "summary": "Earthquakes send waves through overlapping paths. Comparing arrival times with predictions gives a three-dimensional estimate of where waves travel faster or slower.",
+      "problem": "If a wave arrives late, which part of its long journey slowed it down?",
+      "development": "Aki and Lee divided the ground into blocks and predicted P-wave times for a simple starting model. They adjusted the block speeds and earthquake locations together. Paths crossing at different angles helped separate the effect of one block from that of its neighbors.",
+      "limitations": "A poorly sampled block may look smooth simply because the data cannot resolve it. Temperature and composition can both affect speed.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Keiiti Aki and W. H. K. Lee",
+          "role": "Estimated speed variations beneath an array of instruments in Bear Valley."
+        }
+      ],
+      "sourceIds": [
+        "paths-aki-lee"
+      ],
+      "claimSources": {
+        "summary": [
+          "paths-aki-lee"
+        ],
+        "history": [
+          "paths-aki-lee"
+        ]
+      },
+      "example": "If several late paths cross one block and nearby on-time paths miss it, a lower speed in that block is a hypothesis to test.",
+      "representation": {
+        "kind": "formula",
+        "expression": "Δt = t_{o} − t_{p}",
+        "explanation": "Subtract predicted time p from observed time o. A positive difference means the wave arrived later than predicted.",
+        "sourceIds": [
+          "paths-aki-lee"
+        ]
+      },
+      "relatedBranchIds": [
+        "methods-inference",
+        "math-analysis"
+      ],
+      "historicalSetting": "Earthquake locations were often estimated by assuming a wave speed. A dense network of instruments made it possible to ask what the same observations could reveal about the speed itself."
+    },
+    {
+      "id": "eclipse-geometry",
+      "title": "Eclipse geometry",
+      "aliases": [
+        "Orbital nodes",
+        "Solar eclipse",
+        "Lunar eclipse"
+      ],
+      "discipline": "astronomy",
+      "branchId": "astronomy-observation",
+      "tags": [
+        "Moon"
+      ],
+      "kind": "concept",
+      "date": {
+        "year": -750,
+        "label": "c. 750 BCE",
+        "precision": "approximate",
+        "note": "This approximate date marks surviving Babylonian eclipse records from the eighth century BCE. The modern orbital explanation came later."
+      },
+      "summary": "The Moon’s orbit tilts about five degrees relative to Earth’s orbital plane. Eclipses require a new or full moon close to a crossing of those planes, called a node.",
+      "problem": "The Moon goes around Earth about once a month. Why do we wait so long between eclipses?",
+      "development": "Long records revealed repeating intervals between similar eclipses. The tilt explains the gaps. At most new moons, the Moon’s shadow passes above or below Earth. Near a node that shadow can reach Earth. At full moon near a node, the Moon can pass through Earth’s shadow.",
+      "limitations": "Alignment alone cannot tell a particular town whether it will see totality. That requires the sizes, distances and exact shadow path.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Babylonian sky observers",
+          "role": "Recorded when eclipses occurred, making it possible to compare events across generations."
+        }
+      ],
+      "sourceIds": [
+        "paths-eclipses",
+        "paths-saros",
+        "paths-babylonian-observations"
+      ],
+      "claimSources": {
+        "summary": [
+          "paths-eclipses",
+          "paths-saros"
+        ],
+        "history": [
+          "paths-eclipses",
+          "paths-saros",
+          "paths-babylonian-observations"
+        ]
+      },
+      "example": "A new moon far from both nodes still has its dark side toward us. Its shadow misses Earth, so no solar eclipse occurs.",
+      "representation": {
+        "kind": "definition",
+        "expression": "Node",
+        "explanation": "Either place where the lunar orbit crosses the plane of Earth’s orbit around the Sun.",
+        "sourceIds": [
+          "paths-eclipses"
+        ]
+      },
+      "relatedBranchIds": [
+        "math-geometry"
+      ],
+      "historicalSetting": "Babylonian observers recorded the timing and duration of eclipses. Long before computers, comparing records over many years offered clues to when similar conditions might return."
+    },
+    {
+      "id": "heart-rhythm",
+      "title": "The rhythm of the heart",
+      "aliases": [
+        "Sinoatrial node",
+        "Heartbeat",
+        "Heart rhythm",
+        "SA node"
+      ],
+      "discipline": "biology",
+      "branchId": "biology-physiology",
+      "tags": [
+        "pacemaker cells"
+      ],
+      "kind": "discovery",
+      "date": {
+        "year": 1907,
+        "label": "1907",
+        "precision": "exact",
+        "note": "Keith and Flack described the sinus node in 1907. Later recordings established its role in setting the pace."
+      },
+      "summary": "A small group of cells in the right atrium normally sets the rhythm. Each electrical signal travels through the heart in a sequence that coordinates filling and pumping.",
+      "problem": "How do four chambers keep time when we never have to think about the next beat?",
+      "development": "A search for specialized tissue revealed the sinus node. Its pacemaker cells repeatedly build up an electrical change that triggers a signal. The signal spreads across the upper chambers and pauses briefly at the atrioventricular node. It then reaches the lower chambers, which squeeze blood out.",
+      "limitations": "Nerves and hormones can change the pace. The timing of electrical signals alone cannot tell us how much blood each beat moves.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Arthur Keith and Martin Flack",
+          "role": "Identified a distinctive patch of tissue in the wall of the right atrium."
+        }
+      ],
+      "sourceIds": [
+        "paths-heartbeat",
+        "paths-keith-flack"
+      ],
+      "claimSources": {
+        "summary": [
+          "paths-heartbeat"
+        ],
+        "history": [
+          "paths-keith-flack"
+        ]
+      },
+      "example": "At a steady pace of one signal every three quarters of a second, there are 80 cycles in a minute.",
+      "representation": {
+        "kind": "definition",
+        "expression": "Pacemaker",
+        "explanation": "A group of cells whose spontaneous electrical activity sets the pace for other cells.",
+        "sourceIds": [
+          "paths-heartbeat"
+        ]
+      },
+      "relatedBranchIds": [
+        "biology-cells"
+      ],
+      "historicalSetting": "Anatomists knew the heart had specialized pathways for carrying an impulse from one chamber to the next. That left the puzzle of where the first impulse arose."
+    },
+    {
+      "id": "retina",
+      "title": "How the retina detects light",
+      "aliases": [
+        "Phototransduction"
+      ],
+      "discipline": "biology",
+      "branchId": "biology-physiology",
+      "tags": [
+        "rods and cones"
+      ],
+      "kind": "discovery",
+      "date": {
+        "year": 1935,
+        "label": "1935",
+        "precision": "exact",
+        "note": "Wald published measurements of vitamin A in eye tissues. This is one milestone in the study of visual pigments."
+      },
+      "summary": "Rods and cones in the retina contain pigments that respond to light. A molecular change alters an electrical signal, allowing retinal circuits to relay information to the brain.",
+      "problem": "How does a photon striking the back of an eye change what a nerve sends to the brain?",
+      "development": "Wald’s research linked vitamin A to vision. A molecule derived from it changes shape when it absorbs light. The resulting chain of reactions closes channels in the receptor membrane. Its voltage changes and it releases less chemical messenger. Other retinal cells compare these signals before they leave the eye.",
+      "limitations": "A single receptor cannot tell a change in wavelength from a change in intensity. Color depends on comparisons across receptor types.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "George Wald",
+          "role": "Investigated vitamin A and the chemistry of visual pigments."
+        }
+      ],
+      "sourceIds": [
+        "paths-eyes",
+        "paths-phototransduction",
+        "paths-wald"
+      ],
+      "claimSources": {
+        "summary": [
+          "paths-eyes",
+          "paths-phototransduction"
+        ],
+        "history": [
+          "paths-eyes",
+          "paths-phototransduction",
+          "paths-wald"
+        ]
+      },
+      "example": "In dim light, rods can help you spot a flower even when its red petals are hard to distinguish from green leaves.",
+      "representation": {
+        "kind": "definition",
+        "expression": "Phototransduction",
+        "explanation": "The conversion of absorbed light into a change in a photoreceptor’s electrical activity.",
+        "sourceIds": [
+          "paths-eyes"
+        ]
+      },
+      "relatedBranchIds": [
+        "chemistry-biochemistry",
+        "biology-cells"
+      ],
+      "historicalSetting": "Researchers knew that light could bleach the purple pigment of rods. Following what appeared and disappeared during bleaching gave them a way to investigate the chemistry of seeing."
+    },
+    {
+      "id": "visual-cortex",
+      "title": "The visual cortex",
+      "aliases": [
+        "Orientation selectivity"
+      ],
+      "discipline": "biology",
+      "branchId": "biology-physiology",
+      "tags": [
+        "receptive fields"
+      ],
+      "kind": "discovery",
+      "date": {
+        "year": 1959,
+        "label": "1959",
+        "precision": "exact",
+        "note": "Hubel and Wiesel reported the responses of individual cells in the visual cortex of cats."
+      },
+      "summary": "Many neurons in the primary visual cortex respond strongly to an edge at a particular angle in one small part of the scene. Together they encode patterns across the visual field.",
+      "problem": "How could signals about local brightness help the brain locate the edge of a door?",
+      "development": "A spot of light produced little response from some cells. When Hubel and Wiesel changed the shape and angle of the stimulus, a narrow bar could elicit a burst of impulses. Aligning inputs from several smaller regions offers one explanation for this selectivity.",
+      "limitations": "Knowing where a few edges lie does not explain how we recognize a face. More visual areas and interactions contribute.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "David Hubel and Torsten Wiesel",
+          "role": "Mapped the positions and angles of edges that produced strong responses in visual neurons."
+        }
+      ],
+      "sourceIds": [
+        "paths-hubel",
+        "paths-hubel-wiesel"
+      ],
+      "claimSources": {
+        "summary": [
+          "paths-hubel"
+        ],
+        "history": [
+          "paths-hubel-wiesel"
+        ]
+      },
+      "example": "A cell that responds to a vertical bar may fall quiet if you rotate the bar a quarter turn and leave its center fixed.",
+      "representation": {
+        "kind": "definition",
+        "expression": "Receptive field",
+        "explanation": "The region of the visual field in which a stimulus can alter a particular neuron’s response.",
+        "sourceIds": [
+          "paths-hubel"
+        ]
+      },
+      "relatedBranchIds": [
+        "society-psychology"
+      ],
+      "historicalSetting": "Studies of the retina had shown how a small spot of light could affect a single cell. Applying the same test to the brain revealed how differently later stages of vision handle a scene."
+    },
+    {
+      "id": "pinhole",
+      "title": "Pinhole image formation",
+      "aliases": [
+        "Camera obscura",
+        "Pinhole camera"
+      ],
+      "discipline": "physics",
+      "branchId": "physics-fields",
+      "tags": [
+        "optics"
+      ],
+      "kind": "method",
+      "date": {
+        "year": 1021,
+        "label": "c. 1021",
+        "precision": "approximate",
+        "note": "The date places Ibn al-Haytham’s dark-room studies in the early eleventh century. People had observed the effect much earlier."
+      },
+      "summary": "A tiny opening in a dark box lets a narrow bundle of rays through from each point outside. Where the bundles land on the back wall, they form an upside-down image.",
+      "problem": "Why does a small hole make a picture while an open window usually just brightens the room?",
+      "development": "Dark-room observations showed how separate lights made separate patches on a wall. A ray from the top of a tree travels downward through the opening. One from its trunk travels upward. Widen the hole and each patch grows, letting in more light but mixing neighboring details.",
+      "limitations": "Once the opening becomes very small, wave spreading called diffraction blurs the image again.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Ibn al-Haytham",
+          "role": "Investigated light passing through small openings into a dark room."
+        }
+      ],
+      "sourceIds": [
+        "paths-pinhole",
+        "paths-dark-room"
+      ],
+      "claimSources": {
+        "summary": [
+          "paths-pinhole"
+        ],
+        "history": [
+          "paths-dark-room"
+        ]
+      },
+      "example": "The little gaps between leaves can project many tiny crescents on the ground during a partial solar eclipse.",
+      "representation": {
+        "kind": "formula",
+        "expression": "h / H = d / D",
+        "explanation": "For an upright object of height H a distance D away, the image height measured without its sign is h on a screen d behind the hole.",
+        "sourceIds": [
+          "paths-pinhole"
+        ]
+      },
+      "relatedBranchIds": [
+        "math-geometry",
+        "methods-instruments"
+      ],
+      "historicalSetting": "Before photographs could preserve a scene, a dark room made the path of light visible. Covering one of several lamps outside removed just one bright patch inside."
+    },
+    {
+      "id": "digital-image-sensors",
+      "title": "Digital image sensors",
+      "aliases": [
+        "Charge-coupled device",
+        "CCD",
+        "CMOS"
+      ],
+      "discipline": "engineering",
+      "branchId": "engineering-electrical",
+      "tags": [
+        "CCD"
+      ],
+      "kind": "instrument",
+      "date": {
+        "year": 1969,
+        "label": "1969",
+        "precision": "exact",
+        "note": "Boyle and Smith sketched the charge-coupled device. Later engineers turned it into practical cameras."
+      },
+      "summary": "A grid of sensitive sites collects charge as light falls on it. Electronics measure the charge at each site and turn those measurements into numbers that describe a picture.",
+      "problem": "How can a camera keep an image after the light that made it has gone?",
+      "development": "Boyle and Smith were considering electronic memory. They realized that changing voltages could move small packets of charge along a row. In a CCD camera, exposure builds a pattern of charge and readout passes the packets in order to a measuring circuit. Modern CMOS sensors use a different readout arrangement.",
+      "limitations": "A site can fill up in bright light. Once full, it cannot record how much brighter the scene becomes. Very small signals can be lost in noise.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Willard Boyle and George Smith",
+          "role": "Designed a way to move packets of charge across a semiconductor surface."
+        }
+      ],
+      "sourceIds": [
+        "paths-nobel-2009",
+        "paths-smith"
+      ],
+      "claimSources": {
+        "summary": [
+          "paths-nobel-2009"
+        ],
+        "history": [
+          "paths-nobel-2009",
+          "paths-smith"
+        ]
+      },
+      "example": "If two sites receive the same steady light, doubling exposure time roughly doubles collected charge until the sites approach saturation.",
+      "representation": {
+        "kind": "definition",
+        "expression": "Readout",
+        "explanation": "The step that retrieves a measurement from each site while preserving its position in the image.",
+        "sourceIds": [
+          "paths-nobel-2009"
+        ]
+      },
+      "relatedBranchIds": [
+        "physics-quantum",
+        "materials-functional"
+      ],
+      "historicalSetting": "Film stores a scene through changes in a light-sensitive coating. Engineers sought a way to read out the picture electrically, so it could be transmitted and processed directly."
+    },
+    {
+      "id": "color-reconstruction",
+      "title": "Reconstructing color from sensor data",
+      "aliases": [
+        "Demosaicing",
+        "Bayer filter",
+        "Color filter array"
+      ],
+      "discipline": "computing",
+      "branchId": "computing-algorithms",
+      "tags": [
+        "Bayer filter"
+      ],
+      "kind": "method",
+      "date": {
+        "year": 1976,
+        "label": "1976",
+        "precision": "exact",
+        "note": "The date marks the grant of Bayer’s color imaging array patent. Many reconstruction algorithms followed."
+      },
+      "summary": "A common sensor measures just one color band at each site. Demosaicing estimates the other two components from neighbors to produce a red, green and blue value at every position.",
+      "problem": "How can a camera produce millions of full-color pixels when most sites never measure red light directly?",
+      "development": "Bayer arranged tiny filters in repeating squares containing one red, two green and one blue filter. A simple estimate averages nearby samples of the missing color. More elaborate filters use changes across multiple channels to avoid smearing sharp boundaries.",
+      "limitations": "Fine stripes can create false colors. More than one scene can match the same set of measurements.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Bryce Bayer",
+          "role": "Designed an array with twice as many green samples as red or blue samples."
+        }
+      ],
+      "sourceIds": [
+        "paths-demosaicing",
+        "paths-bayer"
+      ],
+      "claimSources": {
+        "summary": [
+          "paths-demosaicing"
+        ],
+        "history": [
+          "paths-demosaicing",
+          "paths-bayer"
+        ]
+      },
+      "example": "At an interior red site, the four nearest green samples are 20, 24, 28 and 32. Their mean gives an estimated green value of 26.",
+      "representation": {
+        "kind": "formula",
+        "expression": "G ≈ (G_{1} + G_{2} + G_{3} + G_{4}) / 4",
+        "explanation": "This simple interpolation uses the four adjacent green sites around a red or blue site.",
+        "sourceIds": [
+          "paths-demosaicing"
+        ]
+      },
+      "relatedBranchIds": [
+        "engineering-electrical"
+      ],
+      "historicalSetting": "One route to color photography used separate images for different colors. Placing the filters on a single sensor eased the task of lining up the images but created gaps in the color record."
+    },
+    {
+      "id": "lossy-compression",
+      "title": "Lossy image compression",
+      "aliases": [
+        "JPEG compression"
+      ],
+      "discipline": "computing",
+      "branchId": "computing-information",
+      "tags": [
+        "quantization"
+      ],
+      "kind": "method",
+      "date": {
+        "year": 1992,
+        "label": "1992",
+        "precision": "exact",
+        "note": "The international still-image standard T.81 specified widely used JPEG coding processes."
+      },
+      "summary": "Lossy compression saves space by discarding some distinctions in an image. In common JPEG files the encoder rounds values that describe how brightness or color varies across a small block.",
+      "problem": "Why does a photograph still look familiar when its file shrinks to a fraction of its original size?",
+      "development": "A common JPEG encoder splits each component into blocks of eight by eight samples. A cosine transform expresses each block as a mixture of patterns. Coarse rounding can turn many small coefficients into zeros, which are economical to code. Decoding reconstructs an approximation from the retained values.",
+      "limitations": "Strong compression can reveal block boundaries and ripples near edges. A lossless format is preferable when every original sample must survive.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Joint Photographic Experts Group",
+          "role": "Standardized ways to encode still images at different levels of fidelity."
+        }
+      ],
+      "sourceIds": [
+        "paths-jpeg",
+        "paths-itu-t81"
+      ],
+      "claimSources": {
+        "summary": [
+          "paths-jpeg"
+        ],
+        "history": [
+          "paths-itu-t81"
+        ]
+      },
+      "example": "With a rounding step of ten, 52 and 54 both reconstruct as 50. A decoder cannot tell which value came first.",
+      "representation": {
+        "kind": "definition",
+        "expression": "Quantization",
+        "explanation": "Mapping many possible input values to a smaller set of allowed levels.",
+        "sourceIds": [
+          "paths-jpeg"
+        ]
+      },
+      "relatedBranchIds": [
+        "computing-algorithms"
+      ],
+      "historicalSetting": "As digital images moved between devices, engineers needed an agreed way to trade file size against visible detail and to decode the results on another machine."
+    },
+    {
+      "id": "timbre",
+      "title": "Timbre and harmonics",
+      "aliases": [
+        "Tone color"
+      ],
+      "discipline": "physics",
+      "branchId": "physics-mechanics",
+      "tags": [
+        "sound"
+      ],
+      "kind": "concept",
+      "date": {
+        "year": 1863,
+        "label": "1863",
+        "precision": "exact",
+        "note": "Helmholtz published his study of musical sounds and hearing."
+      },
+      "summary": "Timbre is what lets us distinguish two sounds at the same pitch and loudness. It depends on the mixture of frequencies and on how the sound starts, changes and fades.",
+      "problem": "How can you recognize a violin playing the very same note as a flute?",
+      "development": "A resonator responds especially strongly to one frequency. Helmholtz used this property to listen for the components hidden inside a note. Many instruments produce harmonics, vibrations at whole-number multiples of a basic frequency. Their relative strengths help give each instrument its sound.",
+      "limitations": "The first instant of a bowed or plucked note can give away the instrument. A steady mixture of harmonics misses that clue.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Hermann von Helmholtz",
+          "role": "Used resonators to pick out individual components of complex sounds."
+        }
+      ],
+      "sourceIds": [
+        "paths-timbre",
+        "paths-helmholtz"
+      ],
+      "claimSources": {
+        "summary": [
+          "paths-timbre"
+        ],
+        "history": [
+          "paths-helmholtz"
+        ]
+      },
+      "example": "Keep a 220 Hz tone and add a quieter 440 Hz tone. The note takes on a different color even though the basic frequency stays at 220 Hz.",
+      "representation": {
+        "kind": "formula",
+        "expression": "f_{n} = n f_{1}",
+        "explanation": "The nth harmonic has n times the frequency of the fundamental, for positive whole numbers n.",
+        "sourceIds": [
+          "paths-timbre"
+        ]
+      },
+      "relatedBranchIds": [
+        "math-analysis",
+        "society-psychology"
+      ],
+      "historicalSetting": "Nineteenth-century acousticians wanted to connect what a listener heard with what a vibrating string or column of air actually did."
+    },
+    {
+      "id": "microphones",
+      "title": "Microphones",
+      "aliases": [
+        "Sound transducer",
+        "Microphone"
+      ],
+      "discipline": "engineering",
+      "branchId": "engineering-electrical",
+      "tags": [
+        "audio recording"
+      ],
+      "kind": "instrument",
+      "date": {
+        "year": 1877,
+        "label": "1877",
+        "precision": "exact",
+        "note": "The date marks Edison’s carbon-button transmitter, one of several designs developed for early telephones."
+      },
+      "summary": "A microphone changes variations in air pressure into a varying electrical signal. A thin moving surface called a diaphragm often makes the first step possible.",
+      "problem": "How can the rise and fall of a voice travel along a wire?",
+      "development": "Edison noticed that a carbon contact changed resistance when disturbed. Putting it under a diaphragm let speech control the current from a battery. A moving-coil microphone works differently. Its diaphragm moves a coil in a magnetic field and generates a voltage.",
+      "limitations": "A diaphragm responds more readily to some frequencies than others. A recording can therefore change the timbre of a voice.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Thomas Edison",
+          "role": "Used a pressure-sensitive carbon contact to vary the current in a telephone circuit."
+        }
+      ],
+      "sourceIds": [
+        "paths-recording",
+        "paths-edison"
+      ],
+      "claimSources": {
+        "summary": [
+          "paths-recording"
+        ],
+        "history": [
+          "paths-recording",
+          "paths-edison"
+        ]
+      },
+      "example": "A longer silence leaves the microphone powered but produces little variation in its signal. Speaking again creates a changing waveform.",
+      "representation": {
+        "kind": "definition",
+        "expression": "Transducer",
+        "explanation": "A device that converts a physical input such as pressure changes into a signal in another form.",
+        "sourceIds": [
+          "paths-recording"
+        ]
+      },
+      "relatedBranchIds": [
+        "physics-mechanics"
+      ],
+      "historicalSetting": "The first telephones had to turn tiny pressure variations into signals strong enough to travel along a line. A faulty carbon contact suggested a useful way to do this."
+    },
+    {
+      "id": "digital-audio",
+      "title": "Digital audio encoding",
+      "aliases": [
+        "Pulse code modulation",
+        "PCM",
+        "Audio sampling"
+      ],
+      "discipline": "computing",
+      "branchId": "computing-information",
+      "tags": [
+        "PCM"
+      ],
+      "kind": "method",
+      "date": {
+        "year": 1937,
+        "label": "1937",
+        "precision": "exact",
+        "note": "Alec Reeves developed his idea for pulse code modulation before his subsequent patent filings."
+      },
+      "summary": "Pulse code modulation measures a signal at regular intervals, rounds each measurement to an allowed level, then records the level as a number.",
+      "problem": "How can a sequence of whole numbers preserve a voice that changes continuously?",
+      "development": "Reeves wanted telephone signals to survive a long journey through noisy equipment. A receiver that can distinguish the code symbols can regenerate them. More samples per second capture faster variations, while more bits per sample allow finer distinctions in level.",
+      "limitations": "Frequencies too high for the sampling rate can masquerade as lower ones. Rounding also introduces small errors.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Alec Reeves",
+          "role": "Proposed transmitting coded measurements of a telephone signal."
+        }
+      ],
+      "sourceIds": [
+        "paths-pcm",
+        "paths-reeves"
+      ],
+      "claimSources": {
+        "summary": [
+          "paths-pcm"
+        ],
+        "history": [
+          "paths-reeves"
+        ]
+      },
+      "example": "At 8,000 samples per second and eight bits per sample, one uncompressed channel requires 64,000 bits per second before overhead.",
+      "representation": {
+        "kind": "formula",
+        "expression": "R = f_{s} × b × c",
+        "explanation": "The raw bit rate R equals samples per second per channel times bits per sample b times the channel count c.",
+        "sourceIds": [
+          "paths-pcm"
+        ]
+      },
+      "relatedBranchIds": [
+        "engineering-electrical"
+      ],
+      "historicalSetting": "A telephone amplifier boosts noise along with speech. Encoding measurements as distinct symbols offered engineers a different way to carry sound across long lines."
+    },
+    {
+      "id": "optical-fibers",
+      "title": "Optical fibers for communication",
+      "aliases": [
+        "Fiber optics",
+        "Optical fibres",
+        "Total internal reflection"
+      ],
+      "discipline": "engineering",
+      "branchId": "engineering-electrical",
+      "tags": [
+        "light signals"
+      ],
+      "kind": "instrument",
+      "date": {
+        "year": 1966,
+        "label": "1966",
+        "precision": "exact",
+        "note": "Kao and Hockham analyzed the potential of low-loss glass fibers for telecommunications."
+      },
+      "summary": "A glass core surrounded by material of lower refractive index guides light along a fiber. Pulses of light carry information over great distances when little light is lost.",
+      "problem": "Why did early glass fibers carry light around corners but lose almost all of it after a short distance?",
+      "development": "The boundary between core and cladding can reflect light back into the core. Even well-guided light can be absorbed. Kao and Hockham argued that impurities accounted for much of the loss. Purifying the glass became a way to extend the distance between signal boosters.",
+      "limitations": "Some light is scattered even in pure glass. Pulses can also spread in time until adjacent signals overlap.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Charles Kao and George Hockham",
+          "role": "Explained how reducing glass impurities could make long-distance optical communication practical."
+        }
+      ],
+      "sourceIds": [
+        "paths-nobel-fibers",
+        "paths-nobel-2009"
+      ],
+      "claimSources": {
+        "summary": [
+          "paths-nobel-fibers"
+        ],
+        "history": [
+          "paths-nobel-fibers",
+          "paths-nobel-2009"
+        ]
+      },
+      "example": "A fiber that transmits half the optical power over one stretch transmits a quarter over two identical stretches without amplification.",
+      "representation": {
+        "kind": "definition",
+        "expression": "Attenuation",
+        "explanation": "The reduction in optical power as a signal travels along the fiber.",
+        "sourceIds": [
+          "paths-nobel-fibers"
+        ]
+      },
+      "relatedBranchIds": [
+        "physics-fields",
+        "materials-structure"
+      ],
+      "historicalSetting": "Early fibers could transmit images over short distances. For telephone networks the key challenge was determining how much signal loss was inherent in glass and how much could be removed."
+    },
+    {
+      "id": "resistive-heating",
+      "title": "Resistive heating",
+      "aliases": [
+        "Joule heating",
+        "Joule effect"
+      ],
+      "discipline": "physics",
+      "branchId": "physics-thermal",
+      "tags": [
+        "electric power"
+      ],
+      "kind": "discovery",
+      "date": {
+        "year": 1841,
+        "label": "1841",
+        "precision": "exact",
+        "note": "Joule published measurements of the heat produced by an electric current in metal wires."
+      },
+      "summary": "Moving charges transfer energy to the material of a resistor. At fixed resistance, doubling the current makes heat four times as fast.",
+      "problem": "Why does a heating element get hot while the wires carrying the same current stay much cooler?",
+      "development": "Joule compared the warming produced by currents in wires. For the same current and time, greater resistance meant more heat. Varying the current revealed a square law. The result explains why designers give a heating element much more resistance than its leads.",
+      "limitations": "Resistance can change as a wire warms. The temperature reached also depends on how rapidly the surroundings carry heat away.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "James Prescott Joule",
+          "role": "Compared heat production in conductors of different resistance at different currents."
+        }
+      ],
+      "sourceIds": [
+        "paths-joule-heating",
+        "paths-joule"
+      ],
+      "claimSources": {
+        "summary": [
+          "paths-joule-heating"
+        ],
+        "history": [
+          "paths-joule"
+        ]
+      },
+      "example": "At two amperes a three-ohm resistor dissipates twelve watts. At one ampere the same resistor dissipates three watts.",
+      "representation": {
+        "kind": "formula",
+        "expression": "P = I^{2}R",
+        "explanation": "Power P in watts depends on current I in amperes and electrical resistance R in ohms.",
+        "sourceIds": [
+          "paths-joule-heating"
+        ]
+      },
+      "relatedBranchIds": [
+        "engineering-electrical"
+      ],
+      "historicalSetting": "A wire connected to a battery could warm a surrounding liquid. Measuring the temperature rise let experimenters put numbers to the link between electricity and heat."
+    },
+    {
+      "id": "incandescent-lamp",
+      "title": "Incandescent lamps",
+      "aliases": [
+        "Light bulb"
+      ],
+      "discipline": "engineering",
+      "branchId": "engineering-electrical",
+      "tags": [
+        "filament"
+      ],
+      "kind": "instrument",
+      "date": {
+        "year": 1879,
+        "label": "1879",
+        "precision": "exact",
+        "note": "Edison’s team tested a lasting carbon filament in 1879. Earlier inventors had already produced incandescent light."
+      },
+      "summary": "An incandescent lamp passes a current through a thin filament until it glows. A sealed bulb keeps oxygen away so the hot filament lasts longer.",
+      "problem": "Getting a wire to glow is easy. How could inventors keep it shining for an entire evening?",
+      "development": "In air a hot filament can quickly oxidize. Inventors removed air from the bulb and tried different materials. Edison’s group used carbonized cotton thread in one test. Later lamps adopted tungsten, which can glow at high temperatures without melting.",
+      "limitations": "Much of the energy emerges as invisible infrared radiation. The filament also loses material over time.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Thomas Edison and his collaborators",
+          "role": "Tested filament materials and developed lamps for an electrical supply system."
+        }
+      ],
+      "sourceIds": [
+        "paths-light-bulb",
+        "paths-joule-heating"
+      ],
+      "claimSources": {
+        "summary": [
+          "paths-light-bulb"
+        ],
+        "history": [
+          "paths-light-bulb"
+        ]
+      },
+      "example": "A dimmed filament looks redder because a cooler object emits a smaller share of its radiation at short visible wavelengths.",
+      "representation": {
+        "kind": "definition",
+        "expression": "Incandescence",
+        "explanation": "The emission of visible light from an object made hot enough to glow.",
+        "sourceIds": [
+          "paths-light-bulb"
+        ]
+      },
+      "relatedBranchIds": [
+        "physics-thermal",
+        "materials-functional"
+      ],
+      "historicalSetting": "Electric arc lamps could light large spaces, but their glare made them awkward indoors. A durable, smaller source of light could serve individual rooms."
+    },
+    {
+      "id": "photovoltaic-cells",
+      "title": "Photovoltaic cells",
+      "aliases": [
+        "Solar cells"
+      ],
+      "discipline": "materials",
+      "branchId": "materials-functional",
+      "tags": [
+        "silicon"
+      ],
+      "kind": "instrument",
+      "date": {
+        "year": 1954,
+        "label": "1954",
+        "precision": "exact",
+        "note": "Bell Laboratories demonstrated a practical silicon solar cell. Light-induced voltages had been observed much earlier."
+      },
+      "summary": "A solar cell absorbs light in a semiconductor. The light creates mobile charges that the cell separates and collects, allowing a current to flow through an external circuit.",
+      "problem": "How can a flat sheet in the sunlight supply electricity without any moving parts?",
+      "development": "Early cells converted little of the incident light. At Bell Laboratories, research on specially treated silicon revealed a more promising material. Where two differently treated regions meet, an internal electric field helps separate electrons and the mobile vacancies they leave behind. Contacts collect the charges.",
+      "limitations": "Some photons pass through or reflect away. Some excited charges recombine before reaching a contact. Heat can lower the electrical output.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Daryl Chapin, Calvin Fuller and Gerald Pearson",
+          "role": "Combined silicon processing with experiments on solar power conversion."
+        }
+      ],
+      "sourceIds": [
+        "paths-solar",
+        "paths-bell-labs"
+      ],
+      "claimSources": {
+        "summary": [
+          "paths-solar"
+        ],
+        "history": [
+          "paths-bell-labs"
+        ]
+      },
+      "example": "If 100 watts of light fall on a cell and it supplies 20 watts to a load, the conversion efficiency at that operating point is 20%.",
+      "representation": {
+        "kind": "formula",
+        "expression": "η = P_{e} / P_{i}",
+        "explanation": "Efficiency η is the ratio of electrical output power to incident light power over the same area.",
+        "sourceIds": [
+          "paths-solar"
+        ]
+      },
+      "relatedBranchIds": [
+        "engineering-electrical",
+        "physics-quantum"
+      ],
+      "historicalSetting": "Bell Laboratories wanted dependable power for telephone equipment in remote places. Researchers compared the older selenium cells with newly treated silicon."
+    },
+    {
+      "id": "map-projections",
+      "title": "Map projections and distortion",
+      "aliases": [
+        "Mercator projection"
+      ],
+      "discipline": "mathematics",
+      "branchId": "math-geometry",
+      "tags": [
+        "cartography"
+      ],
+      "kind": "method",
+      "date": {
+        "year": 1569,
+        "label": "1569",
+        "precision": "exact",
+        "note": "Mercator published a world map designed for navigation. Many other projections predate it."
+      },
+      "summary": "A projection assigns positions on a curved surface to coordinates on a plane. Any flat world map changes some combination of distances, angles and areas.",
+      "problem": "Why can a map that helps sailors steer give a misleading impression of the size of Greenland?",
+      "development": "On a globe, meridians meet at the poles. Mercator drew them parallel and stretched the north–south spacing to match the local east–west stretch. This preserves local angles and makes constant-bearing routes straight. The price is increasingly exaggerated area toward the poles.",
+      "limitations": "An equal-area map suits comparisons of land cover, but shapes can stretch. A straight segment on a Mercator map may be longer on Earth than a curved route between the same points.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Gerardus Mercator",
+          "role": "Made lines of constant compass heading appear straight on a world map."
+        }
+      ],
+      "sourceIds": [
+        "paths-projections",
+        "paths-projection-uses"
+      ],
+      "claimSources": {
+        "summary": [
+          "paths-projections"
+        ],
+        "history": [
+          "paths-projection-uses"
+        ]
+      },
+      "example": "On a spherical Mercator map, the scale at 60° latitude is twice the equatorial scale. A small patch there occupies four times as much map area as an equal patch at the equator.",
+      "representation": {
+        "kind": "formula",
+        "expression": "k = 1 / cos φ",
+        "explanation": "Local length scale k relative to the equator grows with the absolute latitude φ in the spherical Mercator projection.",
+        "sourceIds": [
+          "paths-projections"
+        ]
+      },
+      "relatedBranchIds": [
+        "earth-geology"
+      ],
+      "historicalSetting": "A navigator steering a fixed compass heading follows a particular kind of curve on Earth. Drawing that course with a ruler was an important practical goal for mapmakers."
+    },
+    {
+      "id": "qr-codes",
+      "title": "QR codes",
+      "aliases": [
+        "Quick Response code"
+      ],
+      "discipline": "computing",
+      "branchId": "computing-information",
+      "tags": [
+        "machine-readable labels"
+      ],
+      "kind": "method",
+      "date": {
+        "year": 1994,
+        "label": "1994",
+        "precision": "exact",
+        "note": "DENSO announced the QR Code in 1994."
+      },
+      "summary": "A QR code stores data in a square grid of light and dark cells. Three large corner patterns help a reader locate and orient the grid before decoding the message.",
+      "problem": "How does a phone know which way to read a square of dots, even if the label is sideways?",
+      "development": "Factory workers needed to track more information without scanning many separate barcodes. Hara’s team searched for a pattern that rarely occurred in printed text. The three matching markers locate the corners. The reader can then sample cells in order and use extra check symbols to repair some damage.",
+      "limitations": "Enough damage to the locating patterns can prevent a scan before error correction even begins. More redundancy also leaves less room for a message of a given code size.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Masahiro Hara and the DENSO team",
+          "role": "Designed a two-dimensional code that scanners could locate quickly from different directions."
+        }
+      ],
+      "sourceIds": [
+        "paths-qr-history",
+        "paths-qr-recovery"
+      ],
+      "claimSources": {
+        "summary": [
+          "paths-qr-history",
+          "paths-qr-recovery"
+        ],
+        "history": [
+          "paths-qr-history",
+          "paths-qr-recovery"
+        ]
+      },
+      "example": "A line across the center of a large corner marker crosses five alternating bands. Their widths follow the ratio 1 to 1 to 3 to 1 to 1.",
+      "representation": {
+        "kind": "definition",
+        "expression": "Module",
+        "explanation": "The smallest square unit in the grid, used for both data and structural patterns.",
+        "sourceIds": [
+          "paths-qr-history"
+        ]
+      },
+      "relatedBranchIds": [
+        "engineering-electrical",
+        "computing-algorithms"
+      ],
+      "historicalSetting": "A long string of product information could require several conventional barcodes. Packing it into a square raised a new challenge for scanners, which had to find the square rapidly among printed marks."
+    },
+    {
+      "id": "reed-solomon",
+      "title": "Reed–Solomon error correction",
+      "aliases": [
+        "RS codes",
+        "Reed-Solomon",
+        "Reed Solomon"
+      ],
+      "discipline": "computing",
+      "branchId": "computing-information",
+      "tags": [
+        "finite fields"
+      ],
+      "kind": "mathematics",
+      "date": {
+        "year": 1960,
+        "label": "1960",
+        "precision": "exact",
+        "note": "Reed and Solomon published their polynomial construction for error-correcting codes."
+      },
+      "summary": "Reed–Solomon codes add redundant symbols to a message. A decoder can recover the original even if some symbols have changed, provided the damage remains within the code’s correction capacity.",
+      "problem": "If a message arrives with several wrong symbols, how can a reader tell which ones to replace?",
+      "development": "Reed and Solomon used a finite field, a set with a fixed number of values and precise rules for arithmetic. In one construction, k message symbols specify a polynomial of degree below k. Evaluate it at n distinct points. Any k correct values at known points determine that polynomial, and the extra points help locate errors.",
+      "limitations": "Once damage exceeds the guarantee, decoding can fail or return a different valid message. An error in one symbol may involve several bits.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Irving Reed and Gustave Solomon",
+          "role": "Built codes from polynomial values over finite fields."
+        }
+      ],
+      "sourceIds": [
+        "paths-reed-solomon",
+        "paths-rs-codes"
+      ],
+      "claimSources": {
+        "summary": [
+          "paths-reed-solomon"
+        ],
+        "history": [
+          "paths-rs-codes"
+        ]
+      },
+      "example": "Four extra symbols suffice for up to two errors at unknown positions, or four missing symbols whose positions are known.",
+      "representation": {
+        "kind": "formula",
+        "expression": "2e + s ≤ n − k",
+        "explanation": "For n total symbols and k message symbols, e unknown errors cost twice as much redundancy as s erasures at known positions.",
+        "sourceIds": [
+          "paths-reed-solomon"
+        ]
+      },
+      "relatedBranchIds": [
+        "math-number"
+      ],
+      "historicalSetting": "A scratch or a short burst of noise can damage several neighboring bits. Treating a group of bits as one symbol lets a code correct a whole damaged group at once."
+    },
+    {
+      "id": "pagerank",
+      "title": "PageRank and web search",
+      "aliases": [
+        "Link ranking",
+        "Google Search",
+        "Page rank"
+      ],
+      "discipline": "computing",
+      "branchId": "computing-algorithms",
+      "tags": [
+        "random walk"
+      ],
+      "kind": "method",
+      "date": {
+        "year": 1998,
+        "label": "1998",
+        "precision": "exact",
+        "note": "Brin and Page described PageRank as part of their published search engine design."
+      },
+      "summary": "PageRank assigns a score to each page by following links through a network. A link carries more weight when its source has a high score and few links to share that score among.",
+      "problem": "If thousands of pages contain the same search term, what can links tell us that counting words misses?",
+      "development": "Brin and Page described a reader who usually follows a random outgoing link and occasionally jumps to a random page. Start with equal scores and repeatedly pass each page’s share to its destinations, mixing in the jumps. The long-run fraction of visits estimates how prominent each page is in that network.",
+      "limitations": "A popular page can be wrong or unrelated to a particular question. A search engine needs other evidence to judge relevance.",
+      "standing": "established",
+      "contributors": [
+        {
+          "name": "Sergey Brin and Larry Page",
+          "role": "Used the web’s link structure to rank pages alongside text-based search signals."
+        }
+      ],
+      "sourceIds": [
+        "paths-pagerank"
+      ],
+      "claimSources": {
+        "summary": [
+          "paths-pagerank"
+        ],
+        "history": [
+          "paths-pagerank"
+        ]
+      },
+      "example": "Suppose a page has a score of 0.3 and three outgoing links. Before allowing for random jumps, it contributes 0.1 to each linked destination.",
+      "representation": {
+        "kind": "definition",
+        "expression": "Random jump",
+        "explanation": "A step in which a reader chooses a page independently of the current page’s links. It gives the reader a way out of a closed group.",
+        "sourceIds": [
+          "paths-pagerank"
+        ]
+      },
+      "relatedBranchIds": [
+        "society-networks",
+        "math-probability"
+      ],
+      "historicalSetting": "The early web grew faster than people could organize it into directories. Its authors had already connected pages with hyperlinks, providing a large collection of judgments about which pages were worth visiting."
+    }
+  ],
+  "relationships": [
+    {
+      "id": "hydrostatics--ice-density",
+      "source": "hydrostatics",
+      "target": "ice-density",
+      "type": "foundation",
+      "explanation": "The buoyant force on ice equals the weight of the water it displaces.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-ice-structure",
+        "ph-buoyancy"
+      ]
+    },
+    {
+      "id": "chemical-bonding--ice-density",
+      "source": "chemical-bonding",
+      "target": "ice-density",
+      "type": "foundation",
+      "explanation": "Bonds between molecules hold open the network that gives ordinary ice its low density.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-ice-structure",
+        "ph-lewis"
+      ]
+    },
+    {
+      "id": "crystal-lattices--ice-density",
+      "source": "crystal-lattices",
+      "target": "ice-density",
+      "type": "foundation",
+      "explanation": "A repeating arrangement of oxygen atoms describes the framework of ice even when the hydrogen positions vary.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-ice-structure",
+        "xp-bravais"
+      ]
+    },
+    {
+      "id": "seismology--seismic-waves",
+      "source": "seismology",
+      "target": "seismic-waves",
+      "type": "enables",
+      "explanation": "Seismograms from distant earthquakes allowed Oldham to separate two early arrivals.",
+      "evidence": "documented",
+      "sourceIds": [
+        "paths-body-waves",
+        "paths-seismic-shadow",
+        "paths-oldham"
+      ]
+    },
+    {
+      "id": "elasticity--seismic-waves",
+      "source": "elasticity",
+      "target": "seismic-waves",
+      "type": "foundation",
+      "explanation": "Rock resists both changes in volume and changes in shape, allowing two kinds of body wave.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-body-waves",
+        "xp-Hooke"
+      ]
+    },
+    {
+      "id": "seismic-waves--earth-interior",
+      "source": "seismic-waves",
+      "target": "earth-interior",
+      "type": "enables",
+      "explanation": "The absence of direct S waves through the outer core helps identify it as liquid.",
+      "evidence": "documented",
+      "sourceIds": [
+        "paths-seismic-shadow",
+        "le-core"
+      ]
+    },
+    {
+      "id": "seismic-waves--seismic-tomography",
+      "source": "seismic-waves",
+      "target": "seismic-tomography",
+      "type": "enables",
+      "explanation": "Aki and Lee used the first P-wave arrivals to estimate speeds along many paths.",
+      "evidence": "documented",
+      "sourceIds": [
+        "paths-aki-lee"
+      ]
+    },
+    {
+      "id": "linear-algebra--seismic-tomography",
+      "source": "linear-algebra",
+      "target": "seismic-tomography",
+      "type": "foundation",
+      "explanation": "Each path links several unknown block speeds in one system of equations.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-aki-lee",
+        "f-matrix"
+      ]
+    },
+    {
+      "id": "least-squares--seismic-tomography",
+      "source": "least-squares",
+      "target": "seismic-tomography",
+      "type": "enables",
+      "explanation": "Aki and Lee used damped least squares to estimate earthquake locations and wave speeds from travel times.",
+      "evidence": "documented",
+      "sourceIds": [
+        "paths-aki-lee",
+        "xp-Legendre"
+      ]
+    },
+    {
+      "id": "sky-cycles--eclipse-geometry",
+      "source": "sky-cycles",
+      "target": "eclipse-geometry",
+      "type": "foundation",
+      "explanation": "Comparing lunar phases over many months reveals the extra alignment needed for an eclipse.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-eclipses",
+        "sc-ancient"
+      ]
+    },
+    {
+      "id": "geometry--eclipse-geometry",
+      "source": "geometry",
+      "target": "eclipse-geometry",
+      "type": "foundation",
+      "explanation": "Intersecting planes locate the two nodes where a shadow can line up with its target.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-eclipses",
+        "f-egypt"
+      ]
+    },
+    {
+      "id": "eclipse-geometry--astronomical-tables",
+      "source": "eclipse-geometry",
+      "target": "astronomical-tables",
+      "type": "foundation",
+      "explanation": "Predictions combine the phase of the Moon with how close it is to a node.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-eclipses",
+        "xs-astronomical-tables"
+      ]
+    },
+    {
+      "id": "blood-circulation--heart-rhythm",
+      "source": "blood-circulation",
+      "target": "heart-rhythm",
+      "type": "foundation",
+      "explanation": "The pump must fill before it ejects blood, so the order of chamber contractions matters.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-heartbeat",
+        "le-circulation"
+      ]
+    },
+    {
+      "id": "membrane-potential--heart-rhythm",
+      "source": "membrane-potential",
+      "target": "heart-rhythm",
+      "type": "foundation",
+      "explanation": "Changes in voltage across a cell membrane let pacemaker cells initiate a signal.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-heartbeat",
+        "ld22-bernstein"
+      ]
+    },
+    {
+      "id": "membrane-potential--retina",
+      "source": "membrane-potential",
+      "target": "retina",
+      "type": "foundation",
+      "explanation": "Changes in ion flow shift the voltage of a photoreceptor exposed to light.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-eyes",
+        "ld22-bernstein"
+      ]
+    },
+    {
+      "id": "synaptic-transmission--retina",
+      "source": "synaptic-transmission",
+      "target": "retina",
+      "type": "foundation",
+      "explanation": "Photoreceptors signal changes in light by changing how much transmitter they release.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-eyes",
+        "le-synapse"
+      ]
+    },
+    {
+      "id": "geometric-optics--retina",
+      "source": "geometric-optics",
+      "target": "retina",
+      "type": "foundation",
+      "explanation": "Light focused by the eye forms a pattern on the retinal surface.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-eyes",
+        "ph-optics"
+      ]
+    },
+    {
+      "id": "retina--visual-cortex",
+      "source": "retina",
+      "target": "visual-cortex",
+      "type": "foundation",
+      "explanation": "Cortical cells combine information that began as changes in retinal activity.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-hubel",
+        "paths-eyes"
+      ]
+    },
+    {
+      "id": "action-potential--visual-cortex",
+      "source": "action-potential",
+      "target": "visual-cortex",
+      "type": "foundation",
+      "explanation": "Counting impulses reveals how strongly a neuron responds as an edge turns.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-hubel",
+        "le-action"
+      ]
+    },
+    {
+      "id": "visual-cortex--convolutional-networks",
+      "source": "visual-cortex",
+      "target": "convolutional-networks",
+      "type": "influence",
+      "explanation": "Local feature detectors in visual cortex offer a biological comparison for image filters that respond to oriented edges.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-hubel",
+        "xs-convolutional-networks"
+      ]
+    },
+    {
+      "id": "geometry--pinhole",
+      "source": "geometry",
+      "target": "pinhole",
+      "type": "foundation",
+      "explanation": "Two triangles that meet at the hole relate the size of the image to the size of the object.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-pinhole",
+        "f-egypt"
+      ]
+    },
+    {
+      "id": "geometric-optics--pinhole",
+      "source": "geometric-optics",
+      "target": "pinhole",
+      "type": "foundation",
+      "explanation": "The ray model predicts which point on the screen receives light from each point of a scene.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-pinhole",
+        "ph-optics"
+      ]
+    },
+    {
+      "id": "pinhole--digital-image-sensors",
+      "source": "pinhole",
+      "target": "digital-image-sensors",
+      "type": "foundation",
+      "explanation": "A grid of light detectors can record the image formed on a projection plane.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-pinhole",
+        "paths-nobel-2009"
+      ]
+    },
+    {
+      "id": "photoelectric-effect--digital-image-sensors",
+      "source": "photoelectric-effect",
+      "target": "digital-image-sensors",
+      "type": "foundation",
+      "explanation": "Absorbed light can free charge carriers inside a semiconductor, providing an electrical measure of exposure.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-nobel-2009",
+        "ph-photoelectric"
+      ]
+    },
+    {
+      "id": "semiconductor-band-theory--digital-image-sensors",
+      "source": "semiconductor-band-theory",
+      "target": "digital-image-sensors",
+      "type": "foundation",
+      "explanation": "Semiconductor energy bands help explain which photons can create mobile charge carriers.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-nobel-2009",
+        "ph-bands"
+      ]
+    },
+    {
+      "id": "digital-image-sensors--remote-sensing",
+      "source": "digital-image-sensors",
+      "target": "remote-sensing",
+      "type": "enables",
+      "explanation": "An array of light measurements can record spatial variations across a landscape from orbit.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-nobel-2009",
+        "le-landsat"
+      ]
+    },
+    {
+      "id": "digital-image-sensors--color-reconstruction",
+      "source": "digital-image-sensors",
+      "target": "color-reconstruction",
+      "type": "foundation",
+      "explanation": "The sensor supplies a grid of samples whose missing color channels must be estimated.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-demosaicing",
+        "paths-nobel-2009"
+      ]
+    },
+    {
+      "id": "sampling-theorem--color-reconstruction",
+      "source": "sampling-theorem",
+      "target": "color-reconstruction",
+      "type": "foundation",
+      "explanation": "Sampling each band at only some positions limits the spatial detail that can be recovered.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-demosaicing",
+        "xs-sampling-theorem"
+      ]
+    },
+    {
+      "id": "information-theory--lossy-compression",
+      "source": "information-theory",
+      "target": "lossy-compression",
+      "type": "foundation",
+      "explanation": "An encoder can trade exact reconstruction for a lower number of bits per image.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-jpeg",
+        "sc-shannon"
+      ]
+    },
+    {
+      "id": "fourier-analysis--lossy-compression",
+      "source": "fourier-analysis",
+      "target": "lossy-compression",
+      "type": "foundation",
+      "explanation": "A cosine transform separates slowly varying patterns from fine variations before rounding.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-jpeg",
+        "f-fourier"
+      ]
+    },
+    {
+      "id": "color-reconstruction--lossy-compression",
+      "source": "color-reconstruction",
+      "target": "lossy-compression",
+      "type": "enables",
+      "explanation": "A reconstructed color image can serve as input to a camera’s JPEG encoder.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-jpeg",
+        "paths-demosaicing"
+      ]
+    },
+    {
+      "id": "oscillations--timbre",
+      "source": "oscillations",
+      "target": "timbre",
+      "type": "foundation",
+      "explanation": "The rate of vibration sets the frequency of each component in a tone.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-timbre",
+        "xp-Huygens"
+      ]
+    },
+    {
+      "id": "fourier-analysis--timbre",
+      "source": "fourier-analysis",
+      "target": "timbre",
+      "type": "foundation",
+      "explanation": "Separating a repeating waveform into frequency components reveals its harmonic mixture.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-timbre",
+        "f-fourier"
+      ]
+    },
+    {
+      "id": "circuit-laws--microphones",
+      "source": "circuit-laws",
+      "target": "microphones",
+      "type": "foundation",
+      "explanation": "Changes in carbon resistance alter the current flowing through a telephone transmitter.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-recording",
+        "xs-circuit-laws"
+      ]
+    },
+    {
+      "id": "electromagnetic-induction--microphones",
+      "source": "electromagnetic-induction",
+      "target": "microphones",
+      "type": "enables",
+      "explanation": "Motion of a coil in a magnetic field produces the signal in a dynamic microphone.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-recording",
+        "ph-induction"
+      ]
+    },
+    {
+      "id": "microphones--digital-audio",
+      "source": "microphones",
+      "target": "digital-audio",
+      "type": "enables",
+      "explanation": "A microphone supplies the varying electrical signal sampled in a digital recording.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-recording",
+        "paths-pcm"
+      ]
+    },
+    {
+      "id": "binary-numbers--digital-audio",
+      "source": "binary-numbers",
+      "target": "digital-audio",
+      "type": "foundation",
+      "explanation": "The allowed levels in a digital recording can be numbered with binary strings.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-pcm",
+        "f-leibniz"
+      ]
+    },
+    {
+      "id": "measurement--digital-audio",
+      "source": "measurement",
+      "target": "digital-audio",
+      "type": "foundation",
+      "explanation": "Digital recordings preserve a sequence of measurements made at precisely spaced times.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-pcm",
+        "f-measurement"
+      ]
+    },
+    {
+      "id": "geometric-optics--optical-fibers",
+      "source": "geometric-optics",
+      "target": "optical-fibers",
+      "type": "foundation",
+      "explanation": "Total internal reflection gives a ray picture of how the fiber confines light.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-nobel-fibers",
+        "ph-optics"
+      ]
+    },
+    {
+      "id": "electromagnetic-waves--optical-fibers",
+      "source": "electromagnetic-waves",
+      "target": "optical-fibers",
+      "type": "foundation",
+      "explanation": "A wave description explains how light can propagate in guided patterns along the core.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-nobel-fibers",
+        "xp-hertz"
+      ]
+    },
+    {
+      "id": "digital-audio--optical-fibers",
+      "source": "digital-audio",
+      "target": "optical-fibers",
+      "type": "enables",
+      "explanation": "A stream of audio bits can be carried by modulating light in a fiber.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-pcm",
+        "paths-nobel-fibers"
+      ]
+    },
+    {
+      "id": "electric-charge--resistive-heating",
+      "source": "electric-charge",
+      "target": "resistive-heating",
+      "type": "foundation",
+      "explanation": "Current measures how rapidly charge passes through a conductor that can heat up.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-joule-heating",
+        "ph-coulomb"
+      ]
+    },
+    {
+      "id": "resistive-heating--energy-conservation",
+      "source": "resistive-heating",
+      "target": "energy-conservation",
+      "type": "foundation",
+      "explanation": "The heat released by a resistor can be counted against the work done by the electrical source.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-joule-heating",
+        "ph-energy"
+      ]
+    },
+    {
+      "id": "resistive-heating--incandescent-lamp",
+      "source": "resistive-heating",
+      "target": "incandescent-lamp",
+      "type": "enables",
+      "explanation": "The filament’s electrical resistance concentrates heating where the lamp must glow.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-light-bulb",
+        "paths-joule-heating"
+      ]
+    },
+    {
+      "id": "combustion-oxygen--incandescent-lamp",
+      "source": "combustion-oxygen",
+      "target": "incandescent-lamp",
+      "type": "foundation",
+      "explanation": "Removing oxygen reduces the risk that the heated filament burns away.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-light-bulb",
+        "ph-oxygen-history"
+      ]
+    },
+    {
+      "id": "semiconductor-band-theory--photovoltaic-cells",
+      "source": "semiconductor-band-theory",
+      "target": "photovoltaic-cells",
+      "type": "foundation",
+      "explanation": "A semiconductor’s energy gap sets a threshold for photons to create electron–hole pairs.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-solar",
+        "ph-bands"
+      ]
+    },
+    {
+      "id": "energy-conservation--photovoltaic-cells",
+      "source": "energy-conservation",
+      "target": "photovoltaic-cells",
+      "type": "foundation",
+      "explanation": "Comparing optical power in with electrical power out measures conversion efficiency.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-solar",
+        "ph-energy"
+      ]
+    },
+    {
+      "id": "geometry--map-projections",
+      "source": "geometry",
+      "target": "map-projections",
+      "type": "foundation",
+      "explanation": "Comparing shapes on a sphere and a plane makes projection distortion measurable.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-projections",
+        "f-egypt"
+      ]
+    },
+    {
+      "id": "trigonometry--map-projections",
+      "source": "trigonometry",
+      "target": "map-projections",
+      "type": "foundation",
+      "explanation": "The cosine of latitude describes how a parallel shrinks relative to the equator.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-projections",
+        "f-trig"
+      ]
+    },
+    {
+      "id": "binary-numbers--qr-codes",
+      "source": "binary-numbers",
+      "target": "qr-codes",
+      "type": "foundation",
+      "explanation": "Two contrasting states let the reader distinguish binary values in the grid.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-qr-history",
+        "f-leibniz"
+      ]
+    },
+    {
+      "id": "reed-solomon--qr-codes",
+      "source": "reed-solomon",
+      "target": "qr-codes",
+      "type": "enables",
+      "explanation": "QR codes use Reed–Solomon checks to recover data after some symbols have been damaged.",
+      "evidence": "documented",
+      "sourceIds": [
+        "paths-qr-history",
+        "paths-qr-recovery"
+      ]
+    },
+    {
+      "id": "digital-image-sensors--qr-codes",
+      "source": "digital-image-sensors",
+      "target": "qr-codes",
+      "type": "enables",
+      "explanation": "A phone camera turns reflected light from the label into a grid of brightness measurements.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-qr-history",
+        "paths-nobel-2009"
+      ]
+    },
+    {
+      "id": "error-correction--reed-solomon",
+      "source": "error-correction",
+      "target": "reed-solomon",
+      "type": "foundation",
+      "explanation": "Adding redundancy allows the receiver to distinguish valid messages despite some corruption.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-reed-solomon",
+        "sc-hamming"
+      ]
+    },
+    {
+      "id": "algebra--reed-solomon",
+      "source": "algebra",
+      "target": "reed-solomon",
+      "type": "foundation",
+      "explanation": "A polynomial’s coefficients determine the values used as code symbols.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-reed-solomon",
+        "f-khwarizmi"
+      ]
+    },
+    {
+      "id": "modular-arithmetic--reed-solomon",
+      "source": "modular-arithmetic",
+      "target": "reed-solomon",
+      "type": "foundation",
+      "explanation": "Arithmetic modulo a prime gives a simple example of the finite fields used in polynomial codes.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-reed-solomon",
+        "e21-modular-arithmetic"
+      ]
+    },
+    {
+      "id": "graph-theory--pagerank",
+      "source": "graph-theory",
+      "target": "pagerank",
+      "type": "foundation",
+      "explanation": "A directed graph represents each page as a vertex and each hyperlink as an arrow.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-pagerank",
+        "f-euler"
+      ]
+    },
+    {
+      "id": "probability--pagerank",
+      "source": "probability",
+      "target": "pagerank",
+      "type": "foundation",
+      "explanation": "The chance of following each link determines how a page’s weight spreads to other pages.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-pagerank",
+        "f-pascal"
+      ]
+    },
+    {
+      "id": "linear-algebra--pagerank",
+      "source": "linear-algebra",
+      "target": "pagerank",
+      "type": "foundation",
+      "explanation": "A matrix can update the scores for all pages in one multiplication.",
+      "evidence": "conceptual",
+      "sourceIds": [
+        "paths-pagerank",
+        "f-matrix"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "paths-ice-structure",
+      "title": "Case Study: Water and Ice",
+      "url": "https://www.ks.uiuc.edu/Training/CaseStudies/pdfs/water-1.pdf#page=5",
+      "publisher": "University of Illinois Urbana-Champaign"
+    },
+    {
+      "id": "paths-pauling",
+      "title": "The Structure and Entropy of Ice and of Other Crystals with Some Randomness of Atomic Arrangement",
+      "url": "https://elearning.uniroma1.it/pluginfile.php/656178/mod_resource/content/1/Pauling1935.pdf#page=1",
+      "publisher": "L. Pauling, Journal of the American Chemical Society (1935)"
+    },
+    {
+      "id": "paths-body-waves",
+      "title": "Body waves inside the Earth",
+      "url": "https://earthquake.usgs.gov/earthquakes/events/1906calif/18april/earthwaves.php",
+      "publisher": "US Geological Survey"
+    },
+    {
+      "id": "paths-seismic-shadow",
+      "title": "Seismic shadow zone",
+      "url": "https://www.iris.edu/hq/inclass/animation/seismic_shadow_zone_basic_introduction",
+      "publisher": "Incorporated Research Institutions for Seismology"
+    },
+    {
+      "id": "paths-oldham",
+      "title": "Beginnings of the Seismological Age",
+      "url": "https://tremor.nmt.edu/activities/pioneers/dlseismochron3_2.htm",
+      "publisher": "New Mexico Tech"
+    },
+    {
+      "id": "paths-aki-lee",
+      "title": "Determination of three-dimensional velocity anomalies under a seismic array using first P arrival times from local earthquakes",
+      "url": "https://www.usgs.gov/publications/determination-three-dimensional-velocity-anomalies-under-a-seismic-array-using-first-p",
+      "publisher": "K. Aki and W. H. K. Lee, Journal of Geophysical Research (1976)"
+    },
+    {
+      "id": "paths-eclipses",
+      "title": "Eclipses and the Moon",
+      "url": "https://science.nasa.gov/moon/eclipses/",
+      "publisher": "NASA Science"
+    },
+    {
+      "id": "paths-saros",
+      "title": "Periodicity of Solar Eclipses",
+      "url": "https://eclipse.gsfc.nasa.gov/SEsaros/SEperiodicity.html",
+      "publisher": "NASA Goddard Space Flight Center"
+    },
+    {
+      "id": "paths-babylonian-observations",
+      "title": "The accuracy of eclipse times measured by the Babylonians",
+      "url": "https://caeno.org/pdf/F64_Steele_Eclipse%20dates%20%26%20times.pdf#page=2",
+      "publisher": "J. M. Steele, F. R. Stephenson and L. V. Morrison, Journal for the History of Astronomy (1997)"
+    },
+    {
+      "id": "paths-heartbeat",
+      "title": "How the heart beats",
+      "url": "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+      "publisher": "National Heart, Lung, and Blood Institute"
+    },
+    {
+      "id": "paths-keith-flack",
+      "title": "Discovery of the sinus node by Keith and Flack",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2000948/",
+      "publisher": "Heart (2007)"
+    },
+    {
+      "id": "paths-eyes",
+      "title": "How the Eyes Work",
+      "url": "https://www.nei.nih.gov/eye-health-information/healthy-vision/how-eyes-work",
+      "publisher": "National Eye Institute"
+    },
+    {
+      "id": "paths-phototransduction",
+      "title": "Phototransduction",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK10806/",
+      "publisher": "Purves et al., Neuroscience, NCBI Bookshelf"
+    },
+    {
+      "id": "paths-wald",
+      "title": "Vitamin A in Eye Tissues",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19872899/",
+      "publisher": "G. Wald, Journal of General Physiology (1935)"
+    },
+    {
+      "id": "paths-hubel",
+      "title": "Evolution of Ideas on the Primary Visual Cortex, 1955–1978",
+      "url": "https://www.nobelprize.org/uploads/2018/06/hubel-lecture.pdf#page=8",
+      "publisher": "D. H. Hubel, Nobel Lecture (1981)"
+    },
+    {
+      "id": "paths-hubel-wiesel",
+      "title": "Receptive fields of single neurones in the cat’s striate cortex",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14403679/",
+      "publisher": "D. H. Hubel and T. N. Wiesel, Journal of Physiology (1959)"
+    },
+    {
+      "id": "paths-pinhole",
+      "title": "Lenses and the pinhole camera",
+      "url": "https://visionbook.mit.edu/lenses.html",
+      "publisher": "MIT Press, Foundations of Computer Vision"
+    },
+    {
+      "id": "paths-dark-room",
+      "title": "Ibn al-Haytham’s dark room",
+      "url": "https://www.islam.museum/en/invention/camera-obscura/",
+      "publisher": "Islam Museum"
+    },
+    {
+      "id": "paths-nobel-2009",
+      "title": "The Nobel Prize in Physics 2009 — optical fibers and digital cameras",
+      "url": "https://www.nobelprize.org/uploads/2018/06/popular-physicsprize2009.pdf#page=6",
+      "publisher": "Royal Swedish Academy of Sciences (2009)"
+    },
+    {
+      "id": "paths-smith",
+      "title": "The Invention and Early History of the CCD",
+      "url": "https://www.nobelprize.org/uploads/2018/06/smith_lecture.pdf#page=1",
+      "publisher": "G. E. Smith, Nobel Lecture (2009)"
+    },
+    {
+      "id": "paths-bayer",
+      "title": "Color imaging array",
+      "url": "https://patents.google.com/patent/US3971065",
+      "publisher": "B. E. Bayer, US Patent 3971065 (1976)"
+    },
+    {
+      "id": "paths-demosaicing",
+      "title": "High-quality linear interpolation for demosaicing of Bayer-patterned color images",
+      "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/Demosaicing_ICASSP04.pdf#page=1",
+      "publisher": "H. S. Malvar, L. He and R. Cutler, ICASSP (2004)"
+    },
+    {
+      "id": "paths-jpeg",
+      "title": "JPEG Image Encoding Family",
+      "url": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000017.shtml",
+      "publisher": "Library of Congress"
+    },
+    {
+      "id": "paths-itu-t81",
+      "title": "T.81 — Digital compression and coding of continuous-tone still images",
+      "url": "https://www.itu.int/rec/T-REC-T.81-199209-I/en",
+      "publisher": "International Telecommunication Union (1992)"
+    },
+    {
+      "id": "paths-timbre",
+      "title": "Acoustics — Properties of timbre",
+      "url": "https://hon201.bme.uic.edu/acoustics/merit/lesson1/lesson1text.html",
+      "publisher": "University of Illinois Chicago"
+    },
+    {
+      "id": "paths-helmholtz",
+      "title": "Hermann von Helmholtz",
+      "url": "https://plato.stanford.edu/entries/hermann-helmholtz/",
+      "publisher": "Stanford Encyclopedia of Philosophy"
+    },
+    {
+      "id": "paths-recording",
+      "title": "Sound Recording and Reproduction",
+      "url": "https://public.websites.umich.edu/~mejn/tsom/chapters/chapter7.pdf#page=23",
+      "publisher": "University of Michigan"
+    },
+    {
+      "id": "paths-edison",
+      "title": "Telephone Transmitter",
+      "url": "https://edison.rutgers.edu/life-of-edison/inventions?catid=911&id=541%3Atelephone-transmitter&view=article",
+      "publisher": "Thomas A. Edison Papers, Rutgers University"
+    },
+    {
+      "id": "paths-pcm",
+      "title": "PCM, Pulse Code Modulated Audio",
+      "url": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000016.shtml",
+      "publisher": "Library of Congress"
+    },
+    {
+      "id": "paths-reeves",
+      "title": "Pulse Code Modulation and Alec Reeves",
+      "url": "https://insight.ieeeusa.org/articles/your-engineering-heritage-pulse-code-modulation-it-all-started-75-years-ago-with-alec-reeves/",
+      "publisher": "IEEE-USA"
+    },
+    {
+      "id": "paths-nobel-fibers",
+      "title": "Scientific background to the Nobel Prize in Physics 2009",
+      "url": "https://www.nobelprize.org/uploads/2018/06/advanced-physicsprize2009.pdf#page=6",
+      "publisher": "Royal Swedish Academy of Sciences (2009)"
+    },
+    {
+      "id": "paths-joule-heating",
+      "title": "Ohm’s law, Joule’s law, and series and parallel formulas",
+      "url": "https://pressbooks.oer.hawaii.edu/buildingmaint/chapter/ohms-law-joules-law-and-series-parallel-fomulas/",
+      "publisher": "University of Hawaiʻi"
+    },
+    {
+      "id": "paths-joule",
+      "title": "On the heat evolved by metallic conductors of electricity, and in the cells of a battery during electrolysis",
+      "url": "https://doi.org/10.1080/14786444108650416",
+      "publisher": "J. P. Joule, Philosophical Magazine (1841)"
+    },
+    {
+      "id": "paths-light-bulb",
+      "title": "The History of the Light Bulb",
+      "url": "https://www.energy.gov/articles/history-light-bulb",
+      "publisher": "US Department of Energy"
+    },
+    {
+      "id": "paths-solar",
+      "title": "Solar Photovoltaic Cell Basics",
+      "url": "https://www.energy.gov/cmei/systems/solar-photovoltaic-cell-basics",
+      "publisher": "US Department of Energy"
+    },
+    {
+      "id": "paths-bell-labs",
+      "title": "Bell Labs Demonstrates the First Practical Silicon Solar Cell",
+      "url": "https://www.aps.org/apsnews/2009/04/bell-labs-silicon-solar-cell",
+      "publisher": "American Physical Society"
+    },
+    {
+      "id": "paths-projections",
+      "title": "Map Projections",
+      "url": "https://store.usgs.gov/assets/mod/storefiles/PDF/16573.pdf#page=2",
+      "publisher": "US Geological Survey"
+    },
+    {
+      "id": "paths-projection-uses",
+      "title": "How are different map projections used?",
+      "url": "https://www.usgs.gov/faqs/how-are-different-map-projections-used",
+      "publisher": "US Geological Survey"
+    },
+    {
+      "id": "paths-qr-history",
+      "title": "History of QR Code",
+      "url": "https://www.qrcode.com/en/history/",
+      "publisher": "DENSO WAVE"
+    },
+    {
+      "id": "paths-qr-recovery",
+      "title": "Error correction feature",
+      "url": "https://www.qrcode.com/en/about/error_correction.html",
+      "publisher": "DENSO WAVE"
+    },
+    {
+      "id": "paths-reed-solomon",
+      "title": "Polynomial Codes Over Certain Finite Fields",
+      "url": "https://sites.math.rutgers.edu/~zeilberg/akherim/ReedS1960.pdf#page=2",
+      "publisher": "I. S. Reed and G. Solomon, Journal of the Society for Industrial and Applied Mathematics (1960)"
+    },
+    {
+      "id": "paths-rs-codes",
+      "title": "Reed–Solomon codes",
+      "url": "https://www.cs.cmu.edu/~realworld/reedsolomon/reed_solomon_codes.html",
+      "publisher": "Carnegie Mellon University"
+    },
+    {
+      "id": "paths-pagerank",
+      "title": "The Anatomy of a Large-Scale Hypertextual Web Search Engine",
+      "url": "https://web.stanford.edu/class/archive/cs/cs240/cs240.1046/readings/google.pdf#page=1",
+      "publisher": "S. Brin and L. Page, Computer Networks and ISDN Systems (1998)"
+    }
+  ]
+}

@@ -7,51 +7,51 @@
     "steps": [
       {
         "conceptId": "counting",
-        "narration": "Begin with a deceptively powerful move: treating different collections as having the same quantity. No single inventor stands at this foundation; counting emerged through many forms of practical life."
+        "narration": "How could a handful of pebbles lead to a computer? Imagine keeping one pebble for each sheep that leaves a pen. Pair them up on the way back. A leftover pebble tells you to start looking."
       },
       {
         "conceptId": "arithmetic",
-        "narration": "Once quantities can be represented, operations let us combine and compare them. Arithmetic turns a record of what exists into a procedure for answering a new question."
+        "narration": "A second flock arrives. You could start counting again, or you could add 27 to 18. Break 18 into 3 and 15. Now 27 becomes 30, and the total is 45. Can we write that shortcut down?"
       },
       {
         "conceptId": "positional-notation",
-        "narration": "Position gives a small set of signs a much larger expressive range. Babylonian place value shows that efficient numerical representation developed long before our familiar decimal notation."
+        "narration": "In 45, the 4 counts bundles of ten. In 54, it counts single sheep. Giving a digit its value by position let people reuse a small set of symbols for huge numbers."
       },
       {
         "conceptId": "zero-placeholder",
-        "narration": "An empty position creates a problem: how can a written number distinguish a missing unit from a shifted digit? Placeholder signs answer that representational question without yet making zero an ordinary number."
+        "narration": "Try recording four hundreds and five ones. Write 45 and you lose 360 sheep. In 405, the middle mark holds an empty place. Could that mark also stand for a quantity you can calculate with?"
       },
       {
         "conceptId": "zero-number",
-        "narration": "Now change historical branches to Indian arithmetic. Rules for calculating with zero are a different achievement from marking an empty place. This tour connects the ideas without claiming a simple, proven line of transmission."
+        "narration": "If every sheep comes home, the number missing is zero. In India, Brahmagupta described rules for calculating with zero. Adding it leaves a number unchanged. Subtract a number from itself and you get zero."
       },
       {
         "conceptId": "algorithms",
-        "narration": "Switch from the objects of arithmetic to its procedures. An algorithm makes a method explicit enough to repeat. Medieval mathematical writing helped circulate systematic calculation across languages and communities."
+        "narration": "Line up 27 and 18. Add the ones, write 5, and carry 1 to the tens. Repeat for each column. A precise sequence of instructions like this is an algorithm. Can a switch follow it?"
       },
       {
         "conceptId": "binary-numbers",
-        "narration": "On the representation branch, two symbols can express arbitrarily large integers. Binary notation is not a computer by itself, but it offers a compact way to connect number representation with two-state devices."
+        "narration": "A switch has two easy states. Call them 0 and 1. In binary, each place is worth twice the one to its right. So 101 means four plus one. Two symbols are enough to count the flock."
       },
       {
         "conceptId": "boolean-algebra",
-        "narration": "Change branches from numbers to reasoning. Boolean algebra makes logical combinations manipulable through symbols. Later computing brings numerical representation and logical operations together; their resemblance is not a shared invention story."
+        "narration": "Add two binary ones. You get 10, so the carry is 1 precisely when both inputs are 1. That is the rule called AND. George Boole studied rules like this for reasoning, long before electronic calculators."
       },
       {
         "conceptId": "mathematical-logic",
-        "narration": "Move to the broader foundations of formal reasoning. Explicit rules make proofs and symbolic transformations objects of mathematical study, setting up questions about what a mechanical procedure could decide."
+        "narration": "A few switches can add. Could rules also check an argument? Logicians wrote proofs as strings of symbols with explicit rules for each move. That raised a bigger question. Which procedures can a machine carry out?"
       },
       {
         "conceptId": "turing-machine",
-        "narration": "A tape, a head, and a finite rulebook make the meaning of computation precise. Turing's universal machine shows how one general mechanism can imitate many particular procedures."
+        "narration": "Alan Turing imagined a machine that reads one square of tape, writes a symbol and moves according to a rule. One universal machine could read instructions describing other machines. Changing a program could change the job."
       },
       {
         "conceptId": "halting-problem",
-        "narration": "The same precision reveals a boundary. No universal program can decide whether every possible program will stop. Progress in science sometimes means proving what a method cannot do."
+        "narration": "Could a checker always predict whether code stops? Write a program that asks the checker about itself. If the checker predicts a stop, the program loops forever. Otherwise it stops. Either prediction fails, so a universal checker is impossible."
       },
       {
         "conceptId": "quantum-computing",
-        "narration": "Return to a different branch: the physical resources used for computation. Quantum processes change which tasks may be efficient, but they do not simply erase the logical limits established by computability theory."
+        "narration": "Quantum computers use interference to reinforce some answers and suppress others. That can speed up particular tasks, yet the stopping puzzle remains. From counting sheep to running code, the breakthrough was making each step precise enough to repeat."
       }
     ]
   },
@@ -63,47 +63,47 @@
     "steps": [
       {
         "conceptId": "geometry",
-        "narration": "Start with land, structures, and shapes. Practical geometry makes spatial relationships calculable, providing useful knowledge long before a complete axiomatic system organizes its results."
+        "narration": "Can a triangle tell you something about gravity? Begin with a surveyor measuring a field. Stretch ropes between three stakes and you have a triangle. The first difficulty is deciding which properties belong to every triangle."
       },
       {
         "conceptId": "deductive-proof",
-        "narration": "A new question changes the enterprise: why must a result hold? Proof turns an observed or calculated pattern into a conclusion supported by stated assumptions and reasoning."
+        "narration": "Cut the corners off ten paper triangles and the angles seem to make a straight line. What about the eleventh? A proof uses agreed starting rules to show why the result has to follow."
       },
       {
         "conceptId": "euclidean-geometry",
-        "narration": "Euclid's organization makes a mathematical world from definitions, postulates, and deductions. The achievement lies partly in the relationships between claims, not only in the individual geometric facts."
+        "narration": "Draw a line through one corner parallel to the opposite side. The other angles can be matched along this line, giving 180°. Euclid’s geometry explains the trick. Remember the role played by that parallel line."
       },
       {
         "conceptId": "analytic-geometry",
-        "narration": "Coordinates give shapes numerical addresses. Algebraic equations can now describe curves, bringing previously distinct techniques into one workspace and preparing geometry for the study of changing quantities."
+        "narration": "Place the stakes at numbered coordinates. Now a straight line becomes an equation and two equations can locate their crossing. Descartes and Fermat helped turn shape problems into calculations. Curves posed a harder challenge."
       },
       {
         "conceptId": "calculus",
-        "narration": "A curve can be studied through its local rate of change and through accumulated quantities. Calculus supplies tools for translating between small-scale behavior and larger geometric or physical patterns."
+        "narration": "Zoom in on a smooth curve until a tiny stretch looks straight. Calculus makes that idea precise. The limiting slope gives the tangent, the direction you would travel if you left the curve at that point."
       },
       {
         "conceptId": "differential-geometry",
-        "narration": "Apply those tools to curves and surfaces. Curvature becomes a measurable local property, making it possible to describe spaces through their geometry rather than only through a picture."
+        "narration": "An ant on a sphere sees nearly flat ground nearby. Yet it can measure curvature by comparing distances in different directions. Gauss showed how such measurements can reveal curvature without any view from outside."
       },
       {
         "conceptId": "non-euclidean-geometry",
-        "narration": "Move sideways to another challenge to inherited geometry. Consistent alternatives to Euclid show that his parallel postulate is not forced by the others. Different assumptions can produce different mathematical spaces."
+        "narration": "Walk from the North Pole to the equator, turn 90°, go a quarter of the way around and return north. Three right angles! These straightest possible routes on a sphere obey different rules from lines on a plane."
       },
       {
         "conceptId": "tensor-calculus",
-        "narration": "Join another mathematical branch concerned with quantities that retain their meaning when coordinates change. Tensor calculus provides a disciplined language for expressing geometry and physical laws without privileging one coordinate grid."
+        "narration": "Two mapmakers may choose different coordinates for the same route. A tensor is a mathematical object whose components change by specific rules when coordinates change. A metric tensor lets both mapmakers agree on a small distance."
       },
       {
         "conceptId": "special-relativity",
-        "narration": "Step onto the physics branch. Measurements of space and time depend on relative motion, while physical laws maintain a common form. This is a conceptual bridge, not a claim that tensor calculus caused special relativity."
+        "narration": "Now include time. Observers moving relative to each other can disagree about elapsed time and distance while agreeing on the speed of light in vacuum. Special relativity combines space and time into one measurable spacetime interval."
       },
       {
         "conceptId": "general-relativity",
-        "narration": "Several branches meet here: relativity, gravitation, and curved geometry. Gravity becomes a property of spacetime, linking the distribution of matter and energy with the paths followed by bodies and light."
+        "narration": "Einstein described gravity through the geometry of spacetime. Matter and energy affect that geometry. A freely falling object follows the straightest available path through it, even when its track looks curved on our map."
       },
       {
         "conceptId": "black-holes",
-        "narration": "Push the equations into a new regime. Schwarzschild's solution opened a mathematical possibility later connected with collapsing stars and observations. A successful theory can generate questions its original authors did not fully anticipate."
+        "narration": "Near a black hole, the geometry is so extreme that even light inside the event horizon cannot escape. The surveyor’s lesson survives. Measure how paths and angles behave, and you can test the geometry that describes gravity."
       }
     ]
   },
@@ -115,51 +115,51 @@
     "steps": [
       {
         "conceptId": "measurement",
-        "narration": "To compare explanations, nature must supply more than impressions. Measurements give experiments quantities that can be checked, repeated, and connected with mathematical relationships."
+        "narration": "Why does a rolling cart slow down while a beam of light crosses space for years? First we need a way to compare motion. Mark equal distances along a track and time the cart between marks."
       },
       {
         "conceptId": "inertia",
-        "narration": "Move onto the mechanics branch. Persistent motion no longer needs a continual push; changing motion is what demands explanation. This rearranges the questions that a theory of motion must answer."
+        "narration": "Smooth the track and the cart rolls farther. Galileo imagined pushing friction toward zero. In the absence of a net force, an object keeps moving in a straight line at constant speed. Slowing down needs an explanation."
       },
       {
         "conceptId": "classical-mechanics",
-        "narration": "Newton's laws connect forces with changes of motion in a unified mathematical framework. Their enormous reach also supplies a useful lesson: a theory can remain valuable within limits after deeper theories appear."
+        "narration": "Newton linked a change in velocity to force and mass. The same push produces half the acceleration in a cart of twice the mass. But when friction stops a cart, where does its energy go?"
       },
       {
         "conceptId": "thermodynamics",
-        "narration": "Switch from individual trajectories to heat and work. Engines prompt questions that mechanical paths alone do not conveniently answer, and a new language of macroscopic constraints begins to develop."
+        "narration": "The wheels and track warm slightly. Thermodynamics accounts for energy transferred into microscopic motion and interactions. Rub your hands together and you can feel the effect. Raise the temperature far enough and matter even starts to glow."
       },
       {
         "conceptId": "electromagnetism",
-        "narration": "On another branch, electric and magnetic phenomena come together in a field theory. The unification explains light as an electromagnetic wave and gives physics a powerful alternative to thinking only in particles."
+        "narration": "Maxwell’s equations showed that changing electric and magnetic fields can travel together as a wave. Their speed matched the speed of light. Could the same equations predict every colour emitted by a hot object?"
       },
       {
         "conceptId": "blackbody-quanta",
-        "narration": "Thermal radiation exposes a difficulty for classical descriptions. Planck's energy elements introduce a new ingredient, initially tied to a specific problem rather than a finished theory of the microscopic world."
+        "narration": "Classical calculations gave absurdly high intensities at short wavelengths. Planck matched the measured spectrum by treating energy exchanges with matter as discrete portions. Each portion grows with frequency, making high frequencies costly to excite."
       },
       {
         "conceptId": "quantum-mechanics",
-        "narration": "The new framework changes how physical states and measurement outcomes are described. Classical trajectories give way to a theory with mathematical rules for amplitudes and experimentally testable probabilities."
+        "narration": "Send electrons one at a time through two slits. Each leaves a single mark, yet many marks build up interference bands. Quantum mechanics adds amplitudes for alternative paths, then uses their combined size to predict detection probabilities."
       },
       {
         "conceptId": "quantum-field-theory",
-        "narration": "Quantum reasoning meets fields and relativistic requirements. Particle creation and destruction can be described within a field framework, opening a language for fundamental interactions."
+        "narration": "At high energies a collision can create new particles. How can an equation for a fixed number of particles describe that? Quantum field theory lets fields gain or lose individual excitations. Those excitations are the particles we detect."
       },
       {
         "conceptId": "quantum-electrodynamics",
-        "narration": "Focus on the interaction of charged particles and light. Quantum electrodynamics turns the field framework into exceptionally precise predictions while requiring careful handling of quantities arising in calculations."
+        "narration": "Apply that picture to light and electrons. Quantum electrodynamics describes an electron emitting or absorbing a photon, a quantum of the electromagnetic field. Its predictions for the electron’s magnetism can be tested with remarkable precision."
       },
       {
         "conceptId": "gauge-theory",
-        "narration": "Move to the symmetry branch of field theory. Local transformations and their associated fields organize possible interactions, extending the mathematical approach beyond the particular case of electromagnetism."
+        "narration": "A calculation can use different local conventions for the phase of an electron wave. Requiring observations to agree across these choices constrains how the electron couples to the electromagnetic field. Related symmetries organize other interactions."
       },
       {
         "conceptId": "renormalization-group",
-        "narration": "Change viewpoint from symmetry to scale. A system can look different when examined at different resolutions. Renormalization-group methods explain how descriptions and effective parameters change across those scales."
+        "narration": "Probe an electron from closer up and the effective strength of its interaction changes. The renormalization group tracks how parameters depend on the scale of the experiment, connecting measurements made at very different energies."
       },
       {
         "conceptId": "standard-model",
-        "narration": "Bring several branches together in the Standard Model. Its account of particles and three fundamental interactions is strongly tested, yet incomplete. The tower ends this journey with a powerful framework and clearly visible open questions."
+        "narration": "The Standard Model brings electromagnetic, weak and strong interactions into one quantum framework. Friction transfers the cart’s energy through matter. Light can cross a vacuum as a field excitation. Gravity remains outside this remarkably successful account."
       }
     ]
   },
@@ -171,51 +171,51 @@
     "steps": [
       {
         "conceptId": "atomism",
-        "narration": "Begin with an ancient proposal: matter might consist of small constituents and empty space. Philosophical atomism matters historically, but it was not the experimentally quantified atomic theory that chemistry later developed."
+        "narration": "An acorn grows into an oak. A stone beside it stays a stone. If both are made of tiny pieces of matter, what gives one the power to grow? Ancient atomists proposed invisible pieces but had few ways to test them."
       },
       {
         "conceptId": "atomic-theory",
-        "narration": "Chemical measurements give atoms a new explanatory role. Combining proportions can be understood through elements made of characteristic atoms, bringing a speculative idea into a quantitative scientific framework."
+        "narration": "Chemists noticed that elements combine in repeatable mass ratios. Dalton explained the pattern by counting atoms in compounds. The recipe tells us how many of each atom are present. Does it tell us what the substance does?"
       },
       {
         "conceptId": "chemical-structure",
-        "narration": "Composition alone is not enough. The arrangement and connectivity of atoms help explain why substances with similar ingredients behave differently. Matter gains an internal architecture."
+        "narration": "Ethanol and dimethyl ether each have two carbons, six hydrogens and one oxygen. One is a liquid at room temperature and the other a gas at ordinary pressure. Draw the connections and you see two different structures."
       },
       {
         "conceptId": "chemical-bonding",
-        "narration": "Bonding theories investigate what holds that architecture together. Electron-based descriptions connect chemical patterns with physical mechanisms and eventually help explain the structures of biological molecules."
+        "narration": "Why do the atoms stay together? Sharing electrons can lower their combined energy. Bonds give molecules stable shapes, and rearranging bonds changes what molecules can do. Where in an acorn do such reactions take place?"
       },
       {
         "conceptId": "microscope",
-        "narration": "Now move back in time and across to the observational branch of biology. Magnification reveals structures unavailable to unaided sight; molecular chemistry did not historically precede these early observations."
+        "narration": "Step back to a much earlier invention. Lens makers combined lenses to magnify small objects. A thin slice of plant material let enough light through for observers to see an unexpected pattern."
       },
       {
         "conceptId": "cell-observation",
-        "narration": "Hooke's descriptions of cork illustrate how an instrument can introduce a new object of study. Seeing compartments was a beginning, not yet a complete account of the living cell."
+        "narration": "Robert Hooke saw tiny chambers in cork and called them cells. The cork showed mostly empty walls. Looking at living samples revealed contents that moved, changed shape and sometimes divided."
       },
       {
         "conceptId": "cell-theory",
-        "narration": "Repeated observations across organisms support a broader claim: cells are fundamental units of life. A local observation becomes a unifying biological framework through comparison and revision."
+        "narration": "Comparing plants and animals led to a common explanation. Living things consist of cells, and new cells come from existing cells. An acorn grows as cells divide and enlarge. How do they keep making oak tissue?"
       },
       {
         "conceptId": "mendelian-genetics",
-        "narration": "Change branches from cellular structure to inheritance. Counting outcomes in crosses reveals regular patterns. These experiments did not depend on already knowing the molecular material that carried hereditary information."
+        "narration": "Mendel crossed pea plants. A trait that disappeared in one generation could return in the next. He inferred that separate factors passed through generations without blending away. Could anything inside a cell carry them?"
       },
       {
         "conceptId": "chromosome-theory",
-        "narration": "The inheritance and cell branches begin to meet. Chromosome behavior during cell division offers a physical explanation for patterns of segregation and combination observed in breeding experiments."
+        "narration": "Under a microscope, chromosomes occur in pairs and separate as reproductive cells form. Their movements matched the patterns Mendel had inferred. A chromosome contains both proteins and DNA. Which carries the inherited message?"
       },
       {
         "conceptId": "dna-as-genetic-material",
-        "narration": "Identifying the carrier requires experiments, not just noticing a molecule in chromosomes. Evidence from different systems establishes DNA's hereditary role and narrows the search for a mechanism."
+        "narration": "In classic experiments, a substance from one kind of bacterium gave another a heritable trait. Destroying DNA removed that effect. The evidence pointed to DNA. How could a molecule store information and be copied?"
       },
       {
         "conceptId": "dna-structure",
-        "narration": "Structural chemistry and heredity converge. A double-helical model connects molecular arrangement with possible copying, while the experimental contributions behind that model remain essential to the story."
+        "narration": "The double helix supplied a clue. Its two strands pair A with T and G with C. Read one strand and you can predict the other. Each can guide the assembly of a complementary copy."
       },
       {
         "conceptId": "molecular-biology",
-        "narration": "Sequence information becomes a way to explain biological function. Connections among DNA, RNA, and proteins link chemistry with inheritance, while regulation and cellular context keep the explanation richer than a simple one-way slogan."
+        "narration": "Cells copy selected DNA instructions into RNA and use many of those messages to build proteins. Some proteins control chemical reactions. The acorn can grow because its cells use stored information, energy and raw materials to build more living tissue."
       }
     ]
   },
@@ -227,51 +227,51 @@
     "steps": [
       {
         "conceptId": "sky-cycles",
-        "narration": "The sky first offers repetition: days, months, seasons, and moving lights. Many cultures develop distinct observational traditions, giving the tower several roots rather than one universal starting point."
+        "narration": "Look up tonight and again a month from now. The stars will have shifted together, but a planet may have slipped past them. How can tiny changes seen from one moving world reveal the history of the whole universe?"
       },
       {
         "conceptId": "geocentrism",
-        "narration": "A mathematical model can predict appearances even when its physical picture is wrong. Earth-centered planetary models organized observations and created a framework that later astronomers could criticize and revise."
+        "narration": "Mars sometimes seems to turn back against the stars. Astronomers who placed Earth at the center combined smaller circular motions with larger ones to predict these loops. Could another viewpoint explain why they happen?"
       },
       {
         "conceptId": "heliocentrism",
-        "narration": "Putting Earth in motion changes the explanation of what we see. Apparent planetary reversals become understandable through relative orbital motion, although the original circular model still needed improvement."
+        "narration": "Imagine overtaking a slower runner. For a moment the runner seems to slide backward. In the Sun-centered picture, Earth overtakes Mars on an inner orbit. That explains the apparent reversal. The exact positions still needed work."
       },
       {
         "conceptId": "kepler-laws",
-        "narration": "Precise observations resist convenient assumptions. Kepler's ellipses and area law show the creative power of allowing measurements to reshape a mathematical model."
+        "narration": "Tycho Brahe’s careful observations gave Kepler a tough test. A circular orbit for Mars missed some measurements. An ellipse with the Sun at one focus, and changing speed along the orbit, fit the observations much better."
       },
       {
         "conceptId": "telescope",
-        "narration": "Turn to a parallel instrument branch and briefly step back in chronology. Telescopes transform what can be observed. Kepler's planetary laws themselves drew crucially on Tycho's earlier, pre-telescopic measurements."
+        "narration": "A telescope revealed moons orbiting Jupiter. Here were objects circling something other than Earth. It also revealed many more stars. Which of those faint specks are nearby, and which are extraordinarily bright but far away?"
       },
       {
         "conceptId": "stellar-parallax",
-        "narration": "A familiar surveying principle reaches the stars. Earth's orbit provides a baseline, and a tiny annual shift becomes a geometric measure of distance."
+        "narration": "Hold a thumb up and alternate eyes. It jumps against the background. Observing a star six months apart uses Earth’s orbit as a much wider baseline. A smaller shift means a greater distance, until the shift becomes too small to measure."
       },
       {
         "conceptId": "period-luminosity",
-        "narration": "Switch to another rung of the distance ladder. Pulsating stars reveal a relationship between period and intrinsic brightness, extending measurement far beyond the stars whose parallax was initially measurable."
+        "narration": "Henrietta Leavitt noticed that slower-pulsing Cepheid stars in the same distant system appeared brighter. Once nearby examples calibrated that rhythm, astronomers could estimate true brightness. Comparing it with received light gave distances to other galaxies."
       },
       {
         "conceptId": "cosmic-expansion",
-        "narration": "Distance measurements meet galaxy redshifts and relativistic models. A pattern emerges at large scales: the universe is evolving, and widely separated unbound galaxies are moving farther apart."
+        "narration": "Compare those distances with shifts in the wavelengths of light from galaxies. On large scales, more distant galaxies generally show greater redshifts. This pattern fits a universe in which distances between widely separated galaxies grow over time."
       },
       {
         "conceptId": "big-bang",
-        "narration": "Following that evolution backward motivates a hotter, denser past. The modern model is a history of early cosmic development, not an established account of creation from absolute nothing."
+        "narration": "Run the expansion backward in your mind. Matter was once closer together and radiation hotter. A hot early universe would leave a distinctive clue, a bath of light stretched by expansion until it reached microwave wavelengths."
       },
       {
         "conceptId": "cosmic-microwave-background",
-        "narration": "A theory of a hot past leaves an observable trace. The microwave background transforms early-universe speculation into a framework constrained by measurements of a nearly uniform sky glow and its tiny variations."
+        "narration": "Penzias and Wilson found persistent microwave noise coming from across the sky. Its later measured spectrum matched the expected ancient glow. Tiny differences in its temperature preserve a record of regions that would grow into large structures."
       },
       {
         "conceptId": "dark-energy",
-        "narration": "Move to a separate, late-universe observational branch. Supernova distances indicate accelerated expansion. The observation is better established than the physical identity of the component called dark energy."
+        "narration": "Would gravity gradually slow the expansion? In the 1990s two teams found distant stellar explosions dimmer than expected in a slowing universe. The distances pointed to accelerating expansion. Dark energy names the still uncertain cause in a common interpretation."
       },
       {
         "conceptId": "lcdm",
-        "narration": "Combine early-universe radiation, matter clustering, and expansion measurements. Lambda–cold dark matter offers a compact working model, while its unexplained components remind us that coherence does not mean completion."
+        "narration": "Today’s leading model combines ordinary matter, cold dark matter and a cosmological constant that drives acceleration. It must fit the ancient glow, the distribution of galaxies and the distance measurements together. Each new observation can put that shared history to the test."
       }
     ]
   },
@@ -283,51 +283,51 @@
     "steps": [
       {
         "conceptId": "probability",
-        "narration": "Chance becomes something that mathematics can describe. Instead of promising a particular outcome, probability relates possible outcomes to a structure of uncertainty."
+        "narration": "Your class plans to sell paper lanterns outdoors. Rain ruined four of ten similar afternoons. Pascal and Fermat once counted possible endings to an unfinished game. Borrow their idea and start with an estimate of four chances in ten. What if clouds roll in?"
       },
       {
         "conceptId": "bayes-theorem",
-        "narration": "Evidence changes what is plausible. Bayes's theorem makes conditional updating precise, while reminding us that an inference depends on both observations and the assumptions brought to them."
+        "narration": "Look back at the weather log. Clouds appeared on three of the four wet days and two of the six dry ones. Of the five cloudy days, three were wet. That shift from 40% to 60% is Bayesian updating in miniature."
       },
       {
         "conceptId": "bayesian-networks",
-        "narration": "Many uncertain quantities interact. A graph organizes conditional dependencies so that a complicated joint distribution can be represented and queried through a more manageable structure."
+        "narration": "A forecast app also predicts rain. Did it use the very same cloud observations? A Bayesian network draws arrows between related clues and attaches probabilities to them. It helps you avoid counting one observation twice."
       },
       {
         "conceptId": "causal-inference",
-        "narration": "A dependency is not automatically a cause. Causal diagrams add explicit assumptions about interventions, revealing when observational data can answer a causal question and when additional evidence is required."
+        "narration": "The log shows that stalls with canopies often had more rain damage. Are canopies harmful? Perhaps sellers put them up on the stormiest days. A causal question asks how the same stall would fare under the same weather with and without cover."
       },
       {
         "conceptId": "information-theory",
-        "narration": "Return to a different probability branch, developed earlier. Shannon asks how much uncertainty a source produces and how reliably messages can cross a noisy channel, separating information quantity from meaning."
+        "narration": "Now take a different branch back to Shannon in 1948. A distant helper can send a warning. A message that settles a close call removes more uncertainty than one repeating a near certainty. Information theory measures that difference, even before anyone chooses what to do."
       },
       {
         "conceptId": "machine-learning",
-        "narration": "Move from communication to learning from examples. Statistical patterns can guide predictions without every decision rule being hand-written. This is a neighboring application of uncertainty, not a claimed direct historical derivation from Shannon."
+        "narration": "Who writes the rule for sending a warning? With years of weather records, a program could learn which combinations of wind, humidity and cloud cover preceded rain. Reserve a later season to see how well those patterns travel."
       },
       {
         "conceptId": "deep-learning",
-        "narration": "Learning can also construct the representations used for prediction. Multiple layers transform data into useful features, but a successful fit still needs testing beyond the examples used for training."
+        "narration": "Suppose you also have sky photographs. In a deep network, early layers might pick out edges while later layers combine them into cloud patterns. Try pictures from a different camera. A model can accidentally learn a camera’s quirks along with the weather."
       },
       {
         "conceptId": "expected-utility",
-        "narration": "Step back to the decision branch. Probability-weighted utility offers a consistent way to compare uncertain options under stated assumptions. It is not a claim that people always calculate or choose this way."
+        "narration": "Back to the stall and an older idea, expected utility. Losing the lanterns costs 100 tokens. At a 60% chance of rain, the average loss is 60. If every token matters equally, a guaranteed dry canopy costing 50 looks worthwhile. Would losing everything hurt more?"
       },
       {
         "conceptId": "game-theory",
-        "narration": "Other decision-makers make the problem interactive. A choice's consequences now depend on what others choose, and utility becomes part of a model of strategic relationships."
+        "narration": "The single canopy sells out. A larger one costs 90 tokens and covers two stalls. If both classes agree, each pays 45. If only one agrees, that class pays all 90. Now your best choice depends on what your neighbors decide. That is a game."
       },
       {
         "conceptId": "nash-equilibrium",
-        "narration": "An equilibrium describes choices no individual wants to change alone. Stability does not imply fairness or collective benefit, and the existence of an equilibrium does not guarantee that people will find it."
+        "narration": "If both classes decline, neither wants to switch alone and pay 90 to avoid an average loss of 60. Nash called such a stable combination an equilibrium. Yet both could save 15 each by agreeing together. A joint booking could change the game."
       },
       {
         "conceptId": "prospect-theory",
-        "narration": "Return to empirical human choice rather than strategic equilibrium. Experiments show that reference points and perceived gains and losses matter, motivating a descriptive alternative to standard expected-utility predictions."
+        "narration": "One student calls the shared fee a loss of 45. Another sees a saving of 15 against the expected damage. Prospect theory asks what people use as their starting point and why a possible loss can loom larger than an equal gain."
       },
       {
         "conceptId": "behavioral-economics",
-        "narration": "Psychological evidence enters economic modeling. The resulting explanations connect decision research with markets and institutions, while treating context, measurement, and the limits of generalization as part of the science."
+        "narration": "Test two versions of the booking form that give the same prices but frame them differently. Would more classes cooperate? Behavioral economics puts such predictions to a test. We needed three tools to shelter the lanterns, one to estimate rain, one to compare choices and one to understand people."
       }
     ]
   },
@@ -339,35 +339,35 @@
     "steps": [
       {
         "conceptId": "neural-networks",
-        "narration": "Start with connected units that transform inputs into patterns of activity. The 1943 logical neuron model showed how simple units could support computation; it did not yet teach a network to learn. Adjustable connections would later let networks build useful representations. How should those connections be chosen?"
+        "narration": "Translate “After the river rose, we waited on the bank.” Should the last word mean a financial institution or the edge of the water? In 1943 McCulloch and Pitts showed how simple on-or-off units could combine clues using logic. Someone still had to specify the connections."
       },
       {
         "conceptId": "machine-learning",
-        "narration": "Machine learning shifts some of that work from handwritten rules to examples. A model adjusts its behavior to improve on a task, but learning is a broad idea, not a recipe for training every network. Multilayer networks still needed a way to work out which hidden connections caused an error."
+        "narration": "Imagine writing a rule for every ambiguous word in every language. What if we showed a program thousands of translated sentences instead? Machine learning lets examples shape the rules. But when a translation goes wrong, which of thousands of connections should change?"
       },
       {
         "conceptId": "backpropagation",
-        "narration": "Backpropagation traces an error backward through computations, telling us how to adjust each connection. It made learning hidden representations practical. Applied across a long chain of repeated steps, however, gradient signals can fade or grow. To see why that matters, give the network a sequence and a memory of what came before."
+        "narration": "Suppose the network favors “银行” where the example says “河岸.” Backpropagation works backward through the calculation to estimate how each weight affects the error. Training can then adjust those weights. The clue “river” is several words away. How could it even enter the calculation?"
       },
       {
         "conceptId": "sequence-recurrent-networks",
-        "narration": "A sequence RNN carries a hidden state from one position to the next, so an input can be interpreted in context. Elman’s 1990 model is our milestone, distinct from Hopfield associative recall. A running state helps with order, but old clues and their training signals can be difficult to preserve across many steps."
+        "narration": "In Elman’s 1990 recurrent model, a network passed a small record of its activity to the next word. Think of a note rewritten at every step. Add several clauses about the weather before “bank” and the original clue can fade with every rewrite."
       },
       {
         "conceptId": "long-short-term-memory",
-        "narration": "LSTM adds memory cells with learned gates: controls over writing information and exposing it when needed. Hochreiter and Schmidhuber’s 1997 design helps training signals survive longer intervals. This improves recurrent memory, but processing is still sequential. And even a better memory faces a bottleneck if a whole sentence must fit into one final summary."
+        "narration": "In 1997 Hochreiter and Schmidhuber introduced long short-term memory. A cell can carry information forward, with learned gates controlling what enters and what becomes visible. A river clue can survive a long detour. How much else must the translator remember?"
       },
       {
         "conceptId": "sequence-to-sequence",
-        "narration": "An encoder reads a sequence; a decoder generates another, possibly of a different length. Cho’s June 2014 encoder–decoder and Sutskever’s September LSTM work used a fixed-size bridge between them. That bridge can lose details. Attention research overlapped: Bahdanau’s September 1 preprint appeared before Sutskever’s September 10 paper, not after it."
+        "narration": "By 2014, sequence-to-sequence systems could read one sentence and write another of a different length. An encoder packed the input into a fixed-size summary. A decoder unpacked a translation. Put two rivers, three people and a time limit in that sentence and the summary starts to feel crowded."
       },
       {
         "conceptId": "attention-mechanisms",
-        "narration": "Instead of consulting only one compressed summary, the decoder learns to weight relevant input positions at each output step. Bahdanau, Cho, and Bengio used this learned alignment to ease translation’s bottleneck. Their model still used recurrence. Could attention also build the sequence representations themselves, connecting positions without passing through every intervening recurrent state?"
+        "narration": "That same year, while other translation models were still emerging, Bahdanau, Cho and Bengio gave the decoder a way to consult the input again. Attention assigns different weights to different positions for each output word. Could the input words themselves also exchange clues this way?"
       },
       {
         "conceptId": "transformers",
-        "narration": "The 2017 Transformer makes self-attention central: token embeddings plus position information feed multiple attention heads and surrounding network layers. Positions can exchange context directly, and training can process known sequences in parallel. The original encoder–decoder still generates translations one token at a time. This journey ends at that breakthrough; attention brings new costs, not unlimited memory."
+        "narration": "The 2017 Transformer used self-attention so “bank” could draw directly on “river.” Position signals keep track of word order, and several attention heads can learn different relationships. Training can process many known positions in parallel. The original translator still writes the answer one token at a time. Here, “河岸” fits."
       }
     ]
   },
@@ -379,43 +379,43 @@
     "steps": [
       {
         "conceptId": "elasticity",
-        "narration": "Gently bend a metal ruler, then let go. If it springs back, its shape changed without permanent deformation. What inside the metal sets the limits of that response?"
+        "narration": "A metal ruler springs straight after a gentle bend. Bend it farther and a kink remains. Hooke found a useful pattern within a limited range. Double the load and the stretch doubles. What changes inside the ruler when it stops springing back?"
       },
       {
         "conceptId": "crystal-lattices",
-        "narration": "Zoom in on one grain of the ruler. A lattice describes repeating positions; it supplies the reference pattern we need in order to recognize an imperfection."
+        "narration": "Inside one tiny grain, atoms occupy a repeating arrangement. A crystal lattice marks positions in that pattern like points on graph paper. Stretch the spacing a little and atomic forces pull it back. A permanent bend would require something to shift to a new position."
       },
       {
         "conceptId": "phase-diagrams",
-        "narration": "Now heat an alloy. Its phase diagram tells us which phases can coexist at equilibrium for a given temperature and composition. It does not tell us how fast they will appear."
+        "narration": "Even two rulers made from the same alloy can behave differently after heating. A phase diagram is a map of which forms of matter can coexist at each temperature and composition in equilibrium. Reach a new region on the map and atoms may need to rearrange. How can they move through solid metal?"
       },
       {
         "conceptId": "point-defects",
-        "narration": "Return to one lattice site. An empty site can give a neighboring atom somewhere to jump. A tiny departure from perfect order helps explain how atoms can move through a solid."
+        "narration": "Picture a packed row of seats with one empty place. A neighbor can slide over, leaving a new vacancy. Atoms can move through a crystal by similar jumps. This helps explain slow changes during heating. The sudden kink calls for a different kind of defect."
       },
       {
         "conceptId": "dislocations",
-        "narration": "A missing atom is only one kind of defect. A dislocation extends along a line: as it moves, successive rows slip, leaving a permanent change of shape without sliding an entire plane at once."
+        "narration": "Try moving a carpet by pushing a wrinkle across it. Only a small strip needs to move at once. In 1934 researchers proposed a similar explanation for metal slip. A moving line defect called a dislocation lets atomic rows change neighbors in stages. The shift can remain after unloading."
       },
       {
         "conceptId": "grain-boundaries",
-        "narration": "Follow a moving dislocation to the edge of its grain. Across that boundary the lattice changes orientation, so slip does not simply continue along the same plane."
+        "narration": "Follow a dislocation to the edge of a grain. The next crystal is turned at another angle, and its easy slip directions may no longer line up. The boundary can slow the dislocation. Could we make a ruler harder to bend by giving slip more obstacles?"
       },
       {
         "conceptId": "precipitation-hardening",
-        "narration": "Step back to 1911, before the grain-boundary work just visited. An aluminum alloy could harden while resting after heat treatment. Small precipitates formed within grains can obstruct dislocations too."
+        "narration": "An earlier clue came from Alfred Wilm. An aluminum alloy hardened while resting after heat treatment. Atoms had gathered into tiny regions within the grains. These particles can hinder dislocations. Their size and spacing help explain why the heating schedule matters."
       },
       {
         "conceptId": "hall-petch",
-        "narration": "Keep composition fixed and vary grain size instead. In many polycrystalline metals, smaller grains require more stress to start permanent deformation. This empirical trend has limits at very small sizes."
+        "narration": "Keep the alloy composition fixed and change grain size. Hall and Petch related the stress needed to start permanent deformation to the spacing of grain boundaries. In many metals, finer grains raise that stress. At extremely small scales other ways of deforming can take over."
       },
       {
         "conceptId": "fracture-mechanics",
-        "narration": "Turn the clock back to Griffith in 1921 and change the question. Even a strong material may fail if an existing crack can release enough stored elastic energy to create new surfaces."
+        "narration": "Would a stronger ruler always resist breaking? Return to Griffith’s 1921 work on cracks. A growing crack frees stored elastic energy but costs energy to make new surfaces. A deep scratch can change that balance. Resistance to a permanent bend and resistance to a spreading crack are different design goals."
       },
       {
         "conceptId": "composite-materials",
-        "narration": "Finish by designing the load path. In a fiber composite, the matrix transfers load to the fibers. Fiber direction and the strength of the interface help decide whether a crack crosses, turns, or pulls fibers out."
+        "narration": "Design a ruler from fibers held in a surrounding matrix. The matrix passes load to the fibers, and their interfaces can turn a crack or let fibers pull free. Now you can explain a spring, a kink and a break by asking what stretched, what slipped and where the crack went."
       }
     ]
   },
@@ -427,43 +427,43 @@
     "steps": [
       {
         "conceptId": "probability",
-        "narration": "Suppose two fields get different fertilizers and their yields differ. Chance alone can produce some difference. Probability supplies a language for asking how much variation a model predicts."
+        "narration": "One test field yields two extra baskets of grain after a fertilizer change. Would the field have improved anyway? Even neighboring plots with the same treatment give different harvests. Probability helps us estimate how much difference chance alone might produce."
       },
       {
         "conceptId": "statistical-sampling",
-        "narration": "Before comparing yields, decide which fields enter the study. Known selection probabilities let a sample speak for a defined population; a larger convenience sample cannot by itself repair selection bias."
+        "narration": "A truck can reach roadside farms easily, but farms high on the hills may have thinner soil. Measuring more roadside farms leaves that gap. Define the whole region first, then select farms with known chances of inclusion so the hills count too."
       },
       {
         "conceptId": "design-of-experiments",
-        "narration": "Sampling chooses the fields; assignment chooses which fertilizer each receives. Randomize treatment, replicate it, and group similar plots into blocks so soil differences are less likely to obscure an effect."
+        "narration": "At each farm, pair plots with similar soil. Toss a coin to choose which gets the new fertilizer and repeat with many pairs. This is a blocked experiment. Comparing neighbors within each pair makes soil differences less likely to drown out the treatment effect."
       },
       {
         "conceptId": "randomized-trials",
-        "narration": "Carry assignment into a clinical trial. A random allocation can make treatment groups comparable on average. Losses to follow-up and differences in care can still complicate the comparison."
+        "narration": "In a 1948 medical trial, researchers also used chance to assign treatments. That makes the groups comparable on average at the start. Imagine losing records mostly from one group by harvest time. Even a fair coin cannot guarantee a fair comparison at the finish."
       },
       {
         "conceptId": "confidence-intervals",
-        "narration": "Step back from the 1948 trial to a 1937 question: how precise is an estimate? A 95% procedure is calibrated to cover the fixed target in about 95% of repeated studies under its assumptions."
+        "narration": "Return to Neyman’s 1937 question about precision. Compare two estimates of a two-basket gain. One interval spans one to three baskets. The other spans a loss of two to a gain of six. Under its assumptions, a 95% confidence procedure catches the true effect in about 95 out of 100 repeated studies."
       },
       {
         "conceptId": "principal-component-analysis",
-        "narration": "Move further back, to 1901. If a study records dozens of correlated measurements, PCA finds directions that capture their variation. A direction of large variation need not be a cause of the outcome."
+        "narration": "Suppose every plot also has measurements of stem length, leaf size and plant height. They often rise together. Pearson’s earlier work suggests rotating the axes to capture as much variation as possible in a few directions. That can summarize growth, though it cannot establish what caused it."
       },
       {
         "conceptId": "missing-data-mechanisms",
-        "narration": "Some rows now have blank cells. Did an instrument fail at random, or were unusually low values never reported? The reason a value is absent governs what can be inferred from the remaining data."
+        "narration": "Now investigate those missing harvests. A label washed off in transit is one story. A farmer leaving a poor yield blank is another. The second process can make the average look too high. Try including several plausible values for the lost yields and see whether your conclusion changes."
       },
       {
         "conceptId": "bootstrap-resampling",
-        "narration": "To estimate sampling variation, draw repeated samples with replacement from the observed cases and recompute the statistic. This imitates a sampling process; it cannot restore missing groups or fix biased recruitment."
+        "narration": "Can we estimate how much the result varies without planting again? Efron’s bootstrap resamples the observations with replacement. For independent farms, draw whole farms again and again, keeping each farm’s paired plots together. Recompute the average gain each time. A farm absent from the sample will still never appear."
       },
       {
         "conceptId": "meta-analysis",
-        "narration": "Go back three years, from the 1979 bootstrap to the 1976 name for a different operation. Meta-analysis combines results across studies, so comparability and unpublished studies matter as much as sample size."
+        "narration": "Other regions tried the fertilizer too. The term meta-analysis appeared in 1976, three years before the bootstrap. It combines estimates from different studies. Check whether the studies used the same crop and units, and ask whether disappointing trials ever reached print."
       },
       {
         "conceptId": "reproducible-research",
-        "narration": "Give another team the data, code, and settings needed to repeat the analysis. Reproducing the number checks how it was obtained; an independent study can ask whether the result holds in new observations."
+        "narration": "Send another team the plot records, exclusions, analysis code and random seed. Can they recover the two-basket estimate and its interval? Then try new farms. The original observation has become a claim with a defined population, a measure of uncertainty and a way for others to challenge it."
       }
     ]
   },
@@ -475,43 +475,43 @@
     "steps": [
       {
         "conceptId": "measurement",
-        "narration": "Start with a thermometer and a repeatable reading. To compare places or decades, observers need consistent units, calibration, and a record of how and where they measured."
+        "narration": "How can anyone project temperatures decades ahead when next month’s weather is uncertain? Start with a simpler puzzle. A thermometer moves from a grassy field to a paved courtyard and its readings rise. To spot real change, keep records of the site and check instruments against a common standard."
       },
       {
         "conceptId": "greenhouse-effect",
-        "narration": "A surface temperature raises an energy-budget question. Earth absorbs sunlight and emits infrared radiation. Gases that absorb and emit infrared change how readily the surface loses energy to space."
+        "narration": "Those measurements point to a puzzle Fourier explored. Earth absorbs sunlight and releases energy as infrared radiation. Some gases absorb and emit infrared. Adding more of such a gas can initially reduce energy escaping to space, leaving the planet with an energy surplus."
       },
       {
         "conceptId": "radiative-transfer",
-        "narration": "Follow a beam through one layer of air. Its intensity changes as radiation is removed or added along the path. Repeating the calculation across wavelengths and layers links gas properties to energy flux."
+        "narration": "How big is the surplus? Divide the atmosphere into layers. For each wavelength, count the radiation that enters a layer, the part it absorbs and the radiation it emits. Repeating this through the air column connects a gas measured in a laboratory to energy leaving Earth."
       },
       {
         "conceptId": "numerical-weather-prediction",
-        "narration": "Air also moves heat. A numerical forecast starts from an estimated atmospheric state and advances equations on a grid. Here the question is what weather follows a particular starting point."
+        "narration": "Air carries heat as it moves. In 1950 researchers used a computer to advance a simplified weather model step by step across a grid. A forecast starts with today’s best estimate of the atmosphere. Tiny errors can grow until the predicted path of a particular storm becomes unreliable."
       },
       {
         "conceptId": "climate-modeling",
-        "narration": "Change the question from next Tuesday’s weather to a change in long-term climate. An early radiative–convective model asked how the temperature profile responds when atmospheric carbon dioxide changes."
+        "narration": "Ask a different question. How would average conditions change if the atmosphere contained more carbon dioxide? In 1967 Manabe and Wetherald combined radiation with rising and sinking air in a model column. They could study the temperature profile without naming the storms that might pass through it."
       },
       {
         "conceptId": "ice-albedo-feedback",
-        "narration": "Let the surface respond too. When bright ice retreats, darker ground or water can absorb more sunlight and amplify the initial warming. This feedback changes the response; it need not start the warming."
+        "narration": "Now let the surface change. Snow and ice reflect a large fraction of incoming sunlight. Melt some sea ice and darker water beneath absorbs more energy. That extra heating can melt still more ice. This feedback amplifies the initial change."
       },
       {
         "conceptId": "carbon-silicate-cycle",
-        "narration": "Stretch the clock to geological time. Silicate weathering and eventual carbonate burial can draw down carbon dioxide while volcanism returns it. That slow feedback cannot cancel a rapid pulse of emissions."
+        "narration": "Stretch the clock to millions of years. Rainwater carrying dissolved carbon dioxide reacts with silicate rocks. Rivers carry products to the ocean, where carbon can eventually be buried in carbonate rocks. Volcanoes return carbon dioxide. This slow cycle offers little relief from a rapid rise over decades."
       },
       {
         "conceptId": "earth-system-science",
-        "narration": "Couple the pieces. A change in the atmosphere can alter the ocean, ice, and living systems, which in turn affect the atmosphere. Exchanges of energy, water, and carbon must be counted across their boundaries."
+        "narration": "On the shorter timescale of a human life, oceans store heat, plants take up carbon and ice changes how much sunlight is reflected. Earth system models connect these parts. Heat that leaves the atmosphere for the ocean must enter the ocean’s account, or the model quietly loses energy."
       },
       {
         "conceptId": "climate-tipping-elements",
-        "narration": "Now ask whether a subsystem can change disproportionately as forcing crosses a threshold. Ice-sheet and circulation examples pose different questions about timing, reversibility, and the strength of the evidence."
+        "narration": "Could a small extra push produce a much larger change? As an ice sheet thins, its surface can sink into warmer air, encouraging further melting. Such feedback can create a threshold. Its location, the pace of change and the possibility of recovery have to be investigated separately."
       },
       {
         "conceptId": "uncertainty-quantification",
-        "narration": "End by returning from 2008 to a 1993 measurement guide. Its distinction between a best estimate and uncertainty is useful here too. For climate projections, compare observations, models, and emissions scenarios rather than treating one run as a forecast of everything."
+        "narration": "Return to a principle from a 1993 measurement guide. Give an estimate alongside its uncertainty. Climate researchers compare observations with runs using different starting conditions, models and emissions scenarios. We can estimate how the odds of hot summers shift under a given scenario while the weather on any one future afternoon remains open."
       }
     ]
   }

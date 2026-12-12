@@ -7,13 +7,15 @@ import expansionPhysical from './expansion-physical.json';
 import expansionLife from './expansion-life.json';
 import learningStatistics from './learning-statistics.json';
 import learningDisciplines from './learning-disciplines.json';
+import discoveries from './discoveries.json';
 import foundationSources from './learning-guides/foundations-sources.json';
 import physicalSources from './learning-guides/physical-sources.json';
+import newTours from './new-tours.json';
 import tours from './tours.json';
 import type { Atlas, Collection, Tour } from '../types';
-const parts = [foundations,physical,lifeEarth,spaceComputing,expansionSystems,expansionPhysical,expansionLife,learningStatistics,learningDisciplines] as Collection[];
+const parts = [foundations,physical,lifeEarth,spaceComputing,expansionSystems,expansionPhysical,expansionLife,learningStatistics,learningDisciplines,discoveries] as Collection[];
 export const atlas:Atlas = {
- version:'2.2.0', reviewedAt:'2026-11-26',
+ version:'2.3.0', reviewedAt:'2026-12-12',
  concepts:parts.flatMap(p=>p.concepts), relationships:parts.flatMap(p=>p.relationships),
- sources:[...parts.flatMap(p=>p.sources),...foundationSources,...physicalSources], tours:tours as Tour[]
+ sources:[...parts.flatMap(p=>p.sources),...foundationSources,...physicalSources], tours:[...tours,...newTours] as Tour[]
 };

@@ -31,7 +31,7 @@ const editions = [atlas, chineseAtlas];
 test('edition 2.1 contains all 120 commissioned topics in their disciplines, with bilingual examples and sourced representations', () => {
  assert.equal(newIds.size, 120);
  for (const edition of editions) {
-  assert.equal(edition.tours.length, 10);
+  assert.equal(edition.tours.length, 34);
   assert.deepEqual(validateReleaseCoverage(edition), []);
   const concepts = new Map(edition.concepts.map(c => [c.id, c]));
   for (const [field, ids] of Object.entries(additions)) for (const id of ids.split(' ')) {
@@ -80,7 +80,7 @@ test('new entries are searchable by both names, including from the other languag
 
 test('the three appended journeys share the same exact stops across languages and restore every shared stop', () => {
  for (const edition of editions) {
-  assert.deepEqual(edition.tours.slice(7).map(t => t.id), Object.keys(routes));
+  assert.deepEqual(edition.tours.slice(7,10).map(t => t.id), Object.keys(routes));
   for (const [id, sequence] of Object.entries(routes)) {
    const steps = edition.tours.find(t => t.id === id)!.steps;
    assert.deepEqual(steps.map(s => s.conceptId), sequence.split(' '));

@@ -1,0 +1,910 @@
+{
+  "concepts": {
+    "ice-density": {
+      "title": "冰的结构与密度",
+      "aliases": [
+        "冰为什么能浮起来"
+      ],
+      "tags": [
+        "氢键"
+      ],
+      "date": {
+        "label": "1935年",
+        "note": "以鲍林讨论冰中氢原子排列方式的论文为标志，人们对冰结构的认识经历了多个阶段。"
+      },
+      "summary": "普通冰中，氢键使水分子形成疏松的骨架。接近冰点时，同样质量的液态水占的空间更小，所以冰能浮在水面。",
+      "problem": "为什么池塘表面已结冰，鱼却还能在下面游动？",
+      "development": "淡水冷却到约4摄氏度的过程中密度增大，因而下沉。再降温时，密度反而减小。表层水结冰时，每个水分子与四个相邻分子相连。鲍林指出，同一种氧原子骨架可容纳多种氢原子排列。",
+      "limitations": "高压能使排列更紧密的其他冰晶结构稳定存在。溶解的盐也会改变冰点。",
+      "contributors": [
+        {
+          "name": "莱纳斯·鲍林",
+          "role": "用氢原子的多种排列方式解释了冰的熵为何与预期不同。"
+        }
+      ],
+      "example": "假设冰块密度是淡水的92%，它漂浮时约有92%的体积在水下，此时排开水的重量等于冰块的重量。",
+      "representation": {
+        "explanation": "密度ρ等于质量m除以体积V。质量相同，体积越大，密度越小。"
+      },
+      "historicalSetting": "许多常见液体凝固时会收缩，而水在常压下结冰却会膨胀。研究者从分子怎样排列入手，寻找这一现象的原因。",
+      "sourceDigest": "a31ab9dca84d07bbf35fa5e5ae0d4c681cde19e77ec17935901e50e9a0db7a5d"
+    },
+    "seismic-waves": {
+      "title": "地震纵波与横波",
+      "aliases": [
+        "体波",
+        "P波",
+        "S波",
+        "纵波和横波"
+      ],
+      "tags": [
+        "地震"
+      ],
+      "date": {
+        "label": "1897年",
+        "note": "以奥尔德姆从地震记录中辨认出不同到达波的时期为标志。弹性波理论出现得更早。"
+      },
+      "summary": "纵波沿传播方向压缩和拉伸岩石。横波使岩石在垂直于传播方向的方向上振动。在同一块固体岩石中，纵波传播更快。",
+      "problem": "为什么一次地震能在同一台记录仪上留下好几段分明的波形？",
+      "development": "奥尔德姆比较远处台站的记录，辨认出两组先到的波，第一组对应压缩，第二组对应剪切。液体能抵抗压缩，却无法维持普通横波传播所需的剪切力。因此，某种波的缺失也能反映沿途的物质状态。",
+      "limitations": "波在地层分界面会发生折射，也可能改变类型。一次到达时间通常不足以确定唯一的路径。",
+      "contributors": [
+        {
+          "name": "理查德·迪克森·奥尔德姆",
+          "role": "从地震记录中区分出两组先到的微弱震动和随后到达的大振幅波。"
+        }
+      ],
+      "example": "在60千米均匀岩石中，速度为每秒6千米的纵波10秒到达，每秒3千米的横波再过10秒才到。",
+      "representation": {
+        "explanation": "沿长度为d的直线以恒定速度v传播时，传播时间t随距离增加。"
+      },
+      "historicalSetting": "仪器能记录远处的地震后，观测者便能比较各台站波到达的顺序与时间间隔，弥补仅靠震感描述的不足。",
+      "sourceDigest": "11e4fc8e55e70344333ce7d2ead551804938fc54cf0c64be0516c9256b6a83be"
+    },
+    "seismic-tomography": {
+      "title": "地震层析成像",
+      "aliases": [
+        "走时层析成像"
+      ],
+      "tags": [
+        "地球内部成像"
+      ],
+      "date": {
+        "label": "1976年",
+        "note": "安芸敬一和李发表了利用加利福尼亚当地地震进行三维反演的早期成果。"
+      },
+      "summary": "地震波沿许多相互交叉的路径传播。把实测到达时间与预测值比较，可以估计地下各处波速快慢的三维分布。",
+      "problem": "如果一束波迟到了，究竟是哪一段路拖慢了它？",
+      "development": "安芸敬一和李把地下划分成许多块体，用简单的初始模型预测纵波走时，再同时调整各块的波速和震源位置。不同角度交叉的路径有助于分辨相邻块体各自的影响。",
+      "limitations": "某处路径太少，图上显得均匀，可能只是因为数据分辨率不足。温度和成分都可能改变波速。",
+      "contributors": [
+        {
+          "name": "安芸敬一和W. H. K. Lee",
+          "role": "利用熊谷的地震观测台阵估计地下波速的变化。"
+        }
+      ],
+      "example": "若几条迟到的路径都经过同一块体，旁边准时到达的路径都绕过它，就值得检验该块体波速较低的假设。",
+      "representation": {
+        "explanation": "用实测时间减去预测时间，下标o表示实测，p表示预测。正值说明波到达得比预测更晚。"
+      },
+      "historicalSetting": "定位地震时往往需要假设波速。密集的观测网络让研究者开始追问，同一批数据能否反过来揭示波速的分布？",
+      "sourceDigest": "131f08bc311d99d95085e7d06d98d7f6c27cb2909d659eb8b69268b7147f15ea"
+    },
+    "eclipse-geometry": {
+      "title": "日食与月食的几何条件",
+      "aliases": [
+        "轨道交点",
+        "日食",
+        "月食"
+      ],
+      "tags": [
+        "月球"
+      ],
+      "date": {
+        "label": "约公元前750年",
+        "note": "大致年代取自公元前8世纪留存的巴比伦交食记录。现代轨道解释出现得更晚。"
+      },
+      "summary": "月球轨道面与地球公转轨道面约成五度角。只有朔或望时月球又靠近两者的交点，也就是月球轨道穿越地球公转轨道面的位置，才可能发生日食或月食。",
+      "problem": "月球大约每月绕地球一圈，为什么我们看不到每月一次的日食？",
+      "development": "长期记录揭示了相似交食的重复周期。轨道倾角解释了两次交食之间的空档。多数朔日，月影从地球上方或下方掠过。靠近交点时，月影才可能落到地球上。满月时若接近交点，月球也可能进入地影。",
+      "limitations": "仅凭天体大致排成一线无法判断某个城镇能否看到日全食，还要知道天体大小、距离和阴影的精确路径。",
+      "contributors": [
+        {
+          "name": "巴比伦天文观测者",
+          "role": "记录日月食发生的时间，让后人可以跨越多代比较这些现象。"
+        }
+      ],
+      "example": "远离两个交点的新月依旧以暗面朝向我们，但影子落不到地球上，因此没有日食。",
+      "representation": {
+        "expression": "轨道交点",
+        "explanation": "月球轨道穿过地球绕太阳运行的轨道平面的两个位置之一。"
+      },
+      "historicalSetting": "巴比伦观测者记下交食的发生时间和持续时长。早在计算机出现之前，比较多年记录就能为相似条件何时重现提供线索。",
+      "sourceDigest": "0a1c52f4e837d56903d74528e2cbb0f62dc3aae6c7a3e16850a64982b9b50915"
+    },
+    "heart-rhythm": {
+      "title": "心脏的节律",
+      "aliases": [
+        "窦房结",
+        "心跳",
+        "心律",
+        "窦房结起搏"
+      ],
+      "tags": [
+        "起搏细胞"
+      ],
+      "date": {
+        "label": "1907年",
+        "note": "基思和弗拉克于1907年描述了窦房结，后来的电活动记录证实了它的起搏作用。"
+      },
+      "summary": "右心房内的一小群细胞通常决定心脏节律。每次电信号都沿特定顺序传遍心脏，使充盈与泵血相互配合。",
+      "problem": "我们从不用操心下一次心跳，四个心腔怎样保持协调？",
+      "development": "寻找特殊组织的过程让人们发现了窦房结。其中的起搏细胞不断积累电位变化，达到一定程度便触发信号。信号先传遍两个心房，在房室结短暂延迟，再传至两个心室，心室收缩把血液泵出。",
+      "limitations": "神经和激素会调节心率。仅凭电信号出现的时间，无法判断每次心跳泵出多少血液。",
+      "contributors": [
+        {
+          "name": "阿瑟·基思和马丁·弗拉克",
+          "role": "在右心房壁发现一块特殊的组织。"
+        }
+      ],
+      "example": "如果每隔0.75秒稳定地发出一次信号，一分钟就有80个周期。",
+      "representation": {
+        "expression": "起搏点",
+        "explanation": "自发产生电活动并带动其他细胞按一定节律活动的一组细胞。"
+      },
+      "historicalSetting": "解剖学家发现，心脏内有把冲动从一个心腔传到另一个心腔的特殊路径。最初的冲动又从何而来，仍待解答。",
+      "sourceDigest": "71b7317d28711df15fb3d7ccf96acf2a2fadbca8310b9875d57f1c55be0db100"
+    },
+    "retina": {
+      "title": "视网膜如何感光",
+      "aliases": [
+        "光转导"
+      ],
+      "tags": [
+        "视杆细胞与视锥细胞"
+      ],
+      "date": {
+        "label": "1935年",
+        "note": "沃尔德发表了对眼组织中维生素A的测量结果，这是视觉色素研究的一个里程碑。"
+      },
+      "summary": "视网膜的视杆细胞与视锥细胞含有感光色素。分子变化转化为电信号的改变，视网膜中的神经回路据此向大脑传递信息。",
+      "problem": "照到眼底的一个光子，如何改变神经传向大脑的信息？",
+      "development": "沃尔德的研究把维生素A与视觉联系起来。由它衍生的分子吸收光后形状发生改变，随后的一系列反应使感光细胞膜上的通道关闭。膜电位随之变化，释放的化学信使减少。信息离开眼球前，其他视网膜细胞会比较这些信号。",
+      "limitations": "单个感光细胞无法区分波长变化和光强变化。色觉依赖不同类型感光细胞之间的比较。",
+      "contributors": [
+        {
+          "name": "乔治·沃尔德",
+          "role": "研究了维生素A与视觉色素的化学机制。"
+        }
+      ],
+      "example": "在微光中，视杆细胞能帮你发现一朵花，即使此时红花瓣与绿叶很难区分。",
+      "representation": {
+        "expression": "光转导",
+        "explanation": "吸收的光使感光细胞电活动改变的过程。"
+      },
+      "historicalSetting": "研究者发现光会使视杆细胞中的紫色色素褪色。追踪褪色时哪些物质出现或消失，成为研究视觉化学机制的一条途径。",
+      "sourceDigest": "edb880f8a92355c322160c77ed4d4d6f53a5410a071c089e2b738ea22331e3a1"
+    },
+    "visual-cortex": {
+      "title": "视觉皮层",
+      "aliases": [
+        "朝向选择性"
+      ],
+      "tags": [
+        "感受野"
+      ],
+      "date": {
+        "label": "1959年",
+        "note": "休贝尔和威塞尔发表了猫视觉皮层中单个细胞的响应研究。"
+      },
+      "summary": "初级视觉皮层中的许多神经元，会对视野中某个小区域里特定朝向的边缘产生强烈反应。它们共同编码整个视野中的图案。",
+      "problem": "局部亮度信号怎样帮助大脑找出门的边缘？",
+      "development": "有些细胞对光点几乎没有反应。休贝尔和威塞尔改变刺激的形状与角度后，一条狭窄的光带却能引发密集的神经冲动。一种解释是，细胞整合了沿同一方向排列的多个小区域的输入。",
+      "limitations": "知道几条边缘的位置还不足以解释我们怎样认出一张脸，更多视觉脑区及其相互作用也会参与。",
+      "contributors": [
+        {
+          "name": "戴维·休贝尔和托斯滕·威塞尔",
+          "role": "测绘了能引起视觉神经元强烈响应的边缘位置和角度。"
+        }
+      ],
+      "example": "一个对竖直光条有反应的细胞，在光条中心不变、旋转90度后，可能很少再发放冲动。",
+      "representation": {
+        "expression": "感受野",
+        "explanation": "视野中能通过刺激改变某个特定神经元响应的区域。"
+      },
+      "historicalSetting": "研究视网膜时，用一小点光就能观察单个细胞的反应。将这一方法用于大脑时，研究者发现视觉后续阶段处理画面的方式很不一样。",
+      "sourceDigest": "f07189e5ac1712b99caa5757ab18b7394bc88986213b1b51b061c8f67f8cfe77"
+    },
+    "pinhole": {
+      "title": "小孔成像",
+      "aliases": [
+        "暗箱",
+        "针孔相机"
+      ],
+      "tags": [
+        "光学"
+      ],
+      "date": {
+        "label": "约1021年",
+        "note": "以海什木在11世纪初研究暗室成像的年代为标志。人们很早就已观察到这种现象。"
+      },
+      "summary": "暗箱上的小孔只让外面每一点发出的光中很细的一束通过。光束落在箱内后壁上，组成一幅倒立的像。",
+      "problem": "为什么小孔能投出一幅图像，而敞开的窗户通常只会照亮房间？",
+      "development": "暗室实验表明，不同光源会在墙上形成不同的光斑。树梢射来的光线斜向下穿孔，树干下部射来的光线斜向上穿孔。把孔开大，光斑就会变大，画面更亮，但相邻细节也会混在一起。",
+      "limitations": "孔变得极小时，光波因衍射而散开，图像又会变模糊。",
+      "contributors": [
+        {
+          "name": "伊本·海什木",
+          "role": "研究了光穿过小孔进入暗室时的现象。"
+        }
+      ],
+      "example": "日偏食时，树叶间的小缝隙会在地上投出许多弯月形的光斑。",
+      "representation": {
+        "explanation": "物体竖直放置，高H，距小孔D。屏幕位于孔后距离d处，屏上倒像的高度取正值h。"
+      },
+      "historicalSetting": "在照片能够保存景物之前，暗室就能让人观察光的路径。遮住室外几盏灯中的一盏，室内只有对应的一个光斑消失。",
+      "sourceDigest": "3d930c464851ce0b65812ba8e1831fb6c1012584358efcc9d9e2d8d5acc0b5b9"
+    },
+    "digital-image-sensors": {
+      "title": "数字图像传感器",
+      "aliases": [
+        "电荷耦合器件",
+        "CCD传感器",
+        "CMOS传感器"
+      ],
+      "tags": [
+        "CCD"
+      ],
+      "date": {
+        "label": "1969年",
+        "note": "博伊尔和史密斯画出电荷耦合器件的设计草图，后来工程师将其用于实际的相机。"
+      },
+      "summary": "光落到感光单元阵列上，各单元积累电荷。电子电路测出各处的电荷量，再把测量结果转化为描述图像的数字。",
+      "problem": "形成影像的光已经消失，相机怎样留住这幅图像？",
+      "development": "博伊尔和史密斯最初在研究电子存储器，想到可以改变电压，让小团电荷沿一排单元移动。CCD相机曝光时形成电荷分布，读出时再把电荷包依次送入测量电路。现代CMOS传感器采用了不同的读出方式。",
+      "limitations": "强光能让感光单元达到饱和。饱和后，场景再变亮也无法分辨。微弱的信号则可能被噪声淹没。",
+      "contributors": [
+        {
+          "name": "威拉德·博伊尔和乔治·史密斯",
+          "role": "设计了让电荷包沿半导体表面移动的方法。"
+        }
+      ],
+      "example": "若两个单元受到同样稳定的光照，在接近饱和前，曝光时间加倍，收集的电荷量也大致加倍。",
+      "representation": {
+        "expression": "读出",
+        "explanation": "取得各个感光单元的测量值，并保留它在图像中位置的过程。"
+      },
+      "historicalSetting": "胶片依靠感光涂层的变化记录景象。工程师希望用电信号直接读出图像，从而便于传送和处理。",
+      "sourceDigest": "8f07c1ad3f1f02a4840bd18e7fede565f3905c9eba75bf6783b08d9cbd580c50"
+    },
+    "color-reconstruction": {
+      "title": "从传感器数据重建彩色图像",
+      "aliases": [
+        "去马赛克",
+        "拜耳滤镜",
+        "滤色片阵列"
+      ],
+      "tags": [
+        "拜耳滤色阵列"
+      ],
+      "date": {
+        "label": "1976年",
+        "note": "以拜耳彩色成像阵列专利获批为标志，此后出现了许多重建算法。"
+      },
+      "summary": "常见图像传感器在每个位置只测量一个颜色波段。去马赛克算法利用邻近位置推测另外两个分量，让每个位置都有红、绿、蓝三个数值。",
+      "problem": "大多数感光单元并不直接测量红光，相机怎样生成数百万个全彩像素？",
+      "development": "拜耳把微小滤色片排成重复的方格，每格含一红、两绿、一蓝。简单做法是把附近同色采样值求平均，补上缺少的颜色。更复杂的滤波器会参考多个通道的变化，减少边界模糊。",
+      "limitations": "细密条纹可能产生伪色。不同场景可能对应同一组测量结果。",
+      "contributors": [
+        {
+          "name": "布赖斯·拜耳",
+          "role": "设计了绿色采样点数量为红色或蓝色采样点两倍的阵列。"
+        }
+      ],
+      "example": "在阵列内部某红色位置，最近的四个绿色采样值是20、24、28和32。求平均可得到估计的绿色分量26。",
+      "representation": {
+        "explanation": "这种简单的插值方法利用红色或蓝色位置四周紧邻的四个绿色采样点。"
+      },
+      "historicalSetting": "一种彩色成像方法是为不同颜色分别成像。把滤色片放到同一传感器上可简化图像对准工作，却会让每种颜色的记录留下空缺。",
+      "sourceDigest": "6f938dfbf4c59dc5d35fa2220f1467dc26a42a99632b6bdaefe4a5a15e630a73"
+    },
+    "lossy-compression": {
+      "title": "图像有损压缩",
+      "aliases": [
+        "JPEG压缩"
+      ],
+      "tags": [
+        "量化"
+      ],
+      "date": {
+        "label": "1992年",
+        "note": "静态图像国际标准T.81规定了广泛应用的JPEG编码过程。"
+      },
+      "summary": "有损压缩舍弃图像中的一些差别以节省空间。常见JPEG编码器会把描述小块内亮度或颜色变化的数值进行取整。",
+      "problem": "照片文件缩小到原来的几分之一，为什么我们仍能一眼认出画面？",
+      "development": "常见JPEG编码器把各分量分成8乘8的采样块。余弦变换把每块表示为多种图案的组合。较粗的量化使许多小系数变为零，便于用少量数据编码。解码时再用保留的数值重建近似图像。",
+      "limitations": "过度压缩会显出块状边界和边缘波纹。需要保留每个原始采样值时，应选用无损格式。",
+      "contributors": [
+        {
+          "name": "联合图像专家组",
+          "role": "制定了以不同保真度编码静态图像的标准。"
+        }
+      ],
+      "example": "量化步长为10时，52和54都会被还原成50。解码器无法判断原来是哪一个值。",
+      "representation": {
+        "expression": "量化",
+        "explanation": "把许多可能的输入值映射到数量较少的一组允许值上。"
+      },
+      "historicalSetting": "数字图像开始在设备间流通后，工程师需要一套共同规则来权衡文件大小与可见细节，让另一台机器也能解码。",
+      "sourceDigest": "70c3632a9e3083ce7436519c53e89a35529665b1aaadb709dd9c5c80eb57a933"
+    },
+    "timbre": {
+      "title": "音色与谐波",
+      "aliases": [
+        "音质"
+      ],
+      "tags": [
+        "声音"
+      ],
+      "date": {
+        "label": "1863年",
+        "note": "亥姆霍兹出版了研究乐音与听觉的著作。"
+      },
+      "summary": "音色让我们能分辨音高和响度相同的两种声音。它取决于各种频率的组合，以及声音如何开始、变化和消失。",
+      "problem": "小提琴和长笛奏出同一个音时，你怎样听出哪个是小提琴？",
+      "development": "共鸣器对某个频率的响应特别强。亥姆霍兹利用这一点听出乐音中隐藏的成分。许多乐器会产生谐波，其频率是基频的整数倍。各次谐波的相对强弱使乐器发出各有特色的声音。",
+      "limitations": "拉弦和拨弦起音的瞬间就可能暴露乐器的身份，稳定的谐波组合无法体现这一线索。",
+      "contributors": [
+        {
+          "name": "赫尔曼·冯·亥姆霍兹",
+          "role": "利用共鸣器分辨复杂声音中的各个频率成分。"
+        }
+      ],
+      "example": "保持220赫兹的声音，再加入较弱的440赫兹声音。基频依然为220赫兹，音色却变了。",
+      "representation": {
+        "explanation": "第n次谐波的频率是基频的n倍，n取正整数。"
+      },
+      "historicalSetting": "19世纪的声学研究者希望把耳朵听到的声音与琴弦或空气柱的实际振动联系起来。",
+      "sourceDigest": "5713efdf81be22ba3f4b5a7d32a79f3ace8bfc73e5f8d350c1c21df6f97c7e16"
+    },
+    "microphones": {
+      "title": "麦克风",
+      "aliases": [
+        "传声器",
+        "话筒"
+      ],
+      "tags": [
+        "录音"
+      ],
+      "date": {
+        "label": "1877年",
+        "note": "以爱迪生的碳钮式送话器为标志，当时已有多种早期电话送话器设计。"
+      },
+      "summary": "麦克风把空气压力的起伏变成变化的电信号。一层称为振膜的薄片通常负责第一步转换。",
+      "problem": "怎样让声音的起伏沿一根电线传到远方？",
+      "development": "爱迪生发现，碳接触点受到扰动时电阻会变化。把它放在振膜下面，说话声就能调节电池提供的电流。动圈麦克风原理不同，振膜带动线圈在磁场中运动，产生电压。",
+      "limitations": "振膜对某些频率的响应更强，因此录音可能改变人声的音色。",
+      "contributors": [
+        {
+          "name": "托马斯·爱迪生",
+          "role": "利用对压力敏感的碳接触点改变电话电路中的电流。"
+        }
+      ],
+      "example": "安静时麦克风仍可通电，但信号变化很小。再次说话时就会出现起伏的波形。",
+      "representation": {
+        "expression": "换能器",
+        "explanation": "把压力变化等物理输入转换成另一种形式信号的器件。"
+      },
+      "historicalSetting": "早期电话需要把微小的声压变化转为足以在线路中传输的信号。一个不稳定的碳接触点为此提供了灵感。",
+      "sourceDigest": "624c89aa4f1ae5eb57619c3416c30a7146da698cf487b0407616a9e5da424c7c"
+    },
+    "digital-audio": {
+      "title": "数字音频编码",
+      "aliases": [
+        "脉冲编码调制",
+        "PCM编码",
+        "音频采样"
+      ],
+      "tags": [
+        "PCM"
+      ],
+      "date": {
+        "label": "1937年",
+        "note": "亚历克·里夫斯提出脉冲编码调制的构想，随后申请相关专利。"
+      },
+      "summary": "脉冲编码调制定时测量信号，把每个测量值取到允许的量化级，再用数字记录该级别。",
+      "problem": "一串整数怎样保留连续变化的人声？",
+      "development": "里夫斯希望电话信号经过多级有噪声的设备后仍能保持清晰。接收端只要能辨别码元，就能重新生成它们。每秒采样次数越多，能捕捉的变化越快。每个样本的位数越多，能区分的幅度越细。",
+      "limitations": "相对于采样率过高的频率会混叠成较低的频率。量化取整也会产生误差。",
+      "contributors": [
+        {
+          "name": "亚历克·里夫斯",
+          "role": "提出对电话信号的测量值进行编码后再传输。"
+        }
+      ],
+      "example": "每秒采样8000次，每次8比特，单声道未压缩音频在不计额外开销时每秒需要64000比特。",
+      "representation": {
+        "explanation": "原始比特率R等于每声道每秒采样数乘以每个样本的位数b，再乘以声道数c。"
+      },
+      "historicalSetting": "电话放大器会把噪声和语音一同放大。将测量值编码成可区分的符号，为远距离传送声音提供了另一条途径。",
+      "sourceDigest": "dee42aada67dd754d08a1f9ecd3b3a41994c659901321fc4917cd0fd2155c6c7"
+    },
+    "optical-fibers": {
+      "title": "光纤通信",
+      "aliases": [
+        "光导纤维",
+        "光纤",
+        "全反射"
+      ],
+      "tags": [
+        "光信号"
+      ],
+      "date": {
+        "label": "1966年",
+        "note": "高锟和霍克汉姆分析了低损耗玻璃光纤用于通信的潜力。"
+      },
+      "summary": "折射率较低的包层围绕玻璃纤芯，使光沿光纤传播。光损耗足够小时，光脉冲就能把信息传到很远。",
+      "problem": "为什么早期玻璃纤维能让光转弯，传不了多远却几乎耗尽了光？",
+      "development": "纤芯和包层的界面可把光反射回纤芯。即使传播方向受到良好约束，光仍会被吸收。高锟和霍克汉姆指出，许多损耗源于杂质。提纯玻璃因此成为延长信号放大器间距的方法。",
+      "limitations": "即使玻璃很纯，仍有光会散射。脉冲还可能在时间上展宽，直到相邻信号发生重叠。",
+      "contributors": [
+        {
+          "name": "高锟和乔治·霍克汉姆",
+          "role": "阐明降低玻璃杂质含量如何使远距离光通信成为可能。"
+        }
+      ],
+      "example": "一段光纤若能传出一半的输入光功率，两段相同光纤串联且不加放大时，就能传出四分之一。",
+      "representation": {
+        "expression": "衰减",
+        "explanation": "信号沿光纤传播时光功率的减小。"
+      },
+      "historicalSetting": "早期光纤已经可以短距离传送图像。要用于电话网络，关键在于弄清玻璃的光损耗中哪些不可避免，哪些可以消除。",
+      "sourceDigest": "e8d183be688cf253c455aa970783cca674e52890e5cf9cc8dfc05e2948ef390b"
+    },
+    "resistive-heating": {
+      "title": "电阻发热",
+      "aliases": [
+        "焦耳热",
+        "焦耳定律"
+      ],
+      "tags": [
+        "电功率"
+      ],
+      "date": {
+        "label": "1841年",
+        "note": "焦耳发表了电流通过金属导线时所产生热量的测量结果。"
+      },
+      "summary": "运动的电荷把能量传给电阻材料。电阻不变时，电流加倍，发热功率变为原来的四倍。",
+      "problem": "流过同样的电流，为什么发热元件很热，连接导线却凉得多？",
+      "development": "焦耳比较了电流流过导线时产生的热量。电流和时间相同，电阻越大，产生的热量越多。改变电流则揭示了平方关系。这解释了为什么发热元件的电阻通常远大于连接导线的电阻。",
+      "limitations": "导线变热时电阻可能改变。最终温度还取决于周围环境带走热量的速度。",
+      "contributors": [
+        {
+          "name": "詹姆斯·普雷斯科特·焦耳",
+          "role": "比较不同电流和电阻下导体的发热量。"
+        }
+      ],
+      "example": "三欧姆电阻通过两安培电流时耗散十二瓦功率。电流降为一安培，功率就变成三瓦。",
+      "representation": {
+        "explanation": "功率P以瓦为单位，电流I以安培为单位，电阻R以欧姆为单位。"
+      },
+      "historicalSetting": "接上电池的导线能使周围液体变热。测量温升让实验者能够定量研究电与热之间的联系。",
+      "sourceDigest": "2d10dd4ebb8e1ad5a2cdd3180c560365ba0e1e01ea665847e10f25c23244d852"
+    },
+    "incandescent-lamp": {
+      "title": "白炽灯",
+      "aliases": [
+        "电灯泡"
+      ],
+      "tags": [
+        "灯丝"
+      ],
+      "date": {
+        "label": "1879年",
+        "note": "爱迪生的团队在1879年测试了较耐用的碳丝。此前已有发明者利用白炽现象发光。"
+      },
+      "summary": "白炽灯使电流流过细灯丝，把它加热到发光的程度。密封灯泡隔绝氧气，延长了炽热灯丝的寿命。",
+      "problem": "让金属丝发光并不难。发明者怎样让它持续照亮整个夜晚？",
+      "development": "炽热的灯丝在空气中很快就会氧化。发明者抽走灯泡内的空气，并尝试不同材料。爱迪生团队在一次测试中使用了碳化棉线。后来的灯泡采用钨丝，能在高温下发光而不熔化。",
+      "limitations": "很多能量以看不见的红外辐射释放，灯丝材料也会逐渐损耗。",
+      "contributors": [
+        {
+          "name": "托马斯·爱迪生及其合作者",
+          "role": "测试灯丝材料，并为供电系统研制灯泡。"
+        }
+      ],
+      "example": "调暗后的灯丝看起来更红，因为温度下降时，短波可见光在总辐射中所占的比例变小。",
+      "representation": {
+        "expression": "白炽发光",
+        "explanation": "物体温度足够高时发出可见光的现象。"
+      },
+      "historicalSetting": "电弧灯可以照亮大片空间，强光却不适合普通室内照明。更小、更耐用的光源才能适应单个房间的需要。",
+      "sourceDigest": "1ce759e3950114000064d8028d8b37aef44770f797342ec82c4d6138380e2620"
+    },
+    "photovoltaic-cells": {
+      "title": "光伏电池",
+      "aliases": [
+        "太阳能电池"
+      ],
+      "tags": [
+        "硅"
+      ],
+      "date": {
+        "label": "1954年",
+        "note": "贝尔实验室展示了实用的硅太阳能电池。人们更早就观察到了光照产生的电压。"
+      },
+      "summary": "太阳能电池中的半导体吸收光，产生可以移动的电荷。电池将它们分离并收集，使电流能够流过外部电路。",
+      "problem": "一块晒在阳光下的平板，不用任何运动部件，怎样提供电力？",
+      "development": "早期电池只能转换很少一部分入射光。贝尔实验室对经过特殊处理的硅进行研究，发现了更有潜力的材料。两种处理方式不同的区域交界处存在内建电场，能帮助分开电子与电子留下的可移动空穴。电极再收集电荷。",
+      "limitations": "部分光子穿过电池或被反射，还有些受激电荷在到达电极前就已复合。升温也会降低输出功率。",
+      "contributors": [
+        {
+          "name": "达里尔·查平、卡尔文·富勒和杰拉尔德·皮尔逊",
+          "role": "将硅加工技术与太阳能转换实验结合起来。"
+        }
+      ],
+      "example": "若电池接收到100瓦光功率，向负载提供20瓦电功率，该工作点的转换效率就是20%。",
+      "representation": {
+        "explanation": "效率η等于输出电功率与同一面积上入射光功率之比。"
+      },
+      "historicalSetting": "贝尔实验室希望为偏远地区的电话设备提供可靠电力。研究者将较早的硒电池与经过新工艺处理的硅作了比较。",
+      "sourceDigest": "45c27ea9f0d4645d7560a0ef1a0fedaec8bcded52d2df247e7d33f7a5637ba5b"
+    },
+    "map-projections": {
+      "title": "地图投影与变形",
+      "aliases": [
+        "墨卡托投影"
+      ],
+      "tags": [
+        "制图学"
+      ],
+      "date": {
+        "label": "1569年",
+        "note": "墨卡托发表了为航海设计的世界地图。在此之前已有许多其他投影。"
+      },
+      "summary": "地图投影把曲面上的位置对应到平面坐标上。任何平面世界地图都会在距离、角度或面积中至少有一项发生变形。",
+      "problem": "为什么一张有助于航海的地图会让人误判格陵兰岛的大小？",
+      "development": "地球仪上的经线在两极汇合。墨卡托将经线画成平行线，再拉大南北间距，使当地南北与东西方向的缩放比例相同。这样既保留了局部角度，也把等角航线变成了直线，但越靠近两极，面积夸大得越多。",
+      "limitations": "等面积地图适合比较地表覆盖面积，但形状可能被拉长。墨卡托地图上的直线路线，在地球上可能比连接同样两点的曲线更长。",
+      "contributors": [
+        {
+          "name": "杰拉杜斯·墨卡托",
+          "role": "让等角航线在世界地图上呈现为直线。"
+        }
+      ],
+      "example": "在球面墨卡托投影中，纬度60度处的比例尺是赤道处的两倍。因此，同样大小的小块土地，在那里占的图上面积是赤道处的四倍。",
+      "representation": {
+        "explanation": "球面墨卡托投影中，局部长度相对赤道的放大倍数k随纬度φ的绝对值增大。"
+      },
+      "historicalSetting": "航海者按固定罗盘方向前进时，会在地球表面走出特定曲线。让航海者能在地图上用直尺画出这样的航线，是制图者的一项实际目标。",
+      "sourceDigest": "8efc9956090a6c1e2cf79a13f305f6fe61b75606fbead8827e7211d77735e17c"
+    },
+    "qr-codes": {
+      "title": "QR二维码",
+      "aliases": [
+        "快速响应码"
+      ],
+      "tags": [
+        "机器可读标签"
+      ],
+      "date": {
+        "label": "1994年",
+        "note": "电装公司于1994年发布QR码。"
+      },
+      "summary": "QR码把数据存放在由深浅色小格组成的方阵中。三个醒目的角标帮助读取设备在解码前找到并确定方阵的朝向。",
+      "problem": "即使标签横着放，手机怎么知道应该朝哪个方向读这一方块小点？",
+      "development": "工人需要追踪更多信息，又不想逐个扫描多条条形码。原昌宏团队寻找印刷文字中很少出现的图案。三个相同的标记确定角点后，读取设备就能按顺序采样，并利用额外的校验符号修复部分错误。",
+      "limitations": "如果定位图案严重受损，扫描可能在纠错开始前就失败。码的尺寸固定时，增加冗余也会减少可存放的信息。",
+      "contributors": [
+        {
+          "name": "原昌宏和电装团队",
+          "role": "设计了能让扫描器从不同方向快速定位的二维码。"
+        }
+      ],
+      "example": "一条线横穿大角标中心时会经过五段深浅交替的色带，宽度比为1比1比3比1比1。",
+      "representation": {
+        "expression": "模块",
+        "explanation": "方阵中最小的正方形单元，既用于记录数据，也用于组成结构图案。"
+      },
+      "historicalSetting": "一长串产品信息可能需要多条传统条形码。把信息装进一个方阵后，扫描器又面临新难题，必须从众多印刷标记中迅速找到方阵。",
+      "sourceDigest": "c84eb46848a3fd27bd8823fa3fa27f0e254a3cbb7c923403d1a6486eaa8c534c"
+    },
+    "reed-solomon": {
+      "title": "里德–所罗门纠错",
+      "aliases": [
+        "RS码",
+        "里德-所罗门",
+        "里德所罗门"
+      ],
+      "tags": [
+        "有限域"
+      ],
+      "date": {
+        "label": "1960年",
+        "note": "里德和所罗门发表了用多项式构造纠错码的方法。"
+      },
+      "summary": "里德–所罗门码给消息添加冗余符号。只要损坏程度处于纠错能力之内，即使部分符号发生改变，解码器仍能恢复原文。",
+      "problem": "收到的消息里藏着几个错误符号，读取设备怎样知道该换掉哪些？",
+      "development": "里德和所罗门利用了有限域，它包含有限个元素并具有明确的运算规则。在一种构造中，k个消息符号确定次数低于k的多项式，再取它在n个不同点上的值。已知位置的任意k个正确值就能确定这个多项式，额外的点帮助定位错误。",
+      "limitations": "损坏超过保证范围后，解码可能失败，也可能给出另一个合法消息。一个符号的错误可能涉及多个比特。",
+      "contributors": [
+        {
+          "name": "欧文·里德和古斯塔夫·所罗门",
+          "role": "利用多项式在有限域上的取值构造编码。"
+        }
+      ],
+      "example": "四个冗余符号最多可修正两个位置未知的错误，或恢复四个已知位置的缺失符号。",
+      "representation": {
+        "explanation": "总长为n个符号，其中k个是消息符号。每个位置未知的错误消耗两个冗余符号，已知位置的缺失仅消耗一个。e和s分别表示这两类错误的数量。"
+      },
+      "historicalSetting": "一道划痕或一阵短暂噪声能损坏多个相邻比特。把一组比特看成一个符号，就能一次纠正一整组错误。",
+      "sourceDigest": "5bd8ad0b4955f5da0b3ff4c6156ed205da89f8d8982b731f16fefe7db27e33ba"
+    },
+    "pagerank": {
+      "title": "PageRank与网页搜索",
+      "aliases": [
+        "链接排名",
+        "谷歌搜索",
+        "网页排名"
+      ],
+      "tags": [
+        "随机游走"
+      ],
+      "date": {
+        "label": "1998年",
+        "note": "布林和佩奇在发表的搜索引擎设计中介绍了PageRank。"
+      },
+      "summary": "PageRank沿着网络中的链接为每个网页计算分数。来源网页分数越高、需要分配分数的出站链接越少，单个链接的权重就越大。",
+      "problem": "几千个网页都含有同一个搜索词时，链接能提供哪些词频无法反映的线索？",
+      "development": "布林和佩奇设想一位读者，通常随机点击当前网页的一个出站链接，偶尔随机跳到其他页面。从相同分数出发，反复把各网页的份额分给其链接的目标，同时加入随机跳转。长期访问比例就能估计网页在网络中的显著程度。",
+      "limitations": "热门页面也可能有错，或与特定问题毫无关系。搜索引擎需要结合其他证据判断相关性。",
+      "contributors": [
+        {
+          "name": "谢尔盖·布林和拉里·佩奇",
+          "role": "利用网页间的链接结构，结合文本搜索信号给网页排序。"
+        }
+      ],
+      "example": "假设网页的分数为0.3，有三个出站链接。在考虑随机跳转之前，它给每个目标分配0.1。",
+      "representation": {
+        "expression": "随机跳转",
+        "explanation": "读者不受当前网页的出站链接限制，独立选择页面的一步。这样就能离开封闭的网页群。"
+      },
+      "historicalSetting": "早期网页增长的速度超过了人工编目能力。网页作者已经用超链接把页面连起来，这些链接为判断哪些页面值得访问提供了大量线索。",
+      "sourceDigest": "7e30ea03562e7ba976a5e45b35a5c15382c81fb3258be0f3c06029f2115e34c0"
+    }
+  },
+  "relationships": {
+    "hydrostatics--ice-density": {
+      "explanation": "冰块受到的浮力等于它排开的水的重量。",
+      "sourceDigest": "aff4bd16825eb7bc9e5f39f61cb5bb3ab7a7fd41c7f2f35f49fce0fa6e861c9b"
+    },
+    "chemical-bonding--ice-density": {
+      "explanation": "分子间的氢键维持着疏松的网络，使普通冰的密度较低。",
+      "sourceDigest": "3b61b16a40cb945ad0e3ccc8d6255d2087b7d19621c20ee1b236ff311e537755"
+    },
+    "crystal-lattices--ice-density": {
+      "explanation": "即使氢原子的位置不同，氧原子的周期排列仍能描述冰的骨架。",
+      "sourceDigest": "b09c8e60f99c8bf3e897084d87992200a0a0fb819a2dbce5fad91acab3430c1c"
+    },
+    "seismology--seismic-waves": {
+      "explanation": "远处地震的记录让奥尔德姆区分出两组先到的波。",
+      "sourceDigest": "33494e44165532dcf3451d6829d788bcf9660f8b6fa34b0e0ec6334ccc62b6d0"
+    },
+    "elasticity--seismic-waves": {
+      "explanation": "岩石既能抵抗体积变化，也能抵抗形状变化，因此能传播两种体波。",
+      "sourceDigest": "5c1f82f1d7d24712fbf55a70265cd8e59d8039b6bff7eb450866ea7efa86720f"
+    },
+    "seismic-waves--earth-interior": {
+      "explanation": "直接横波不能穿过外核，是判断外核为液态的依据之一。",
+      "sourceDigest": "07d119d2b7821e8d8b3fabc4b38614e2fbf0ddbaeb77ec0804a3f8232598061f"
+    },
+    "seismic-waves--seismic-tomography": {
+      "explanation": "安芸敬一和李利用纵波初至时间估计许多路径上的波速。",
+      "sourceDigest": "c601942ae1df4c1e6557d2864ef9a2ec3686beb8976f6b815570d61cf95ae2fe"
+    },
+    "linear-algebra--seismic-tomography": {
+      "explanation": "每条路径都把几个未知的块体波速联系到同一组方程中。",
+      "sourceDigest": "6dd1393d2fba8a21766e2ab96a56ac1562fcfaf43c176664d865fd58fb50c8fe"
+    },
+    "least-squares--seismic-tomography": {
+      "explanation": "安芸敬一与李利用阻尼最小二乘法，根据走时估计震源位置和波速。",
+      "sourceDigest": "c5dd7b5d2117073fc24a6c025be569d183315d0b4865f77a609eb13094939d95"
+    },
+    "sky-cycles--eclipse-geometry": {
+      "explanation": "比较许多个月的月相，可以发现发生交食还需要额外的对齐条件。",
+      "sourceDigest": "29731afe252e3895388fb9219bae1914bde7fc72185f9de97b7eecaec6cfc16a"
+    },
+    "geometry--eclipse-geometry": {
+      "explanation": "两个轨道平面相交，确定了阴影可能对准目标的两个交点。",
+      "sourceDigest": "a918d97b4bb31de48a2aaabe838fbf4a88f31f4d0880ff0263d90a17dd75d007"
+    },
+    "eclipse-geometry--astronomical-tables": {
+      "explanation": "预报交食要同时考虑月相以及月球离交点的远近。",
+      "sourceDigest": "503d8cb3757ba95d45ec286421058ee809a69c1fb15eb5e399d4dae5ec53ba15"
+    },
+    "blood-circulation--heart-rhythm": {
+      "explanation": "心脏先充盈再射血，因此各心腔收缩的顺序十分重要。",
+      "sourceDigest": "71d7d7d062d6b6ed09899dd73fdbf07b125822b069ee930580614c1495167483"
+    },
+    "membrane-potential--heart-rhythm": {
+      "explanation": "细胞膜两侧的电位变化使起搏细胞能够发起信号。",
+      "sourceDigest": "e6f40946c167bcab658413c8585f89d991354a4b4f7cc03332ff38f3844bf7be"
+    },
+    "membrane-potential--retina": {
+      "explanation": "离子流的变化改变了受光感光细胞的膜电位。",
+      "sourceDigest": "d1650452b9f85afc471392ccfa9c25adcefa331c373b885ab7c326b896bb929a"
+    },
+    "synaptic-transmission--retina": {
+      "explanation": "感光细胞通过改变神经递质释放量来传递光照变化。",
+      "sourceDigest": "93d4ba5f1e6f1ee2da236f2cce0932b458e39c38ed6d4c01276b3dee8661a3b3"
+    },
+    "geometric-optics--retina": {
+      "explanation": "眼球把光聚焦，在视网膜表面形成明暗图案。",
+      "sourceDigest": "43856479bf2afcd551ceaebe2f76d1e45e5e821495718bf830a71f00879f2c17"
+    },
+    "retina--visual-cortex": {
+      "explanation": "皮层细胞整合的信息起源于视网膜活动的变化。",
+      "sourceDigest": "5bb3bbf7f107694eb3d3194e523ad87766688265a8ab511af5fd1d83b17352d7"
+    },
+    "action-potential--visual-cortex": {
+      "explanation": "记录神经冲动的次数可显示神经元对不同朝向边缘的响应强弱。",
+      "sourceDigest": "3c2558c143768abadad187efc67322b2e758009e06ab58838abbc3eae1256bc8"
+    },
+    "visual-cortex--convolutional-networks": {
+      "explanation": "视觉皮层对局部特征的检测为响应特定朝向边缘的图像滤波器提供了生物学类比。",
+      "sourceDigest": "f8c2d99ae15a06a4e0e3291d7bf950a5d38de09a9d89037486c780755e7d3356"
+    },
+    "geometry--pinhole": {
+      "explanation": "在小孔处相交的两个相似三角形把像的大小与物体的大小联系起来。",
+      "sourceDigest": "7968b6530eb3b63f3b216467a4be7afcae81b6227a7234eceec8cb85c5e55696"
+    },
+    "geometric-optics--pinhole": {
+      "explanation": "光线模型能预测景物各点的光会到达屏幕上的哪个位置。",
+      "sourceDigest": "0d91ab95bfddcaa16667f420449ec82faeba2be828da743811e624090a585cb5"
+    },
+    "pinhole--digital-image-sensors": {
+      "explanation": "光探测器阵列可以记录投影面上形成的图像。",
+      "sourceDigest": "06f03f210bbb84dcc9758ca4dd30134aa9d72fd79e558690b48566c5d37c41bd"
+    },
+    "photoelectric-effect--digital-image-sensors": {
+      "explanation": "被吸收的光能在半导体内部产生可移动的电荷载流子，让曝光量可用电信号表示。",
+      "sourceDigest": "de5dda94f0fdcccb0e4d74f1b78dcc295a3ed53487a70771de9a231100ea4efb"
+    },
+    "semiconductor-band-theory--digital-image-sensors": {
+      "explanation": "半导体能带有助于解释哪些光子能产生可以移动的载流子。",
+      "sourceDigest": "9cd19c2b735770074011703abc2848e5e7bb82fa750e9cdccfd184245a27c029"
+    },
+    "digital-image-sensors--remote-sensing": {
+      "explanation": "从轨道上获取的光强测量阵列能记录地表的空间差异。",
+      "sourceDigest": "4111d3df92283b75aab3220b1d0aab89a120d8864568c88bb5e5b7d395e43942"
+    },
+    "digital-image-sensors--color-reconstruction": {
+      "explanation": "传感器给出采样值阵列，其中缺少的颜色通道需要估计。",
+      "sourceDigest": "5e1b219e09c3d4fb22f24a2bd9b382986da3f7c95da1e702f7dced568cb9c6a8"
+    },
+    "sampling-theorem--color-reconstruction": {
+      "explanation": "各波段只在部分位置采样，会限制能够还原的空间细节。",
+      "sourceDigest": "0d952b4e3455c07dd0c4efd7af1338dbb0278541922707e3690e1ecf3590d094"
+    },
+    "information-theory--lossy-compression": {
+      "explanation": "编码器允许重建结果略有偏差，从而减少每幅图所需的比特数。",
+      "sourceDigest": "85ff903f7f43905da889c81ec3230ac0f5c2a50649d7f3c38c2d9ab1ae4cae5a"
+    },
+    "fourier-analysis--lossy-compression": {
+      "explanation": "余弦变换先把缓慢变化的图案和细微起伏分开，再进行取整。",
+      "sourceDigest": "762aa21aa3ad8b9027b7ca77d1d7b20df014fb49fa30659b357e8a60f2df6516"
+    },
+    "color-reconstruction--lossy-compression": {
+      "explanation": "重建的彩色图像可以作为相机JPEG编码器的输入。",
+      "sourceDigest": "57d2ef26e61f00ddc12b3caf89421cb7057199ef2c69f1462648957a281a6ffe"
+    },
+    "oscillations--timbre": {
+      "explanation": "振动的快慢决定了乐音中各个成分的频率。",
+      "sourceDigest": "1bece6329b8845c897c54fe0fe9e2d56531f717d758d859dc68300287f170879"
+    },
+    "fourier-analysis--timbre": {
+      "explanation": "把周期波形分解成不同频率的成分，就能看出各次谐波的组合。",
+      "sourceDigest": "690140586cd7408c52f2eae9b56bed3dea3132986a8ebb4b55a6d55f36b2e044"
+    },
+    "circuit-laws--microphones": {
+      "explanation": "碳电阻的变化会改变流过电话送话器的电流。",
+      "sourceDigest": "3842deec7ce810b6958489d7e5e256fbaefec08da38b5b6c067bf11a7445acbd"
+    },
+    "electromagnetic-induction--microphones": {
+      "explanation": "线圈在磁场中的运动产生动圈麦克风的信号。",
+      "sourceDigest": "0897b1786cfa62d963415a04c5795a76e752be979fdf3411da78772002cf2277"
+    },
+    "microphones--digital-audio": {
+      "explanation": "麦克风提供数字录音所采样的连续变化电信号。",
+      "sourceDigest": "4144a71f154989c64b9075637116cb31f85674571f75738b6e05e74032a4a2b7"
+    },
+    "binary-numbers--digital-audio": {
+      "explanation": "数字录音中的量化级可用二进制串编号。",
+      "sourceDigest": "c128fc15acda02fbe6d3172c6d97100c062bc40cdbaf069eb9e6463a33b7a9b0"
+    },
+    "measurement--digital-audio": {
+      "explanation": "数字录音保存了一连串以精确时间间隔进行的测量结果。",
+      "sourceDigest": "88fd00675596fa3334733251f8599bf293e21462a75eb29c56f8db6938ad8e9a"
+    },
+    "geometric-optics--optical-fibers": {
+      "explanation": "全反射为光纤如何限制光的传播提供了光线模型。",
+      "sourceDigest": "d79f4f8ecfd2ac9c2992d306ec4f9fdd16ffa7fd2bb77554cf3bae2f0b43fb46"
+    },
+    "electromagnetic-waves--optical-fibers": {
+      "explanation": "波动描述能够解释光怎样以受约束的模式沿纤芯传播。",
+      "sourceDigest": "be7406e1c5cc3d8bc85d2a6bba9c341d3f485d482f5a0024e0d7c2b8f1abe3eb"
+    },
+    "digital-audio--optical-fibers": {
+      "explanation": "音频比特流可以通过调制光纤中的光来传输。",
+      "sourceDigest": "39daa45356d0bdec17af7db60485751da424a06ac2a98aadb2cb92972099680b"
+    },
+    "electric-charge--resistive-heating": {
+      "explanation": "电流表示电荷流过发热导体的速率。",
+      "sourceDigest": "ab85a4ce79ca1a1da1cb80ac86df6da9158423db251a76e54185efa100054f4c"
+    },
+    "resistive-heating--energy-conservation": {
+      "explanation": "电阻释放的热量可以和电源所做的功进行能量核算。",
+      "sourceDigest": "b285fc714c9ed5e3ffc58bf7dc23db46707f01dfdcd8ca982a9bc663ff9601b4"
+    },
+    "resistive-heating--incandescent-lamp": {
+      "explanation": "灯丝的电阻让热量集中产生在灯泡需要发光的地方。",
+      "sourceDigest": "df53f48afd15dabb03d447674046cf9682da870b3882cc9c6151d9ce5640b135"
+    },
+    "combustion-oxygen--incandescent-lamp": {
+      "explanation": "去除氧气能降低高温灯丝烧毁的风险。",
+      "sourceDigest": "52347a3d5f9f59cdf961d419c06df9a849095f84873856aad3477cfe587b4d2e"
+    },
+    "semiconductor-band-theory--photovoltaic-cells": {
+      "explanation": "半导体带隙决定了光子产生电子与空穴对的能量阈值。",
+      "sourceDigest": "0193c0f55883922b11c3297a82be6dd85268ca55e24e755c7f26d724b7d0fbfe"
+    },
+    "energy-conservation--photovoltaic-cells": {
+      "explanation": "比较输入光功率与输出电功率可以衡量转换效率。",
+      "sourceDigest": "d299e191bc3fae740daf16ef6f7288fdbaacaa14a98f67a041a101148afb4736"
+    },
+    "geometry--map-projections": {
+      "explanation": "比较球面和平面上的形状可以测量投影变形。",
+      "sourceDigest": "f2a000a7546f7f4cd6197d5a4f9d937a113fd321f56e077913352d5b0a4f0a14"
+    },
+    "trigonometry--map-projections": {
+      "explanation": "纬度的余弦表示纬线圈相对于赤道缩小的比例。",
+      "sourceDigest": "c6456be26f0ed845eb1a507abecdc626e75ea21510a5e251b82d330bc1b06fa3"
+    },
+    "binary-numbers--qr-codes": {
+      "explanation": "两种对比鲜明的状态让设备能辨认方阵中的二进制值。",
+      "sourceDigest": "77d28c1d542ce145dfd36c8a1ee44aa3d8054ed12616ba1befdaeeed3fa2dbe4"
+    },
+    "reed-solomon--qr-codes": {
+      "explanation": "QR码用里德–所罗门校验符号在部分符号受损后恢复数据。",
+      "sourceDigest": "4ac58f98611c6ab7355ac91de1d11e48c65544958ff0f6b18f4874174c075873"
+    },
+    "digital-image-sensors--qr-codes": {
+      "explanation": "手机相机把标签反射的光变成排列成网格的亮度测量值。",
+      "sourceDigest": "28669e5af3071f50e60759bdf5847399d1aa3ac05c5b5010c82a9518d4042516"
+    },
+    "error-correction--reed-solomon": {
+      "explanation": "增加冗余让接收方在数据部分损坏时仍能区分有效消息。",
+      "sourceDigest": "877039df6192b14bdce4bd32b9af61f0987858b27517af4004dee7f75d6eb563"
+    },
+    "algebra--reed-solomon": {
+      "explanation": "多项式的系数决定了用作编码符号的取值。",
+      "sourceDigest": "f737806d6b85d5a84cb2c3cda60a4dc7fad150f5c700461c1528184539530d7e"
+    },
+    "modular-arithmetic--reed-solomon": {
+      "explanation": "以素数为模的运算给出了多项式编码所用有限域的一个简单例子。",
+      "sourceDigest": "2cf15f6f43e2dbef8e2995dbd11db03cb5db8c8c66284dfd2f591798a8fd0b84"
+    },
+    "graph-theory--pagerank": {
+      "explanation": "有向图把每个网页表示为顶点，把每个超链接表示为箭头。",
+      "sourceDigest": "cdd7a3180bfea8c456662c98d259889972336c524ce79cc027818169e40959c4"
+    },
+    "probability--pagerank": {
+      "explanation": "跟随每个链接的概率决定了网页的权重如何分给其他网页。",
+      "sourceDigest": "0368aa9a57dbb53594470d770b383685cb9385b0a5b319eb58a5376f2e18d664"
+    },
+    "linear-algebra--pagerank": {
+      "explanation": "一次矩阵乘法就能更新全部网页的分数。",
+      "sourceDigest": "76289d075f3fde4440c50b38cca474ce3d7f56db8697e1677d1ab3d82673035d"
+    }
+  }
+}

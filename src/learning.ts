@@ -2,6 +2,7 @@ import foundations from './data/learning-guides/foundations.json';
 import statistics from './data/learning-guides/statistics.json';
 import natural from './data/learning-guides/natural.json';
 import physical from './data/learning-guides/physical.json';
+import discoveries from './data/learning-guides/discoveries.json';
 
 export interface LearningLink {
  id: string;
@@ -19,7 +20,7 @@ export interface LearningGuide {
  startingPoint?: boolean;
 }
 export type LearningGuides = Record<string, LearningGuide>;
-export const guideCollections: LearningGuides[] = [foundations, statistics, natural, physical];
+export const guideCollections: LearningGuides[] = [foundations, statistics, natural, physical, discoveries];
 export const learningGuides: LearningGuides = Object.assign({}, ...guideCollections);
 
 // An optional route adds only the chosen method's requirements. Nested options remain choices.

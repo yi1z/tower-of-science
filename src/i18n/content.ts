@@ -13,6 +13,8 @@ import expansionPhysical from '../data/zh-CN/expansion-physical.json';
 import expansionLife from '../data/zh-CN/expansion-life.json';
 import learningStatistics from '../data/zh-CN/learning-statistics.json';
 import learningDisciplines from '../data/zh-CN/learning-disciplines.json';
+import discoveries from '../data/zh-CN/discoveries.json';
+import newTours from '../data/zh-CN/new-tours.json';
 import tours from '../data/zh-CN/tours.json';
 
 export interface ConceptTranslation {
@@ -25,10 +27,10 @@ export interface ContentTranslation {
  relationships:Record<string,{sourceDigest:string;explanation:string}>;
 }
 export interface TourTranslation {sourceDigest:string;title:string;subtitle:string;steps:string[]}
-export const translationParts:ContentTranslation[]=[foundations,physical,lifeEarth,spaceComputing,expansionSystems,expansionPhysical,expansionLife,learningStatistics,learningDisciplines];
+export const translationParts:ContentTranslation[]=[foundations,physical,lifeEarth,spaceComputing,expansionSystems,expansionPhysical,expansionLife,learningStatistics,learningDisciplines,discoveries];
 export const conceptTranslations=Object.assign({},...translationParts.map(p=>p.concepts)) as Record<string,ConceptTranslation>;
 export const relationshipTranslations=Object.assign({},...translationParts.map(p=>p.relationships)) as ContentTranslation['relationships'];
-export const tourTranslations:Record<string,TourTranslation>=tours;
+export const tourTranslations:Record<string,TourTranslation>={...tours,...newTours};
 
 export function translateConcept(c:Concept):Concept {
  const t=conceptTranslations[c.id];if(!t)return c;

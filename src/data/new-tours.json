@@ -1,0 +1,1026 @@
+[
+  {
+    "id": "journey-ice",
+    "title": "Why does ice float?",
+    "subtitle": "Solve a puzzle in a glass of water, then explain how fish survive a frozen winter.",
+    "color": "#22766e",
+    "steps": [
+      {
+        "conceptId": "measurement",
+        "narration": "A pebble sinks while a much heavier iceberg floats. What if you compare pieces the same size? The mass packed into a given space is called density. A block of ice has less mass than the same volume of water."
+      },
+      {
+        "conceptId": "hydrostatics",
+        "narration": "Water presses upward on the bottom of the cube. The total upward lift from water equals the weight of the water pushed aside. The cube settles until that lift balances its weight."
+      },
+      {
+        "conceptId": "fractions",
+        "narration": "Say an ice cube has a mass of nine grams. The same space holds nearly ten grams of water. The cube displaces just nine grams to float, so roughly one tenth sticks out. Why is ice so light for its size?"
+      },
+      {
+        "conceptId": "conservation-of-mass",
+        "narration": "Freeze water in a container with room to expand. If nothing escapes, the mass stays the same, yet the ice reaches higher. Something about the way the tiny pieces of water fit together has changed."
+      },
+      {
+        "conceptId": "chemical-bonding",
+        "narration": "Each water molecule has a slightly negative end and slightly positive ends. Opposite charges attract. These attractions between neighbors are called hydrogen bonds, and they favor particular angles."
+      },
+      {
+        "conceptId": "crystal-lattices",
+        "narration": "A moving crowd can fill empty spots. People holding hands in rings leave gaps. In ordinary ice, water molecules form a repeating arrangement with open spaces, a bit like those rings."
+      },
+      {
+        "conceptId": "ice-density",
+        "narration": "In liquid water, those links keep breaking and forming, letting molecules move into some gaps. Freezing locks in the more open pattern. The same mass spreads over more space, so ice can float."
+      },
+      {
+        "conceptId": "ecosystem",
+        "narration": "Picture a pond in winter. Ice stays on top, slowing heat loss from the water below. In a deep enough pond, fish may still swim under the ice. The shape of a molecule can change an entire winter habitat."
+      }
+    ]
+  },
+  {
+    "id": "journey-continents",
+    "title": "How do continents move?",
+    "subtitle": "Track a trail of fossils and magnetic stripes to the moving floor of the Atlantic.",
+    "color": "#22766e",
+    "steps": [
+      {
+        "conceptId": "fossil-organisms",
+        "narration": "Fossils of the same extinct reptile, Mesosaurus, occur in southern Africa and South America. How could a small aquatic animal have crossed the Atlantic? Perhaps it never had to."
+      },
+      {
+        "conceptId": "continental-drift",
+        "narration": "Alfred Wegener proposed that continents once joined had drifted apart. Matching rocks and traces of ancient ice made a stronger case than coastlines alone. But his proposed forces could not push continents through solid ocean floor."
+      },
+      {
+        "conceptId": "measurement",
+        "narration": "Ships sent sound pulses down and timed the returning echoes. Half the round-trip time multiplied by sound speed gives depth. Repeated measurements revealed an enormous ridge running down the Atlantic. Why a mountain range there?"
+      },
+      {
+        "conceptId": "seafloor-spreading",
+        "narration": "Harry Hess proposed that hot material rises beneath ridges and new ocean floor forms there. Older floor moves away. A continent could ride with its surroundings. This makes a prediction we can test on both sides of the ridge."
+      },
+      {
+        "conceptId": "paleomagnetism",
+        "narration": "Cooling lava records the direction of Earth’s magnetic field, which has reversed many times. Ships found alternating magnetic stripes in matching sequences on opposite sides of ridges. Spreading would carry this magnetic record outward like two conveyor belts."
+      },
+      {
+        "conceptId": "seismology",
+        "narration": "If new floor keeps forming, where does old floor go? Researchers plotted the depths of earthquakes near deep trenches. The quakes trace sloping zones deep underground, outlining cold slabs that are sinking into Earth. This process is called subduction."
+      },
+      {
+        "conceptId": "mantle-convection",
+        "narration": "The mantle beneath the plates is mostly solid, yet hot rock can slowly deform. A cold, dense slab sinking into it can pull the rest of its plate along. Different forces contribute on different plates."
+      },
+      {
+        "conceptId": "plate-tectonics",
+        "narration": "Now move two plates apart, together or sideways. A plate can carry both a continent and ocean floor. Splitting a once-connected landmass and growing an ocean between the pieces explains why the same fossils lie on distant shores."
+      }
+    ]
+  },
+  {
+    "id": "journey-interior",
+    "title": "Mapping Earth’s interior with earthquakes",
+    "subtitle": "Infer hidden boundaries and moving slabs from tiny differences in arrival times.",
+    "color": "#22766e",
+    "steps": [
+      {
+        "conceptId": "elastic-rebound",
+        "narration": "A fault slips and releases stored elastic energy. For a few seconds the earthquake becomes a source for probing Earth. Unlike a laboratory pulse, its origin time and position are initially unknown. How much can distant stations still recover?"
+      },
+      {
+        "conceptId": "seismic-waves",
+        "narration": "Compression waves, called P waves, and shear waves, called S waves, travel at different speeds. A liquid cannot sustain static shear, so ordinary S waves cannot travel through it. This gives a test for liquid layers."
+      },
+      {
+        "conceptId": "seismology",
+        "narration": "Pick the first P and S arrivals on each recording. Their time difference cancels the unknown origin time. Given a trial speed model, observations from many stations constrain the source location. Systematic mismatches can expose errors in the model."
+      },
+      {
+        "conceptId": "wave-equation",
+        "narration": "For a first estimate, let a P wave travel at 8 kilometers per second and an S wave at 4 along the same path. Their arrival times differ by one eighth of a second per kilometer. A 20-second gap therefore suggests a path of 160 kilometers. Real paths curve as speeds change."
+      },
+      {
+        "conceptId": "earth-interior",
+        "narration": "Direct S arrivals disappear over a broad range of distances, and P paths bend sharply at the core boundary. These observations support a liquid outer core. Unexpected weak P arrivals helped Inge Lehmann infer a distinct inner core."
+      },
+      {
+        "conceptId": "linear-algebra",
+        "narration": "A layered model misses sideways variations. Divide the mantle into cells. For fixed ray paths, each travel-time residual is approximately the sum of path length in each cell times the change in slowness, the reciprocal of speed."
+      },
+      {
+        "conceptId": "least-squares",
+        "narration": "Choose slowness changes that minimize the sum of squared residuals left unexplained. Rays that cross at many angles help separate neighboring cells. Where every ray runs parallel, different structures can fit the same observations."
+      },
+      {
+        "conceptId": "regularization",
+        "narration": "Try two cells in sequence that every ray crosses for equal distances. Adding a delay in one and subtracting it in the other changes no observation. A penalty on neighboring differences selects a smoother solution. The reason to distrust a perfectly smooth map is that we put that preference into the calculation."
+      },
+      {
+        "conceptId": "seismic-tomography",
+        "narration": "Tomography turns that inverse problem into a map, often penalizing abrupt changes to stabilize the solution. A fast dipping zone under a trench is consistent with a cold slab. Composition also affects speed, so the colors alone cannot give temperature."
+      },
+      {
+        "conceptId": "uncertainty-quantification",
+        "narration": "Test a suspected gap in the slab. Simulate arrivals for a continuous slab with the actual station coverage, then repeat the inversion. If a gap appears anyway, the data geometry itself can manufacture the feature you hoped to explain."
+      }
+    ]
+  },
+  {
+    "id": "journey-eclipses",
+    "title": "Why do eclipses happen?",
+    "subtitle": "Follow the Moon for a month and find the missing shadow.",
+    "color": "#495993",
+    "steps": [
+      {
+        "conceptId": "sky-cycles",
+        "narration": "Once a month, the Moon passes on the sunward side of Earth. Yet the daytime sky rarely turns dark. Why doesn’t the Moon’s shadow visit us every month?"
+      },
+      {
+        "conceptId": "geometric-optics",
+        "narration": "Light travels almost straight across space. A ball blocks some of it and makes a shadow behind it. When the Moon blocks sunlight from reaching part of Earth, people there see a solar eclipse."
+      },
+      {
+        "conceptId": "geometry",
+        "narration": "The Sun has width. Draw a line from each edge of a large lamp past a smaller ball. Inside the darkest part of the shadow the ball hides the entire lamp. Near the edge it hides only part."
+      },
+      {
+        "conceptId": "measurement",
+        "narration": "Your thumb held far away looks smaller than when it is close. The Sun is much larger than the Moon but also much farther away. Seen from Earth, their widths in the sky are surprisingly close."
+      },
+      {
+        "conceptId": "kepler-laws",
+        "narration": "The Moon travels in a slightly stretched circle, an ellipse. When farther away it can look too small to cover the Sun completely. Even a perfect line-up can leave a bright ring. But why so few line-ups?"
+      },
+      {
+        "conceptId": "spherical-astronomy",
+        "narration": "Picture the Sun’s yearly path as a line around the sky. The Moon’s path crosses that line in two places. Astronomers call these crossing points nodes. Most of the time the Moon sits above or below the line."
+      },
+      {
+        "conceptId": "eclipse-geometry",
+        "narration": "Tilt the Moon’s orbit by about five degrees. At new moon, its shadow usually misses Earth. Move the new moon near a crossing and it can hit. At full moon near a crossing, Earth’s shadow can fall on the Moon instead."
+      },
+      {
+        "conceptId": "astronomical-tables",
+        "narration": "Sky watchers recorded repeated eclipses to predict others. You can now explain what their tables track. The Moon must be at the right phase and near a crossing at the same time. A monthly trip alone does not guarantee a shadow."
+      }
+    ]
+  },
+  {
+    "id": "journey-exoplanets",
+    "title": "Discovering hidden planets",
+    "subtitle": "Weigh a world too dim to see by following the light of its star.",
+    "color": "#495993",
+    "steps": [
+      {
+        "conceptId": "telescope",
+        "narration": "Imagine trying to spot a firefly beside a distant floodlight. A planet beside a star poses a similar problem. A bigger telescope helps, but can we discover the planet using only light from the star?"
+      },
+      {
+        "conceptId": "universal-gravitation",
+        "narration": "A star pulls its planet inward, and the planet pulls back. Both orbit a shared center of mass. The star’s smaller orbit can carry it toward and away from Earth in a regular rhythm."
+      },
+      {
+        "conceptId": "spectroscopy",
+        "narration": "Spread starlight into a spectrum. Atoms absorb certain wavelengths, leaving dark lines like marks on a ruler. Photograph the spectrum on different nights. Do all the marks slide together?"
+      },
+      {
+        "conceptId": "doppler-effect",
+        "narration": "Light from an approaching star shifts toward shorter wavelengths and light from a receding one toward longer wavelengths. This Doppler shift reveals motion along our line of sight. Repeated shifts give a candidate orbital period."
+      },
+      {
+        "conceptId": "kepler-laws",
+        "narration": "In 1995, astronomers reported a roughly four-day wobble for the Sun-like star 51 Pegasi. For a given stellar mass, shorter periods mean smaller orbits. A giant planet so close to its star surprised researchers familiar with distant Jupiter."
+      },
+      {
+        "conceptId": "transit-photometry",
+        "narration": "For a system seen nearly edge-on, the planet may also cross the star. If it blocks one percent of a uniformly bright disk, its radius is about one tenth of the star’s. That follows because area grows with radius squared."
+      },
+      {
+        "conceptId": "hypothesis-testing",
+        "narration": "Starspots can imitate periodic changes, and a dim pair of eclipsing stars nearby can mimic a transit. Compare the timing and shape of the dips with the measured wobble. Independent predictions give impostors more chances to fail."
+      },
+      {
+        "conceptId": "exoplanets",
+        "narration": "A wobble alone usually gives a lower bound on mass because the orbit might be tilted. A transit helps fix that tilt and gives size. Together they can reveal a world’s average density without a separate photograph of the planet."
+      }
+    ]
+  },
+  {
+    "id": "journey-expansion",
+    "title": "Measuring the expanding universe",
+    "subtitle": "Construct a distance ladder and test what its slope tells us about the cosmos.",
+    "color": "#495993",
+    "steps": [
+      {
+        "conceptId": "spectroscopy",
+        "narration": "A galaxy’s familiar spectral lines appear at longer wavelengths. The fractional stretch is its redshift z. To test whether more distant galaxies show greater stretch, we need distances measured independently of redshift."
+      },
+      {
+        "conceptId": "stellar-parallax",
+        "narration": "Measure a nearby star against distant reference sources from opposite sides of Earth’s orbit. Half the maximum angular shift defines its annual parallax. A parallax of one arcsecond corresponds to one parsec. The angles dwindle quickly with distance."
+      },
+      {
+        "conceptId": "period-luminosity",
+        "narration": "Henrietta Leavitt found that longer-period Cepheid variables in the Small Magellanic Cloud appeared brighter. Their roughly shared distance was crucial. Nearby Cepheids with geometric distances then let us calibrate luminosity from pulse period."
+      },
+      {
+        "conceptId": "stellar-magnitudes",
+        "narration": "For the same luminosity, received flux falls as distance squared grows. After correcting for dust, a star five magnitudes fainter than its calibrated brightness at ten parsecs is ten times farther away, at one hundred parsecs."
+      },
+      {
+        "conceptId": "type-ia-standardization",
+        "narration": "Cepheids become hard to resolve in distant galaxies. Type Ia supernovae shine much farther, but their peaks vary. Correct the peaks using light-curve shape and color, then calibrate them in galaxies whose distances are already known."
+      },
+      {
+        "conceptId": "uncertainty-quantification",
+        "narration": "Suppose a supernova looks brighter than expected because light from a nearby star is mixed in. An observer assuming a single source infers too short a distance. Comparing the same targets at two angular resolutions tests this bias. Repeating the original observation more precisely would leave the contamination in place."
+      },
+      {
+        "conceptId": "cosmic-distance-ladder",
+        "narration": "A single zero-point error passes from one rung to the next. If every inferred distance is five percent too large, a speed divided by that distance is about five percent too small. Independent calibrators test for shared bias."
+      },
+      {
+        "conceptId": "cosmic-expansion",
+        "narration": "At low redshift, plot cz against distance, where c is light speed. The approximate slope is today’s expansion rate H₀. Nearby galaxies have additional local motions, while at large redshift the simple linear approximation breaks down. To isolate expansion, observers seek galaxies far enough away that local velocities form a small fraction of the measured shift."
+      },
+      {
+        "conceptId": "linear-regression",
+        "narration": "Take a simplified pair of galaxies at 50 and 100 megaparsecs with recession speeds of 3,500 and 7,000 kilometers per second. Both give 70 kilometers per second per megaparsec. Real points scatter. A fit must account for errors in both coordinates, especially when distant galaxies enter a sample only if unusually bright."
+      },
+      {
+        "conceptId": "cosmic-microwave-background",
+        "narration": "The microwave background offers a different route. Fit early-universe patterns with a cosmological model and predict H₀ today. The tension with some distance-ladder estimates motivates tests of both calibration errors and assumptions about cosmic history."
+      }
+    ]
+  },
+  {
+    "id": "journey-heartbeat",
+    "title": "Why does your heart beat?",
+    "subtitle": "Trace a pulse back to a tiny group of cells that keeps time while you sleep.",
+    "color": "#8b4958",
+    "steps": [
+      {
+        "conceptId": "measurement",
+        "narration": "Your pulse can quicken when you climb stairs and slow when you rest. It keeps going when you fall asleep. What makes the beat start again and again without you deciding to move a muscle?"
+      },
+      {
+        "conceptId": "blood-circulation",
+        "narration": "William Harvey argued that the heart pumps so much blood that the body must reuse it. Blood travels around a loop. A squeeze pushes blood forward and valves help keep it from flowing backwards."
+      },
+      {
+        "conceptId": "blood-pressure-resistance",
+        "narration": "Each squeeze raises pressure in the big arteries that carry blood away from the heart. A pressure wave runs along their stretchy walls. That wave is the pulse at your wrist. What tells the heart when to squeeze?"
+      },
+      {
+        "conceptId": "cell-theory",
+        "narration": "Look closer. Heart muscle is made of many living cells. For a strong squeeze, groups of them must shorten together. A few special cells act like the drummer who helps a whole band keep time."
+      },
+      {
+        "conceptId": "membrane-potential",
+        "narration": "Tiny charged particles move through gates in a cell’s outer skin. Their uneven spread creates a small voltage, an electrical difference across the skin. In the heart’s timekeeping cells that voltage gradually rises between beats."
+      },
+      {
+        "conceptId": "action-potential",
+        "narration": "When the voltage reaches a trigger level, more gates open. A quick electrical change spreads to other cells. The first cells reset, and their slow climb toward the next signal begins again."
+      },
+      {
+        "conceptId": "heart-rhythm",
+        "narration": "These timekeepers form a natural pacemaker in the upper right chamber. A signal makes the upper chambers squeeze first. A short delay lets the lower chambers fill before they squeeze. The order matters as much as the speed."
+      },
+      {
+        "conceptId": "homeostasis",
+        "narration": "Climbing stairs makes muscles need more oxygen. Nerves can speed up the pacemaker so blood delivers more each minute. At rest they can slow it down. The heart makes its own beat, and the body adjusts the tempo."
+      }
+    ]
+  },
+  {
+    "id": "journey-inheritance",
+    "title": "How inheritance was discovered",
+    "subtitle": "Find out how green peas can disappear for a generation and then return.",
+    "color": "#8b4958",
+    "steps": [
+      {
+        "conceptId": "experimental-method",
+        "narration": "Cross a plant that produces yellow peas with one that produces green peas. If the colors blend like paints, the new seeds might look yellow-green. What would it mean if every pea were yellow?"
+      },
+      {
+        "conceptId": "design-of-experiments",
+        "narration": "Gregor Mendel chose pea lines that reliably produced their own seed color when self-pollinated. He controlled which plants supplied pollen, then followed their descendants. Tracking more than one generation made the surprise visible."
+      },
+      {
+        "conceptId": "counting",
+        "narration": "The first generation of seeds was yellow. When the plants grown from these seeds self-pollinated, green peas reappeared. Counting many seeds revealed close to three yellow peas for every green one. Had the green factor been hidden all along?"
+      },
+      {
+        "conceptId": "mendelian-genetics",
+        "narration": "Give each pea two copies of a factor, one from each parent. Write Y for a yellow version and y for green. In this cross Y is dominant, so YY and Yy look yellow. Only yy looks green."
+      },
+      {
+        "conceptId": "probability",
+        "narration": "Cross two Yy plants. Each passes on Y or y with equal chance. The four equally likely pairings are YY, Yy, yY and yy. One in four gives green. Four actual peas need not include exactly one green pea."
+      },
+      {
+        "conceptId": "chromosome-theory",
+        "narration": "What could carry such paired factors? Later researchers noticed that chromosomes, structures inside cells, also come in pairs and separate during the formation of reproductive cells. That made chromosomes promising carriers of genes."
+      },
+      {
+        "conceptId": "meiosis",
+        "narration": "During a special cell division called meiosis, the two chromosomes of each pair separate. A reproductive cell normally receives one copy of the gene. Fertilization restores the pair. This gives a physical explanation for Mendel’s arithmetic."
+      },
+      {
+        "conceptId": "gene-regulation",
+        "narration": "As peas ripen, a working copy of this gene helps the seed break down green pigment, revealing yellow. A green version can travel unseen until two copies meet. Many traits involve several genes and the environment, so this simple ratio has limits."
+      }
+    ]
+  },
+  {
+    "id": "journey-vision",
+    "title": "How the brain constructs vision",
+    "subtitle": "Explain how a partly hidden circle can look whole when no receptor sees the whole.",
+    "color": "#8b4958",
+    "steps": [
+      {
+        "conceptId": "geometric-optics",
+        "narration": "A mug sits behind a book. Only two arcs of its rim are visible. Rays from the hidden rim never enter your eye, yet you perceive one continuous rim. Where does the missing structure come from?"
+      },
+      {
+        "conceptId": "retina",
+        "narration": "The lens projects the visible scene onto the retina. Rods and cones convert absorbed light into changes in membrane voltage. Each receptor samples a tiny region. None directly reports that a mug continues behind the book."
+      },
+      {
+        "conceptId": "synaptic-transmission",
+        "narration": "At synapses, chemical signals relay activity between cells. Retinal circuits combine nearby inputs. Some output cells respond strongly to light in the center of a region and weakly when its surround is also bright. Contrast survives this comparison."
+      },
+      {
+        "conceptId": "action-potential",
+        "narration": "Retinal ganglion cells send brief electrical spikes along the optic nerve. Light patterns change which cells fire and when. A downstream circuit must use this distributed activity to recover useful contours from the scene."
+      },
+      {
+        "conceptId": "visual-cortex",
+        "narration": "Hubel and Wiesel found visual cortical neurons that responded best to edges at particular orientations. Combining inputs from several aligned positions can produce this selectivity. The tangent direction changes along each visible arc of the mug. A population of cells tuned to different angles can therefore signal successive parts of the curve."
+      },
+      {
+        "conceptId": "gestalt",
+        "narration": "Which edges belong together? The principle of good continuation predicts that smoothly aligned arcs will be grouped. It describes a perceptual tendency. It leaves open which neural interactions produce the grouping."
+      },
+      {
+        "conceptId": "experimental-psychology",
+        "narration": "Compare two drawings with identical arc fragments. In one drawing, a book edge meets each arc exactly where it stops. In the other, move the book aside. If observers group the arcs more often in the first drawing, their judgment depends on the surrounding scene even when the local fragments stay fixed."
+      },
+      {
+        "conceptId": "predictive-processing",
+        "narration": "One account treats perception as testing predictions. A continuous rim behind a nearer book explains both arcs and their abrupt endings. Two unrelated curved fragments could fit the same retinal input. Past experience could favor one interpretation."
+      },
+      {
+        "conceptId": "signal-detection-theory",
+        "narration": "A warning that “most drawings show mugs” might make people report more mugs, including when the arcs come from different objects. Record both hits and false alarms. A shift in willingness to say yes can then be distinguished from an improved ability to tell a complete object from separate fragments."
+      },
+      {
+        "conceptId": "psychophysics",
+        "narration": "Shift one arc a little at a time and ask observers when the rim stops looking whole. Comparing that threshold with competing models tests how the brain groups fragments. The result constrains the explanation without proving a unique neural mechanism."
+      }
+    ]
+  },
+  {
+    "id": "journey-camera",
+    "title": "How does a camera work?",
+    "subtitle": "Turn a dark room into a camera, then find out how to keep the picture.",
+    "color": "#a65d2a",
+    "steps": [
+      {
+        "conceptId": "geometric-optics",
+        "narration": "A tree stands outside a dark room. Light bounces from each leaf in many directions. Open a window and the colors mix on the wall. Why can’t you see the tree there?"
+      },
+      {
+        "conceptId": "pinhole",
+        "narration": "Cover the window except for one tiny hole. Light from the treetop travels down through it, while light from the trunk travels up. The paths cross at the hole. An upside-down tree appears on the wall."
+      },
+      {
+        "conceptId": "experimental-method",
+        "narration": "Predict what happens if you widen the hole. Each leaf now lights up a bigger patch. Overlapping patches blur the picture. Can you make the tree brighter while keeping the details?"
+      },
+      {
+        "conceptId": "wave-optics",
+        "narration": "So why not make the hole as small as possible? Light acts like a wave. As it passes through a very narrow gap, it spreads out. This spreading, called diffraction, can blur the tree again."
+      },
+      {
+        "conceptId": "telescope",
+        "narration": "Lens makers faced the same puzzle when looking at distant stars. A curved piece of glass bends light. A camera lens gathers many rays from one leaf and brings them together again at one spot."
+      },
+      {
+        "conceptId": "astronomical-photography",
+        "narration": "The picture still disappears when you shut the opening. Early photographers, including those studying the Moon, caught images on surfaces that change when light hits them. Now an observation could outlast the night."
+      },
+      {
+        "conceptId": "digital-image-sensors",
+        "narration": "A phone replaces the light-sensitive plate with a grid of tiny detectors. Light frees electric charges inside them. Reading the amount gathered at each spot gives a grid of numbers that records bright and dark places."
+      },
+      {
+        "conceptId": "color-reconstruction",
+        "narration": "Where does the green come from? Tiny color filters help nearby detectors sample different colors. The phone combines their readings. A lens sorts the light by place, the sensor counts it, and software turns those counts into your tree."
+      }
+    ]
+  },
+  {
+    "id": "journey-photos",
+    "title": "How photographs are compressed",
+    "subtitle": "Follow one patch of blue sky through a JPEG encoder and back.",
+    "color": "#a65d2a",
+    "steps": [
+      {
+        "conceptId": "digital-image-sensors",
+        "narration": "A camera makes a grid of measurements. Imagine a 12-million-pixel picture after processing, with three color readings per pixel. How can a phone send it quickly without turning the sky into a checkerboard?"
+      },
+      {
+        "conceptId": "binary-numbers",
+        "narration": "With eight bits for each reading, each channel has 256 possible levels. Three bytes per pixel means 36 million bytes before compression. Writing every blue pixel separately seems wasteful when neighbors look so similar."
+      },
+      {
+        "conceptId": "psychophysics",
+        "narration": "Experiments comparing what people can see suggest a shortcut. Fine brightness changes usually stand out more than equally fine color changes. Many JPEG encoders separate brightness from color differences and sample the color differences less often."
+      },
+      {
+        "conceptId": "fourier-analysis",
+        "narration": "There’s another kind of repetition. Instead of listing all values in an eight-by-eight block, describe the block as a mix of striped and checked patterns. A cosine transform measures how much of each pattern is present."
+      },
+      {
+        "conceptId": "linear-algebra",
+        "narration": "This change of coordinates still gives 64 numbers. Why bother? In smooth sky, the constant pattern carries most of the signal. The numbers for rapid changes are often tiny. We now know which numbers could be rounded heavily."
+      },
+      {
+        "conceptId": "lossy-compression",
+        "narration": "Divide a pattern strength by a chosen step and round. With a step of ten, both 21 and 24 become 2. Both decode to 20. This is quantization, the deliberate loss that can turn many small values into zeros."
+      },
+      {
+        "conceptId": "information-theory",
+        "narration": "Read the patterns in a zigzag from slow to fast changes. Zeros often bunch together. An encoder can describe a run of zeros compactly and give common symbols short codes. This extra saving preserves every quantized value."
+      },
+      {
+        "conceptId": "algorithms",
+        "narration": "The decoder reverses those steps as far as possible. Coarse rounding makes a tiny file but may leave visible block boundaries. Compare sky with lettering at the same quality setting. The sharp edges reveal what JPEG had to give up."
+      }
+    ]
+  },
+  {
+    "id": "journey-color",
+    "title": "Reconstructing color from sensor data",
+    "subtitle": "Recover a red thread on a blue shirt from incomplete measurements.",
+    "color": "#a65d2a",
+    "steps": [
+      {
+        "conceptId": "digital-image-sensors",
+        "narration": "Zoom in on a photograph of a red thread crossing a blue shirt. The file gives three color values at each location. A typical sensor recorded only one filtered intensity there. Which parts of the thread did the camera infer?"
+      },
+      {
+        "conceptId": "photoelectric-effect",
+        "narration": "A photon absorbed in silicon can free a charge carrier. Accumulated charge records contributions from many photons without labeling each by wavelength. A site behind a red filter therefore measures a weighted mixture across a band of wavelengths."
+      },
+      {
+        "conceptId": "sampling-theorem",
+        "narration": "The Bayer mosaic repeats two green filters, one red and one blue in each two-by-two tile. The red samples are farther apart than neighboring sensor sites. Fine red stripes can masquerade as a slower pattern, an effect called aliasing."
+      },
+      {
+        "conceptId": "linear-algebra",
+        "narration": "Collect the unknown red, green and blue values into a vector x and the recorded values into y. In an ideal mosaic model, y = Mx selects one component per site. Many different x vectors produce exactly the same y."
+      },
+      {
+        "conceptId": "signal-convolution",
+        "narration": "Assume nearby values change slowly. At a blue site, estimate red by averaging its four diagonal red neighbors. This local weighted sum works on a plain sleeve. Across a thread edge it mixes cloth and thread."
+      },
+      {
+        "conceptId": "optimization",
+        "narration": "Another approach scores candidate images by their agreement with measurements plus a penalty for implausible changes. A large penalty suppresses colorful speckles but can erase the real thread. The penalty encodes a judgment about likely scenes."
+      },
+      {
+        "conceptId": "bias-variance",
+        "narration": "Suppose four neighboring red measurements have independent noise with the same variance. Averaging reduces that noise variance to one quarter. If two measurements actually belong to blue cloth, the average can systematically underestimate red on the thread. More averaging can make an estimate less variable while moving it farther from the truth."
+      },
+      {
+        "conceptId": "color-reconstruction",
+        "narration": "Edge-aware demosaicing compares changes along different directions and can interpolate along the thread instead of across it. A later color transform maps the sensor channels into a chosen color space. These are separate sources of error."
+      },
+      {
+        "conceptId": "least-squares",
+        "narration": "Photograph a chart of known color patches under a controlled lamp. Choose a matrix that takes measured channel triples close to their target triples by minimizing total squared error. Test it on new patches. A good fit under that lamp need not carry over to a different spectrum of illumination."
+      },
+      {
+        "conceptId": "uncertainty-quantification",
+        "narration": "Take a known full-color pattern, mask it like the sensor and reconstruct it. Compare errors on smooth cloth and narrow threads separately. A convincing photograph can hide large local errors because no algorithm can recover every missing sample uniquely."
+      }
+    ]
+  },
+  {
+    "id": "journey-instruments",
+    "title": "Why do instruments sound different?",
+    "subtitle": "Identify a violin with your eyes shut, even when a flute plays the same note.",
+    "color": "#795397",
+    "steps": [
+      {
+        "conceptId": "experimental-method",
+        "narration": "A friend hides behind a curtain and plays the same note on a flute and a violin. You can tell which is which. Match the loudness too. What clues are left?"
+      },
+      {
+        "conceptId": "oscillations",
+        "narration": "Watch a plucked string swing back and forth. Each full trip is one vibration. If a pattern repeats 220 times a second, its frequency is 220 hertz. Faster repeats usually sound higher."
+      },
+      {
+        "conceptId": "acoustics",
+        "narration": "A vibrating instrument pushes and pulls on the air nearby. Squeezed and less squeezed regions travel to your ear. A flute sets air in its tube vibrating. A violin string shakes the wooden body, which moves the air."
+      },
+      {
+        "conceptId": "normal-modes",
+        "narration": "A string held at both ends can swing in one big loop or two smaller loops with a still point in the middle. It can even do both at once. Each pattern has its own favorite speed."
+      },
+      {
+        "conceptId": "fractions",
+        "narration": "A half-length section on the same stretched string vibrates twice as fast. Alongside 220 hertz you might hear 440 and 660. These whole-number multiples of the basic frequency are called harmonics."
+      },
+      {
+        "conceptId": "microphones",
+        "narration": "A microphone turns changes in air pressure into an electrical signal. Draw that signal against time. Two notes can repeat equally often but have very different shapes within each repeat."
+      },
+      {
+        "conceptId": "fourier-analysis",
+        "narration": "Imagine mixing paints. Instead of colors, mix simple tones of different strengths. Fourier analysis works backwards from the shape of a sound to find its ingredients. A violin and flute often have different recipes."
+      },
+      {
+        "conceptId": "timbre",
+        "narration": "Change just the strength of a higher harmonic. The note can sound brighter without getting higher. How quickly it starts and fades matters too. Together these clues give a sound its character, or timbre, and reveal the hidden instrument."
+      }
+    ]
+  },
+  {
+    "id": "journey-music",
+    "title": "How music became digital",
+    "subtitle": "Turn a moving microphone signal into numbers and get the melody back.",
+    "color": "#795397",
+    "steps": [
+      {
+        "conceptId": "acoustics",
+        "narration": "A singer holds one note. At the listener’s ear, air pressure changes continuously. A computer stores separate numbers with gaps between them. How could a sequence of still measurements ever preserve a flowing melody?"
+      },
+      {
+        "conceptId": "microphones",
+        "narration": "Inside a microphone a thin diaphragm moves with those pressure changes. One design attaches a coil to the diaphragm. It moves past a magnet and produces a changing voltage. We can measure that voltage again and again."
+      },
+      {
+        "conceptId": "fourier-analysis",
+        "narration": "A musical note contains many frequencies. Think of a slow wave with faster ripples riding on it. Measurements spaced far apart can trace the slow wave yet completely miss what the ripples do between samples."
+      },
+      {
+        "conceptId": "sampling-theorem",
+        "narration": "In theory, a wave can be recovered from evenly spaced samples if its frequencies are all below half the sampling rate. What if they aren’t? Sample 8,000 times per second and a 5,000-hertz tone can falsely appear as 3,000 hertz."
+      },
+      {
+        "conceptId": "signal-convolution",
+        "narration": "Engineers filter out frequencies that would fold back into the recording before taking the final samples. A digital filter can combine nearby samples with chosen weights. Rapid alternations can cancel while slower changes survive."
+      },
+      {
+        "conceptId": "binary-numbers",
+        "narration": "Time is now divided into steps. Amplitude needs steps too. With 16 binary digits per sample, there are 65,536 possible levels. Rounding to a nearby level introduces a small error called quantization error."
+      },
+      {
+        "conceptId": "digital-audio",
+        "narration": "For a familiar stereo format, take 44,100 samples per second in each of two channels at 16 bits each. Multiplication gives 1,411,200 bits every second before compression. Both timing and precision cost space."
+      },
+      {
+        "conceptId": "electromagnetism",
+        "narration": "Playback converts numbers back into a smooth electrical signal using a reconstruction filter. A loudspeaker uses magnetic forces to move its cone. Air pressure varies again. Limit the frequency range first, and the gaps between measurements need not break the melody."
+      }
+    ]
+  },
+  {
+    "id": "journey-cables",
+    "title": "Sending light across oceans",
+    "subtitle": "Follow a message through glass and account for every lost decibel.",
+    "color": "#795397",
+    "steps": [
+      {
+        "conceptId": "information-theory",
+        "narration": "A conversation crosses an ocean as a sequence of symbols. The useful question is how many symbols can be distinguished per second after thousands of kilometers of noise and attenuation. Start with the path that confines the signal."
+      },
+      {
+        "conceptId": "geometric-optics",
+        "narration": "Surround a glass core with cladding of slightly lower refractive index. For a ray inside the core striking the boundary at a sufficiently oblique angle, total internal reflection returns it inward. This suggests how a hair-thin guide might work."
+      },
+      {
+        "conceptId": "electromagnetic-waves",
+        "narration": "The ray picture has limits. A guided wave must satisfy electromagnetic boundary conditions. A single-mode fiber supports just one spatial mode at its operating wavelength, reducing pulse spreading from different paths. Different wavelengths can still travel at different group speeds."
+      },
+      {
+        "conceptId": "optical-fibers",
+        "narration": "Early glass absorbed too much light. Charles Kao and George Hockham argued that purifying glass could cut losses enough for communication. Better materials made long spans possible. Even a small loss per kilometer accumulates across an ocean."
+      },
+      {
+        "conceptId": "logarithms",
+        "narration": "Suppose loss is 0.2 decibels per kilometer. Over 100 kilometers the loss is 20 decibels, so only one hundredth of the original power remains. Logarithms turn multiplication of power ratios into addition of losses."
+      },
+      {
+        "conceptId": "quantum-mechanics",
+        "narration": "An optical amplifier supplies energy to erbium ions in glass. Incoming signal light can stimulate emission into the same optical mode. Amplifiers restore power along the route but also add noise. Amplification alone cannot undo a mistaken symbol."
+      },
+      {
+        "conceptId": "fourier-analysis",
+        "narration": "A single fiber can carry several streams on different optical frequencies. Separate the bands at the receiver and each stream has its own channel. Put them too close and the bands can overlap. A narrow pulse occupies a broad frequency range, so raising the symbol rate can consume space previously used by another channel."
+      },
+      {
+        "conceptId": "signal-convolution",
+        "narration": "Dispersion spreads short pulses into neighboring time slots. Model the received waveform as the transmitted one convolved with the link’s impulse response plus noise. A receiver can estimate and compensate for part of the distortion, with limited success where noise dominates."
+      },
+      {
+        "conceptId": "matched-filtering",
+        "narration": "How can the receiver decide whether a weak pulse arrived? Compare a window of measurements with the expected pulse shape, weighting each sample by that template and summing. In ideal white noise this maximizes the signal-to-noise ratio at the chosen instant. A large match supports a decision but can still be wrong."
+      },
+      {
+        "conceptId": "error-correction",
+        "narration": "The sender adds structured redundancy, giving the decoder evidence about which message was most likely sent. The cable works because confinement, low loss, amplification, waveform recovery and coding solve different problems. A stronger light source cannot replace all five."
+      }
+    ]
+  },
+  {
+    "id": "journey-bulb",
+    "title": "Inventing the light bulb",
+    "subtitle": "Solve the problem that outlasted the first flash of electric light.",
+    "color": "#7c5b2f",
+    "steps": [
+      {
+        "conceptId": "combustion-oxygen",
+        "narration": "A candle gives light, but keeping it lit means feeding a flame. Could a thin thread shine brightly without burning away? Inventors needed a way to make it glow and keep it there."
+      },
+      {
+        "conceptId": "electric-charge",
+        "narration": "In a metal, tiny particles called electrons can move. Their motion in one overall direction makes an electric current. This offers a way to bring energy to a lamp without carrying fuel into the room."
+      },
+      {
+        "conceptId": "circuit-laws",
+        "narration": "A battery can drive current around a complete loop. A break anywhere stops the flow. The lamp’s thin thread, called a filament, is part of this loop. What happens when charges move through a material that resists their motion?"
+      },
+      {
+        "conceptId": "resistive-heating",
+        "narration": "Moving charges pass energy to the material around them. The filament heats up. Hot enough, it glows red and then brighter. But in air the hot thread can quickly react with oxygen and fall apart."
+      },
+      {
+        "conceptId": "gas-laws",
+        "narration": "A glass bulb lets a pump remove most of the air around the filament. With far fewer oxygen molecules hitting it, the hot thread lasts longer. The glass also lets the light escape."
+      },
+      {
+        "conceptId": "experimental-method",
+        "narration": "Joseph Swan and Thomas Edison’s team were among many people trying different filaments. A flash proves a thread can glow. Timing how long it shines at useful brightness is a much tougher test. Carbon threads showed promise."
+      },
+      {
+        "conceptId": "incandescent-lamp",
+        "narration": "An incandescent bulb makes light by keeping a filament hot. Later lamps used tungsten, a metal that can get extremely hot without melting. Some bulbs also contain a gas that hardly reacts with the metal and slows its loss."
+      },
+      {
+        "conceptId": "energy-conservation",
+        "narration": "The lamp solved the puzzle of a lasting glow, but much of its energy leaves as invisible heat radiation. A lamp that gives the same visible light with less heating needs less electricity. That became the next invention challenge."
+      }
+    ]
+  },
+  {
+    "id": "journey-batteries",
+    "title": "How batteries became rechargeable",
+    "subtitle": "Find out what has to move, and what has to stay intact, inside a rechargeable cell.",
+    "color": "#7c5b2f",
+    "steps": [
+      {
+        "conceptId": "electrochemistry",
+        "narration": "A flat battery still contains much of the material it started with. What has run out? The arrangement of its chemicals has changed, leaving less energy available to drive charge through an outside circuit. Could the change run backwards?"
+      },
+      {
+        "conceptId": "redox-reactions",
+        "narration": "During discharge, a reaction at one electrode releases electrons. A reaction at the other accepts them. Electrons travel through the device, while charged atoms or groups called ions move inside the cell to maintain charge balance."
+      },
+      {
+        "conceptId": "chemical-thermodynamics",
+        "narration": "A charger supplies energy to drive reactions in the opposite direction. In the nineteenth century, Gaston Planté demonstrated a rechargeable lead-acid cell. Reversing a reaction is possible, but doing it many times without ruining the electrodes is harder."
+      },
+      {
+        "conceptId": "crystal-lattices",
+        "narration": "A later solution came from the repeating structures of solids. Imagine a car park with empty spaces between floors. If small ions can occupy those spaces, an electrode may store charge without rebuilding its whole structure each time."
+      },
+      {
+        "conceptId": "li-ion-intercalation",
+        "narration": "Stanley Whittingham used a layered material that could take in and release lithium ions. John Goodenough’s team found an oxide that enabled higher voltages. Akira Yoshino paired an oxide with carbon that could also host lithium ions."
+      },
+      {
+        "conceptId": "diffusion-in-solids",
+        "narration": "In a typical lithium-ion cell, charging moves lithium ions toward the carbon electrode. During discharge they return. Travel through a solid takes time. Rapid charging can crowd ions near the surface before they spread deeper."
+      },
+      {
+        "conceptId": "stress-strain",
+        "narration": "An electrode particle can expand as ions enter. If its outside expands before its center, stresses build up. Repeated changes can crack particles and isolate material. That is one reason a cell may hold less after many cycles."
+      },
+      {
+        "conceptId": "energy-conservation",
+        "narration": "Charging pays energy back into a chemical arrangement. Each cycle also loses some useful energy as heat. A good rechargeable battery combines reversible chemistry, paths for ions and electrons, and a framework that survives the repeated journey."
+      }
+    ]
+  },
+  {
+    "id": "journey-solar",
+    "title": "Turning sunlight into electricity",
+    "subtitle": "Follow a photon from a tilted panel to a working electrical load.",
+    "color": "#7c5b2f",
+    "steps": [
+      {
+        "conceptId": "radiative-transfer",
+        "narration": "A panel’s rated output and its midday output rarely match exactly. Start with direct sunlight of irradiance G on a surface facing the beam. A panel of area A tilted by angle θ away from that orientation intercepts power GA cos θ."
+      },
+      {
+        "conceptId": "trigonometry",
+        "narration": "At 60 degrees from the panel normal the projected area is half as large. Tilt the panel while holding beam intensity fixed. This cosine factor describes geometry alone. Diffuse skylight, reflection and temperature complicate outdoor comparisons."
+      },
+      {
+        "conceptId": "blackbody-quanta",
+        "narration": "Sunlight arrives with a spectrum of photon energies. Each photon carries energy hν, where h is Planck’s constant and ν is frequency. Two beams of identical power can deliver very different numbers of photons per second."
+      },
+      {
+        "conceptId": "semiconductor-band-theory",
+        "narration": "A semiconductor has a gap between filled and available electronic states. Absorbing a sufficiently energetic photon can lift an electron across that gap, leaving a mobile absence called a hole. Below-gap photons generally cannot generate such pairs directly."
+      },
+      {
+        "conceptId": "energy-conservation",
+        "narration": "Consider two photons each carrying 1.8 electron volts in a material with a band gap of 1.1 electron volts. In an ordinary single-junction cell each absorbed photon can create one pair, with about 0.7 electron volts left over per pair. This excess usually becomes lattice vibrations before electrical collection."
+      },
+      {
+        "conceptId": "electric-charge",
+        "narration": "The electron and hole have opposite effective charges. If they recombine before collection, their energy is lost to the circuit. Joining differently doped regions creates an internal electric field that helps separate carriers near the junction."
+      },
+      {
+        "conceptId": "photovoltaic-cells",
+        "narration": "Selective contacts collect electrons and holes on different sides. Under illumination a voltage develops. Connect a load and current flows. A single-junction cell loses some excess photon energy to heating even when charge collection works perfectly."
+      },
+      {
+        "conceptId": "circuit-laws",
+        "narration": "Electrical output is voltage times current. An open circuit supplies no current. A short circuit has almost no voltage. Both deliver essentially zero load power, so the useful operating point lies between these extremes."
+      },
+      {
+        "conceptId": "calculus",
+        "narration": "Treat current I as a differentiable function of voltage V. At a smooth interior maximum of power, its derivative is zero. The product rule gives I + V(dI/dV) = 0. The incremental loss of current exactly offsets the voltage gain. Changes in light shift the curve and therefore the best load."
+      },
+      {
+        "conceptId": "optimization",
+        "narration": "Vary the electrical load to locate the maximum of VI, then divide that power by the incident solar power to estimate efficiency. Tracking the Sun maximizes the direct light intercepted. Tracking the best load extracts more electricity from that light."
+      }
+    ]
+  },
+  {
+    "id": "journey-zero",
+    "title": "Why did we invent zero?",
+    "subtitle": "Decode a missing digit and see how an empty place became a number.",
+    "color": "#416888",
+    "steps": [
+      {
+        "conceptId": "counting",
+        "narration": "A shop has one box of a hundred beads, no bags of ten and five loose beads. What digits tell a friend how many beads to bring?"
+      },
+      {
+        "conceptId": "tally-marks",
+        "narration": "You could make one scratch for each bead. An empty bag needs no scratch at all. But imagine copying a long row of marks without skipping one. A shorter code would be handy."
+      },
+      {
+        "conceptId": "positional-notation",
+        "narration": "Let each place do a job. From the right, the places count ones, tens and hundreds. Writing a 1 and then a 5 gives fifteen. We need a way to show that the middle place is empty."
+      },
+      {
+        "conceptId": "chinese-rods",
+        "narration": "In China, people calculated with small rods laid out in columns. An empty column could mark a missing amount. The layout itself carried information. On a crowded page, though, a blank could easily shrink or disappear."
+      },
+      {
+        "conceptId": "zero-placeholder",
+        "narration": "Babylonian scribes used a special sign inside some numbers to mark a missing place in their system of sixties. Our 0 does a similar job in 105. It keeps the 1 in the hundreds place."
+      },
+      {
+        "conceptId": "maya-numerals",
+        "narration": "The Maya also used a sign for zero in calendar counts. A whole group of days could pass with no extra single days left over. People working with different ways of counting found reasons to record an empty place."
+      },
+      {
+        "conceptId": "zero-number",
+        "narration": "Now give away all five loose beads. How many are left loose? In India, Brahmagupta described rules for calculating with zero. The answer to 5 − 5 can itself take part in another calculation."
+      },
+      {
+        "conceptId": "arithmetic",
+        "narration": "For the original order, send 105. Your friend knows which place is empty. Now add zero beads and the total stays 105. One symbol solves two puzzles. It holds a place in a written number and tells how much is in an empty bag."
+      }
+    ]
+  },
+  {
+    "id": "journey-maps",
+    "title": "Why every flat map is distorted",
+    "subtitle": "Follow a route across the globe and decide which distortions a mapmaker can afford.",
+    "color": "#416888",
+    "steps": [
+      {
+        "conceptId": "earth-measurement",
+        "narration": "Why does Greenland look enormous on some classroom maps? Ancient measurements of shadows at different locations helped reveal Earth’s size. Once the surface curves, transferring measurements to a flat page becomes a mathematical problem."
+      },
+      {
+        "conceptId": "geometry",
+        "narration": "Try flattening an orange peel without tearing, stretching or squashing it. A narrow piece almost works, but a large piece buckles. Is this just a problem with the peel, or must every flat map change some measurements?"
+      },
+      {
+        "conceptId": "euclidean-geometry",
+        "narration": "Draw a triangle on a flat sheet. Its interior angles add to 180 degrees. A perfect map preserving every length would also preserve small angles, because we can measure angles using the sides of tiny triangles."
+      },
+      {
+        "conceptId": "non-euclidean-geometry",
+        "narration": "On a globe, go north from the equator to the pole, turn 90 degrees and return to the equator. Close the triangle along the equator. All three corners are right angles. Its 270-degree sum cannot fit a flat triangle."
+      },
+      {
+        "conceptId": "trigonometry",
+        "narration": "A circle of latitude at 60 degrees north has half the radius of the equator because cos 60° equals one half. Draw both circles as equally long horizontal lines and the northern one needs twice as much horizontal stretching."
+      },
+      {
+        "conceptId": "map-projections",
+        "narration": "On a spherical Mercator map, the north–south scale also doubles there to preserve local angles. A tiny patch at 60 degrees north then takes four times the map area of an equal patch at the equator. Greenland’s apparent size begins to make sense."
+      },
+      {
+        "conceptId": "analytic-geometry",
+        "narration": "Another rule keeps longitude spacing fixed but makes vertical position proportional to the sine of latitude. This cylindrical equal-area map squeezes high latitudes vertically to offset the horizontal stretch. Areas now compare correctly, while local shapes change."
+      },
+      {
+        "conceptId": "optimization",
+        "narration": "Compare the same two places under both rules. For a constant compass bearing, Mercator gives a straight route. For comparing forest areas, choose equal area. The useful map is the one that protects the quantity your question depends on."
+      }
+    ]
+  },
+  {
+    "id": "journey-games",
+    "title": "Fair games, probability and risk",
+    "subtitle": "Divide an unfinished prize and discover why a fair bet can still feel unattractive.",
+    "color": "#416888",
+    "steps": [
+      {
+        "conceptId": "probability",
+        "narration": "A contest stops unexpectedly. Ada needs one more win, Bo needs two. Each remaining round would be independent and equally likely to favor either player. How should they divide a prize of 80 tokens? A related puzzle drove Pascal and Fermat’s correspondence."
+      },
+      {
+        "conceptId": "combinatorics",
+        "narration": "Imagine playing two rounds even if the first decides the contest. The equally likely sequences are AA, AB, BA and BB. Bo wins only in BB. Padding the game with an irrelevant final round makes the cases equally weighted."
+      },
+      {
+        "conceptId": "conditional-probability",
+        "narration": "Condition on the next result. With probability one half Ada wins immediately. Otherwise the players tie and Ada has a half chance from there. Her overall chance is 1/2 + (1/2)(1/2) = 3/4. This route also works with unequal chances."
+      },
+      {
+        "conceptId": "random-variables",
+        "narration": "Define X as Ada’s payout if play continues. X takes value 80 with probability 3/4 and zero with probability 1/4. The proposed split replaces an uncertain payout with a fixed one. Which property should it preserve?"
+      },
+      {
+        "conceptId": "expectation-variance",
+        "narration": "The probability-weighted mean is 60, leaving 20 for Bo. But the original payout has variance 1,200 tokens squared, while the fixed payment has variance zero. Equal expected value does not imply equal exposure to risk."
+      },
+      {
+        "conceptId": "monte-carlo",
+        "narration": "Test the split with a simulation. For each trial draw two independent fair coin tosses, award Bo the prize only for two tails, and record Ada’s payout. Over 100 independent trials the average has standard deviation √(1200/100), about 3.46 tokens. A result of 58.4, or 73 wins, is hardly surprising."
+      },
+      {
+        "conceptId": "law-large-numbers",
+        "narration": "Repeat independent copies of this exact contest many times. The average payout tends toward 60 tokens. That gives expected value a long-run interpretation. It gives Ada no promise that she will receive anything at all in one contest."
+      },
+      {
+        "conceptId": "expected-utility",
+        "narration": "Suppose Ada values a payout x by its square root. Her average utility from playing is 0.75 times √80. A certain 45 tokens has exactly that utility. She could prefer a guaranteed 50 to the chance of winning 80."
+      },
+      {
+        "conceptId": "prospect-theory",
+        "narration": "Suppose she has already written 60 tokens into her plans. The same contest now offers a gain of 20 or a loss of 60 relative to that reference point. Prospect theory asks how describing outcomes as gains and losses changes choices, even with exactly the same final payouts and objective probabilities."
+      },
+      {
+        "conceptId": "game-theory",
+        "narration": "A 60–20 split preserves each player’s expected payout. What both players would accept also depends on their preferences and alternatives. The mathematics settles the chances under the rules. A bargaining solution still needs a definition of fairness."
+      }
+    ]
+  },
+  {
+    "id": "journey-qr",
+    "title": "How QR codes work",
+    "subtitle": "Decode a crooked square and discover how a scratched label can still reveal a message.",
+    "color": "#326c68",
+    "steps": [
+      {
+        "conceptId": "measurement",
+        "narration": "A ticket on your phone can appear large, small or tilted. A scanner still reads it. How does it tell the size of one tiny square when it doesn’t even know where the ticket starts?"
+      },
+      {
+        "conceptId": "qr-codes",
+        "narration": "In 1994 a team at Denso introduced the QR Code to help track parts. Look for three large square targets near the corners. Their special pattern helps a scanner find the code among nearby pictures and words."
+      },
+      {
+        "conceptId": "geometry",
+        "narration": "Three corner targets reveal which way the square is turned. Rows of alternating dark and light squares act like little rulers. The scanner uses these clues to estimate where to look for the center of each grid square."
+      },
+      {
+        "conceptId": "binary-numbers",
+        "narration": "A square can be dark or light. Think of that choice as a bit, a 1 or a 0. Three bits can form eight different patterns. Longer strings can stand for letters, numbers or parts of a web address."
+      },
+      {
+        "conceptId": "algorithms",
+        "narration": "Where do you start reading? A standard set of instructions tells the scanner which marks are guides, which pattern to undo and how to visit the remaining squares in a zigzag. Now the bits have an order."
+      },
+      {
+        "conceptId": "error-correction",
+        "narration": "Suppose one square gets scratched. Imagine writing each bit three times. If you see 101, you might guess the original was 1 because two copies agree. Extra information helps, but three copies take lots of room."
+      },
+      {
+        "conceptId": "reed-solomon",
+        "narration": "QR codes use a cleverer plan. They group bits and calculate extra check groups from the message. A decoder compares the checks with what it read. When the damage is small enough, it can work out which groups need repair."
+      },
+      {
+        "conceptId": "information-theory",
+        "narration": "There is a price for that rescue. More check groups mean less room for ticket information in a square of the same size. A reader needs both the corner clues to locate the grid and enough surviving bits to recover the message."
+      }
+    ]
+  },
+  {
+    "id": "journey-errors",
+    "title": "How computers correct errors",
+    "subtitle": "Locate a flipped bit using three overlapping questions, then find the point where the trick fails.",
+    "color": "#326c68",
+    "steps": [
+      {
+        "conceptId": "binary-numbers",
+        "narration": "A device transmits 1011, but a noisy connection delivers 1001. Both are perfectly good binary numbers. Without extra clues, how could the receiver possibly know which bit changed or whether anything changed at all?"
+      },
+      {
+        "conceptId": "information-theory",
+        "narration": "Reserve some strings for valid messages and leave others unused. If the receiver sees an unused string, it knows something went wrong. The unused possibilities cost space but give us a way to detect trouble."
+      },
+      {
+        "conceptId": "modular-arithmetic",
+        "narration": "Add one check bit to make the total number of ones even. This tests the remainder after division by two, called parity. Flipping any single bit changes the remainder. A second flip changes it back, hiding both errors."
+      },
+      {
+        "conceptId": "combinatorics",
+        "narration": "For a seven-bit word with at most one error there are eight cases, including no error. Three yes-or-no questions have eight possible answer patterns. Can we design three checks so that each position has its own signature?"
+      },
+      {
+        "conceptId": "boolean-algebra",
+        "narration": "Number the positions 1 through 7. The first check covers 1, 3, 5, 7. The second covers 2, 3, 6, 7. The third covers 4, 5, 6, 7. Each uses exclusive OR, which reports 1 for an odd count of ones."
+      },
+      {
+        "conceptId": "error-correction",
+        "narration": "Richard Hamming’s scheme puts check bits at 1, 2 and 4 so all checks initially report zero. Flip position 6. The checks worth 2 and 4 fail, and their sum points to 6. Flip that bit back to recover the message."
+      },
+      {
+        "conceptId": "algorithms",
+        "narration": "Now flip positions 2 and 4 together. The receiver sees the same failed checks as for a single error at 6. Following the one-error rule changes a third bit. A correction procedure is only as reliable as its assumptions."
+      },
+      {
+        "conceptId": "reed-solomon",
+        "narration": "A scratch on a code can damage many nearby bits. Reed–Solomon codes protect groups of bits as symbols. With four added check symbols, a suitable block can correct two unknown symbol errors. Engineers choose a code to match the damage they expect."
+      }
+    ]
+  },
+  {
+    "id": "journey-search",
+    "title": "How PageRank changed web search",
+    "subtitle": "Build a ranking from links and discover what a random reader can and cannot tell you.",
+    "color": "#326c68",
+    "steps": [
+      {
+        "conceptId": "graph-theory",
+        "narration": "A search for “eclipse” yields thousands of pages with matching words. Which should come first? Draw a directed graph with a vertex for each page and an arrow for each hyperlink. Could the links supply a second signal beyond text?"
+      },
+      {
+        "conceptId": "social-network-analysis",
+        "narration": "Counting incoming links treats every recommendation alike. A citation from a widely referenced observatory could be more informative than dozens from obscure directories. But scoring a source by who links to it sends us in a circle."
+      },
+      {
+        "conceptId": "probability",
+        "narration": "Imagine a reader choosing uniformly among a page’s outgoing links. Page A points to B and C, while B and C each point only to A. A sends half its probability to each neighbor. Both neighbors send everything back."
+      },
+      {
+        "conceptId": "stochastic-processes",
+        "narration": "The next step depends only on the current page, making this walk a Markov chain. Start at A and the reader returns to A every second step. A stationary distribution exists, but the probability distribution at each step keeps oscillating."
+      },
+      {
+        "conceptId": "linear-algebra",
+        "narration": "Put the transition probabilities into columns of a matrix M. A stationary probability vector p satisfies Mp = p. Here p assigns one half to A and one quarter each to B and C. Multiplication leaves these shares unchanged."
+      },
+      {
+        "conceptId": "pagerank",
+        "narration": "PageRank breaks the cycle by allowing jumps. With probability d follow a link, otherwise jump uniformly across all pages. Treat a page with no outgoing links as a jump too. For 0 < d < 1, every page can reach every other in one step."
+      },
+      {
+        "conceptId": "numerical-analysis",
+        "narration": "Repeatedly update p to dMp + (1 − d)u, where u gives all pages equal weight. With d = 0.85 the example settles near 0.486 for A and 0.257 each for B and C. Sparse link lists make each iteration practical."
+      },
+      {
+        "conceptId": "limits",
+        "narration": "Why do the updates settle? Multiplying two probability vectors by the link matrix cannot increase the sum of absolute differences between them. The common jump term cancels when we subtract the updates, leaving a contraction by at most d. After k iterations the difference is bounded by its initial size times dᵏ."
+      },
+      {
+        "conceptId": "preferential-attachment",
+        "narration": "Now let the graph itself grow. Pages already easy to find may attract more links simply because more authors encounter them. This feedback can amplify an early advantage. A score calculated from the resulting graph therefore carries traces of the history of attention as well as the merits of the pages."
+      },
+      {
+        "conceptId": "information-asymmetry",
+        "narration": "Larry Page and Sergey Brin used link structure alongside text in early Google search. A link score estimates visibility under a model of browsing. It cannot tell whether an eclipse date is true. Relevance, reliability and popularity still need separate tests."
+      }
+    ]
+  }
+]

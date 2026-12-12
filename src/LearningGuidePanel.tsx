@@ -51,7 +51,8 @@ export function LearningGuidePanel({state, onSelect, Citations}: {
  }
  function conceptLink(id: string, key: string) {
   const title = index.byId.get(id)!.title;
-  return <a href={serializeState({...state,concept:id,trace:'neighbors',tour:'',step:0})} data-study-link={key}
+  const href = serializeState(state.view==='strata' ? {...state,article:id} : {...state,article:'',concept:id,trace:'neighbors',tour:'',step:0});
+  return <a href={href} data-study-link={key}
    onClick={event => follow(event, id, key)}>{title}</a>;
  }
  function checklist(links: LearningLink[], prefix: string) {

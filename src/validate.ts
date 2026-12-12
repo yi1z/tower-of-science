@@ -1,3 +1,4 @@
+import {categories,levels,journeyMeta,experimentIds,experiments} from './journeys';
 import type { Atlas } from './types';
 import { disciplines, relations, standings } from './config';
 import { branches,branchIndex,sectionOrder,branchVersion } from './branches';
@@ -54,8 +55,18 @@ export function validateAtlas(atlas:Atlas){
 
 export function validateReleaseCoverage(atlas:Atlas){
  const errors:string[]=[];
- if(atlas.concepts.length!==621)errors.push('Edition 2.2 must contain exactly 621 complete concepts');
- if(atlas.tours.length!==10)errors.push('Edition 2.2 must contain exactly 10 journeys');
+ if(atlas.concepts.length!==643)errors.push('Edition 2.3 must contain exactly 643 complete concepts');
+ if(atlas.tours.length!==34)errors.push('Edition 2.3 must contain exactly 34 journeys');
+ const newPaths=atlas.tours.filter(t=>t.id.startsWith('journey-'));
+ for(const t of atlas.tours)if(!journeyMeta(t.id))errors.push(t.id+': missing journey metadata');
+ for(const category of Object.keys(categories))for(const level of Object.keys(levels)){
+  const found=newPaths.filter(t=>journeyMeta(t.id)?.category===category&&journeyMeta(t.id)?.level===level);
+  if(found.length!==1)errors.push(category+' / '+level+': expected one new journey');
+ }
+ for(const id of experimentIds){
+  const {tour,concept}=experiments[id];
+  if(!atlas.tours.find(t=>t.id===tour)?.steps.some(s=>s.conceptId===concept))errors.push(id+': missing experiment stop');
+ }
  for(const branch of branches)if(!atlas.concepts.some(c=>c.branchId===branch.id))errors.push(`Expanded edition: empty branch ${branch.id}`);
  return errors;
 }
