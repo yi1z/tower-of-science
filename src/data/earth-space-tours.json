@@ -1,0 +1,242 @@
+[
+  {
+    "id": "journey-groundwater",
+    "title": "Where does rain go underground?",
+    "subtitle": "Follow a puddle into the gaps between grains and find out how a spring survives a dry spell.",
+    "color": "#22766e",
+    "steps": [
+      {
+        "conceptId": "water-cycle",
+        "narration": "The schoolyard puddles are gone by lunchtime. A spring down the hill keeps running for weeks without rain. Could some of the water that vanished from the yard come out there later?"
+      },
+      {
+        "conceptId": "sediment-transport",
+        "narration": "Watch muddy water slow down at the edge of a puddle. Large grains settle first. Fine mud stays cloudy longer. Over many floods a river can leave layers of gravel, sand and mud under a field."
+      },
+      {
+        "conceptId": "percolation",
+        "narration": "Imagine shrinking to the size of a grain. A gap holds a drop of water. Crossing the field takes a whole chain of connected gaps. Can you trace one such path?"
+      },
+      {
+        "conceptId": "experimental-method",
+        "narration": "Fill two identical funnels, one with gravel and one with clay. Soak both first. Keep water at the same height above each sample. Which cup underneath would collect more water in one minute?"
+      },
+      {
+        "conceptId": "hydrostatics",
+        "narration": "Gravel usually wins because the openings between its grains are wider. Now raise the water level above the gravel. The taller column weighs more and pushes harder at the bottom. That extra push matters underground too."
+      },
+      {
+        "conceptId": "measurement",
+        "narration": "Picture two wells in the same wet sand. Measure both water levels from sea level. A drop of three metres over a hundred metres gives a slope of three percent."
+      },
+      {
+        "conceptId": "groundwater-flow",
+        "narration": "Henry Darcy ran water through sand. He found a rule you can test in the lab. Keep the sand the same and double that slope. Twice as much water passes through each minute, toward the lower level."
+      },
+      {
+        "conceptId": "control-volume-mass-balance",
+        "narration": "Where that wet layer meets a hillside, water can spill out as a spring. The sand slowly gives up its stored rain. What if a well drew water faster than rain replaced it?"
+      }
+    ]
+  },
+  {
+    "id": "journey-rocks",
+    "title": "How can rocks tell time?",
+    "subtitle": "Date a fossil footprint with a pair of volcanic eruptions and a clock inside a crystal.",
+    "color": "#22766e",
+    "steps": [
+      {
+        "conceptId": "fossil-organisms",
+        "narration": "A three-toed footprint stands out on a slab of sandstone. No bone survives, just a hollow where a foot pressed into wet sand. How could you put a date on that single step?"
+      },
+      {
+        "conceptId": "stratigraphy",
+        "narration": "Return to the cliff where the slab came from. Two thin bands of volcanic ash frame the footprint layer. In this undisturbed stack, the lower ash fell before the animal walked past. The upper ash fell afterward."
+      },
+      {
+        "conceptId": "rock-cycle",
+        "narration": "Dating a sand grain could mislead us. It might have weathered out of an ancient mountain and travelled through several rivers before reaching this beach. Fresh ash carries crystals from a particular eruption. Those look more promising."
+      },
+      {
+        "conceptId": "crystal-lattices",
+        "narration": "Pick out a tiny zircon crystal. As it grows in molten rock, uranium atoms can fit into its repeating pattern. Lead rarely fits. That gives us a useful starting condition for a clock. Where might lead appear later?"
+      },
+      {
+        "conceptId": "radioactivity",
+        "narration": "Uranium nuclei change through a series of radioactive decays ending in lead. Each uranium variety has a half-life, the time it takes half a large population to decay. After two half-lives, one quarter of the original uranium remains."
+      },
+      {
+        "conceptId": "mass-spectrometry",
+        "narration": "A mass spectrometer separates charged atoms by mass relative to charge. This lets a lab distinguish uranium varieties and the lead each produces. Measuring their ratios gives two independent ways to estimate elapsed time in one grain."
+      },
+      {
+        "conceptId": "radiometric-dating",
+        "narration": "The dates tell us when zircon grew. Some grains formed long before the eruption, and damaged grains can lose lead. Geologists compare the two clocks across many crystals and look for a consistent young group tied to each eruption."
+      },
+      {
+        "conceptId": "geological-time",
+        "narration": "Suppose the lower eruption occurred 106 million years ago and the upper one 103 million years ago. The foot landed somewhere in those three million years. Finding another ash band closer to the print could narrow the window again."
+      }
+    ]
+  },
+  {
+    "id": "journey-gyres",
+    "title": "Why do ocean currents form giant loops?",
+    "subtitle": "Rebuild the North Atlantic circulation from a wind map and find out why the Gulf Stream hugs the west.",
+    "color": "#22766e",
+    "steps": [
+      {
+        "conceptId": "ocean-circulation",
+        "narration": "Trace the warm Gulf Stream north along the American coast, then follow the flow east across the North Atlantic. A broad current returns south near Africa. Why does this clockwise loop, or gyre, squeeze into a fast ribbon on just one side?"
+      },
+      {
+        "conceptId": "coriolis-effect",
+        "narration": "Start with the winds. Trade winds push westward across the southern part of this gyre. Farther north, winds push eastward. On the rotating Earth, moving water in the Northern Hemisphere experiences a sideways acceleration to its right, the Coriolis effect."
+      },
+      {
+        "conceptId": "ekman-transport",
+        "narration": "Friction passes the wind’s push down through successive layers, each moving at a different angle. Add up the transport through this surface layer. In the ideal Ekman model it points a quarter turn right of the wind. Both wind belts send water inward."
+      },
+      {
+        "conceptId": "geostrophic-balance",
+        "narration": "Water piles up into a low, broad hill. Pressure pushes outward from beneath its crest. Try drawing a velocity arrow around the hill. For the rightward Coriolis acceleration to point inward and balance pressure, the arrow must run clockwise."
+      },
+      {
+        "conceptId": "fluid-dynamics",
+        "narration": "To explain the asymmetry, track spin. The two wind belts supply clockwise spin, counted as negative. Earth’s contribution to local spin increases northward. In the broad interior, where friction is weak, a water column balances the negative wind input by moving south toward smaller planetary spin."
+      },
+      {
+        "conceptId": "control-volume-mass-balance",
+        "narration": "Draw a line across a closed model basin at midlatitude. A steady southward transport through most of that line requires an equal northward return somewhere. Fit the return into a tenth of the width at the same depth and it must move ten times as fast."
+      },
+      {
+        "conceptId": "ocean-gyres",
+        "narration": "Henry Stommel tried a simple drag force. A northward current strongest at the western wall slows as you look east, creating clockwise shear. Drag damps that spin, supplying the positive change a northward journey needs. Put the jet against the eastern wall and the sign reverses."
+      },
+      {
+        "conceptId": "remote-sensing",
+        "narration": "Now test the argument from space. Satellites measure sea surface height. Where equal-height lines crowd together, the steeper slope calls for a faster balancing current at the same latitude. Look for that tight spacing along the western edge of the North Atlantic hill."
+      }
+    ]
+  },
+  {
+    "id": "journey-orbit",
+    "title": "Why does the Moon stay in orbit?",
+    "subtitle": "Sketch a ball in flight, then give it enough sideways speed to miss Earth all the way around.",
+    "color": "#495993",
+    "steps": [
+      {
+        "conceptId": "sky-cycles",
+        "narration": "Sketch the Moon beside a bright star tonight. Look again tomorrow at the same time. The Moon has moved. It takes about 27 days to circle the sky against the stars. What turns its path?"
+      },
+      {
+        "conceptId": "inertia",
+        "narration": "Slide a puck across smooth ice. It keeps going long after you let go. With nothing pushing or pulling, the Moon would keep moving straight ahead at a steady speed."
+      },
+      {
+        "conceptId": "universal-gravitation",
+        "narration": "Drop a ball and Earth pulls it down. Isaac Newton wondered whether that pull reached the Moon. Gravity weakens with distance. Even far away, the Moon feels a tug toward Earth."
+      },
+      {
+        "conceptId": "vectors",
+        "narration": "Draw an arrow sideways for the distance a ball would travel in one second. At its tip add a tiny arrow down for the fall. Its tip marks the ball’s new position."
+      },
+      {
+        "conceptId": "geometry",
+        "narration": "Draw Earth as a circle under the ball. Extend the sideways arrow. See the gap grow between that line and the ground? Fly fast enough and the ground curves away as fast as the ball falls."
+      },
+      {
+        "conceptId": "classical-mechanics",
+        "narration": "Imagine the ball high above the air, free of air resistance. At just the right speed it keeps missing Earth. Gravity keeps turning its path. That endless fall makes a circular orbit."
+      },
+      {
+        "conceptId": "kepler-laws",
+        "narration": "The Moon follows a slightly stretched circle called an ellipse. It speeds up as it falls closer to Earth and slows as it moves away. That gives you a clue you can check with a camera."
+      },
+      {
+        "conceptId": "eclipse-geometry",
+        "narration": "Photograph several full moons with the same zoom. A closer Moon looks larger. Sometimes it can cover the Sun completely during a solar eclipse. Farther away, it can leave a bright ring. Both reveal the changing distance."
+      }
+    ]
+  },
+  {
+    "id": "journey-stars",
+    "title": "Are the hottest stars always the brightest?",
+    "subtitle": "Plot a red giant and a white dwarf to discover what a star’s light tells us about its size.",
+    "color": "#495993",
+    "steps": [
+      {
+        "conceptId": "stellar-magnitudes",
+        "narration": "A blue-white star barely registers in a telescope. A red star nearby in the sky shines brilliantly. Which one releases more energy each second? Even a precise ranking of apparent brightness leaves out a crucial measurement."
+      },
+      {
+        "conceptId": "stellar-parallax",
+        "narration": "Photograph a nearby star six months apart from opposite sides of Earth’s orbit. Its tiny shift against distant stars reveals its distance. Double the distance and the same light spreads over four times the area. Now we can correct for that dilution."
+      },
+      {
+        "conceptId": "spectroscopy",
+        "narration": "Next, spread the light into a spectrum. Include the invisible infrared and ultraviolet when estimating the total energy a star radiates each second. Astronomers call that total its luminosity. The spectrum holds a second clue in its dark lines."
+      },
+      {
+        "conceptId": "stellar-classification",
+        "narration": "Annie Jump Cannon sorted stars by patterns in those lines. Heating a gas changes how its atoms absorb light. Once astronomers understood those changes, the sequence became a thermometer for stellar surfaces. Blue stars generally run hotter than red ones."
+      },
+      {
+        "conceptId": "hertzsprung-russell",
+        "narration": "Hertzsprung and Russell independently compared stellar types with intrinsic brightness. Try their diagram in the lab. Temperature falls from left to right and luminosity rises upward. Most stars form a sloping band. How could a cool star sit above it?"
+      },
+      {
+        "conceptId": "blackbody-quanta",
+        "narration": "Imagine covering a star with equal tiles. For an ideal heat radiator, doubling the absolute temperature makes each tile emit sixteen times as much power. But doubling the radius gives four times as many tiles. Size can overturn a prediction based on temperature alone."
+      },
+      {
+        "conceptId": "stellar-evolution",
+        "narration": "As a Sun-like star exhausts hydrogen in its core, its outer layers can swell into a red giant. Set the lab to 4,000 K and 100 times the Sun’s luminosity. A surface cooler than the Sun’s can shine that brightly with about 21 times its radius."
+      },
+      {
+        "conceptId": "white-dwarfs",
+        "narration": "After shedding its outer layers, the star leaves a tiny, hot core called a white dwarf. Try 20,000 K and one hundredth of the Sun’s luminosity. Find the inferred radius. How can a star so hot disappear in the glare of a cooler companion?"
+      }
+    ]
+  },
+  {
+    "id": "journey-lensing",
+    "title": "How can bent light reveal invisible mass?",
+    "subtitle": "Match repeated images behind a galaxy cluster, then use subtle distortions to weigh its outskirts.",
+    "color": "#495993",
+    "steps": [
+      {
+        "conceptId": "astronomical-photography",
+        "narration": "Zoom in on a deep photograph of a galaxy cluster. Several thin blue arcs curve around the bright central galaxies. Two arcs even share a row of luminous knots in reverse order. Could a single galaxy be appearing twice?"
+      },
+      {
+        "conceptId": "general-relativity",
+        "narration": "Einstein’s theory describes gravity as the curvature of spacetime. Light follows the straightest available paths through that geometry. A massive foreground cluster can guide rays from the same distant source to our telescope along several paths, arriving from different directions."
+      },
+      {
+        "conceptId": "spectroscopy",
+        "narration": "Test the match by spreading each arc’s light into a spectrum. Identical sets of lines shifted toward red by the same fraction support a common origin. A smaller shift for the central galaxies places the cluster in front, assuming cosmic expansion dominates the shifts."
+      },
+      {
+        "conceptId": "gravitational-lensing",
+        "narration": "For a round lens and perfect alignment, the images merge into a ring. Given the distances, a wider ring implies more mass projected inside it. Real clusters are irregular. We adjust a trial mass map until the observed arcs trace back to matching sources."
+      },
+      {
+        "conceptId": "statistical-sampling",
+        "narration": "Farther out, bending is usually too weak to produce multiple images. A slightly elongated galaxy could simply have formed that way. Average the shapes of many background galaxies in a narrow annulus. Random orientations tend to cancel, leaving a small, coherent tangential stretch."
+      },
+      {
+        "conceptId": "uncertainty-quantification",
+        "narration": "A telescope can stretch images too. Use foreground stars, which should look like points, to estimate that blur across the field. Even after correction, different mass maps can reproduce the same shape pattern. Independent measurements of magnification help distinguish them."
+      },
+      {
+        "conceptId": "dark-matter",
+        "narration": "Compare the inferred mass with an inventory of stars and hot gas, much of it visible in X-rays. In many clusters that inventory falls far short. Under general relativity, the excess is evidence for dark matter. Lensing alone leaves its composition open."
+      },
+      {
+        "conceptId": "falsifiability",
+        "narration": "Withhold one family of arcs when building your map. Give the model one member’s position and the source distance. Can it predict where another image should appear and which way its knots should run? A failed prediction pinpoints where to question the map."
+      }
+    ]
+  }
+]

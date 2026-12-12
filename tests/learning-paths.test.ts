@@ -71,7 +71,7 @@ const pathTopics: Record<Category, [string, string, string]> = {
   computing: ['qr', 'errors', 'search']
 };
 
-test('the 24 paths cover each level once in each category, and all 34 have searchable metadata', () => {
+test('the first 24 levelled paths cover each level once in each category, and all 58 have searchable metadata', () => {
   const audiences: Level[] = ['middle', 'high', 'advanced'];
   assert.equal(Object.keys(categories).length, 8);
   assert.deepEqual(new Set(Object.keys(levels)), new Set(audiences));
@@ -88,7 +88,7 @@ test('the 24 paths cover each level once in each category, and all 34 have searc
     });
   }
   for (const edition of [atlas, chineseAtlas]) {
-    assert.equal(edition.tours.length, 34);
+    assert.equal(edition.tours.length, 58);
     assert.equal(new Set(edition.tours.map(t => t.title)).size, edition.tours.length);
     for (const path of edition.tours) {
       const minutes = readingMinutes(path, edition === chineseAtlas);
@@ -158,7 +158,11 @@ test('all 109 original stop links still land on the same concept in the original
 
 const customSettings: Record<ExperimentId, number[]> = {
   pinhole:[43, 2], plates:[1, 31], eclipse:[-27], inheritance:[2, 0],
-  timbre:[67, 39, 0], solar:[13, 47], projection:[2, 54], errors:[83]
+  timbre:[67, 39, 0], solar:[13, 47], projection:[2, 54], errors:[83],
+  groundwater:[2,9], buoyancy:[1030,1], stars:[74,-21], transit:[5,40],
+  populations:[75,30], detection:[66], tunneling:[63,23], compression:[26,2],
+  doppler:[-27,700], audio:[5,2], bending:[2,18], heating:[14],
+  coastline:[2], trials:[1000,47982], classifier:[139], ranking:[14]
 };
 
 test('each category has a shareable experiment at a real stop with its own settings in either display', () => {
@@ -197,7 +201,7 @@ test('malformed experiment links keep the valid lesson and recover individual co
     for (let i = 0; i < defaults.length; i++) {
       const expected = [...customSettings[id]];
       expected[i] = defaults[i];
-      for (const invalid of ['', 'NaN', 'Infinity', '2.5', '-999', '999']) {
+      for (const invalid of ['', 'NaN', 'Infinity', '2.5', '-999', '999999']) {
         const bad = customSettings[id].map((v, k) => k === i ? invalid : String(v));
         assert.deepEqual(parseState(lab + '&settings=' + bad.join(',')), {...lesson, experiment:id, settings:expected});
       }

@@ -1,0 +1,242 @@
+[
+  {
+    "id": "journey-siren",
+    "title": "Why does a passing siren change pitch?",
+    "subtitle": "Compare two recordings of one siren and count the sound waves that reach each microphone.",
+    "color": "#795397",
+    "steps": [
+      {
+        "conceptId": "experimental-method",
+        "narration": "A siren sounds high as it comes toward you and low as it leaves. Maybe the driver switched notes. How could two people with recorders find out without asking the driver?"
+      },
+      {
+        "conceptId": "microphones",
+        "narration": "Imagine one microphone inside the vehicle near the siren and another on the sidewalk. Each turns tiny changes in air pressure into a line that rises and falls on a screen."
+      },
+      {
+        "conceptId": "oscillations",
+        "narration": "Pick a stretch where the first line repeats 500 times each second. That rate is the frequency, measured in hertz. Now the sidewalk recording shows more than 500 repeats. Why?"
+      },
+      {
+        "conceptId": "acoustics",
+        "narration": "Picture each vibration pushing a small crowd of air particles together. That squeeze travels outward like a ring on a pond. Your ear hears a higher note when squeezes arrive more often."
+      },
+      {
+        "conceptId": "measurement",
+        "narration": "Start with the vehicle parked. In still air each squeeze travels about 34 centimeters in one thousandth of a second. How far will it travel before the next squeeze starts two thousandths of a second later?"
+      },
+      {
+        "conceptId": "arithmetic",
+        "narration": "The gap is about 68 centimeters. Now let the siren move 6 centimeters toward you between squeezes. The first travels just as far, but the next starts closer. Only 62 centimeters separate them."
+      },
+      {
+        "conceptId": "doppler-effect",
+        "narration": "Those closer waves reach you more often. Behind the vehicle the gaps grow to 74 centimeters, so a listener there hears a lower note. This shift in frequency is the Doppler effect."
+      },
+      {
+        "conceptId": "wave-equation",
+        "narration": "Draw three dots in a row to mark the moving siren. Draw rings around them, with the biggest ring around the earliest dot. Can a friend tell which way the siren moved from the gaps?"
+      }
+    ]
+  },
+  {
+    "id": "journey-cancellation",
+    "title": "Can one sound cancel another?",
+    "subtitle": "Make a train’s low hum disappear at one ear, then discover why a nearby conversation still gets through.",
+    "color": "#795397",
+    "steps": [
+      {
+        "conceptId": "acoustics",
+        "narration": "Switch on a pair of noise cancelling headphones during a train ride. The steady rumble drops away even before any music starts. A loudspeaker has begun making sound right beside your ear. How could that make the ride quieter?"
+      },
+      {
+        "conceptId": "negative-numbers",
+        "narration": "Measure the pressure at your ear relative to the surrounding air pressure. A small squeeze might register as +2 and a slight expansion as −2 in the same units. What if both arrive at once?"
+      },
+      {
+        "conceptId": "wave-equation",
+        "narration": "At ordinary listening levels, sound waves obey a nearly linear wave equation. That gives us a powerful shortcut called superposition. Add the pressure changes from the two waves at each instant. At your ear, +2 and −2 give zero."
+      },
+      {
+        "conceptId": "oscillations",
+        "narration": "For silence to last, every squeeze needs a matching expansion. A steady 100 hertz hum completes one cycle in 10 milliseconds. Delay an equally strong copy of this pure tone by half a cycle, and every peak meets a trough."
+      },
+      {
+        "conceptId": "fourier-analysis",
+        "narration": "A train produces many tones at once. The same five-millisecond delay spans a whole cycle at 200 hertz. A second tone at that frequency would reinforce the first. How can one speaker deal with a mixture?"
+      },
+      {
+        "conceptId": "microphones",
+        "narration": "A microphone on the outside of the headphones picks up a preview of incoming noise. Electronics can turn the whole pressure trace upside down. The challenge is getting that inverted sound to your ear at the right time and strength."
+      },
+      {
+        "conceptId": "control-theory",
+        "narration": "Another microphone inside the ear cup can measure what gets through. A controller uses this leftover sound to adjust the speaker. This feedback helps compensate for changes such as the small gap that opens when you put on glasses."
+      },
+      {
+        "conceptId": "fractions",
+        "narration": "An error of one millisecond is a tenth of a cycle at 100 hertz and half a cycle at 500 hertz. That explains why steady low notes are easier to cancel, and why the ear cushions still help block higher sounds."
+      }
+    ]
+  },
+  {
+    "id": "journey-pulse",
+    "title": "How can a receiver find a faint pulse in noise?",
+    "subtitle": "Recover a timing chirp in a concert recording and decide how much confidence to place in the match.",
+    "color": "#795397",
+    "steps": [
+      {
+        "conceptId": "microphones",
+        "narration": "Two microphones recorded the same concert on separate clocks. Before the performance, a speaker beside them played a short rising tone to synchronize the tracks. Applause buried the chirp on one recording. How can the sound engineer locate its start?"
+      },
+      {
+        "conceptId": "digital-audio",
+        "narration": "In a digital recording, each sample is a number representing the signal level at one instant. A clap may dwarf any single sample of the chirp. The engineer has something more useful than its loudness, though. She has a clean copy of its entire waveform."
+      },
+      {
+        "conceptId": "vectors",
+        "narration": "Line up four samples of a toy signal, [1, 1, −1, −1], with four numbers from the recording. Multiply corresponding entries and add the products. An exact copy scores four. A constant background of any size scores zero because the positive and negative weights balance."
+      },
+      {
+        "conceptId": "signal-convolution",
+        "narration": "Slide the clean waveform one sample at a time and repeat that calculation. This gives a correlation score at every possible start. Software can compute the same scores by reversing the real waveform and passing the recording through a weighted sum called convolution."
+      },
+      {
+        "conceptId": "expectation-variance",
+        "narration": "Suppose the background samples are independent, with mean zero and equal variance. For a template of N signs, each +1 or −1, an exact match contributes N to the score. The typical noise fluctuation, measured by its standard deviation, grows only as the square root of N."
+      },
+      {
+        "conceptId": "matched-filtering",
+        "narration": "Could different weights do better? In white noise, where samples have equal variance and no mutual correlation, weights proportional to the expected waveform maximize the signal power relative to noise power at the chosen instant. Engineers call this a matched filter."
+      },
+      {
+        "conceptId": "multiple-testing-control",
+        "narration": "Even a track of pure applause has a highest score. Trying thousands of possible starts gives chance many opportunities. The engineer searches equally long clips that contain applause alone and saves the largest score from each. How often do those peaks rival her candidate?"
+      },
+      {
+        "conceptId": "signal-detection-theory",
+        "narration": "A peak that beats nearly all the applause peaks is promising. Applause can have rhythm, so the white noise assumption was only a starting point. She aligns the tracks at the candidate chirp, then checks whether the first piano chord also lines up."
+      }
+    ]
+  },
+  {
+    "id": "journey-paper",
+    "title": "Why does folded paper hold more weight?",
+    "subtitle": "Build a bridge from one strip of paper and discover why the height of its sides matters.",
+    "color": "#7c5b2f",
+    "steps": [
+      {
+        "conceptId": "experimental-method",
+        "narration": "Lay a strip of paper across two books. A coin in the middle makes it sag. Fold both long edges upward and try again. How can the same paper carry the same coin with less bending?"
+      },
+      {
+        "conceptId": "measurement",
+        "narration": "Keep the books just as far apart each time. Measure how far the middle drops when you add the coin. A smaller drop under the same weight means a stiffer bridge."
+      },
+      {
+        "conceptId": "free-body-diagrams",
+        "narration": "Sketch three arrows on the paper bridge. The coin pushes down in the middle. Each book pushes up at one end. Together the books hold everything up, yet the middle can still dip."
+      },
+      {
+        "conceptId": "geometry",
+        "narration": "Draw a thick bridge sagging between two books and look at its side. Trace its top and bottom curves with pieces of string. Which piece is longer? The bottom has farther to go."
+      },
+      {
+        "conceptId": "stress-strain",
+        "narration": "To make that curve, the bottom stretches and the top squeezes shorter. Somewhere between them is a layer that keeps its length. The farther a layer lies from there, the more its length changes."
+      },
+      {
+        "conceptId": "elasticity",
+        "narration": "Think of a ruler that springs back after a slight bend. The more you stretch or squeeze its layers, the harder they pull or push back. Paper does this too, up to a point."
+      },
+      {
+        "conceptId": "beam-theory",
+        "narration": "Folding the sides upward makes the bridge taller. More paper now lies far from the layer that keeps its length. To bend this taller bridge just as much, the coin would have to be heavier."
+      },
+      {
+        "conceptId": "structural-buckling",
+        "narration": "Why stop at two folds? Try a zigzag and watch from the end. If a tall side suddenly crumples, the bridge loses height. Can you design folds that help each other stay upright?"
+      }
+    ]
+  },
+  {
+    "id": "journey-glass",
+    "title": "Why does glass soften gradually?",
+    "subtitle": "Follow a glassblower’s changing pace to discover why a thermometer alone cannot tell you when glass turns rigid.",
+    "color": "#7c5b2f",
+    "steps": [
+      {
+        "conceptId": "thermodynamics",
+        "narration": "A glassblower turns a glowing lump on a pipe. At first the glass stretches under its own weight. Later it holds the shape of a vase, though the worker can still adjust the rim. When exactly did this glass become solid?"
+      },
+      {
+        "conceptId": "crystal-lattices",
+        "narration": "Think of pure ice at ordinary pressure. Water molecules in the crystal form a repeating arrangement. At the melting point, solid ice and liquid water can coexist while added energy breaks up more of that ordered structure. A thermometer can stay steady throughout."
+      },
+      {
+        "conceptId": "chemical-bonding",
+        "narration": "Now zoom in on silica, a major ingredient of window glass. A silicon atom typically sits among four oxygen neighbors. Oxygen atoms can link these groups into a network. Does that small repeating unit force the whole network into a regular pattern?"
+      },
+      {
+        "conceptId": "amorphous-materials",
+        "narration": "In a glass, the angles between neighboring groups vary. A short stretch can look orderly while the pattern fails to repeat over large distances. Scientists call such a structure amorphous. It can form when a liquid cools without growing crystals."
+      },
+      {
+        "conceptId": "chemical-kinetics",
+        "narration": "To change shape permanently, groups of atoms need to rearrange. For neighboring atoms to exchange places, they may first have to pull against the bonds holding them together. As the material cools, these events become rarer. Even a small temperature change can greatly extend the waiting time."
+      },
+      {
+        "conceptId": "viscoelasticity",
+        "narration": "Imagine a strip of warm glass bending under a load. During a quick push it can spring back. Given enough time under the same force, it can flow and keep a bend. Materials that combine these responses are called viscoelastic."
+      },
+      {
+        "conceptId": "glass-transition",
+        "narration": "Compare the time needed for the structure to rearrange with the time available as the glass cools. Across a range of temperatures, rearrangement falls behind. This is the glass transition. On reheating, rearrangements gradually become fast enough for shaping again."
+      },
+      {
+        "conceptId": "design-of-experiments",
+        "narration": "Cool two identical samples at different rates while tracking how their volumes shrink. Look for the bend in each volume curve as rearrangements slow. The faster cooling run usually shows that bend at a higher temperature. Can you explain why the shorter wait matters?"
+      }
+    ]
+  },
+  {
+    "id": "journey-superconductors",
+    "title": "How can a material lose all electrical resistance?",
+    "subtitle": "Test what a zero reading means, then follow the magnetic clues that led physicists beyond ordinary conduction.",
+    "color": "#7c5b2f",
+    "steps": [
+      {
+        "conceptId": "resistive-heating",
+        "narration": "Start a current in a closed metal ring, then remove the source that set it moving. In an ordinary ring the current fades as resistance converts stored magnetic energy into heat. Could a cold enough ring carry that current indefinitely?"
+      },
+      {
+        "conceptId": "electron",
+        "narration": "In a metal, an electric field gives mobile electrons a slight drift. Interactions with vibrating atoms and defects disrupt that drift. Cooling weakens the vibrations, so resistance often falls. Impurities remain in place, however. Would they set a lower limit?"
+      },
+      {
+        "conceptId": "superconductivity",
+        "narration": "In 1911, Heike Kamerlingh Onnes cooled mercury with liquid helium. Near 4.2 kelvin its resistance plunged below the measuring limit over a tiny temperature interval. The abrupt drop suggested a new state of matter. How could anyone distinguish zero resistance from a very small value?"
+      },
+      {
+        "conceptId": "electromagnetism",
+        "narration": "Return to the ring. A circulating current creates a magnetic field that can be tracked without touching the ring. Even a tiny resistance should gradually weaken that field. Each year without measurable decay lowers the upper bound on resistance, although no finite experiment proves an exact zero."
+      },
+      {
+        "conceptId": "electromagnetic-induction",
+        "narration": "Try a different test. Cool a sample while a weak, steady magnetic field already passes through it. Perfect conductivity alone would preserve the existing magnetic flux through a loop inside. Instead, a superconductor in the Meissner state expels the field from its bulk. Something more has changed."
+      },
+      {
+        "conceptId": "crystal-lattices",
+        "narration": "A clue came from different isotopes of mercury. Changing the mass of its atoms shifted the transition temperature. Atomic mass affects how the crystal lattice vibrates. Could those same vibrations that scatter electrons in a warm metal also help organize their motion in a cold one?"
+      },
+      {
+        "conceptId": "bcs-superconductivity",
+        "narration": "In conventional superconductors, lattice vibrations can mediate an effective attraction between electrons. Bardeen, Cooper and Schrieffer showed how overlapping electron pairs can share a collective quantum state. An energy gap makes it costly to break pairs. Ordinary weak scattering can no longer steadily drain a small persistent current."
+      },
+      {
+        "conceptId": "phase-diagrams",
+        "narration": "Plot temperature on one axis and applied magnetic field on the other for mercury carrying a tiny test current. Mark where resistance returns. The resulting boundary answers the ring puzzle and sets a practical limit. Even a very cold ring can lose superconductivity in a strong enough field."
+      }
+    ]
+  }
+]

@@ -22,9 +22,11 @@ export function stop(tour:Tour,n:number):Partial<ViewState>{
  const step=Math.max(0,Math.min(tour.steps.length-1,n));
  return {...section('',tour.steps[step].conceptId),tour:tour.id,step};
 }
-export function lab(state:ViewState,id:ExperimentId,tours:Tour[]):Partial<ViewState>{
+export function lab(state:ViewState,id:ExperimentId,tours:Tour[],fromTour?:string):Partial<ViewState>{
  const model=experiments[id];
- const path=state.library?tours.find(t=>t.id===model.tour):undefined;
+ const path=state.library
+  ? tours.find(t=>t.id===fromTour&&t.steps.some(s=>s.conceptId===model.concept))??tours.find(t=>t.id===model.tour)
+  : undefined;
  return {...(path?stop(path,path.steps.findIndex(s=>s.conceptId===model.concept)):{}),
   concept:model.concept,experiment:id,settings:normalizeSettings(id,[])};
 }

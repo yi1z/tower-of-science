@@ -1,3 +1,4 @@
+import {Credits} from './Credits';
 import {lazy,Suspense} from 'react';
 import {Library,Story,ReaderDialog,Lab,startExperiment} from './JourneyLibrary';
 import {experimentAt,experiments} from './journeys';
@@ -429,6 +430,8 @@ function AtlasApp({state,change}:{state:ViewState;change:(patch:Partial<ViewStat
 
    {activeTab==='pillars'&&<><div className="section-label">{msg("IDEAS THAT SUPPORT OTHERS")}</div><p className="sidebar-help">{msg("Five or more supported direct descendants make a pillar in this edition.")}</p>{index.pillars.map((c,i)=><button className="pillar-row" key={c.id} onClick={()=>goTo(c.id,'search')}><span>{String(i+1).padStart(2,'0')}</span><div><strong>{c.title}</strong><small>{msg("{direct} direct · {total} total descendants",{direct:index.direct(c.id),total:index.walk(c.id,'outgoing').size})}</small></div><ChevronRight size={14}/></button>)}</>}
    </div><button className="sidebar-about" onClick={()=>{setMobileNav(false);setMethodology(true);}}><BookOpen size={16}/> {msg("About the atlas & methodology")}</button><div className="sidebar-footer"><span className="edition-dot"/><span>{msg("EDITION 02")}</span><span>{msg("{ideas} ideas · {connections} connections",{ideas:atlas.concepts.length,connections:atlas.relationships.length})}</span></div>
+   <Credits/>
+
   </aside>
   <main id="main-content" className={`atlas-main ${(current||selectedEdge||selectedBundle||browseBundles)&&!detailCollapsed?'has-panel':''}`} tabIndex={-1}>
    <div className="canvas-toolbar"><div><span className="live-dot"/>{state.era?eras.find(e=>e.id===state.era)?.label:msg("The connected history of science")}<small>{msg("{count} ideas",{count:filtered.matching.size})}{filtered.visible.size>filtered.matching.size?msg(" + {v0} in context",{v0:filtered.visible.size-filtered.matching.size}):''}</small></div><div className="view-switch"><button title={msg("Tower view")} aria-label={msg("Tower view")} aria-pressed={state.view==='tower'} className={state.view==='tower'?'active':''} onClick={()=>changeView('tower')}><MapIcon size={15}/><span>{msg("Tower")}</span></button><button title={zh?'STRATA 知识地图':'STRATA knowledge map'} aria-label="STRATA" aria-pressed={false} className="strata-choice" onClick={()=>changeView('strata')}><i className="strata-mark"/>STRATA</button><button title={msg("Chronological list")} aria-label={msg("Chronological list")} aria-pressed={state.view==='list'} className={state.view==='list'?'active':''} onClick={()=>changeView('list')}><List size={15}/><span>{msg("Index")}</span></button></div>

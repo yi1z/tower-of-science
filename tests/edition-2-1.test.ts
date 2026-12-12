@@ -31,7 +31,7 @@ const editions = [atlas, chineseAtlas];
 test('edition 2.1 contains all 120 commissioned topics in their disciplines, with bilingual examples and sourced representations', () => {
  assert.equal(newIds.size, 120);
  for (const edition of editions) {
-  assert.equal(edition.tours.length, 34);
+  assert.equal(edition.tours.length, 58);
   assert.deepEqual(validateReleaseCoverage(edition), []);
   const concepts = new Map(edition.concepts.map(c => [c.id, c]));
   for (const [field, ids] of Object.entries(additions)) for (const id of ids.split(' ')) {

@@ -7,8 +7,8 @@ import {
 import {experiments} from '../src/journeys';
 import {defaultState, parseState, serializeState} from '../src/state';
 
-test('all eight experiments preserve their integer controls in share links', () => {
-  assert.equal(new Set(experimentIds).size, 8);
+test('all 24 experiments preserve their integer controls in share links', () => {
+  assert.equal(new Set(experimentIds).size, 24);
   assert.deepEqual([...experimentIds].sort(), Object.keys(experiments).sort());
   for (const id of experimentIds) {
     assert(isExperimentId(id));

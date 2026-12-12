@@ -131,3 +131,6 @@
 }
 
 .strata-loading{display:grid;place-content:center;height:100dvh;background:#171b1e;color:#ffb02e;font:bold 14px Consolas,monospace;letter-spacing:.15em}
+
+.lib-lab{display:flex;align-items:center;gap:7px;min-height:42px;border-top:1px solid #d7dacd}
+.lib-lab svg{flex:none}

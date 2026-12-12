@@ -90,6 +90,149 @@ function Schematic({id}: {id: ExperimentId}) {
       {[2,4].map((check,i)=><path key={i} d={'M'+(20+(check-1)*30)+' 36V'+(52+i*12)+'H170V84'} stroke={amber} strokeWidth="2"/>)}
       <path d="M163 74L170 81L177 74" stroke={amber} strokeWidth="2"/>
     </>;
+    case 'groundwater': return <>
+      <path d="M18 27H55V57H165V46H202V104H18Z" fill={paper} opacity=".14"/>
+      <path d="M18 12V104H202V12M55 12V57H165V12" strokeWidth="2"/>
+      <path d="M18 27H55M165 46H202" stroke={amber} strokeWidth="3"/>
+      <path d="M55 27L165 46M55 57V104M165 57V104" strokeDasharray="3 3"/>
+      {Array.from({length:16},(_,i)=><circle key={i} cx={63+i%8*13.5} cy={i<8?66:95}
+        r={4+(i*5)%3} fill={paper} fillOpacity=".35"/>)}
+      <path d="M33 44V81H187L177 73M187 81L177 89" stroke={amber} strokeWidth="2.8"/>
+    </>;
+    case 'buoyancy': return <>
+      <path d="M14 52H206L184 99H36Z" fill={paper} opacity=".14"/>
+      <ellipse cx="109" cy="58" rx="88" ry="22" strokeDasharray="4 3" opacity=".65"/>
+      <path d="M73 24L101 12L151 25L123 38Z" fill={paper}/>
+      <path d="M73 24L123 38V98L73 84Z" fill="#647076"/>
+      <path d="M123 38L151 25V85L123 98Z" fill="#343c41"/>
+      <path d="M73 51L123 65L151 52V85L123 98L73 84Z" fill={amber} fillOpacity=".35" stroke={amber}/>
+      <path d="M21 51H73L123 65L151 52H201" strokeWidth="2.2"/>
+      <path d="M50 99V68L42 77M50 68L58 77M174 99V68L166 77M174 68L182 77" strokeWidth="3" stroke={amber}/>
+    </>;
+    case 'stars': return <>
+      <path d="M23 12V104H204M33 24H17M33 64H17M63 98V110M133 98V110M193 98V110"/>
+      <path d="M37 18L182 96M38 27L173 99" strokeDasharray="3 3" opacity=".6"/>
+      {[[41,24,5],[51,37,3],[66,33,3],[70,45,4],[85,48,6],[97,58,4],[104,53,3],[118,64,4],
+        [131,77,3],[144,76,2],[156,85,3],[175,90,2],[57,76,2],[77,83,2],[144,27,6],[185,45,5]]
+        .map(([x,y,r])=><circle key={x} cx={x} cy={y} r={r} fill={paper}/>)}
+      <path d="M23 35H165V104" stroke={amber} strokeDasharray="3 3"/>
+      <circle cx="165" cy="35" r="11" fill={amber} stroke={amber}/>
+      <circle cx="165" cy="35" r="18" stroke={amber} strokeDasharray="23 5"/>
+    </>;
+    case 'transit': return <>
+      <circle cx="110" cy="39" r="30" fill={paper}/>
+      <path d="M23 39H197L189 33M197 39L189 45" stroke={amber} strokeWidth="2"/>
+      {[71,110,149].map(x=><circle key={x} cx={x} cy="39" r="9" fill={dark} stroke={amber} strokeWidth="2"/>)}
+      <path d="M71 49V103M149 49V103M16 81H204" strokeDasharray="3 3" opacity=".55"/>
+      <path d="M16 81H71C79 81 80 104 89 104H131C140 104 141 81 149 81H204" strokeWidth="3" stroke={amber}/>
+    </>;
+    case 'populations': return <>
+      <path d="M17 16V104H205M17 59H205" strokeDasharray="4 4" opacity=".55"/>
+      <path d="M45 101V12H71V101Z" fill={paper} fillOpacity=".1" strokeDasharray="3 3"/>
+      <path d="M17 87C33 87 28 24 45 24S62 87 90 87S118 24 135 24S152 87 180 87Q198 87 205 58" strokeWidth="2.6"/>
+      <path d="M17 91C50 98 54 49 71 49S87 93 116 93S144 49 161 49S177 93 205 93" stroke={amber} strokeWidth="2.8"/>
+      <circle cx="45" cy="24" r="4.8" fill={paper}/>
+      <circle cx="71" cy="49" r="4.8" fill={amber} stroke={amber}/>
+    </>;
+    case 'detection': return <>
+      <path d="M14 98H206M31 94V103M73 94V103M147 94V103M189 94V103"/>
+      <path d="M14 97C45 97 43 22 73 22S101 97 143 97" strokeWidth="2.3"/>
+      <path d="M77 97C119 97 117 22 147 22S175 97 206 97" stroke={amber} strokeWidth="2.3"/>
+      <path d="M77 97C94 97 103 85 110 70V97Z" fill={amber} stroke={amber}/>
+      <path d="M143 97C126 97 117 85 110 70V97Z" fill={paper}/>
+      <path d="M110 20V105" strokeDasharray="5 3" strokeWidth="2"/>
+      <path d="M102 11H118L110 21Z" fill={paper}/>
+    </>;
+    case 'tunneling': return <>
+      <path d="M85 12H135V25L110 49L85 25Z" fill={amber} stroke={amber}/>
+      <path d="M110 49L120 25V12H135V25Z" fill={dark} fillOpacity=".42" stroke="none"/>
+      <path d="M110 49V73" strokeDasharray="2 3" stroke={amber} strokeWidth="3"/>
+      <path d="M148 25H194L186 18M194 25L186 32M72 25H26L34 18M26 25L34 32"/>
+      {[0,1].map(row=>Array.from({length:7-row},(_,i)=>
+        <circle key={i} cx={26+14*row+28*i} cy={82+22*row} r="11"
+          opacity={row ? .5 : 1} fill={i===3 && !row?amber:'#485257'}/>))}
+      <path d="M12 68Q26 42 40 68Q54 42 68 68Q82 42 96 68Q110 42 124 68Q138 42 152 68Q166 42 180 68Q194 42 208 68" stroke={amber}/>
+    </>;
+    case 'compression': return <>
+      {[20,128].map((x,i)=><g key={x} transform={'translate('+x+' 24)'}>
+        <rect width="72" height="72"/>
+        {i ? <>
+          <path d="M0 72V48H12V36H24V24H36V36H48V48H60V36H72V72Z" fill={paper}/>
+          <path d="M48 12H60V24H48Z" fill={amber} stroke={amber}/>
+          {[12,24,36,48,60].map(n=><path key={n} d={'M'+n+' 0V72M0 '+n+'H72'} stroke="#647076" opacity=".7"/>)}
+        </> : <>
+          <path d="M0 72V51L27 18L48 46L60 35L72 47V72Z" fill={paper}/>
+          <circle cx="53" cy="16" r="8" fill={amber} stroke={amber}/>
+          <path d="M4 61L27 32L54 64M22 39L31 44L32 39" stroke={dark}/>
+        </>}
+      </g>)}
+      <path d="M98 60H121L113 52M121 60L113 68" stroke={amber} strokeWidth="2.4"/>
+    </>;
+    case 'doppler': return <>
+      {[0,1,2,3,4].map(i=><circle key={i} cx={76+i*9} cy="60" r={51-i*11} opacity={.5+i*.12}/>)}
+      <circle cx="121" cy="60" r="6" fill={amber} stroke={amber}/>
+      <path d="M91 60H110M133 60H161L154 54M161 60L154 66" stroke={amber} strokeWidth="2.6"/>
+      <path d="M172 49C171 28 203 30 203 49C203 60 192 65 191 77Q184 91 174 78M179 49Q186 33 195 48C199 59 184 57 184 70" strokeWidth="2"/>
+      <path d="M149 38Q161 46 161 54M149 82Q161 74 161 66" stroke={amber}/>
+    </>;
+    case 'audio': return <>
+      {[21,40,59,78,97].map(y=><path key={y} d={'M14 '+y+'H206'} opacity=".4" strokeDasharray="3 3"/>)}
+      <path d="M14 59Q38 -18 62 59T110 59T158 59T206 59" strokeWidth="2"/>
+      <path d="M14 59H26V40H38V21H50V40H62V59H74V78H86V97H98V78H110V59H122V40H134V21H146V40H158V59H170V78H182V97H194V78H206V59" stroke={amber} strokeWidth="2.4"/>
+      {[59,40,21,40,59,78,97,78,59,40,21,40,59,78,97,78,59].map((y,i)=>
+        <circle key={i} cx={14+12*i} cy={y} r="2.5" fill={amber} stroke={amber}/>)}
+    </>;
+    case 'bending': return <>
+      <path d="M19 98H56L37 76ZM164 98H201L183 76Z" fill={paper}/>
+      <path d="M16 103H60M160 103H204M23 76H197" strokeDasharray="3 3"/>
+      <path d="M22 70Q110 120 198 70" strokeDasharray="5 3" strokeWidth="2"/>
+      <path d="M22 56Q110 79 198 56V70Q110 93 22 70Z" fill="#657075"/>
+      <path d="M22 56L34 47Q111 66 186 47L198 56Q110 79 22 56Z" fill={paper}/>
+      <path d="M110 11V49L101 39M110 49L119 39" stroke={amber} strokeWidth="3.6"/>
+      <path d="M70 30H91L99 38H121L129 30H150" stroke={amber} strokeDasharray="3 3"/>
+    </>;
+    case 'heating': return <>
+      <path d="M68 55H30V97H100M152 55H190V97H120M100 82V112M120 89V105" strokeWidth="2.4"/>
+      <path d="M68 55L75 42L89 68L103 42L117 68L131 42L145 68L152 55" stroke={amber} strokeWidth="3"/>
+      {[87,110,133].map(x=><path key={x} transform={'translate('+x+' 0)'} d="M0 32C10 23 -10 21 0 10" stroke={amber} strokeWidth="2.2"/>)}
+      <path d="M20 83V64L14 71M20 64L26 71M200 64V83L194 76M200 83L206 76" stroke={amber}/>
+    </>;
+    case 'coastline': return <>
+      <path d="M15 89H36L46.5 71L57 89H78L67.5 71L78 53H99L109.5 35L120 53H141L151.5 71L141 89H162L172.5 71L183 89H204V106H15Z" fill={paper} fillOpacity=".16" stroke="none"/>
+      <path d="M15 89H36L46.5 71L57 89H78L67.5 71L78 53H99L109.5 35L120 53H141L151.5 71L141 89H162L172.5 71L183 89H204" strokeWidth="2"/>
+      <path d="M15 89H78L109.5 35L141 89H204" stroke={amber} strokeWidth="2.4"/>
+      {[[15,89],[78,89],[109.5,35],[141,89],[204,89]].map(([x,y])=>
+        <circle key={x} cx={x} cy={y} r="3.6" fill={amber} stroke={amber}/>)}
+      <path d="M15 18H204M15 11V25M78 11V25M141 11V25M204 11V25"/>
+      {[36,57,99,120,162,183].map(x=><path key={x} d={'M'+x+' 18V23'}/>)}
+    </>;
+    case 'trials': return <>
+      {[0,1].map(i=><g key={i} transform={i?'translate(156 60) rotate(14)':'translate(64 60) rotate(-14)'}>
+        <rect x="-32" y="-26" width="64" height="64" rx="6" fill="#657075"/>
+        <rect x="-32" y="-32" width="64" height="64" rx="6" fill={i?amber:paper} stroke={i?amber:paper}/>
+        {(i?[[-15,-15],[15,15],[15,-15],[-15,15]]:[[-15,-15],[0,0],[15,15]]).map(([x,y],j)=>
+          <circle key={j} cx={x} cy={y} r="5.5" fill={dark} stroke="none"/>)}
+      </g>)}
+      <path d="M103 60H117M110 53V67M24 35L13 30M33 25L26 14M196 35L207 30M187 25L194 14" stroke={amber} strokeWidth="2"/>
+    </>;
+    case 'classifier': return <>
+      <path d="M110 12L136 30L110 48L84 30Z" fill={paper}/>
+      <path d="M115 23L104 30L115 37" stroke={dark} strokeWidth="2.6"/>
+      <path d="M84 30H54V54L48 47M54 54L60 47M136 30H166V54L160 47M166 54L172 47" strokeWidth="2"/>
+      <path d="M54 72C19 54 30 115 54 103C78 115 89 54 54 72Z" fill={paper}/>
+      <path d="M156 73Q166 54 176 73C177 82 188 83 185 96C182 110 150 110 147 96C144 83 155 82 156 73Z" fill={amber} stroke={amber}/>
+      <path d="M54 72Q53 58 65 58M166 67Q164 55 176 55" strokeWidth="2.5"/>
+      <path d="M110 54V109" strokeDasharray="4 3" opacity=".55"/>
+    </>;
+    case 'ranking': return <>
+      <path d="M63 30H149L141 24M149 30L141 36M170 49V67L164 61M170 67L176 61M144 90H71L79 84M71 90L79 96M50 73V51L44 57M50 51L56 57" strokeWidth="2"/>
+      <path d="M65 37L145 77L139 68M145 77L134 78" stroke={amber} strokeWidth="3"/>
+      {[[50,30,15],[170,30,13],[170,90,21],[50,90,16]].map(([x,y,r],i)=>
+        <g key={i} transform={'translate('+x+' '+y+')'}>
+          <circle r={r} stroke={i===2?amber:paper} fill={i===2?amber:dark}/>
+          <text textAnchor="middle" y="5.5" fontSize="16" fontWeight="800" fill={i===2?dark:paper} stroke="none">{'ABCD'[i]}</text>
+        </g>)}
+    </>;
   }
 }
 
@@ -130,7 +273,8 @@ export function StrataInstrument({state, change, back, start, showMap}: Props) {
   const id = state.experiment;
   if (!id) return null;
   const experiment = experiments[id];
-  const journey = atlas.tours.find(t=>t.id===experiment.tour)!;
+  const journey = atlas.tours.find(t=>t.id===state.tour && t.steps[state.step]?.conceptId===experiment.concept)
+    ?? atlas.tours.find(t=>t.id===experiment.tour)!;
   const current = share?.url===window.location.href ? share : undefined;
   const returnLabel = state.article ? (zh?'返回文章':'Back to article') : state.screen==='labs' ? (zh?'返回实验室':'Back to labs')
     : state.tour&&!state.screen ? (zh?'返回旅程':'Return to journey') : (zh?'返回地图':'Return to map');
@@ -161,7 +305,7 @@ export function StrataInstrument({state, change, back, start, showMap}: Props) {
         <h1>{experiment.title[l]}</h1>
       </header>
       <Suspense fallback={<p role="status">{zh?'加载实验中…':'Loading experiment…'}</p>}>
-        <ExperimentPanel id={id} settings={state.settings} zh={zh} strata onChange={settings=>{setShare(undefined);change({settings},true)}}/>
+        <ExperimentPanel tour={state.tour} id={id} settings={state.settings} zh={zh} strata onChange={settings=>{setShare(undefined);change({settings},true)}}/>
       </Suspense>
       <div className="sl-next">
         <button type="button" onClick={()=>showMap(experiment.concept)}>

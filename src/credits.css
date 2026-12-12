@@ -1,0 +1,27 @@
+.project-credit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .34em;
+  color: inherit;
+  font: 500 12px/1.4 'DM Sans Variable', Arial, sans-serif;
+  white-space: nowrap;
+}
+.project-credit a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.project-credit a:focus-visible {outline: 2px solid currentColor; outline-offset: 2px}
+.project-credit a:hover {text-decoration-thickness: 2px}
+.sidebar .project-credit {color: var(--action); margin-bottom: 5px}
+.sidebar:has(>.project-credit) .sidebar-footer {padding-bottom: 0}
+.st-key .project-credit {padding-left: 15px; border-left: 1px solid #525b61}
+.st-key .project-credit a {color: var(--amber)}
+.st-key :not(button) + .project-credit {margin-left: auto}
+.sx-pref .project-credit {min-height: 44px}
+@media (max-width: 900px) { .st-key .project-credit {display: none} }
+@media (pointer:coarse) { .project-credit a {min-height: 44px} }

@@ -1,0 +1,242 @@
+[
+  {
+    "id": "journey-trees",
+    "title": "Where does a tree get its mass?",
+    "subtitle": "Weigh a willow, follow a carbon atom through a leaf and find out what holds up a tree house.",
+    "color": "#8b4958",
+    "steps": [
+      {
+        "conceptId": "measurement",
+        "narration": "A branch thick enough to support your tree house started as a tiny bud. If all that extra wood came from the soil, how much lighter should the ground be?"
+      },
+      {
+        "conceptId": "experimental-method",
+        "narration": "Four centuries ago, Jan van Helmont weighed some soil and planted a willow in it. After five years the tree had gained about 75 kilograms. The dry soil had lost less than a small apple weighs."
+      },
+      {
+        "conceptId": "conservation-of-mass",
+        "narration": "Van Helmont gave the credit to the water he added. Water does make fresh wood heavy. Yet even after wood dries, plenty of matter remains. What else entered the pot without ever passing through his watering can?"
+      },
+      {
+        "conceptId": "diffusion-laws",
+        "narration": "Look up at the leaves. Air carries a gas called carbon dioxide. As a leaf uses up this gas inside, more drifts in through tiny pores. Each molecule brings one carbon atom along for the ride."
+      },
+      {
+        "conceptId": "photosynthesis",
+        "narration": "Inside a green leaf, sunlight supplies the energy to make sugar from carbon dioxide and water. Oxygen escapes into the air. Scientists call this process photosynthesis. Our carbon atom now travels in a sugar molecule."
+      },
+      {
+        "conceptId": "polymer-science",
+        "narration": "The leaf can ship sugar to a growing branch. There, cells link sugar units into long chains called cellulose. Bundles of these chains form strong fibers in cell walls. Think of the threads in a rope."
+      },
+      {
+        "conceptId": "cellular-respiration",
+        "narration": "Will every carbon atom stay in the branch? Living cells also use sugar to get energy, day and night. In the process, called respiration, some of the carbon returns to the air as carbon dioxide."
+      },
+      {
+        "conceptId": "biogeochemical-cycles",
+        "narration": "In your tree house, you’re sitting on carbon that once floated in the air. Water supplies building material too, and roots absorb essential minerals. Where might that carbon go when a branch decays?"
+      }
+    ]
+  },
+  {
+    "id": "journey-immunity",
+    "title": "How does the immune system remember?",
+    "subtitle": "Follow a rare cell through its first encounter and discover what survives after the response subsides.",
+    "color": "#8b4958",
+    "steps": [
+      {
+        "conceptId": "adaptive-immunity",
+        "narration": "Imagine two graphs showing the amount of an antibody in the blood. After a first encounter with a particular foreign protein, the curve rises slowly. Months later the same protein can trigger a much faster rise. Where did the body store that experience?"
+      },
+      {
+        "conceptId": "innate-pattern-recognition",
+        "narration": "Some immune cells recognize broad patterns shared by many microbes. They can sound an alarm on a first encounter. To explain why the second response speeds up for one particular protein, we need a more selective kind of recognition."
+      },
+      {
+        "conceptId": "receptor-theory",
+        "narration": "Picture a crowd of immune cells called B cells. Each carries many copies of a receptor, a molecule that can bind a particular feature of a target. Different B cells carry different receptors. A match may be quite rare."
+      },
+      {
+        "conceptId": "antigen-presentation",
+        "narration": "A matching B cell can take in the protein and display a fragment on its surface. A helper T cell that recognizes this display can send the B cell signals to grow. Two different cells have now recognized parts of the same protein."
+      },
+      {
+        "conceptId": "clonal-selection",
+        "narration": "That rare B cell divides again and again, giving rise to a whole family, or clone. Some descendants become plasma cells. They release antibodies, proteins that travel through body fluids and can bind the target. Building this family takes time."
+      },
+      {
+        "conceptId": "apoptosis",
+        "narration": "After the target disappears, many of the cells that joined the response dismantle themselves in a controlled process called apoptosis. The antibody curve falls. Yet a falling curve tells us little about how many cells are waiting for another encounter."
+      },
+      {
+        "conceptId": "cell-theory",
+        "narration": "Count the survivors and two kinds of memory come into view. Long-lived plasma cells can keep releasing antibodies. Memory B cells can rest until they meet the target again, then quickly supply fresh plasma cells. Memory T cells can persist too."
+      },
+      {
+        "conceptId": "vaccination",
+        "narration": "Now draw the second curve. It may start above zero, and it can climb steeply because many suitable cells are already present. Vaccination draws on this ability to prepare for a later encounter. How long memory lasts varies with the target and the person."
+      }
+    ]
+  },
+  {
+    "id": "journey-populations",
+    "title": "Why do predator and prey populations peak at different times?",
+    "subtitle": "Use two growth equations to predict which population turns first, then look for ways the prediction could fail.",
+    "color": "#8b4958",
+    "steps": [
+      {
+        "conceptId": "ecology",
+        "narration": "In a woodland survey, hare counts have begun to fall while lynx counts are still climbing. A reader suspects that someone shifted a column of dates. Could a population of predators really keep growing as its food supply shrinks?"
+      },
+      {
+        "conceptId": "trophic-dynamics",
+        "narration": "Imagine a forest with one prey species and one specialist predator. A capture removes one prey animal and supplies energy that helps the predator survive or reproduce. Fewer meals than yesterday may still be enough for predator births to exceed deaths."
+      },
+      {
+        "conceptId": "differential-equations",
+        "narration": "Call prey abundance N and predator abundance P. If animals mix freely, doubling either population doubles the expected encounters, so encounters scale with NP. In the simplest model prey gain rN per unit time from reproduction and lose aNP to predation. Both constants are positive."
+      },
+      {
+        "conceptId": "predator-prey",
+        "narration": "The Lotka–Volterra model pairs the prey equation dN/dt = N(r − aP) with dP/dt = P(bN − m). Here b measures how encounters contribute to predator growth and m is the per capita death rate. Factorization exposes a separate threshold for each species."
+      },
+      {
+        "conceptId": "calculus",
+        "narration": "At a prey peak the slope dN/dt turns from positive to negative. That happens as P rises through r/a. Since P is still rising, N must exceed m/b. Predators keep gaining until N falls through that second threshold. The time between crossings is the lag."
+      },
+      {
+        "conceptId": "numerical-analysis",
+        "narration": "Try the curves in the lab. Start with the same prey abundance and vary the number of predators. The computer advances both equations in small time steps. Compare the marked peaks. The order stays the same even when the interval between them changes."
+      },
+      {
+        "conceptId": "stability-theory",
+        "narration": "If N starts exactly at m/b and P at r/a, both slopes vanish and there are no peaks to time. A small displacement gives a closed orbit around this equilibrium in the ideal model. Real populations can face shortages that damp the oscillations."
+      },
+      {
+        "conceptId": "statistical-sampling",
+        "narration": "Return to the survey. If counts were taken only once a year, two peaks several months apart could appear simultaneous. Ask for more frequent observations and comparable search effort. Even a well measured lag could reflect seasonal changes in food or shelter shared across the forest."
+      }
+    ]
+  },
+  {
+    "id": "journey-prism",
+    "title": "Why does a prism split sunlight?",
+    "subtitle": "Follow Newton into a dark room and find a way to tell whether glass gives light its colors.",
+    "color": "#a65d2a",
+    "steps": [
+      {
+        "conceptId": "experimental-method",
+        "narration": "In a dark room, Isaac Newton let sunlight through a hole in a shutter. He put a triangular piece of clear glass in its path. A stripe of color appeared on the wall."
+      },
+      {
+        "conceptId": "geometric-optics",
+        "narration": "The glass is called a prism. When light enters glass at a slant, it changes direction. That turn is called refraction. A second turn happens as light leaves. Why did the spot stretch into a stripe?"
+      },
+      {
+        "conceptId": "measurement",
+        "narration": "Mark where the red and violet ends land on the wall. Which lies farther from the original path of sunlight? In ordinary glass, violet light turns more than red light does."
+      },
+      {
+        "conceptId": "design-of-experiments",
+        "narration": "Could the glass itself be adding colors? Use a card with a small hole to let just a thin slice of red light through. Send that slice into a second prism. What would you expect?"
+      },
+      {
+        "conceptId": "falsifiability",
+        "narration": "The thin red beam bends again and stays red. Try the violet end and it stays violet. This challenges the idea that each trip through a prism paints a fresh rainbow onto any beam of light."
+      },
+      {
+        "conceptId": "wave-optics",
+        "narration": "We can describe light as waves. The distance between neighboring crests is one wavelength. In air, red waves are longer than violet waves. Glass slows them by different amounts, so their paths split."
+      },
+      {
+        "conceptId": "retina",
+        "narration": "Bring the colors together with a lens. The patch looks white again. Color sensors in your eye respond together, just as they did to sunlight. The prism sorted colors that were traveling together."
+      },
+      {
+        "conceptId": "spectroscopy",
+        "narration": "Spread sunlight out carefully and you find thin dark lines. Atoms absorb particular wavelengths. By matching those missing lines to patterns measured on Earth, scientists can tell which elements are present in the Sun."
+      }
+    ]
+  },
+  {
+    "id": "journey-crystals",
+    "title": "How can X-rays reveal a crystal’s structure?",
+    "subtitle": "Read a pattern of bright spots, calculate the gap between atomic layers and recover a hidden arrangement.",
+    "color": "#a65d2a",
+    "steps": [
+      {
+        "conceptId": "crystal-lattices",
+        "narration": "A grain of table salt often looks like a tiny cube. Break a larger salt crystal and more square faces appear. Suppose the shape reflects a pattern that repeats deep inside the crystal. How could we measure the repeat distance?"
+      },
+      {
+        "conceptId": "electromagnetic-waves",
+        "narration": "Neighboring atoms are separated by a fraction of a nanometer. Visible light waves span hundreds of nanometers from crest to crest, too long to resolve that spacing in an ordinary microscope. X-rays belong to the same family of waves and can have wavelengths as short as the spacing."
+      },
+      {
+        "conceptId": "wave-optics",
+        "narration": "Electrons in the crystal scatter the incoming waves in many directions. In most directions the waves from different parts of the crystal largely cancel. In a few directions, crest meets crest over and over. The detector records a bright spot there."
+      },
+      {
+        "conceptId": "miller-indices",
+        "narration": "Imagine slicing the repeating pattern into parallel sheets. You can slice straight across a cube or diagonally through it. Each family of sheets has its own orientation and spacing. Crystallographers label the orientations with sets of three numbers called Miller indices."
+      },
+      {
+        "conceptId": "x-ray-diffraction",
+        "narration": "Compare waves scattered from neighboring sheets. One travels a little farther on the way in and again on the way out. When the total extra distance is a whole number of wavelengths, their crests line up. This is the idea behind Bragg’s law."
+      },
+      {
+        "conceptId": "trigonometry",
+        "narration": "For planes a distance d apart and a beam at angle θ to the planes, that extra distance is 2d sin θ. At 30 degrees the sine is one half. If the extra distance equals one wavelength of 0.20 nanometers, the planes are 0.20 nanometers apart."
+      },
+      {
+        "conceptId": "fourier-analysis",
+        "narration": "Spot positions reveal the repeating geometry. Brightness carries clues about the atoms inside each repeat, but a detector loses the timing of the crests, called phase. Once scientists estimate those missing phases, they can add waves together mathematically to map where electrons are concentrated."
+      },
+      {
+        "conceptId": "least-squares",
+        "narration": "Fit atoms into the map and predict the spot brightnesses they would produce. Move the atoms slightly and check whether the squared differences between predictions and measurements shrink. For table salt, a repeating arrangement of alternating sodium and chloride ions explains the pattern and its cubic symmetry."
+      }
+    ]
+  },
+  {
+    "id": "journey-atoms",
+    "title": "How can a microscope map individual atoms?",
+    "subtitle": "Follow a sharp tip across a conducting surface and decide what a bright spot really measures.",
+    "color": "#a65d2a",
+    "steps": [
+      {
+        "conceptId": "microscope",
+        "narration": "Imagine a surface with atoms roughly a quarter of a nanometer apart. In an ordinary light microscope, diffraction spreads each point into a spot hundreds of nanometers wide. Could we measure something at just one location, then move the measurement across the surface?"
+      },
+      {
+        "conceptId": "electron",
+        "narration": "Bring a conducting tip close to a conducting sample and apply a small voltage between them. A current would tell us that electrons are crossing the gap. Yet the electrons near the surface have too little energy to escape across the vacuum by classical motion."
+      },
+      {
+        "conceptId": "quantum-tunneling",
+        "narration": "In quantum mechanics an electron has a wave amplitude that decays inside this energy barrier. If the gap is narrow enough, some amplitude reaches the opposite side. The chance of crossing falls exponentially with distance. A small change in separation can therefore produce a large change in current."
+      },
+      {
+        "conceptId": "logarithms",
+        "narration": "Take a simple current model with a decay rate of 20 per nanometer. Moving the tip away by 0.10 nanometers multiplies current by exp(−2), about 0.14. Plot the logarithm of current against gap at a fixed site. The slope gives you the negative decay rate."
+      },
+      {
+        "conceptId": "piezoelectricity",
+        "narration": "How do you move a tip by a fraction of a nanometer? A piezoelectric material changes its dimensions slightly under an electric field. Carefully controlled voltages let the scanner step across a row, shift sideways and adjust the height independently."
+      },
+      {
+        "conceptId": "scanning-tunneling-microscopy",
+        "narration": "In a constant-height scan, record the current at each position. Try this in the lab. First look for a repeating pattern along the row. Then widen the gap. Compare the numerical current at the same location before and after the change."
+      },
+      {
+        "conceptId": "control-theory",
+        "narration": "For a less level sample, use feedback. Compare the measured current with a target. If current rises too high, withdraw the tip slightly. If it falls too low, approach the surface. Now the recorded tip height traces a contour of nearly constant current."
+      },
+      {
+        "conceptId": "semiconductor-band-theory",
+        "narration": "A bright site might be higher, or it might offer more electronic states within reach at the chosen voltage. Change the voltage and the accessible states can change too. If the contrast reverses while the atoms stay put, what did the original image tell you about the surface?"
+      }
+    ]
+  }
+]

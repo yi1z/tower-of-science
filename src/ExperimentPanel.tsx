@@ -1,107 +1,25 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import { Minus, Plus, RotateCcw, SlidersHorizontal, Square, Volume2 } from 'lucide-react';
+import { useEffect, useId, useRef, useState } from 'react';
+import { RotateCcw, Square, Volume2 } from 'lucide-react';
 import {
-  alleles, checkBits, controls, decodeTransmission, eclipseAtObserver, moonRadius,
+  alleles, checkBits, decodeTransmission, eclipseAtObserver, moonRadius,
   normalizeSettings, panelModel, peaCross, pinholeModel, projectedCircle, sentBits,
   sunRadius, waveAt, type ExperimentId
 } from './experiments';
+import {Layout, Drawing, Key, Slider, Choices, gold, blue, range, type ModelProps} from './LabUI';
+import {earthSpaceLabs} from './EarthSpaceLabs';
+import {lifeLightLabs} from './LifeLightLabs';
+import {soundEnergyLabs} from './SoundEnergyLabs';
+import {mathComputingLabs} from './MathComputingLabs';
 import './experiments.css';
 
 type Props = {
   id: ExperimentId;
+  tour: string;
   settings: number[];
   onChange: (settings: number[]) => void;
   zh: boolean;
   strata: boolean;
 };
-type ModelProps = {
-  strata: boolean;
-  reset: () => void;
-  t: (english: string, chinese: string) => string;
-  values: number[];
-  set: (index: number, value: number) => void;
-  replace: Props['onChange'];
-};
-type LayoutProps = {
-  model: ModelProps;
-  question: string;
-  diagram: ReactNode;
-  children: ReactNode;
-  metrics: [string, string][];
-  explanation: string;
-};
-
-const gold = '#ffc363';
-const blue = '#85e4df';
-const range = (n: number) => Array.from({length:n}, (_, i) => i);
-
-function Layout({model, question, diagram, children, metrics, explanation}: LayoutProps) {
-  const {t, strata, reset} = model;
-  return <>
-    <div className="lab-question">{question}</div>
-    <div className="lab-grid">
-      <div className="lab-screen">
-        {diagram}
-        <div className="lab-metrics" role="status">
-          {metrics.map(([label, value]) => <div key={label}><span>{label}</span><b key={value}>{value}</b></div>)}
-        </div>
-      </div>
-      <div className="lab-inputs">
-        {strata && <div className="sl-control-head">
-          <h2><SlidersHorizontal size={16}/>{t('Controls','实验控制')}</h2>
-          <button type="button" onClick={reset}><RotateCcw size={15}/>{t('Reset','重置')}</button>
-        </div>}
-        {children}
-      </div>
-    </div>
-    <p className="lab-explain">{strata && <strong>{t('What’s happening?','原理探究')}</strong>}{explanation}</p>
-  </>;
-}
-
-function Drawing({label, children}: {label:string; children: ReactNode}) {
-  return <svg className="lab-drawing" role="img" aria-label={label} viewBox="0 0 480 240">
-    {children}
-  </svg>;
-}
-
-function Key({items}: {items: [string, string][]}) {
-  return <div className="lab-key">{items.map(([label, color]) =>
-    <span key={label}><i style={{backgroundColor:color}}/>{label}</span>
-  )}</div>;
-}
-
-type ControlProps = {model:ModelProps; index:number; label:string};
-function Slider({model, index, label, id, format}: ControlProps & {
-  id: ExperimentId; format: (n:number) => string;
-}) {
-  const [min, max] = controls[id][index];
-  const value = model.values[index];
-  const slider = <input type="range" aria-label={label} aria-valuetext={format(value)} min={min} max={max}
-    value={value} onChange={event => model.set(index, event.currentTarget.valueAsNumber)}/>;
-  if (model.strata) return <div className="lab-slider">
-    <span>{label}<b>{format(value)}</b></span>
-    <div className="sl-adjust">
-      <button type="button" aria-label={model.t('Decrease ','减小')+label} disabled={value<=min} onClick={()=>model.set(index,value-1)}><Minus size={15}/></button>
-      {slider}
-      <button type="button" aria-label={model.t('Increase ','增大')+label} disabled={value>=max} onClick={()=>model.set(index,value+1)}><Plus size={15}/></button>
-    </div>
-  </div>;
-  return <label className="lab-slider">
-    <span>{label}<b>{format(value)}</b></span>
-    {slider}
-  </label>;
-}
-
-function Choices({model, index, label, options}: ControlProps & {options:string[]}) {
-  return <div className="lab-group" role="group" aria-label={label}>
-    <b>{label}</b>
-    <div className="lab-options">{options.map((option, i) =>
-      <button type="button" key={i} aria-pressed={model.values[index] === i}
-        onClick={() => model.set(index, i)}>{option}</button>
-    )}</div>
-  </div>;
-}
-
 function Subject({scene}: {scene:number}) {
   return <>
     <rect width="142" height="164" fill="#63a9c3" />
@@ -559,18 +477,41 @@ function Errors(model: ModelProps) {
 }
 
 const models = {
+  ...earthSpaceLabs, ...lifeLightLabs, ...soundEnergyLabs, ...mathComputingLabs,
   pinhole: Pinhole, plates: Plates, eclipse: Eclipse, inheritance: Inheritance,
   timbre: Timbre, solar: Solar, projection: Projection, errors: Errors
 };
 
-export default function ExperimentPanel({id, settings, onChange, zh, strata}: Props) {
+export default function ExperimentPanel(props: Props) {
+  return <Session key={props.id+':'+props.tour} {...props}/>;
+}
+
+function Session({id, tour, settings, onChange, zh, strata}: Props) {
   const values = normalizeSettings(id, settings);
+  const [predictionIndex, predict] = useState<number|null>(null);
+  const [explored, setExplored] = useState(false);
+  const reset = () => {
+    predict(null);
+    setExplored(false);
+    onChange(normalizeSettings(id));
+  };
+  const replace = (next:number[]) => {
+    if (next.some((v,i)=>v !== values[i])) setExplored(true);
+    onChange(next);
+  };
   const t = (en:string, cn:string) => zh ? cn : en;
   const Model = models[id];
   return <div className={'science-lab'+(strata?' lab-strata':'')} lang={zh?'zh-CN':'en'}>
-    <Model t={t} strata={strata} reset={()=>onChange(normalizeSettings(id))} values={values} replace={onChange}
-      set={(index,value)=>onChange(values.map((old,i)=>index===i?value:old))}/>
-    {!strata && <button type="button" className="lab-reset" onClick={()=>onChange(normalizeSettings(id))}>
+    {id==='doppler' && tour==='journey-exoplanets' && <p className="lab-context">{t(
+      'Compare the pitch of a siren with the color of starlight. Both shift with motion. This model uses sound in air, so its speed and formula apply only to the siren.',
+      '把警笛的音调与星光的颜色作比较。两者都会随相对运动改变。本模型模拟空气中的声波，波速和公式只适用于这里的警笛。')}</p>}
+    {id==='errors' && (tour==='journey-qr'||tour==='journey-cables') && <p className="lab-context">{t(
+      'Try a small Hamming code to see how extra bits can locate a mistake. Real communication systems can use different codes, including Reed–Solomon in QR symbols.',
+      '用一个简单的汉明码，看看额外的比特怎样定位错误。实际通信系统也会使用其他编码，例如二维码中的里德–所罗门码。')}</p>}
+    <Model t={t} strata={strata} reset={reset} values={values} replace={replace}
+      explored={explored} predictionIndex={predictionIndex} predict={predict}
+      set={(index,value)=>replace(values.map((old,i)=>index===i?value:old))}/>
+    {!strata && <button type="button" className="lab-reset" onClick={reset}>
       <RotateCcw size={16} aria-hidden="true"/>{t('Reset','重置')}
     </button>}
   </div>;

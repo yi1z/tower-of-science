@@ -1,8 +1,9 @@
+import {journeyCatalog,matchingRoutes} from './journeySearch';
 import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,ArrowUpRight,AudioLines,BookOpen,Camera,Check,ChevronDown,Cpu,Earth,FlaskConical,Heart,MapPinned,Moon,Route,Search,Sigma,Sun,X} from 'lucide-react';
 import {useLocale} from './i18n/LocaleProvider';
 import {presentations} from './i18n/content';
-import {categories,emptyLibrary,experimentAt,experimentIds,experiments,journeyMeta,levels,matchesJourney,readingMinutes,type LibraryFilter} from './journeys';
+import {categories,emptyLibrary,experimentAt,labCount,experiments,journeyMeta,levels,type LibraryFilter} from './journeys';
 import type {ExperimentId} from './experiments';
 import type {ViewState} from './state';
 import type {Discipline,Tour} from './types';
@@ -14,7 +15,7 @@ interface JourneyProps {
   state:ViewState;
   change:(patch:Partial<ViewState>,replace?:boolean)=>void;
   start:(id:string,step:number)=>void;
-  openLab:(id:ExperimentId)=>void;
+  openLab:(id:ExperimentId,fromTour?:string)=>void;
   showMap:(id:string)=>void;
   back:()=>void;
 }
@@ -74,31 +75,15 @@ function RouteMap({tour,step}:{tour:Tour;step?:number}){
   </div>;
 }
 
-function catalog(tour:Tour,zh:boolean){
-  const {level,category}=journeyMeta(tour.id)!;
-  const search:string[]=[...levels[level],...categories[category]];
-  for(const {atlas,index} of Object.values(presentations)){
-    const path=atlas.tours.find(t=>t.id===tour.id)!;
-    search.push(path.title,path.subtitle);
-    for(const stop of path.steps){
-      const c=index.byId.get(stop.conceptId)!;
-      search.push(stop.narration,c.title,...c.aliases,...c.contributors.map(p=>p.name));
-    }
-  }
-  return {tour,level,category,minutes:readingMinutes(tour,zh),text:search.join(' '),
-    model:experimentIds.find(id=>experiments[id].tour===tour.id)};
-}
-
 export function StrataLibrary({state,change,start,openLab,back}:JourneyProps){
   const {locale,atlas,msg}=useLocale(),zh=locale==='zh-CN',l=zh?1:0;
-  const routes=useMemo(()=>atlas.tours.map(t=>catalog(t,zh))
-    .sort((a,b)=>Object.keys(levels).indexOf(a.level)-Object.keys(levels).indexOf(b.level)),[atlas,zh]);
+  const routes=useMemo(()=>journeyCatalog(atlas.tours,zh),[atlas,zh]);
   const filters=state.filters;
   const [selected,setSelected]=useState(state.tour);
   const [preview,setPreview]=useState(false);
   const list=useRef<HTMLDivElement>(null);
   const returnButton=useRef<HTMLButtonElement>(null);
-  const results=routes.filter(r=>matchesJourney(r.tour.id,r.minutes,r.text,filters));
+  const results=matchingRoutes(routes,filters);
   const chosen=results.find(r=>r.tour.id===selected)??results[0];
   const filter=(patch:Partial<LibraryFilter>)=>{
     setPreview(false);
@@ -166,7 +151,7 @@ export function StrataLibrary({state,change,start,openLab,back}:JourneyProps){
                 <span>
                   <strong>{r.tour.title}</strong>
                   <small>{categories[r.category][l]} · {levels[r.level][l]} · {r.minutes}{zh?' 分钟':' min'}
-                    {r.model&&<FlaskConical size={14} aria-label={zh?'含实验':'Includes experiment'}/>}
+                    {r.labs.length>0&&<><FlaskConical size={14}/>{r.labs.length}</>}
                   </small>
                 </span>
               </button>
@@ -185,7 +170,7 @@ export function StrataLibrary({state,change,start,openLab,back}:JourneyProps){
           <div className="sj-heading">
             <b>{number(routes.indexOf(chosen))}</b>
             <div><span><Icon size={18}/>{categories[chosen.category][l]}</span>
-              <small>{levels[chosen.level][l]} · {chosen.tour.steps.length}{zh?' 站':' stops'} · {chosen.minutes}{zh?' 分钟':' min'}</small></div>
+              <small>{levels[chosen.level][l]} · {chosen.tour.steps.length}{zh?' 站':' stops'} · {chosen.minutes}{zh?' 分钟':' min'} · {labCount(chosen.labs.length,zh)}</small></div>
           </div>
           <div className="sj-about" aria-live="polite">
             <h2>{chosen.tour.title}</h2>
@@ -194,9 +179,9 @@ export function StrataLibrary({state,change,start,openLab,back}:JourneyProps){
           <div className="sj-caption"><Route size={15}/>{zh?'学习路线':'Reading route'}</div>
           <RouteMap tour={chosen.tour}/>
           <div className="sj-start">
-            {chosen.model&&<button className="sj-model" onClick={()=>openLab(chosen.model!)}>
-              <FlaskConical size={17}/>{zh?'实验':'Experiment'} · {experiments[chosen.model].title[l]}<ArrowUpRight size={16}/>
-            </button>}
+            {chosen.labs.map(({id,step})=><button key={id} className="sj-model" onClick={()=>openLab(id,chosen.tour.id)}>
+              <FlaskConical size={17}/>{zh?'第 '+(step+1)+' 站':'Stop '+(step+1)} · {experiments[id].title[l]}<ArrowUpRight size={16}/>
+            </button>)}
             <button className="sj-primary" onClick={()=>begin(chosen.tour)}>{startText(chosen.tour)}<ArrowRight size={21}/></button>
           </div>
         </div>:<Route size={110} strokeWidth={1} aria-hidden="true"/>}

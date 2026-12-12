@@ -195,3 +195,32 @@
 @media (prefers-reduced-motion: reduce) {
   .science-lab button {transition: none}
 }
+
+.science-lab .lab-predict {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  border-left: 3px solid var(--lab-active);
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--lab-control) 60%, transparent);
+}
+.lab-predict > div:first-child {flex: 1 1 230px}
+.lab-predict strong {
+  display: block;
+  color: var(--lab-note);
+  margin-bottom: 3px;
+  font: 650 12px var(--lab-mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.lab-predict .lab-options {flex: 1 1 auto}
+.lab-predict button {max-width: 100%; overflow-wrap: anywhere}
+.lab-predict .lab-result {flex: 2 1 300px}
+.lab-predict .lab-result :is(b,span) {display: block; font-weight: 700; color: var(--lab-accent)}
+.science-lab.lab-strata .lab-predict {background: #171a1b09}
+
+.science-lab .lab-context {color:var(--lab-note); margin:0 0 14px; padding-right:90px; font-size:14px}
+.lab-strata .lab-context {padding-right:0}

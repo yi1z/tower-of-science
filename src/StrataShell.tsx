@@ -109,7 +109,7 @@ export default function StrataShell({state:raw,change}:{state:ViewState;change:C
  };
  const showMap=useCallback((id:string)=>{setPanel(undefined);change(section('map',id))},[change]);
  const back=()=>change(returnToParent(state,tour));
- const openLab=(id:ExperimentId)=>change(lab(state,id,atlas.tours));
+ const openLab=(id:ExperimentId,fromTour?:string)=>change(lab(state,id,atlas.tours,fromTour));
  const actions={state,change,back,showMap,start,openLab};
  const toTower=()=>change(tower(state,tour));
  function visit(id:RailItem|'about'){

@@ -1,8 +1,8 @@
 import {lazy,Suspense,useMemo,useRef,useEffect,useState,type ReactNode} from 'react';
 import {ArrowLeft,ArrowRight,ArrowUpRight,BookOpen,Check,FlaskConical,Link2,Search,X,Milestone,Earth,Moon,Heart,Camera,AudioLines,Sun,Sigma,Cpu} from 'lucide-react';
 import {useLocale} from './i18n/LocaleProvider';
-import {presentations} from './i18n/content';
-import {categories,levels,emptyLibrary,journeyMeta,experimentIds,experiments,experimentAt,readingMinutes,matchesJourney,type LibraryFilter} from './journeys';
+import {journeyCatalog,matchingRoutes} from './journeySearch';
+import {categories,levels,emptyLibrary,labCount,experiments,experimentAt,type LibraryFilter} from './journeys';
 import {normalizeSettings,type ExperimentId} from './experiments';
 import type {ViewState} from './state';
 import type {Tour,Concept} from './types';
@@ -33,22 +33,8 @@ export function Library({state,change,start}:Screen&{start:(id:string,step:numbe
  const f=state.filters;
  const filter=(patch:Partial<LibraryFilter>)=>change({filters:{...f,...patch}},true);
  const results=useRef<HTMLDivElement>(null);
- const paths=useMemo(()=>atlas.tours.map(tour=>{
-  const {category,level}=journeyMeta(tour.id)!;
-  const minutes=readingMinutes(tour,zh);
-  const model=experimentIds.find(id=>experiments[id].tour===tour.id);
-  const searchable:string[]=[...categories[category],...levels[level]];
-  for(const {atlas:edition,index} of Object.values(presentations)){
-   const item=edition.tours.find(t=>t.id===tour.id)!;
-   searchable.push(item.title,item.subtitle);
-   for(const s of item.steps){
-    const c=index.byId.get(s.conceptId)!;
-    searchable.push(s.narration,c?.title??s.conceptId,...c?.aliases??[]);
-   }
-  }
-  return {tour,category,level,minutes,model,text:searchable.join(' ')};
- }).sort((a,b)=>Object.keys(levels).indexOf(a.level)-Object.keys(levels).indexOf(b.level)),[atlas,zh]);
- const filtered=paths.filter(p=>matchesJourney(p.tour.id,p.minutes,p.text,f));
+ const paths=useMemo(()=>journeyCatalog(atlas.tours,zh),[atlas,zh]);
+ const filtered=matchingRoutes(paths,f);
  useEffect(()=>{results.current?.scrollTo(0,0)},[f]);
  return <ReaderDialog title={zh?'探索学习旅程':'Guided journeys'} kind="library-dialog" closeLabel={zh?'关闭旅程库':'Close journey library'} onClose={()=>change({library:false})}>
   <div className="journey-filters">
@@ -60,16 +46,16 @@ export function Library({state,change,start}:Screen&{start:(id:string,step:numbe
   <div className="lib-status"><strong role="status">{zh?'共 '+filtered.length+' 条旅程':filtered.length+(filtered.length===1?' journey':' journeys')}</strong>
    <span>{zh?'时长仅含导读':'Times exclude optional reading'}</span>
    <button onClick={()=>change({filters:emptyLibrary},true)}>{msg('Clear filters')}</button></div>
-  <div className="lib-results" ref={results}>{filtered.map(({tour,category,level,minutes,model})=>{
+  <div className="lib-results" ref={results}>{filtered.map(({tour,category,level,minutes,labs})=>{
    const Icon=categoryIcons[category];
    return <div className="lib-route" key={tour.id}><button className="lib-start" onClick={()=>start(tour.id,state.tour===tour.id?state.step:0)}>
     <span className="lib-category"><Icon size={18}/>{categories[category][l]}<ArrowUpRight size={17}/></span>
     <strong>{tour.title}</strong><span className="lib-sub">{tour.subtitle}</span>
-    <span className="lib-meta">{levels[level][l]} · {minutes}{zh?' 分钟':' min'} · {tour.steps.length}{zh?' 站':' stops'}{model&&<FlaskConical aria-label={zh?'含实验':'Includes experiment'} size={16}/>}</span>
-    </button>{model&&<button className="lib-lab" onClick={()=>{
-     start(tour.id,tour.steps.findIndex(s=>s.conceptId===experiments[model].concept));
-     change(startExperiment(model),true);
-    }}>{zh?'实验':'Experiment'} · {experiments[model].title[l]}</button>}
+    <span className="lib-meta">{levels[level][l]} · {minutes}{zh?' 分钟':' min'} · {tour.steps.length}{zh?' 站':' stops'} · {labCount(labs.length,zh)}</span>
+    </button>{labs.map(({id,step})=><button key={id} className="lib-lab" onClick={()=>{
+     start(tour.id,step);
+     change(startExperiment(id),true);
+    }}><FlaskConical size={15}/>{zh?'第 '+(step+1)+' 站':'Stop '+(step+1)} · {experiments[id].title[l]}</button>)}
    </div>
   })}{!filtered.length&&<div className="lib-empty"><Search size={28}/><h3>{zh?'没有符合条件的旅程':'No journeys match these filters'}</h3><button onClick={()=>change({filters:emptyLibrary},true)}>{msg('Clear filters')}</button></div>}</div>
  </ReaderDialog>
@@ -116,7 +102,7 @@ export function Lab({state,change,id}:Screen&{id:ExperimentId}){
   <div className="lab-area">
    {copy&&copy!=='copied'&&<input aria-label={zh?'实验链接':'Experiment link'} readOnly value={copy} onFocus={e=>e.target.select()}/>}
    <Suspense fallback={<p>{zh?'加载中…':'Loading…'}</p>}>
-    <ExperimentPanel id={id} settings={state.settings} zh={zh} strata={state.view==='strata'} onChange={settings=>{setCopy('');change({settings},true)}}/>
+    <ExperimentPanel tour={state.tour} id={id} settings={state.settings} zh={zh} strata={state.view==='strata'} onChange={settings=>{setCopy('');change({settings},true)}}/>
    </Suspense>
    <button className="lab-return" onClick={close}><ArrowLeft size={16}/>{state.tour?(zh?'返回旅程':'Return to journey'):(zh?'返回地图':'Return to map')}</button>
   </div>

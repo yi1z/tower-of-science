@@ -1,6 +1,8 @@
 /** The order and integer units of these controls are part of the public URL format. */
 export const experimentIds = [
-  'pinhole', 'plates', 'eclipse', 'inheritance', 'timbre', 'solar', 'projection', 'errors'
+  'pinhole', 'plates', 'eclipse', 'inheritance', 'timbre', 'solar', 'projection', 'errors',
+  'groundwater', 'buoyancy', 'stars', 'transit', 'populations', 'detection', 'tunneling', 'compression',
+  'doppler', 'audio', 'bending', 'heating', 'coastline', 'trials', 'classifier', 'ranking'
 ] as const;
 export type ExperimentId = typeof experimentIds[number];
 
@@ -17,7 +19,23 @@ export const controls: Record<ExperimentId, readonly (readonly [number, number, 
   timbre: [[0, 100, 40], [0, 100, 20], [0, 100, 10]], // Harmonics 2–4 in %
   solar: [[0, 90, 20], [0, 90, 30]], // Panel tilt and Sun elevation in degrees
   projection: [[0, 2, 0], [20, 70, 60]], // Projection, latitude in degrees north
-  errors: [[0, 127, 32]] // One bit per transmission error, position one is the low bit
+  errors: [[0, 127, 32]], // One bit per transmission error, position one is the low bit
+  groundwater: [[0,2,1],[1,10,3]], // Soil, hydraulic gradient in percent
+  buoyancy: [[100,1200,917],[0,1,0]], // kg/m³, water type
+  stars: [[25,400,58],[-40,60,0]], // Hundreds of kelvin, log luminosity in tenths
+  transit: [[1,25,10],[0,100,50]], // Relative radius and phase in percent
+  populations: [[10,100,55],[2,40,10]], // Prey, predators
+  detection: [[0,100,50]], // Decision threshold
+  tunneling: [[30,80,50],[0,100,50]], // Hundredths of a nanometre, scan position
+  compression: [[1,64,8],[0,2,0]], // Quantization step, subject
+  doppler: [[-80,80,30],[200,900,500]], // m/s, Hz
+  audio: [[1,12,3],[0,2,0]], // Bits, waveform
+  bending: [[0,2,0],[1,20,8]], // Profile, load
+  heating: [[0,20,6]], // Tenths of an ampere
+  coastline: [[0,2,0]], // Ruler length 9, 3 or 1 km
+  trials: [[10,2000,100],[1,99999,17]], // Throws, seed
+  classifier: [[80,180,130]], // Mass threshold in grams
+  ranking: [[0,15,0]] // Four optional directed links
 };
 
 export function normalizeSettings(id: ExperimentId, raw: readonly number[] = []): number[] {

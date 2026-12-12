@@ -1,0 +1,242 @@
+[
+  {
+    "id": "journey-diagonal",
+    "title": "Can a fraction describe the diagonal of a unit square?",
+    "subtitle": "A square tile, a very fine ruler and a proof that no finer ruler can settle the question.",
+    "color": "#416888",
+    "steps": [
+      {
+        "conceptId": "geometry",
+        "narration": "Cut a ribbon to fit exactly between opposite corners of a square tile. Call one side one unit. How much longer than one unit should the ribbon be?"
+      },
+      {
+        "conceptId": "measurement",
+        "narration": "Draw the square ten centimetres wide. Your ruler reads 14.1 centimetres across the diagonal. A friend reads 14.2. Can you get an exact answer without measuring again?"
+      },
+      {
+        "conceptId": "pythagorean-theorem",
+        "narration": "The diagonal makes two right triangles. By the Pythagorean theorem, the square on the diagonal has the combined area of the squares on the short sides. That gives 1 + 1 = 2."
+      },
+      {
+        "conceptId": "fractions",
+        "narration": "We need a number that gives 2 when multiplied by itself. Try 7/5. Squared, it gives 49/25, just shy of 50/25. Could a bigger denominator help?"
+      },
+      {
+        "conceptId": "algebra",
+        "narration": "Give that hoped-for fraction a name, a/b. Cancel all common factors first, just as you would write 3/4 for 6/8. Squaring and multiplying both sides by b² gives a² = 2b². That makes a² even."
+      },
+      {
+        "conceptId": "arithmetic",
+        "narration": "An odd number times an odd number is odd. So a must be even. Write it as twice some whole number k. Then 4k² = 2b². Divide by two to get b² = 2k². Now b must be even too!"
+      },
+      {
+        "conceptId": "deductive-proof",
+        "narration": "Both numbers can be divided by two. Yet we cancelled every common factor. Assuming a fraction works has forced a contradiction. That rules out every fraction, even those too large to write down."
+      },
+      {
+        "conceptId": "irrational-numbers",
+        "narration": "We call this length √2, the positive square root of two. It is irrational, which means no fraction of whole numbers names it exactly. You can still draw it with four straight sides and one line between opposite corners."
+      }
+    ]
+  },
+  {
+    "id": "journey-chaos",
+    "title": "Why do tiny changes spoil some forecasts?",
+    "subtitle": "Run the same rule twice and find the point where a small rounding error takes over the forecast.",
+    "color": "#416888",
+    "steps": [
+      {
+        "conceptId": "numerical-weather-prediction",
+        "narration": "Two weather forecasts agree on tomorrow’s rain. A week out, one puts a storm over your town and the other puts it out at sea. Even if they used exactly the same equations, could both forecasts have been calculated correctly?"
+      },
+      {
+        "conceptId": "measurement",
+        "narration": "A thermometer reading of 20.0 °C could stand for 19.98 or 20.02. Instruments round, and air between weather stations goes unmeasured. Several starting maps can fit the available readings. What happens to that small gap as the forecast advances?"
+      },
+      {
+        "conceptId": "algorithms",
+        "narration": "Try a simpler forecast with a calculator. Start with a number x between zero and one. Double it. If the result is at least one, subtract one. Feed the answer back into the same rule. Every starting number has a definite next value."
+      },
+      {
+        "conceptId": "decimal-numerals",
+        "narration": "Write two columns starting at 0.200 and 0.201. After one round you get 0.400 and 0.402. After two, 0.800 and 0.804. After three, both wrap around to 0.600 and 0.608. Track the difference in a third column."
+      },
+      {
+        "conceptId": "chaos-theory",
+        "narration": "After eight rounds the pair is 0.200 and 0.456. A gap of one thousandth has grown to more than a quarter. This sensitivity to the starting state is a signature of chaos. No dice were rolled along the way."
+      },
+      {
+        "conceptId": "logarithms",
+        "narration": "How much forecast time does a better sensor buy? While the gap doubles each round, measuring eight times more precisely buys just three extra rounds before the gap reaches the same size. A base-two logarithm counts those doublings."
+      },
+      {
+        "conceptId": "numerical-analysis",
+        "narration": "Try halving x at every step instead. Now the same uncertainty shrinks. Real forecasts can amplify some differences and damp others. To separate rounding effects from the system’s own sensitivity, scientists also rerun calculations with finer numerical steps."
+      },
+      {
+        "conceptId": "uncertainty-quantification",
+        "narration": "Return to the storm. Run many forecasts from slightly different plausible maps. If they scatter over several towns but almost all reach land, the useful question changes. How confident are we about landfall, and how uncertain is its location?"
+      }
+    ]
+  },
+  {
+    "id": "journey-coastline",
+    "title": "How long is a coastline?",
+    "subtitle": "Measure one island with three rulers, then ask what a map scale leaves out of the answer.",
+    "color": "#416888",
+    "steps": [
+      {
+        "conceptId": "measurement",
+        "narration": "Two surveyors trace the same island at the same tide. One reports 27 kilometres, the other 48. Both can show exactly where their rulers touched the shore. Before checking the arithmetic, ask to see the rulers."
+      },
+      {
+        "conceptId": "geometry",
+        "narration": "Lay a straight ruler across a bay. Its ends touch the coast but the straight segment cuts across open water. Several shorter segments can reach into the bay. By the triangle inequality, a detour through an extra point cannot shorten that segment."
+      },
+      {
+        "conceptId": "euclidean-geometry",
+        "narration": "Build an island with a known rule. Begin with an equilateral triangle nine kilometres on a side. Divide each side into thirds. Replace its middle third with the two outward sides of a smaller equilateral triangle. Keep every old corner."
+      },
+      {
+        "conceptId": "arithmetic",
+        "narration": "Count the new edges. Each old one gives four pieces a third as long. One pass gives twelve pieces of three kilometres each, or 36 kilometres. Repeat on every piece and the boundary now has 48 one-kilometre edges."
+      },
+      {
+        "conceptId": "fractals",
+        "narration": "In the lab the island stays fixed. Follow the highlighted route as you shorten the ruler. The same pattern of smaller bends appears along each edge. This repetition across scales makes the island a finite model of a fractal called the Koch snowflake."
+      },
+      {
+        "conceptId": "logarithms",
+        "narration": "Each threefold zoom reveals four copies of an edge pattern. For the ideal repeating curve, the dimension D solves 3ᴰ = 4, so D = log(4)/log(3), about 1.26. A straight line would give three copies and dimension one."
+      },
+      {
+        "conceptId": "limits",
+        "narration": "After n refinements the perimeter is 27 × (4/3)ⁿ kilometres. Let n grow without bound and the perimeter has no finite limit. Our drawing stops after two refinements. Its length settles once the ruler resolves every straight piece."
+      },
+      {
+        "conceptId": "uncertainty-quantification",
+        "narration": "A real coast has tides, shifting sand and a limited range of scales over which similar patterns recur. For a comparable survey, specify the waterline, map resolution and measuring rule. Now 27 and 48 can both be meaningful answers to different questions."
+      }
+    ]
+  },
+  {
+    "id": "journey-instructions",
+    "title": "How does a computer follow instructions?",
+    "subtitle": "Trace a score of five through a tiny program and see why one jump can change the whole game.",
+    "color": "#326c68",
+    "steps": [
+      {
+        "conceptId": "algorithms",
+        "narration": "Your character collects a star worth three points. The score was five. You can shout “eight” straight away. How would you explain the update to a helper who can follow only one tiny instruction at a time?"
+      },
+      {
+        "conceptId": "programming-languages",
+        "narration": "A programmer writes “score = score + 3”. Read the right side first. Look up the score and add three. Here the equals sign means to store the answer back in score."
+      },
+      {
+        "conceptId": "compilers",
+        "narration": "A compiler translates that line into instructions a particular machine understands. Imagine a version that says “load the score”, “add three”, then “store the result”."
+      },
+      {
+        "conceptId": "stored-program",
+        "narration": "Draw numbered boxes. Put the three instructions in boxes 1, 2 and 3 and the score in box 9. A stored-program computer keeps instructions in memory alongside the data they work on."
+      },
+      {
+        "conceptId": "binary-numbers",
+        "narration": "Point at box 1. Its instruction copies five from box 9 into a working space. In binary places worth eight, four, two and one, five looks like 0101. Three looks like 0011."
+      },
+      {
+        "conceptId": "boolean-algebra",
+        "narration": "At box 2 the machine adds. On the right, two ones make binary 10. Write zero and carry one. Logic circuits decide whether to carry in each column. Follow the carries to get 1000."
+      },
+      {
+        "conceptId": "finite-automata",
+        "narration": "Box 3 writes eight back to box 9. A controller cycles through a few states to fetch, interpret and execute instructions. A pointer tells it which instruction to fetch next."
+      },
+      {
+        "conceptId": "formal-verification",
+        "narration": "Let box 4 jump back to box 1. Now a single star scores repeatedly! To enforce one update per star, try sending the pointer to a step that waits for a new star. Trace both versions."
+      }
+    ]
+  },
+  {
+    "id": "journey-classifier",
+    "title": "How can a computer classify unfamiliar objects?",
+    "subtitle": "Teach a fruit sorter one rule, find the fruit it gets wrong and test it on a fresh basket.",
+    "color": "#326c68",
+    "steps": [
+      {
+        "conceptId": "statistical-classification",
+        "narration": "A conveyor carries apples and pears past a scale. You have room for two bins and time for one measurement per fruit. The machine sees a number of grams. Could that single number tell it which bin to open?"
+      },
+      {
+        "conceptId": "supervised-learning",
+        "narration": "Start with fruit a grower has already identified. Write down each mass beside the true name. Mass is a feature the machine can observe. The name is a label you supply while it learns. Hide a second basket for later."
+      },
+      {
+        "conceptId": "statistics",
+        "narration": "Line up the labelled samples from lightest to heaviest. Many apples in this basket are light. Most pears are heavy. But a small pear weighs less than a large apple. No single dividing line can put them all in the right bin."
+      },
+      {
+        "conceptId": "decision-trees",
+        "narration": "Try the lab. A decision tree with one split asks “Is the mass below 130 grams?” A yes sends the fruit to the apple bin. A no sends it to the pear bin. Slide that boundary past one fruit and watch its destination change."
+      },
+      {
+        "conceptId": "empirical-risk-minimization",
+        "narration": "Give the sorter one penalty point for each mistake. Between neighbouring sample masses, moving the line changes no decisions. You can try every distinct split and keep one with the lowest penalty. That is learning from examples in miniature."
+      },
+      {
+        "conceptId": "classification-metrics",
+        "narration": "Suppose the apple bin feeds a machine that bruises pears. Count the pears sent there separately. A rule with the fewest total errors may still send too many pears into that bin. Which way would you move the boundary to protect them?"
+      },
+      {
+        "conceptId": "cross-validation",
+        "narration": "Before touching the spare basket, set aside a different portion of your first basket each round. Choose a split on the rest and score it on the reserved portion. This rotation shows how well the method travels to unseen fruit."
+      },
+      {
+        "conceptId": "bias-variance",
+        "narration": "Now lock in a rule and open the spare basket. If many small pears still go astray, try measuring shape next season. Adding one useful feature may help more than building a complicated tree that remembers every unusual mass in the first basket."
+      }
+    ]
+  },
+  {
+    "id": "journey-consensus",
+    "title": "How can computers agree without a shared clock?",
+    "subtitle": "Three ticket servers receive two requests for one seat. Which promises let them make a single decision?",
+    "color": "#326c68",
+    "steps": [
+      {
+        "conceptId": "graph-theory",
+        "narration": "Draw three servers as dots A, B and C. Each pair can exchange messages. Two customers request the last seat through different servers. If each server acts on its own first arrival, two people can walk away with the same ticket."
+      },
+      {
+        "conceptId": "logical-clocks",
+        "narration": "Give each server a counter. Increment it for local events and send its value with each message. On receipt, advance beyond both the local and received values. Causes now have smaller timestamps than their effects. Two independent requests may still be concurrent."
+      },
+      {
+        "conceptId": "distributed-consensus",
+        "narration": "Ordering the requests on paper leaves a harder problem. Which requests has everyone seen? Ask the servers to decide one proposed customer for this seat. Every server that decides must name the same customer. We also want the waiting to end."
+      },
+      {
+        "conceptId": "set-theory",
+        "narration": "Try requiring two votes out of three. List the possible majorities, AB, AC and BC. Any two share a member. If a server votes only once, that overlap prevents two winners. But scattered votes could leave everyone waiting."
+      },
+      {
+        "conceptId": "algorithms",
+        "narration": "Paxos allows a new attempt with a higher, unique ballot number. First a proposer asks a majority to promise to ignore lower ballots and report their latest accepted proposals. It must carry forward the value from the highest accepted ballot reported, if any."
+      },
+      {
+        "conceptId": "formal-verification",
+        "narration": "Test the rule. Suppose A and B accepted Mei in the first ballot. A new proposer hears from B and C. Even if C has heard only of Jun, B reports Mei. With no higher accepted ballot, the proposer must offer Mei again for majority acceptance."
+      },
+      {
+        "conceptId": "flp-impossibility",
+        "narration": "What if B falls silent? In a fully asynchronous system there is no deadline that distinguishes a crashed server from a slow one. The FLP result rules out a deterministic guarantee of reaching valid agreement in every such execution when even one server might crash."
+      },
+      {
+        "conceptId": "randomized-algorithms",
+        "narration": "Try giving competing proposers random delays before they retry. This can help one finish a ballot without interruption. The voting rules still protect the seat. Whether a sale eventually completes depends on assumptions about message delivery, surviving servers and the retry process."
+      }
+    ]
+  }
+]

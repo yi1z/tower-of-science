@@ -14,6 +14,10 @@ import expansionLife from '../data/zh-CN/expansion-life.json';
 import learningStatistics from '../data/zh-CN/learning-statistics.json';
 import learningDisciplines from '../data/zh-CN/learning-disciplines.json';
 import discoveries from '../data/zh-CN/discoveries.json';
+import earthSpaceTours from '../data/zh-CN/earth-space-tours.json';
+import lifeLightTours from '../data/zh-CN/life-light-tours.json';
+import soundEnergyTours from '../data/zh-CN/sound-energy-tours.json';
+import mathComputingTours from '../data/zh-CN/math-computing-tours.json';
 import newTours from '../data/zh-CN/new-tours.json';
 import tours from '../data/zh-CN/tours.json';
 
@@ -30,7 +34,7 @@ export interface TourTranslation {sourceDigest:string;title:string;subtitle:stri
 export const translationParts:ContentTranslation[]=[foundations,physical,lifeEarth,spaceComputing,expansionSystems,expansionPhysical,expansionLife,learningStatistics,learningDisciplines,discoveries];
 export const conceptTranslations=Object.assign({},...translationParts.map(p=>p.concepts)) as Record<string,ConceptTranslation>;
 export const relationshipTranslations=Object.assign({},...translationParts.map(p=>p.relationships)) as ContentTranslation['relationships'];
-export const tourTranslations:Record<string,TourTranslation>={...tours,...newTours};
+export const tourTranslations:Record<string,TourTranslation>={...tours,...newTours,...earthSpaceTours,...lifeLightTours,...soundEnergyTours,...mathComputingTours};
 
 export function translateConcept(c:Concept):Concept {
  const t=conceptTranslations[c.id];if(!t)return c;

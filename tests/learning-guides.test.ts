@@ -11,7 +11,7 @@ import {sourceDigest} from '../src/i18n/validate';
 
 test('the 2.3 edition retains 48 bilingual additions from 2.2 and has 643 reviewed guides', () => {
  const additions = [...statistics.concepts, ...disciplines.concepts];
- assert.equal(atlas.version, '2.3.0');
+ assert.equal(atlas.version, '2.4.0');
  assert.equal(atlas.concepts.length, 643);
  assert.equal(Object.keys(learningGuides).length, 643);
  assert.equal(additions.length, 48);

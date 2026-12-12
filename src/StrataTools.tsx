@@ -1,3 +1,4 @@
+import {Credits} from './Credits';
 import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {ArrowRight,ArrowUpRight,BookOpen,Check,ChevronDown,Columns3,Languages,Link2,MoveRight,Play,RotateCcw,Search,X} from 'lucide-react';
 import {useLocale} from './i18n/LocaleProvider';
@@ -41,6 +42,8 @@ export function Tools(props:ToolsProps){
      <button onClick={guide}><BookOpen/>{zh?'地图指南与编写方法':'Field guide and methodology'}<ArrowUpRight/></button>
      <button onClick={()=>{close();share()}}><Link2/>{zh?'复制此页面链接':'Copy link to this screen'}<ArrowUpRight/></button>
      <button onClick={toTower}><MoveRight/>{zh?'返回科学之塔':'Return to Tower'}<ArrowUpRight/></button>
+   <Credits/>
+
     </div>}
   </div>
  </dialog>

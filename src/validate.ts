@@ -55,13 +55,22 @@ export function validateAtlas(atlas:Atlas){
 
 export function validateReleaseCoverage(atlas:Atlas){
  const errors:string[]=[];
- if(atlas.concepts.length!==643)errors.push('Edition 2.3 must contain exactly 643 complete concepts');
- if(atlas.tours.length!==34)errors.push('Edition 2.3 must contain exactly 34 journeys');
+ if(atlas.concepts.length!==643)errors.push('Edition 2.4 must contain exactly 643 complete concepts');
+ if(atlas.tours.length!==58)errors.push('Edition 2.4 must contain exactly 58 journeys');
  const newPaths=atlas.tours.filter(t=>t.id.startsWith('journey-'));
  for(const t of atlas.tours)if(!journeyMeta(t.id))errors.push(t.id+': missing journey metadata');
  for(const category of Object.keys(categories))for(const level of Object.keys(levels)){
   const found=newPaths.filter(t=>journeyMeta(t.id)?.category===category&&journeyMeta(t.id)?.level===level);
-  if(found.length!==1)errors.push(category+' / '+level+': expected one new journey');
+  if(found.length!==2)errors.push(category+' / '+level+': expected two journeys');
+ }
+ for(const t of newPaths){
+  if(new Set(t.steps.map(s=>s.conceptId)).size!==t.steps.length)errors.push(t.id+': duplicate stop');
+ }
+ if(experimentIds.length!==24||new Set(experimentIds.map(id=>experiments[id].concept)).size!==24)
+  errors.push('Expected 24 experiments with distinct concept anchors');
+ for(const category of Object.keys(categories)){
+  const homes=experimentIds.map(id=>experiments[id].tour).filter(id=>journeyMeta(id)?.category===category);
+  if(homes.length!==3||new Set(homes).size!==3)errors.push(category+': expected three different primary lab journeys');
  }
  for(const id of experimentIds){
   const {tour,concept}=experiments[id];

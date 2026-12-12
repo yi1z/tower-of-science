@@ -1,3 +1,4 @@
+import {Credits} from './Credits';
 import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,ArrowUpRight,BookOpen,ChevronDown,FlaskConical,Globe2,SlidersHorizontal,LocateFixed,X} from 'lucide-react';
 import {useLocale} from './i18n/LocaleProvider';
@@ -218,6 +219,7 @@ export default function Strata({state,change,motion,filters,count,visible,matchi
    {idea?<><span><i/>{zh?'文献依据':'Documented'}</span><span><i/>{zh?'概念联系':'Conceptual'}</span>{connecting.some(e=>e.evidence==='contested')&&<span><i/>{zh?'有争议':'Contested'}</span>}</>:<span>{branch?(zh?'选择概念':'Select an idea'):field?(zh?'选择分支':'Choose a branch'):(zh?'选择学科以放大':'Choose a field to zoom in')}</span>}
    {idea&&<button onClick={()=>setBrowse({field:idea.discipline,branch:idea.branchId})}>{zh?'查看分支':'Browse branch'} <ArrowUpRight size={13}/></button>}
    {!idea&&!field&&!current&&visible.has('telescope')&&<button onClick={()=>open('telescope')}>{zh?'从望远镜出发':'Explore the telescope'} <ArrowUpRight size={14}/></button>}
+   <Credits/>
   </div>
   {idea&&<div key={idea.id} className="st-readout" data-link={readingLink} aria-live="polite">
    <div className="st-tabs">
