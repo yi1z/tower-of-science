@@ -1,4 +1,13 @@
 {
+  "Display": "显示",
+  "Idea preview": "概念预览",
+  "Close preview": "关闭预览",
+  "Read full article": "阅读全文",
+  "Back to preview": "返回预览",
+  "Toggle minimap": "切换缩略图",
+  "Zoom sweep": "连续缩放",
+  "Run zoom sweep": "测试连续缩放",
+  "Zoom transitions": "缩放切换",
   "Learn first": "先学什么",
   "You can start here. This guide assumes no earlier topic in the tower.": "可以从这里开始学习。本指南无需先修塔中的其他主题。",
   "I understand {concept}": "我已理解「{concept}」",

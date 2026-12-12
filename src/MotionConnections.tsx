@@ -1,49 +1,112 @@
-import {useEffect,useRef} from 'react';
+import {useLayoutEffect,useRef} from 'react';
 import {useStoreApi,type Edge} from '@xyflow/react';
-import type {Route} from './graph';
+import {routeBounds,routeInBounds,type Route,type RouteObstacle} from './graph';
+import {recordRender} from './benchmark';
 
-/** Cache inactive ink during gestures; the SVG remains the accessible, interactive source at rest.
- * Selected paths stay vector-rendered. The bitmap is only a temporary presentation surface. */
+interface View {transform:[number,number,number];width:number;height:number}
+
+function containsView(bounds:RouteObstacle,view:View,pad:number){
+ const {transform:[x,y,z],width,height}=view;
+ return -x-pad>=bounds.left*z && width-x+pad<=bounds.right*z &&
+        -y-pad>=bounds.top*z && height-y+pad<=bounds.bottom*z;
+}
+
+/** One store subscription for all SVG hit paths. Keep a small rim around the
+ * screen so a short pan need not scan all routes or change the React tree. */
+export function visibleRouteSelector(edges:Edge[]){
+ let bounds:RouteObstacle|undefined,zoom=0,visible:Edge[]=[];
+ return (view:View)=>{
+  if(bounds&&view.transform[2]<=zoom*1.5&&containsView(bounds,view,32))return visible;
+  zoom=view.transform[2];
+  const area=routeBounds(view.transform,view.width,view.height,96);
+  bounds=area;
+  const next=edges.filter(edge=>routeInBounds(edge.data?.route as Route|undefined,area));
+  if(next.length!==visible.length||next.some((edge,i)=>edge!==visible[i]))visible=next;
+  return visible;
+ };
+}
+
+/** Keep a reusable buffer of inactive lines. SVG still owns selection,
+ * keyboard focus and hit testing, even while the bitmap is on screen. */
 export function MotionConnections({edges}:{edges:Edge[]}){
  const canvas=useRef<HTMLCanvasElement>(null),latest=useRef(edges),refresh=useRef<()=>void>(()=>{}),store=useStoreApi();
- latest.current=edges;
- useEffect(()=>refresh.current(),[edges]);
- useEffect(()=>{
+ useLayoutEffect(()=>{latest.current=edges;refresh.current();},[edges]);
+ useLayoutEffect(()=>{
   const element=canvas.current!,root=element.closest('.react-flow')!;
-  let timer=0,frame=0,moving=false,bounds:{left:number;top:number;right:number;bottom:number;zoom:number}|null=null;
+  const svg=root.querySelector<SVGSVGElement>('.connection-canvas')!;
+  const group=svg.querySelector<SVGGElement>('.connection-paths')!,markers=svg.querySelectorAll('marker');
+  const labels=root.querySelector<HTMLElement>('.react-flow__edgelabel-renderer');
+  const context=element.getContext('2d');
+  let timer=0,frame=0,moving=false,bounds:RouteObstacle|undefined,drawnZoom=0,drawnDpr=0;
   const paths=new WeakMap<Route,Path2D>();
-  const preciseStrokes=()=>{const zoom=store.getState().transform[2],svg=root.querySelector<SVGElement>('.connection-canvas');svg?.style.setProperty('--edge-zoom',String(1/zoom));for(const path of svg?.querySelectorAll<SVGElement>('.react-flow__edge-path,.react-flow__edge-interaction')??[])if(path.style.getPropertyValue('--edge-zoom'))path.style.removeProperty('--edge-zoom');for(const marker of svg?.querySelectorAll('marker')??[]){marker.setAttribute('markerWidth',String(7/zoom));marker.setAttribute('markerHeight',String(7/zoom));}};
+  const scaleStrokes=(zoom:number)=>{
+   // React Flow scales an HTML ancestor. Move that scale inside the SVG
+   // instead, so non-scaling-stroke works on every path without per-edge
+   // style writes. The composed transform of the geometry is unchanged.
+   svg.style.transform=`scale(${1/zoom})`;
+   group.setAttribute('transform',`scale(${zoom})`);
+   labels?.style.setProperty('--label-scale',String(1/zoom));
+   for(const marker of markers){
+    marker.setAttribute('markerWidth',String(7/zoom));
+    marker.setAttribute('markerHeight',String(7/zoom));
+   }
+  };
   const draw=()=>{
-   frame=0;if(!moving)return;
-   const {transform:[x,y,zoom],width,height}=store.getState(),margin=320,dpr=Math.min(2,window.devicePixelRatio||1);
-   const left=(-x-margin)/zoom,top=(-y-margin)/zoom,w=width+margin*2,h=height+margin*2;
-   element.width=Math.ceil(w*dpr);element.height=Math.ceil(h*dpr);
-   Object.assign(element.style,{left:`${left}px`,top:`${top}px`,width:`${w/zoom}px`,height:`${h/zoom}px`,display:'block'});
-   const context=element.getContext('2d')!;context.setTransform(dpr*zoom,0,0,dpr*zoom,-left*dpr*zoom,-top*dpr*zoom);
+   frame=0;if(!moving||!context)return;
+   const {transform,width,height}=store.getState(),zoom=transform[2],margin=320,dpr=Math.min(2,window.devicePixelRatio||1);
+   const w=width+margin*2,h=height+margin*2;
+   const area=routeBounds(transform,width,height,margin),{left,top}=area;
+   const pixelWidth=Math.ceil(w*dpr),pixelHeight=Math.ceil(h*dpr);
+   if(element.width!==pixelWidth)element.width=pixelWidth;
+   if(element.height!==pixelHeight)element.height=pixelHeight;
+   context.resetTransform();context.clearRect(0,0,pixelWidth,pixelHeight);
+   Object.assign(element.style,{left:left+'px',top:top+'px',width:w/zoom+'px',height:h/zoom+'px',display:'block'});
+   context.setTransform(dpr*zoom,0,0,dpr*zoom,-left*dpr*zoom,-top*dpr*zoom);
+   context.lineJoin='round';
+   const dashes=new Map<string,number[]>();
+   recordRender('motionCanvas');
    for(const edge of latest.current){
     if(edge.selected||edge.style?.stroke==='#386454')continue;
-    const route=edge.data?.route as Route|undefined;if(!route)continue;
+    const route=edge.data?.route as Route|undefined;
+    if(!route||!routeInBounds(route,area))continue;
     let path=paths.get(route);if(!path){path=new Path2D(route.path);paths.set(route,path);}
     context.strokeStyle=String(edge.style?.stroke??'#849488');context.globalAlpha=Number(edge.style?.opacity??.3)*(zoom<.16?.6:1);
-    context.lineWidth=Number(edge.style?.strokeWidth??1)/zoom;context.lineJoin='round';
-    context.setLineDash(String(edge.style?.strokeDasharray??'').split(/[ ,]+/).map(Number).filter(v=>v>0).map(v=>v/zoom));
+    context.lineWidth=Number(edge.style?.strokeWidth??1)/zoom;
+    const pattern=String(edge.style?.strokeDasharray??'');
+    let dash=dashes.get(pattern);
+    if(!dash){dash=pattern.split(/[ ,]+/).map(Number).filter(v=>v>0).map(v=>v/zoom);dashes.set(pattern,dash);}
+    context.setLineDash(dash);
     context.stroke(path);
-    const b=route.points.at(-1)!,a=route.points.at(-2)!;const angle=Math.atan2(b.y-a.y,b.x-a.x),size=6/zoom;
+    const b=route.points.at(-1)!,a=route.points.at(-2)!;
+    if(b.x<area.left||b.x>area.right||b.y<area.top||b.y>area.bottom)continue;
+    const angle=Math.atan2(b.y-a.y,b.x-a.x),size=6/zoom;
     context.fillStyle=context.strokeStyle;context.beginPath();context.moveTo(b.x,b.y);
     context.lineTo(b.x-size*Math.cos(angle-.45),b.y-size*Math.sin(angle-.45));context.lineTo(b.x-size*Math.cos(angle+.45),b.y-size*Math.sin(angle+.45));context.closePath();context.fill();
    }
-   bounds={left,top,right:left+w/zoom,bottom:top+h/zoom,zoom};root.classList.add('motion-raster');
+   bounds=area;drawnZoom=zoom;drawnDpr=dpr;root.classList.add('motion-raster');
   };
-  const request=()=>{if(!frame)frame=requestAnimationFrame(draw);};refresh.current=request;
+  const request=()=>{if(moving&&!frame)frame=requestAnimationFrame(draw);};
+  refresh.current=()=>{bounds=undefined;request();};
+  const settle=()=>{
+   moving=false;element.style.display='none';root.classList.remove('motion-raster');
+  };
   const unsubscribe=store.subscribe((state,old)=>{
    if(state.transform===old.transform&&state.width===old.width&&state.height===old.height)return;
-   const [x,y,z]=state.transform;
+   const zoom=state.transform[2];
+   if(zoom!==old.transform[2])scaleStrokes(zoom);
+   const resume=!moving;
    moving=true;
-   if(!bounds||z/bounds.zoom>2||z/bounds.zoom<.5||-x/z<bounds.left||-y/z<bounds.top||(state.width-x)/z>bounds.right||(state.height-y)/z>bounds.bottom)request();
-   window.clearTimeout(timer);timer=window.setTimeout(()=>{moving=false;bounds=null;preciseStrokes();element.style.display='none';root.classList.remove('motion-raster');},120);
+   const changedScale=resume&&(drawnZoom!==zoom||drawnDpr!==Math.min(2,window.devicePixelRatio||1));
+   if(!bounds||changedScale||zoom>drawnZoom*2||zoom<drawnZoom*.5||(zoom<.16)!==(drawnZoom<.16)||!containsView(bounds,state,0))request();
+   else if(resume){
+    // Consecutive drags often stay inside the same cached area. Reuse it
+    // until the underlying connections change or the view needs new ink.
+    element.style.display='block';root.classList.add('motion-raster');
+   }
+   window.clearTimeout(timer);timer=window.setTimeout(settle,120);
   });
-  preciseStrokes();
-  return()=>{refresh.current=()=>{};unsubscribe();cancelAnimationFrame(frame);window.clearTimeout(timer);root.classList.remove('motion-raster');};
+  scaleStrokes(store.getState().transform[2]);
+  return()=>{refresh.current=()=>{};unsubscribe();cancelAnimationFrame(frame);window.clearTimeout(timer);settle();};
  },[store]);
  return <canvas ref={canvas} className="motion-connections" aria-hidden="true"/>;
 }

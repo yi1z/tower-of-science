@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {assertCleanRoute} from './routeAssertions';
 import {placeEraTags,ERA_TAG_HEIGHT} from '../src/eraTags';
-import {cameraIntent,dragViewport,pinchViewport,type CameraState} from '../src/interaction';
+import {cameraIntent,DelegatedPan,dragViewport,pinchViewport,type CameraState} from '../src/interaction';
 import {buildSummaryView,summaryBundles,summaryLevel,summaryRoute,fitPillarTitle,regionId} from '../src/overview';
 import {atlas} from '../src/data/atlas';
 import {layoutGraph,indexGraph,filterGraph,NODE_WIDTH,NODE_HEIGHT,routeInViewport} from '../src/graph';
@@ -159,4 +159,40 @@ test('pinching on a delegated pillar keeps the midpoint anchored and clamps zoom
  assert.deepEqual(pinchViewport(gesture,{x:0,y:200},{x:200,y:200}),{x:-80,y:-160,zoom:1});
  assert.equal(pinchViewport(gesture,{x:-1000,y:200},{x:1000,y:200}).zoom,1.5);
  assert.equal(pinchViewport(gesture,{x:100,y:200},{x:100,y:200}).zoom,.02);
+});
+
+test('drag to pinch to drag preserves pending motion when either finger lifts',()=>{
+ for(const lifted of [1,2]){
+  const gesture=new DelegatedPan(1,{x:100,y:100},{x:10,y:20,zoom:.5});
+  assert(gesture.move(1,{x:120,y:110}));
+  assert.deepEqual(gesture.viewport,{x:30,y:30,zoom:.5});
+  // Add a finger before the first camera update reaches the renderer.
+  assert(gesture.addFinger(2,{x:220,y:110}));
+  assert(gesture.move(2,{x:320,y:110}));
+  assert.deepEqual(gesture.viewport,{x:-60,y:-50,zoom:1});
+  gesture.lift(lifted);
+  const remaining=lifted===1?2:1;
+  assert(gesture.move(remaining,{x:remaining===1?122:322,y:109}));
+  assert.deepEqual(gesture.viewport,{x:-58,y:-51,zoom:1});
+  gesture.lift(remaining);
+  assert(gesture.dragging);
+  assert.equal(gesture.pointers.size,0);
+ }
+});
+
+test('a pinch consumes the click even without movement and the next tap is independent',()=>{
+ const camera={x:-10,y:50,zoom:.8};
+ const gesture=new DelegatedPan(1,{x:10,y:30},camera);
+ assert(!gesture.move(1,{x:11,y:30}));
+ assert(gesture.addFinger(2,{x:110,y:30}));
+ assert(!gesture.addFinger(3,{x:150,y:30}));
+ assert(!gesture.move(3,{x:250,y:30}));
+ gesture.lift(3);gesture.lift(2);gesture.lift(1);
+ assert(gesture.dragging);
+ assert.deepEqual(gesture.viewport,camera);
+ const tap=new DelegatedPan(4,{x:17,y:80},camera);
+ assert(!tap.move(4,{x:20,y:84}));
+ tap.lift(4);
+ assert(!tap.dragging);
+ assert.deepEqual(tap.viewport,camera);
 });

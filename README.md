@@ -24,6 +24,8 @@ npm run build      # Validate, type-check, and build dist/
 npm run preview    # Serve the production build locally
 ```
 
+For repeatable map performance checks, open `?benchmark=1` on the local site. The panel offers three fixed zoom ranges and a sweep across sections, subbranches and cards. The [interaction report](docs/interaction-performance.md) includes browser input measurements, reproduction steps and mobile screenshots.
+
 ## GitHub Pages
 
 The [deployment workflow](.github/workflows/deploy-pages.yml) automatically publishes updates pushed to `main`. It installs the lockfile dependencies with Node.js 22, runs the tests, validates the content, type-checks the application, and builds the site before uploading only `dist/`. A separate deployment job publishes the successful build to the `github-pages` environment. Deployments are serialized; a running deployment is never canceled by a newer push.
@@ -38,6 +40,8 @@ The workflow sets `VITE_BASE_PATH=/tower-of-science/` so JavaScript, styles, fon
 - Search in either language, including Chinese or English concept names and contributor names. Chinese details retain the original English title and contributor names for cross-reference.
 - Search for a concept, alias, or contributor. Press Ctrl/Cmd+K to focus search.
 - Use the sidebar button beside the desktop logo to make room for the tower. The atlas remembers your choice and reopens the menu at its previous scroll position during the visit.
+- On phones, tap an idea on the Tower to open a bottom preview at your current zoom. Choose **Read full article**, then use the down arrow to return to the preview. The book button reopens a dismissed selection. Search locates its result, while Index entries and shared reading links open the article directly.
+- Open **Display** to change connections or formulas on a phone. Use the map button beside the zoom controls to open the minimap. Drag there to move directly through the tower.
 - At overview zoom, each era tag shows its name and date range. Hover over a pillar with a rotated name, or focus it with the keyboard, to read the name horizontally.
 - Select a concept to see its introduction, origins, contributors, limitations, and supporting references. Closing its detail panel preserves your camera position and zoom. The index also preserves the camera until you select a different concept.
 - Open **Learn first** in a concept's detail panel to check off familiar topics and follow a suggested study order. Each prerequisite explains what it helps you do and links to a source. Some topics offer additional routes for particular methods. For example, [Statistical classification](https://yi1z.github.io/tower-of-science/#lang=en&concept=statistical-classification) offers routes for interpreting class probabilities and for fitting a classifier by gradient descent. Browser Back returns to the guide. Checkmarks last until you reload or close the page.

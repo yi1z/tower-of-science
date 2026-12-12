@@ -125,15 +125,21 @@ export function finishRoute(raw:Point[],radius:number,obstacles:RouteObstacle[])
  }
  return {points,path:roundedPath(points,radius),label};
 }
+/** Screen-space padding stays constant at every zoom. */
+export function routeBounds([x,y,zoom]:[number,number,number],width:number,height:number,pad=32):RouteObstacle{
+ return {left:(-x-pad)/zoom,top:(-y-pad)/zoom,right:(width+pad-x)/zoom,bottom:(height+pad-y)/zoom};
+}
 /** React Flow's endpoint bounds include large empty pillar areas. Cull using the actual route. */
-export function routeInViewport(route:Route|undefined,transform:[number,number,number],width:number,height:number){
+export function routeInBounds(route:Route|undefined,{left,right,top,bottom}:RouteObstacle){
  if(!route)return false;
- const [x,y,zoom]=transform,pad=32/zoom,left=-x/zoom-pad,right=(width-x)/zoom+pad,top=-y/zoom-pad,bottom=(height-y)/zoom+pad;
  for(let i=1;i<route.points.length;i++){
   const a=route.points[i-1],b=route.points[i];
   if(Math.max(a.x,b.x)>=left&&Math.min(a.x,b.x)<=right&&Math.max(a.y,b.y)>=top&&Math.min(a.y,b.y)<=bottom)return true;
  }
  return false;
+}
+export function routeInViewport(route:Route|undefined,transform:[number,number,number],width:number,height:number){
+ return routeInBounds(route,routeBounds(transform,width,height));
 }
 const hash=(id:string)=>[...id].reduce((v,c)=>(v*31+c.charCodeAt(0))>>>0,7);
 export function roundedPath(points:Point[],radius=8){

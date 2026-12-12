@@ -1,4 +1,13 @@
 {
+  "Display": "Display",
+  "Idea preview": "Idea preview",
+  "Close preview": "Close preview",
+  "Read full article": "Read full article",
+  "Back to preview": "Back to preview",
+  "Toggle minimap": "Toggle minimap",
+  "Zoom sweep": "Zoom sweep",
+  "Run zoom sweep": "Run zoom sweep",
+  "Zoom transitions": "Zoom transitions",
   "Learn first": "Learn first",
   "You can start here. This guide assumes no earlier topic in the tower.": "You can start here. This guide assumes no earlier topic in the tower.",
   "I understand {concept}": "I understand {concept}",

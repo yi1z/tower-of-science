@@ -1,0 +1,211 @@
+/* Keep the map and reader side by side on narrow tablets. */
+.workspace[data-drawer="true"] { position: relative; }
+.workspace[data-drawer="true"] .sidebar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 290px;
+  z-index: 45;
+  box-shadow: 5px 0 25px #29402516;
+}
+.workspace[data-drawer="true"] .nav-backdrop {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: #243b2850;
+  z-index: 40;
+}
+.workspace[data-drawer="true"] .map-note { display: none; }
+.workspace[data-drawer="true"] .canvas-display .connection-mode select { width: 110px; }
+
+/* On phones the map, the article and the journey player share the space below the header. */
+@media (max-width: 759px), (max-height: 500px) and (max-width: 1000px) and (pointer: coarse) {
+  .app-shell {
+    --reading-gutter: clamp(16px, 5.5vw, 32px);
+    --reading-left: max(var(--reading-gutter), env(safe-area-inset-left));
+    --reading-right: max(var(--reading-gutter), env(safe-area-inset-right));
+  }
+
+  .detail-panel, .sidebar, .nav-backdrop {
+    top: var(--mobile-header, 56px);
+  }
+  .detail-panel {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    width: 100%;
+    border-left: 0;
+  }
+  .detail-tools {
+    height: auto;
+    padding: 2px var(--reading-right) 2px var(--reading-left);
+    gap: 4px;
+  }
+  .detail-tools > span { color: #5b705d; letter-spacing: 1px; }
+  .detail-tools button { align-items: center; justify-content: center; }
+  .detail-tools button:last-child { margin-right: -10px; }
+  .detail-scroll, .show-list, .tour-player p, .methodology-modal {
+    overscroll-behavior: contain;
+    scroll-padding-block: 16px;
+    overflow-wrap: anywhere;
+  }
+  .detail-scroll, .concept-index {
+    padding: 20px var(--reading-right) calc(36px + env(safe-area-inset-bottom)) var(--reading-left);
+  }
+  .detail-identity h2, .index-heading h2, .methodology-modal h2 {
+    font-size: clamp(32px, 9.5vw, 42px);
+    line-height: 1.1;
+    margin: 10px 0;
+    text-wrap: balance;
+  }
+  .detail-scroll p, .detail-scroll section > p, .methodology-modal section p {
+    color: #485b47;
+    overflow-wrap: anywhere;
+  }
+  .detail-scroll .original-title { margin-top: -4px; font-size: 15px; }
+  .detail-date { flex-wrap: wrap; gap: 4px 8px; }
+  .detail-scroll .lead { font-size: clamp(20px, 5.5vw, 24px); line-height: 1.5; margin: 18px 0; }
+  .detail-identity > .display-switch button {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 44px;
+    padding: 5px 8px;
+    gap: 5px;
+  }
+  .detail-identity > .display-switch button span { white-space: normal; }
+  .representation-detail { margin: 16px 0; padding: 14px; }
+  .representation-detail > div, .representation-detail.definition > div {
+    font-size: clamp(20px, 5.8vw, 26px);
+    overflow-wrap: anywhere;
+  }
+  .representation-detail figcaption { text-align: start; }
+  .detail-scroll .learning-guide { padding: 14px; }
+  .study-checklist input { width: 22px; height: 22px; margin-top: 0; }
+  .study-checklist li > div > a { font-size: 16px; }
+  .study-disclosure, .trace-actions button, .connection-list button,
+  .bundle-detail article > button, .expand-bundle, .edge-endpoint { min-height: 44px; }
+  .study-sequence a, .source-list a { display: block; padding: 6px 0; }
+  .notation-reference > summary, .connection-list summary { padding: 10px 0; }
+  .trace-actions button { gap: 5px; padding: 10px 6px; }
+  .connection-list strong, .source-list strong { font-size: 16px; }
+  .citations { flex-wrap: wrap; vertical-align: middle; }
+  .citations a { width: 28px; height: 28px; align-items: center; justify-content: center; }
+  .citations svg { width: 15px; height: 15px; }
+
+  /* Align dates and titles even when the translation or formula spans several lines. */
+  .concept-index section > h3 { margin-top: 26px; }
+  .index-heading p { color: #53674f; line-height: 1.5; }
+  .index-item { padding-block: 16px; }
+  .index-item strong { font-size: 17px; line-height: 1.4; color: var(--ink); }
+  .index-item time { width: auto; font-size: 13px; color: #586b4e; }
+  .index-item time:lang(zh-CN) { width: auto; }
+  .index-item p { margin-top: 4px; font-size: 15px; line-height: 1.5; }
+  .index-item.active { background: #e9eddf; }
+  .index-item p.index-representation { line-height: 1.6; }
+  @container (min-width: 361px) {
+    .index-item { display: grid; grid-template-columns: 80px 8px minmax(0, 1fr) 18px; }
+    .index-item:lang(zh-CN) { grid-template-columns: 112px 8px minmax(0, 1fr) 18px; }
+  }
+
+  /* Keep the drawer tabs reachable while the eras, filters and journeys scroll. */
+  .sidebar {
+    position: fixed;
+    width: min(360px, calc(100% - 36px));
+    padding-left: env(safe-area-inset-left);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .sidebar[data-desktop-hidden="true"] { display: flex; }
+  .sidebar-intro { padding: 20px 18px 10px; }
+  .sidebar-intro h1, .sidebar-intro h1:lang(zh-CN) { font-size: 32px; margin: 8px 0 0; }
+  .sidebar-intro p { display: none; }
+  .navigation-tabs { margin-inline: 12px; }
+  .navigation-tabs button { min-height: 48px; }
+  .sidebar-scroll { padding: 18px; }
+  .era-nav button, .branch-navigation summary label, .branch-nav-row label,
+  .relation-filters label, .more-filters summary, .sidebar-about { min-height: 44px; }
+  .branch-navigation input, .relation-filters input { flex: none; margin: 0; width: 18px; height: 18px; }
+  .branch-nav-row { align-items: center; }
+  .branch-navigation summary::after { margin: 0 6px; font-size: 18px; }
+  .standing-label select { min-height: 44px; font-size: 16px; }
+  .filter-heading button { min-width: 44px; min-height: 44px; }
+  .sidebar-footer { padding: 10px 18px; }
+  .sidebar-footer > span:last-child { width: auto; }
+  .methodology-modal { max-height: calc(100dvh - 24px); padding: var(--reading-gutter); }
+  .modal-close { width: 44px; height: 44px; right: 12px; top: 12px; }
+  .method-stats { gap: 8px; }
+  .method-stats strong { font-size: 32px; }
+
+  /* Size the reading pane to end above the measured player. Only narration scrolls. */
+  .app-shell:has(.tour-player) .detail-panel { bottom: var(--journey-height, 0px); }
+  .app-shell:has(.tour-player) .detail-scroll { padding-bottom: 24px; }
+  .app-shell:has(.tour-player) .show-list { margin-bottom: var(--journey-height, 0px); }
+  .tour-player {
+    container: journey / inline-size;
+    inset: auto 0 0;
+    padding: 2px max(12px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    max-height: min(47dvh, 320px);
+    border: 0;
+    border-top: 1px solid #c1cdb6;
+    border-radius: 0;
+    box-shadow: 0 -3px 12px #30452e0d;
+    background: #f2f4ea;
+  }
+  .tour-player-top > span { gap: 7px; font-weight: 600; line-height: 1.35; }
+  .tour-player-top > button, .tour-player-bottom > button {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+  }
+  .tour-player-bottom > button { background: #fcfbf6; }
+  .tour-player-bottom > button:last-child { background: var(--green); color: #faf9f2; }
+  .tour-player-bottom > span { font-variant-numeric: tabular-nums; color: var(--green); white-space: nowrap; }
+  .tour-player p { margin: 0 4px 8px; font-size: 15px; line-height: 1.5; }
+  .tour-progress { flex: 1; justify-content: center; margin: 0; }
+  .tour-progress button { flex: 1; max-width: 34px; height: 36px; }
+  .tour-progress button.active { background: radial-gradient(circle, #315f4d 4px, transparent 4.5px); }
+  @container journey (max-width: 450px) {
+    .tour-player-bottom {
+      display: grid;
+      grid-template-columns: 44px 1fr 44px;
+      justify-items: center;
+      row-gap: 0;
+    }
+    .tour-player p { margin-bottom: 0; }
+    .tour-progress { grid-row: 1; grid-column: 1 / -1; width: 100%; }
+    .tour-progress button { height: 28px; }
+  }
+  @media (max-height: 640px) {
+    .sidebar-intro, .sidebar-footer { display: none; }
+    .sidebar-about { padding: 6px; }
+  }
+  @media (max-height: 560px) {
+    .tour-player { max-height: 50dvh; }
+    .tour-player p { margin-bottom: 5px; }
+  }
+  /* Stacking a tour and a reader would leave only a few lines in landscape. */
+  @media (min-width: 560px) and (max-height: 500px) {
+    .app-shell { --journey-width: clamp(254px, 42vw, 356px); }
+    .app-shell:has(.tour-player) .detail-panel {
+      inset-inline-end: var(--journey-width);
+      bottom: 0;
+      width: auto;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .app-shell:has(.tour-player) .show-list { margin-bottom: 0; }
+    .atlas-main:has(.tour-player):has(.show-list) { margin-right: var(--journey-width); }
+    .atlas-main:has(.tour-player):has(.show-list) .canvas-toolbar button { padding-inline: 5px; gap: 4px; }
+    .app-shell:has(.detail-panel, .show-list) .tour-player {
+      inset: var(--mobile-header, 56px) 0 0 auto;
+      width: var(--journey-width);
+      max-height: none;
+      border: 0;
+      border-left: 1px solid #c1cdb6;
+      padding-left: 12px;
+    }
+    .tour-player p { flex: 1 1 auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sidebar { transition: none; }
+  }
+}

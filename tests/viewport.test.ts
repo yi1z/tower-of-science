@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {PillarLabels} from '../src/viewport';
+import {visibleRouteSelector} from '../src/MotionConnections';
+import {routeBounds,routeInBounds,routeInViewport} from '../src/graph';
 import type {BranchSummary} from '../src/overview';
 
 const summary:BranchSummary={id:'region:branch:modern:math-probability',groupId:'math-probability',eraId:'modern',discipline:'mathematics',level:'branch',memberIds:[],position:{x:0,y:0},anchor:{x:192,y:1500},width:384,height:3000};
@@ -51,4 +53,54 @@ test('repeated summary registration uses the current zoom and cleanup leaves oth
   assert.equal(element.style.transform,'');assert.notEqual(other.style.transform,before);
  }
  removeOther();assert.equal(other.style.transform,'');
+});
+
+function crossing(id:string,x:number){
+ const route={points:[{x,y:-10000},{x,y:10000}],path:'',label:{x,y:0}};
+ return {id,source:'start',target:'end',data:{route}};
+}
+test('canvas culling keeps crossing lines and includes its overscan at every zoom',()=>{
+ for(const zoom of [.02,.5,1.5]){
+  const bounds=routeBounds([20,-30,zoom],300,200,320);
+  assert(routeInBounds(crossing('through',100/zoom).data.route,bounds));
+  assert(routeInBounds(crossing('margin',590/zoom).data.route,bounds));
+  assert(!routeInBounds(crossing('outside',610/zoom).data.route,bounds));
+  const corner={points:[{x:-500/zoom,y:0},{x:-500/zoom,y:650/zoom},{x:0,y:650/zoom}],path:'',label:{x:0,y:0}};
+  assert(!routeInBounds(corner,bounds));
+ }
+});
+
+test('buffered SVG list stays stable on small moves and always includes visible hits',()=>{
+ const edges=Array.from({length:80},(_,i)=>crossing(String(i),i*75-1500));
+ const select=visibleRouteSelector(edges);
+ const first=select({width:320,height:180,transform:[0,0,1]});
+ assert.equal(select({width:320,height:180,transform:[20,10,1]}),first);
+ for(const zoom of [1,.5,.02,.16,.37,1.5]){
+  for(const width of [320,1050]){
+   for(let x=-375;x<=375;x+=25){
+    const view={width,height:180,transform:[x,0,zoom] as [number,number,number]};
+    const visible=select(view);
+    for(const edge of edges){
+     if(routeInViewport(edge.data.route,view.transform,width,view.height))assert(visible.includes(edge));
+    }
+    assert.equal(select(view),visible);
+   }
+  }
+ }
+});
+
+test('zoom changes do not rewrite unchanged caption attributes',t=>{
+ fontMeasurement(t);
+ const labels=new PillarLabels(),element=caption();
+ let writes=0;
+ Object.defineProperty(element,'dataset',{value:new Proxy({},{
+  set(target,key,value){writes++;return Reflect.set(target,key,value);}
+ })});
+ labels.register(element,summary);
+ labels.update(.2);
+ const before=writes;
+ labels.update(.201);labels.update(.202);
+ assert.equal(writes,before);
+ labels.update(1);
+ assert(writes>before);
 });

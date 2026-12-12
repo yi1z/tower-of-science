@@ -32,7 +32,8 @@ export class PillarLabels {
   const {summary,width,font}=this.entries.get(element)!;
   const fit=fitPillarTitle(summary.width,summary.height,this.zoom,width,font);
   element.style.transform=`translate(-50%,-50%) rotate(${fit.rotated?-90:0}deg) scale(${fit.scale/this.zoom})`;
-  element.dataset.rotated=String(fit.rotated);element.dataset.count=String(fit.showCount);
+  if(element.dataset.rotated!==String(fit.rotated))element.dataset.rotated=String(fit.rotated);
+  if(element.dataset.count!==String(fit.showCount))element.dataset.count=String(fit.showCount);
  }
 }
 
@@ -45,11 +46,8 @@ export function useViewportPresentation(surface:RefObject<HTMLDivElement|null>){
   const draw=()=>{
    frame=0;const zoom=store.getState().transform[2];if(zoom===lastZoom)return;lastZoom=zoom;
    const root=surface.current;if(!root)return;
-   // Avoid inherited CSS variables: they invalidate every descendant's styles on every tick.
-   for(const label of root.querySelectorAll<HTMLElement>('.bundle-count'))label.style.setProperty('--label-scale',String(1/zoom));
    const detail=zoom<.32?'far':zoom<.9?'medium':'near',small=String(zoom<.16);
    if(root.dataset.cardDetail!==detail)root.dataset.cardDetail=detail;if(root.dataset.smallScale!==small)root.dataset.smallScale=small;
-   for(const path of root.querySelectorAll<SVGElement>('.connection-canvas .active path,.connection-canvas .selected path'))path.style.setProperty('--edge-zoom',String(1/zoom));
    labels.update(zoom);const next=summaryLevel(zoom,previous);if(next!==previous){previous=next;setLevel(next);}
   };
   const unsubscribe=store.subscribe((state,old)=>{if(state.transform[2]!==old.transform[2]&&!frame)frame=requestAnimationFrame(draw);});

@@ -23,3 +23,45 @@ export function pinchViewport(gesture:PinchGesture,a:TouchPoint,b:TouchPoint):Vi
  const ratio=zoom/gesture.viewport.zoom;
  return {zoom,x:(a.x+b.x)/2-(gesture.midpoint.x-gesture.viewport.x)*ratio,y:(a.y+b.y)/2-(gesture.midpoint.y-gesture.viewport.y)*ratio};
 }
+
+/** Keep the latest camera here so a finger change can precede the next painted frame. */
+export class DelegatedPan {
+ readonly pointers=new Map<number,TouchPoint>();
+ private drag:DragGesture;
+ private pinch:PinchGesture|null=null;
+ constructor(pointerId:number,start:TouchPoint,public viewport:Viewport){
+  this.pointers.set(pointerId,start);
+  this.drag={pointerId,startX:start.x,startY:start.y,viewport,dragging:false};
+ }
+ get dragging(){return this.drag.dragging;}
+ addFinger(pointerId:number,b:TouchPoint){
+  if(this.pointers.size!==1||this.pointers.has(pointerId))return false;
+  const a=this.pointers.get(this.drag.pointerId)!;
+  this.pointers.set(pointerId,b);
+  this.pinch={viewport:this.viewport,midpoint:{x:(a.x+b.x)/2,y:(a.y+b.y)/2},distance:Math.hypot(a.x-b.x,a.y-b.y)};
+  this.drag.dragging=true;
+  return true;
+ }
+ move(pointerId:number,point:TouchPoint){
+  const previous=this.pointers.get(pointerId);
+  if(!previous||(previous.x===point.x&&previous.y===point.y))return false;
+  this.pointers.set(pointerId,point);
+  if(this.pinch){
+   const [a,b]=this.pointers.values();
+   this.viewport=pinchViewport(this.pinch,a,b);
+  }else{
+   const next=dragViewport(this.drag,point.x,point.y);
+   if(!next)return false;
+   this.viewport=next;
+  }
+  return true;
+ }
+ lift(pointerId:number){
+  if(!this.pointers.delete(pointerId))return;
+  this.pinch=null;
+  if(this.pointers.size){
+   const [[id,position]]=this.pointers;
+   this.drag={pointerId:id,startX:position.x,startY:position.y,viewport:this.viewport,dragging:true};
+  }
+ }
+}
