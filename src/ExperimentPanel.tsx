@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
+import {useLabAttempt} from './ReaderSession';
 import { RotateCcw, Square, Volume2 } from 'lucide-react';
 import {
   alleles, checkBits, decodeTransmission, eclipseAtObserver, moonRadius,
@@ -488,15 +489,14 @@ export default function ExperimentPanel(props: Props) {
 
 function Session({id, tour, settings, onChange, zh, strata}: Props) {
   const values = normalizeSettings(id, settings);
-  const [predictionIndex, predict] = useState<number|null>(null);
-  const [explored, setExplored] = useState(false);
+  const {attempt:{predictionIndex,explored},update}=useLabAttempt();
+  const predict=(predictionIndex:number|null)=>update({predictionIndex});
   const reset = () => {
-    predict(null);
-    setExplored(false);
+    update({predictionIndex:null,explored:false});
     onChange(normalizeSettings(id));
   };
   const replace = (next:number[]) => {
-    if (next.some((v,i)=>v !== values[i])) setExplored(true);
+    if (!explored && next.some((v,i)=>v !== values[i])) update({explored:true});
     onChange(next);
   };
   const t = (en:string, cn:string) => zh ? cn : en;

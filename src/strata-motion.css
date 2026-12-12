@@ -1,0 +1,128 @@
+/* The keyed screen owns entry effects. The atlas, journey and article maps
+   have a sweep of their own, so only the other screens use the shell beam. */
+.sx-shell {
+  --sx-ease:cubic-bezier(.17,.74,.23,1);
+  --sx-response:background-color .13s, color .13s, border-color .13s;
+}
+.sx-shell[data-motion=true]:is([data-screen=index],[data-screen=pillars],[data-screen=about],[data-screen=labs],[data-screen=experiment]) .sx-view::after {
+  content:""; position:absolute; z-index:2; inset:0; pointer-events:none;
+  background:linear-gradient(105deg,transparent 42%,#ffd08018 49%,#ffb02e91 49.1% 49.25%,transparent 49.4%);
+  animation:sx-beam .34s ease-out both;
+}
+@keyframes sx-beam {
+  from { transform:translateX(-85%) }
+  to { transform:translateX(85%); opacity:0 }
+}
+.sx-shell:is([data-screen=about],[data-screen=labs]) .sx-view,
+.si-list { animation:sx-in .21s var(--sx-ease) }
+.sx-alert,.sx-title,.sl-title>span,.si-field b { animation:sx-register .21s var(--sx-ease) }
+.si-directory[data-searching=true] :is(.si-detail,.si-field b,.si-bar i i) { animation:none }
+@keyframes sx-register {
+  from { transform:translateY(-5px); opacity:.35 }
+}
+
+/* Header calibration marks and the transient three-pixel rail trace. */
+.sx-ticks { position:relative; overflow:hidden }
+.sx-shell[data-motion=true] .sx-ticks::after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(100deg,transparent 38%,#ffaf2860 48%,#bd7300 48% 49%,transparent 49%);
+  animation:sx-beam .36s var(--sx-ease) both;
+}
+.sx-rail { position:relative }
+.sx-rail-trace {
+  position:absolute; top:0; left:0; width:3px; height:3px;
+  background:var(--amber); pointer-events:none; z-index:2;
+  opacity:0; transform-origin:top left;
+}
+.sx-rail button,.sx-head button,.sx-resume button { transition:var(--sx-response) }
+.sx-rail button[aria-current] svg { animation:sx-lock .26s var(--sx-ease) }
+.sx-rail .sx-dest[aria-current]::after { animation:sx-corner .24s var(--sx-ease) }
+@keyframes sx-lock {
+  from { transform:scale(.79) }
+  65% { transform:scale(1.09) }
+}
+@keyframes sx-corner { from { transform:translate(8px,8px) } }
+.sx-logo .sx-mark path,.sx-rail button svg,.sx-settings svg,.sx-find svg,.sx-tool-heading svg,.sx-field-check svg {
+  transition:transform .19s var(--sx-ease)
+}
+.sx-logo:is(:hover,:focus-visible) path:last-child { transform:translateY(-3px) }
+.sx-rail button:not([aria-current]):is(:hover,:focus-visible) svg { transform:translateY(-2px) }
+.sx-find:is(:hover,:focus-visible) svg { transform:scale(1.15) }
+.sx-settings:is(:hover,:focus-visible) svg { transform:rotate(-12deg) }
+.sx-tool-heading button:is(:hover,:focus-visible) svg { transform:rotate(90deg) }
+
+/* Restrict repeated feedback to the affected control while filtering. */
+.sx-shell :is(.sx-results,.sx-pref,.sx-era,.sx-apply,.si-controls,.si-buttons,.sd-mode,.sd-rail nav,.sl-tools,.sl-next) button,
+.sx-shell :is(.si-row,.sd-run,.sx-field-check label,.sl-space .science-lab button) { transition:var(--sx-response) }
+.sx-shell :is(.sx-query,.si-controls label) { position:relative }
+.sx-shell :is(.sx-query,.si-controls label)::after {
+  content:""; position:absolute; inset:auto 0 -1px; height:2px; pointer-events:none;
+  background:var(--amber); transform:scaleX(0); transform-origin:left;
+  transition:transform .2s var(--sx-ease);
+}
+.sx-shell :is(.sx-query,.si-controls label):focus-within::after { transform:scaleX(1) }
+.sx-era button[aria-pressed=true] i { animation:sx-era-mark .21s var(--sx-ease) }
+@keyframes sx-era-mark { from { transform:rotate(0) scale(.6) } }
+.sx-field-check[open]>label { animation:sx-in .16s var(--sx-ease) }
+.sx-field-check summary:has(input:checked) { box-shadow:inset 0 -2px var(--amber) }
+.sx-apply [aria-live]>span,.si-heading b { position:relative }
+.sx-shell[data-motion=true] :is(.sx-apply [aria-live]>span,.si-heading b)::after {
+  content:""; position:absolute; inset:auto 0 -2px; height:2px; background:currentColor;
+  pointer-events:none; animation:sx-count .25s var(--sx-ease) both;
+}
+@keyframes sx-count {
+  from { transform-origin:left; transform:scaleX(.03) }
+  65% { transform:scaleX(1); opacity:.9 }
+  to { opacity:0 }
+}
+
+/* Keep row sizes and keyboard focus stable as connectors and arrows move. */
+.sx-shell :is(.si-row,.si-related,.si-example,.sl-name,.sl-next button,.sd-sources>a,.sx-results button,.sx-pref button)>svg:last-child,
+.si-example b svg { transition:transform .18s var(--sx-ease) }
+.sx-shell :is(.si-related,.sl-next button,.sd-sources>a,.sx-pref button):is(:hover,:focus-visible)>svg:last-child,
+.sl-tile:is(:hover,:focus-visible) .sl-name svg,
+.si-example:is(:hover,:focus-visible) b svg { transform:translate(3px,-3px) }
+.sx-results button[aria-selected=true]>svg { transform:translateX(5px) }
+@media(min-width:760px){
+  .si-row:is(:hover,:focus-visible,[aria-pressed=true])>svg:last-child { transform:translate(3px,-3px) }
+}
+.sd-rail nav button svg { transform:translateX(-7px); transition:opacity .15s, transform .22s var(--sx-ease) }
+.sd-rail nav button[aria-current] svg { transform:translateX(0) }
+.sd-links h3::before { animation:sx-era-mark .27s var(--sx-ease) }
+.si-legend span i,.sl-head::before { transform-origin:left; animation:si-grow .3s var(--sx-ease) backwards }
+.si-legend span:nth-child(2) i { animation-delay:.06s }
+.si-legend span:nth-child(3) i { animation-delay:.12s }
+.si-example { transition:background-color .18s }
+.si-guide .si-example:is(:hover,:focus-visible) { background:#ffffff19 }
+.si-example:is(:hover,:focus-visible)>svg { animation:sx-point .39s var(--sx-ease) }
+@keyframes sx-point { 50% { transform:translateX(6px) } }
+
+/* A glint on primary actions, with no movement of their labels or hit areas. */
+.sx-shell :is(.sx-apply button:last-child,.si-buttons button:first-child,.sd-run,.sl-share) {
+  position:relative; overflow:hidden;
+}
+.sx-shell[data-motion=true] :is(.sx-apply button:last-child,.si-buttons button:first-child,.sd-run,.sl-share)::after,
+.sx-shell[data-motion=true] .sl-figure::before {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(112deg,transparent 29%,#ffffff42 48%,#ffffff66 48% 49%,transparent 50%);
+  transform:translateX(-90%);
+}
+.sx-shell :is(.sx-apply button:last-child,.si-buttons button:first-child,.sd-run,.sl-share):is(:hover,:focus-visible)::after,
+.sl-tile:is(:hover,:focus-visible) .sl-figure::before { animation:sx-beam .36s ease-out }
+
+/* Animate the instrument frame while readings and controls update in place. */
+.sl-tile:is(:hover,:focus-visible) .sl-figure::after { transform:translate(-3px,-3px); border-color:var(--amber) }
+.sl-figure::after { transition:transform .2s var(--sx-ease),border-color .16s }
+.sl-space .lab-metrics,.sl-space .sl-control-head { position:relative }
+.sl-space .lab-metrics::before,.sl-space .sl-control-head::after {
+  content:""; position:absolute; height:2px; pointer-events:none; background:var(--amber);
+  left:0; right:0; top:0; transform-origin:left; transform:scaleX(0);
+  transition:transform .24s var(--sx-ease);
+}
+.sl-space .sl-control-head::after { top:auto; bottom:-1px }
+.sl-space .lab-grid:has(.lab-inputs :is(:active,:focus-visible)) .lab-metrics::before,
+.sl-space .lab-inputs:focus-within .sl-control-head::after { transform:scaleX(1) }
+.sl-space .lab-slider b { font-variant-numeric:tabular-nums }
+.sl-space .sl-control-head svg { transition:transform .24s var(--sx-ease) }
+.sl-space .sl-control-head button:is(:hover,:focus-visible) svg { transform:rotate(-50deg) }
+.sl-space .lab-inputs button:enabled:active { background:var(--amber); color:var(--ink) }

@@ -3,11 +3,13 @@ import {ArrowLeft, ArrowUpRight, ChevronDown, Columns3, CornerDownRight, Externa
 import {atlas as englishAtlas} from './data/atlas';
 import {Expression} from './Expression';
 import {LearningGuidePanel} from './LearningGuidePanel';
+import {useArticlePosition} from './readingPosition';
 import {learningGuides} from './learning';
 import {useLocale} from './i18n/LocaleProvider';
 import {englishConceptTitle} from './i18n/content';
 import {experimentAt, experiments} from './journeys';
-import {fields, frame, makeGeography} from './strataMap';
+import {fields, frame, geography} from './strataMap';
+import {FieldEmblem} from './FieldEmblem';
 import {terrain} from './strataTerrain';
 import type {ExperimentId} from './experiments';
 import type {Concept, Relationship, Representation} from './types';
@@ -23,7 +25,6 @@ interface Props {
 }
 
 const sources = new Map(englishAtlas.sources.map(s => [s.id, s]));
-const geography = makeGeography(englishAtlas.concepts);
 const number = (n: number) => String(n).padStart(2, '0');
 
 function References({ids}: {ids: string[]}) {
@@ -47,28 +48,37 @@ function Formula({value}: {value: Representation}) {
 
 // Project the whole atlas here, so a change of subject moves the pin without
 // moving the fields beneath it. The full map handles individual connections.
+const plotWidth=360,plotHeight=240;
 function Locator({idea, locate}: {idea: Concept; locate: () => void}) {
   const {locale, disciplines} = useLocale();
   const canvas = useRef<HTMLCanvasElement>(null);
-  const {regions, project} = frame(fields, 360, 208, idea.discipline);
+  const {regions, project} = frame(fields, plotWidth, plotHeight, idea.discipline);
   const {x, y} = project(geography.points.get(idea.id)!);
+  const cross=`M${x} 0V${plotHeight}M0 ${y}H${plotWidth}`;
   useLayoutEffect(() => {
-    terrain(canvas.current!, 360, 208, regions);
+    terrain(canvas.current!, plotWidth, plotHeight, regions);
   }, [idea.discipline]);
   return <button className="sd-locator" onClick={locate}>
-    <span className="sd-plot" aria-hidden="true">
+    <span className="sd-plot" style={{aspectRatio:plotWidth/plotHeight}} aria-hidden="true">
       <canvas ref={canvas}/>
-      <svg viewBox="0 0 360 208">
-        <path d={`M${x} 0V208M0 ${y}H360`} fill="none" stroke="#171b1e" strokeWidth="3"/>
-        <path d={`M${x} 0V208M0 ${y}H360`} fill="none" stroke="#ffb02e" strokeWidth="1.6"/>
+      <i className="sj-sweep"/>
+      <svg viewBox={`0 0 ${plotWidth} ${plotHeight}`}>
+        <path d={cross} fill="none" stroke="#171b1e" strokeWidth="2.6"/>
+        <path d={cross} fill="none" stroke="#ffb02e" strokeWidth="1.6" strokeDasharray="5 3"/>
+        {regions.filter(r=>!r.here).map(r=>
+          <g key={r.id} transform={`translate(${r.x*plotWidth/100-13} ${r.y*plotHeight/100-13})`} fontSize={26} color="#152329">
+            <FieldEmblem field={r.id}/>
+          </g>)}
         <g transform={`translate(${x},${y})`}>
-          <circle r="16" stroke="#171b1e" fill="#f6f5f0" strokeWidth="1.4"/>
-          <path d="M0 -11 11 0 0 11 -11 0Z" stroke="#171b1e" fill="#ffb02e" strokeWidth="3"/>
+          <g className="sd-locator-target">
+            <circle r="11" stroke="#171b1e" fill="#f6f5f0" strokeWidth="1.6"/>
+            <path d="M0 -8 8 0 0 8 -8 0Z" stroke="#171b1e" fill="#ffb02e" strokeWidth="2.5"/>
+          </g>
         </g>
       </svg>
     </span>
     <span><LocateFixed size={18}/>{locale === 'zh-CN' ? '在地图上查看' : 'Locate on map'}<ArrowUpRight size={18}/></span>
-    <small>{number(fields.indexOf(idea.discipline) + 1)} / {disciplines[idea.discipline].label}</small>
+    <small><FieldEmblem field={idea.discipline}/>{number(fields.indexOf(idea.discipline) + 1)} / {disciplines[idea.discipline].label}</small>
   </button>;
 }
 
@@ -120,6 +130,7 @@ function Dossier({state, change, back, showMap, openLab}: Props) {
   ];
   const [section, setSection] = useState('idea');
   const scroll = useRef<HTMLDivElement>(null);
+  useArticlePosition(scroll, 'strata', c.id);
   function jump(id: string) {
     const entry = scroll.current?.querySelector<HTMLElement>('[data-entry="' + id + '"]');
     if (!entry) return;

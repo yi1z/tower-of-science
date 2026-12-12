@@ -1,5 +1,5 @@
 import {useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
-import {ArrowLeft,ArrowUpRight,Check,CircleHelp,Link2,Search,Settings2,X} from 'lucide-react';
+import {ArrowLeftRight,ArrowUpRight,Check,CircleHelp,Link2,Search,Settings2,X} from 'lucide-react';
 import {useLocale} from './i18n/LocaleProvider';
 import {isComposing,savePreferredLocale} from './i18n/language';
 import {filterGraph} from './graph';
@@ -13,6 +13,7 @@ import {StrataArticle} from './StrataArticle';
 import {StrataLabs,StrataInstrument} from './StrataLabs';
 import {Directory,FieldGuide} from './StrataDirectory';
 import {Tools,type Panel,filterCount} from './StrataTools';
+import './strata-motion.css';
 
 const rail=['map','library','index','pillars','labs'] as const;
 type RailItem=typeof rail[number];
@@ -46,7 +47,35 @@ function useMotion(){
  }
  return {motion:!paused&&!system,system,toggle};
 }
-export default function StrataShell({state:raw,change}:{state:ViewState;change:Change}){
+
+// The same rail runs across the bottom on phones and down the left on desktop.
+// Trace the actual distance between the two selections, including the guide.
+function useRailTrace(active:Destination,motion:boolean){
+ const trace=useRef<HTMLSpanElement>(null);
+ const previous=useRef<HTMLButtonElement|null>(null);
+ useLayoutEffect(()=>{
+  const line=trace.current!,nav=line.parentElement!;
+  const from=previous.current;
+  const to=nav.querySelector<HTMLButtonElement>('[aria-current]');
+  previous.current=to;
+  if(!motion||!from?.offsetWidth||!to?.offsetWidth||from===to||!line.animate)return;
+  const row=from.offsetLeft!==to.offsetLeft;
+  const center=(b:HTMLElement)=>row?b.offsetLeft+b.offsetWidth/2:b.offsetTop+b.offsetHeight/2;
+  const start=center(from),distance=center(to)-start;
+  const length=Math.abs(distance);
+  const transform=(at:number,scale:number)=>row?
+   `translateX(${at}px) scaleX(${scale})`:`translateY(${at}px) scaleY(${scale})`;
+  const animation=line.animate([
+   {transform:transform(start,0),opacity:1},
+   {transform:transform(start,distance/3),opacity:1,offset:.45},
+   {transform:transform(start+distance,0),opacity:0}
+  ],{duration:Math.min(320,170+length*.25),easing:'cubic-bezier(.2,.6,.45,1)'});
+  return ()=>animation.cancel();
+ },[active,motion]);
+ return trace;
+}
+
+export default function StrataShell({state:raw,change,switchView}:{state:ViewState;change:Change;switchView:(patch:Partial<ViewState>)=>void}){
  const {locale,atlas,index,msg}=useLocale(),zh=locale==='zh-CN';
  const [panel,setPanel]=useState<Panel>();
  const [notice,setNotice]=useState('');
@@ -66,9 +95,9 @@ export default function StrataShell({state:raw,change}:{state:ViewState;change:C
   {map:'Knowledge map',library:'Journeys',story:'Journey',index:'Concept index',pillars:'Pillars',labs:'Laboratory',experiment:'Experiment',article:'Concept file',about:'Field guide'};
  const labels=zh?['地图','旅程','索引','支柱','实验室']:['Map','Journeys','Index','Pillars','Labs'];
  const active=screen==='story'?'library':screen==='experiment'?'labs':screen==='article'?destination({...state,article:''}):screen;
+ const railTrace=useRailTrace(active,motion.motion);
  const main=useRef<HTMLElement>(null);
  const positions=useRef(new Map<string,number[]>());
- const [directorySearch,setDirectorySearch]=useState({index:'',pillars:''});
  useLayoutEffect(()=>{
   const elements=Array.from(main.current!.querySelectorAll<HTMLElement>('[data-sx-scroll]'));
   const stored=positions.current.get(key);
@@ -111,10 +140,14 @@ export default function StrataShell({state:raw,change}:{state:ViewState;change:C
  const back=()=>change(returnToParent(state,tour));
  const openLab=(id:ExperimentId,fromTour?:string)=>change(lab(state,id,atlas.tours,fromTour));
  const actions={state,change,back,showMap,start,openLab};
- const toTower=()=>change(tower(state,tour));
+ const toTower=()=>switchView(tower(state,tour));
  function visit(id:RailItem|'about'){
   setPanel(undefined);
-  if(id==='library')change({...section(''),library:true});
+  if(id==='library'){
+   // Opening the library while exploring must not reactivate a paused story.
+   const parent=state.screen==='labs'?(state.tour?'map':''):state.screen;
+   change({...section(parent),library:true});
+  }
   else change(section(id));
  }
  async function share(){
@@ -130,19 +163,20 @@ export default function StrataShell({state:raw,change}:{state:ViewState;change:C
   <a className="sx-skip" href="#main-content" onClick={e=>{e.preventDefault();main.current?.focus()}}>{msg('Skip to atlas')}</a>
   <header className="sx-head">
    <button className="sx-logo" onClick={()=>visit('map')} aria-label={names.map}><Mark/><b>STRATA</b></button>
-   <div className="sx-title"><span aria-hidden="true"/>{names[screen]}</div>
-   <div className="sx-ticks"/>
+   <div className="sx-title" key={screen}><span aria-hidden="true"/>{names[screen]}</div>
+   <div className="sx-ticks" key={'ticks-'+screen}/>
    <button className="sx-find" onClick={()=>setPanel('search')} aria-label={msg('Search concepts or contributors')}><Search size={17}/><span>{zh?'搜索概念或人物':'Find an idea or a person'}</span><kbd>Ctrl K</kbd></button>
    {screen!=='experiment'&&<button className="sx-share" aria-label={msg('Copy link to current view')} title={msg('Copy link to current view')} onClick={share}>{copied?<Check size={19}/>:<Link2 size={20}/>}</button>}
    <button className="sx-language" aria-label="Language / 语言" title={zh?'English':'简体中文'} onClick={language}>{zh?'EN':'中文'}</button>
    <button className="sx-settings" aria-label={zh?'设置和帮助':'Settings and help'} title={zh?'设置和帮助':'Settings and help'} onClick={()=>setPanel('settings')}><Settings2 size={21}/></button>
   </header>
   <nav className="sx-rail" aria-label={msg('Atlas navigation')}>
+   <span className="sx-rail-trace" ref={railTrace} aria-hidden="true"/>
    {rail.map((id,i)=><button key={id} className="sx-dest" aria-current={active===id||active==='story'&&id==='library'?'page':undefined}
     onClick={()=>visit(id)}><Glyph id={id}/><span>{labels[i]}</span></button>)}
    <div className="sx-spacer"/>
    <button className="sx-help" onClick={()=>visit('about')} aria-current={screen==='about'?'page':undefined} title={names.about}><CircleHelp size={21}/>{zh?'指南':'Guide'}</button>
-   <button className="sx-tower" onClick={toTower} aria-label={msg('Tower view')} title={msg('Tower view')}><ArrowLeft size={20}/>{msg('Tower')}</button>
+   <button className="sx-tower" onClick={toTower} aria-label={zh?'切换到科学之塔':'Switch to Tower'} title={zh?'切换到科学之塔':'Switch to Tower'}><ArrowLeftRight size={20}/>{msg('Tower')}</button>
   </nav>
   <main className="sx-body" ref={main} id="main-content" tabIndex={-1} aria-label={names[screen]}
    onScrollCapture={e=>{
@@ -161,7 +195,8 @@ export default function StrataShell({state:raw,change}:{state:ViewState;change:C
      screen==='article'?<StrataArticle {...actions}/>:screen==='labs'?<StrataLabs {...actions}/>:
      screen==='experiment'?<StrataInstrument {...actions}/>:screen==='about'?<FieldGuide back={back} showMap={showMap}/>:
      <Directory {...actions} matching={filtered.matching} filters={filters} clear={clear} pillars={screen==='pillars'}
-      query={directorySearch[screen]} search={value=>setDirectorySearch({...directorySearch,[screen]:value})}/>}
+      query={screen==='pillars'?state.pillarSearch:state.indexSearch}
+      search={value=>change(screen==='pillars'?{pillarSearch:value}:{indexSearch:value},true)}/>}
    </div>
   </main>
   {(notice||copied||manual)&&<div role="status" className="sx-alert">

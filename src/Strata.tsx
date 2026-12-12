@@ -1,29 +1,44 @@
+import {useLayoutEffect,useMemo,useRef,useState} from 'react';
+import {ArrowLeft,ArrowUpRight,Globe2,Minus,Plus,Scan,SlidersHorizontal,Move} from 'lucide-react';
 import {Credits} from './Credits';
-import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
-import {ArrowLeft,ArrowRight,ArrowUpRight,BookOpen,ChevronDown,FlaskConical,Globe2,SlidersHorizontal,LocateFixed,X} from 'lucide-react';
 import {useLocale} from './i18n/LocaleProvider';
-import {atlas} from './data/atlas';
-import type {ViewState} from './state';
+import {defaultState,type ViewState} from './state';
 import type {Concept,Relationship,Discipline} from './types';
-import {experimentAt} from './journeys';
-import {startExperiment} from './JourneyLibrary';
-import {fields,makeGeography,frame,closeUp,connectedArea,placeLabel,type Box,type XY} from './strataMap';
-import {terrain} from './strataTerrain';
+import {fields,geography as geo,connectedArea,placeLabel,type Box} from './strataMap';
+import {FieldEmblem} from './FieldEmblem';
+import {StrataReadout} from './StrataReadout';
+import {destinations,groupCrossings,routeGeometry,sharedEndpoint} from './strataRoutes';
+import {address,around,cameraTarget,edgeIndicator,fieldCenter,onScreen,pinLabel,placePins,routeLabelWidth,screen,site} from './strataAtlas';
+import {useStageSize,useAtlasCamera} from './useAtlasCamera';
+import {useAtlasTerrain} from './useAtlasTerrain';
 import './strata.css';
 
-const geo=makeGeography(atlas.concepts);
 const short:Record<string,string>={'geometric-optics':'Ray optics','microscope':'Microscope',telescope:'Telescope',spectroscopy:'Spectroscopy',
+ 'probability':'Probability','heliocentrism':'Heliocentrism','electromagnetic-waves':'EM waves','electromagnetism':'Electromagnetism',
  'period-luminosity':'Cepheid distances','gravitational-lensing':'Light bending','astronomical-photography':'Sky photos','galaxy-classification':'Galaxy shapes'};
 const label=(c:Concept,zh:boolean)=>!zh&&short[c.id]||c.title;
 const compactField:Partial<Record<Discipline,string>>={
- materials:'Materials',earth:'Earth',methods:'Methods',society:'Society',biology:'Life'
+ materials:'Materials',earth:'Earth',methods:'Methods',society:'Society'
 };
-const percent=(x:number)=>x+'%';
-function connection(a:XY,b:XY,offset:number,space:number){
- const dx=b.x-a.x,dy=b.y-a.y,dist=Math.hypot(dx,dy)||1;
- const start=Math.min(offset,dist*.2),end=Math.min(space,dist*.25);
- const tx=b.x-dx*end/dist,ty=b.y-dy*end/dist;
- return 'M '+(a.x+dx*start/dist)+' '+(a.y+dy*start/dist)+' L '+tx+' '+ty;
+const compactChinese:Partial<Record<Discipline,string>>={
+ earth:'地球',materials:'材料',methods:'方法',society:'社会'
+};
+const tinyField:Partial<Record<Discipline,string>>={
+ mathematics:'Math',biology:'Life',chemistry:'Chem.',astronomy:'Astro.',engineering:'Eng.',
+ computing:'Comp.',medicine:'Med.',materials:'Mater.',physics:'Phys.'
+};
+const number=(d:Discipline)=>String(fields.indexOf(d)+1).padStart(2,'0');
+const emptyLinks:Relationship[]=[];
+const noGroups=new Map<Discipline,Relationship[]>();
+function textRows(text:string,context:CanvasRenderingContext2D,width:number,zh:boolean){
+ const pieces=zh?[...text]:text.split(' ');
+ let line='',rows=1;
+ for(const word of pieces){
+  const next=line&&!zh?line+' '+word:line+word;
+  if(line&&context.measureText(next).width>width){rows++;line=word}
+  else line=next;
+ }
+ return rows;
 }
 interface Props{
  state:ViewState;change:(patch:Partial<ViewState>,replace?:boolean)=>void;
@@ -31,226 +46,305 @@ interface Props{
  visible:Set<string>;matching:Set<string>;edges:Relationship[];select:(id:string)=>void
 }
 export default function Strata({state,change,motion,filters,count,visible,matching,edges,select}:Props){
- const {index,atlas,locale,disciplines,branches,groupLabel,relations,evidenceLabel,msg}=useLocale();
- const zh=locale==='zh-CN',current=index.byId.get(state.concept),network=state.network==='network';
- const [browse,setBrowse]=useState<{field?:Discipline;branch?:string}|null>(null);
- const [edgeId,setEdgeId]=useState('');
- const [inspect,setInspect]=useState(false);
- const [readingLink,setReadingLink]=useState(false);
- const [group,setGroup]=useState<Discipline>();
- const [size,setSize]=useState({x:0,y:0});
+ const {index,edgeIndex,atlas,locale,disciplines,branches,groupLabel,msg}=useLocale();
+ const zh=locale==='zh-CN',network=state.network==='network';
  const surface=useRef<HTMLDivElement>(null),canvas=useRef<HTMLCanvasElement>(null);
- const drawer=useRef<HTMLDivElement>(null);
- const idea=browse?undefined:current;
- const field=browse?.field;
- const branch=browse?.branch;
- const active=idea?.discipline??field;
- const model=idea&&experimentAt(idea.id);
- useEffect(()=>{
-  if(!inspect)return;
-  const previous=document.activeElement;
-  drawer.current?.querySelector('button')?.focus({preventScroll:true});
-  const close=(event:KeyboardEvent)=>{if(event.key==='Escape'&&!document.querySelector('dialog[open]'))setInspect(false)};
-  window.addEventListener('keydown',close);
-  return ()=>{
-   window.removeEventListener('keydown',close);
-   if(previous instanceof HTMLElement&&previous.isConnected)previous.focus({preventScroll:true});
-  };
- },[inspect]);
- useLayoutEffect(()=>{
-  const el=surface.current!;
-  const measure=()=>setSize(s=>s.x===el.clientWidth&&s.y===el.clientHeight?s:{x:el.clientWidth,y:el.clientHeight});
-  const observer=new ResizeObserver(measure);observer.observe(el);measure();return ()=>observer.disconnect();
- },[]);
- useLayoutEffect(()=>{setBrowse(null);setInspect(false);setReadingLink(false);setGroup(undefined)},[state.concept,state.step,state.tour,state.era,state.branches,state.disciplines,state.standing,state.relations]);
- const area=useMemo(()=>idea?connectedArea(idea,edges,index.byId):null,[idea,edges,index]);
+ const size=useStageSize(surface);
+ const [preview,setPreview]=useState('');
+ const [framing,setFraming]=useState<'auto'|'fit'|'focus'>('auto');
+ const [showAll,setShowAll]=useState(false);
+ const selection=useMemo(()=>state.selectedLinks.map(id=>edgeIndex.get(id)).filter((e):e is Relationship=>!!e),[state.selectedLinks,edgeIndex]);
+ const origin=sharedEndpoint(selection,state.concept);
+ const multi=selection.length>0&&!origin;
+ const bundle=selection.length>1;
+ const idea=index.byId.get(origin||selection[0]?.source);
+ const field=idea?undefined:state.mapField||undefined;
+ const branch=field&&state.mapBranch||undefined;
+ const active=multi?undefined:idea?.discipline??field;
+ const overview=!idea&&!field;
+ const area=useMemo(()=>{
+  if(!idea)return null;
+  if(multi){
+   const adjacent=new Set(selection.flatMap(e=>[e.source,e.target]));
+   const territories=new Set([...adjacent].map(id=>index.byId.get(id)!.discipline));
+   return {direct:selection,adjacent,territories,context:selection};
+  }
+  const extra=selection.filter(e=>!edges.includes(e));
+  return connectedArea(idea,extra.length?[...edges,...extra]:edges,index.byId);
+ },[idea,multi,selection,edges,index]);
  const direct=useMemo(()=>[...area?.direct??[]].sort((a,b)=>Number(b.source===idea?.id)-Number(a.source===idea?.id)),[area,idea]);
- const link=direct.find(e=>e.id===edgeId)??direct[0];
- const other=(e:Relationship)=>index.byId.get(e.source===idea?.id?e.target:e.source)!;
- const focus=link?other(link):undefined;
- const groups=useMemo(()=>{
-  const counts=new Map<Discipline,Relationship[]>();
-  for(const e of direct){
-   const d=other(e).discipline;
-   if(!counts.has(d))counts.set(d,[]);
-   counts.get(d)!.push(e);
-  }
-  return counts;
- },[direct,index,idea]);
- // Use a representative route and an exact count for each crowded destination.
- // The inspector always has the complete list, in both connection modes.
- const crowded=direct.length>(size.x<650?6:10);
+ const groups=useMemo(()=>idea&&!multi?destinations(idea,direct,index.byId):noGroups,[direct,index,idea,multi]);
+ const cue=[state.mapField,state.mapBranch,state.concept,state.selectedLinks.join(',')].join('/');
+ useLayoutEffect(()=>{setPreview('');setFraming('auto');setShowAll(false)},[cue]);
+ const fitted=framing==='fit';
+ const inspecting=!!selection.length&&framing==='auto';
+ const grouped=fitted&&!showAll&&!multi&&!!direct.length;
  const mapped=useMemo(()=>{
-  const routes=crowded?[...groups.values()].map(g=>g.includes(link)?link:g[0]):direct;
-  const anchors=new Set(routes.flatMap(e=>[e.source,e.target]));
-  const nearby=area?.context.filter(e=>!area.direct.includes(e)&&(anchors.has(e.source)||anchors.has(e.target)))??[];
-  const quiet=network?nearby.slice(0,crowded?3:5):[];
-  return {routes,quiet};
- },[area,groups,link,crowded,direct,network]);
- const bounds=useMemo(()=>frame(field?[field]:area?[...area.territories]:fields,Math.max(1,size.x),Math.max(1,size.y),active),[area,field,active,size]);
- const groundKey=JSON.stringify(bounds.regions);
- useLayoutEffect(()=>{
-  if(size.x&&size.y&&canvas.current)terrain(canvas.current,size.x,size.y,bounds.regions);
- },[size,groundKey]);
- const project=useMemo(()=>branch?closeUp(atlas.concepts.filter(c=>c.branchId===branch).map(c=>geo.points.get(c.id)!),size.x,size.y):bounds.project,[bounds,branch,size,atlas]);
- const point=(id:string)=>project(geo.points.get(id)!);
- const compact=size.x/bounds.across<195||size.y/bounds.down<165;
- const sideLabels=bounds.across===1&&bounds.down>1;
- const fieldX=(x:number)=>sideLabels?17:x;
- const pins=useMemo(()=>{
-  if(!size.x||!size.y||(!idea&&!branch))return [];
-  const ids=new Set<string>();
-  if(idea&&area){
-   ids.add(idea.id); if(focus)ids.add(focus.id);
-   for(const e of [...mapped.routes,...mapped.quiet]){ids.add(e.source);ids.add(e.target)}
-  }else{
-   for(const c of atlas.concepts)if(c.branchId===branch&&visible.has(c.id))ids.add(c.id);
-  }
-  const entries=Array.from(ids,id=>({c:index.byId.get(id)!,p:point(id)}));
-  const blocked:Box[]=entries.map(({p,c})=>{
-   const radius=c===idea?21:8;
-   return {x:p.x-radius,y:p.y-radius,width:radius*2,height:radius*2};
-  });
-  for(const r of bounds.regions){
-   const width=Math.min(sideLabels?96:140,size.x/bounds.across*.90);
-   blocked.push({x:fieldX(r.x)*size.x/100-width/2,y:r.y*size.y/100-size.y/bounds.down*.37-12,width,height:25});
-  }
-  const measure=document.createElement('canvas').getContext('2d')!;
-  const small=window.innerWidth<760;
-  measure.font='750 '+(small?11:13)+'px "DM Sans Variable", sans-serif';
-  return entries.map(({c,p})=>{
-   const chosen=c===idea,near=chosen||area?.adjacent.has(c.id)||!!branch;
-   const text=label(c,zh),w=Math.min(size.x*.41,compact?115:147,Math.max(46,Math.ceil(measure.measureText(text).width)+(chosen?16:12)));
-   const titleHeight=measure.measureText(text).width>w-12?32:18;
-   const below=p.y>size.y*.48&&p.y<size.y-65;
-   const dated=!compact||chosen&&size.y>285;
-   const full=dated&&placeLabel(p,w,titleHeight+16+(chosen?9:0),size,blocked,below,chosen);
-   const box=full||placeLabel(p,w,titleHeight+(chosen?10:0),size,blocked,below,chosen);
-   return {c,p,text,box,chosen,near,dated:!!full};
-  });
- },[size,bounds,idea,area,focus,index,zh,branch,atlas,visible,mapped]);
- const concepts=useMemo(()=>atlas.concepts.filter(c=>visible.has(c.id)&&(!field||c.discipline===field)&&(!branch||c.branchId===branch)).sort((a,b)=>a.date.year-b.date.year),[field,branch,atlas,visible]);
+  if(grouped)return {crowded:true,individual:emptyLinks,rails:groups,quiet:emptyLinks};
+  if(inspecting)return {crowded:false,individual:selection,rails:noGroups,quiet:emptyLinks};
+  const plan=idea&&!multi?groupCrossings(idea.discipline,groups,selection,size,showAll)
+   :{crowded:false,individual:multi?selection:emptyLinks,rails:noGroups};
+  const anchors=new Set(plan.individual.flatMap(e=>[e.source,e.target]));
+  const quiet=network?area?.context.filter(e=>!area.direct.includes(e)&&
+   !plan.rails.has(index.byId.get(e.source)!.discipline)&&!plan.rails.has(index.byId.get(e.target)!.discipline)&&
+   (anchors.has(e.source)||anchors.has(e.target))).slice(0,plan.crowded?3:5)??[]:[];
+  return {...plan,quiet};
+ },[area,groups,selection,network,size,showAll,idea,multi,index,grouped,inspecting]);
+ const link=bundle?undefined:selection[0]??direct[0];
+ const focus=link&&index.byId.get(link.source===idea?.id?link.target:link.source);
+ const concepts=useMemo(()=>atlas.concepts.filter(c=>visible.has(c.id)&&(!field||c.discipline===field)&&(!branch||c.branchId===branch))
+  .sort((a,b)=>a.date.year-b.date.year),[field,branch,atlas,visible]);
+ const target=useMemo(()=>cameraTarget(size,field,branch,idea?.id,
+  inspecting||multi?selection.flatMap(e=>[e.source,e.target]):[],
+  fitted&&area?[...area.territories]:[]),[size,field,branch,idea,selection,area,inspecting,fitted,multi]);
+ const {view,scale,zoom,reset}=useAtlasCamera(surface,size,target,cue+'/'+framing,motion);
+ useAtlasTerrain(canvas,view,active);
  const connecting=useMemo(()=>{
-  if(area)return [...mapped.quiet,...mapped.routes.filter(e=>e!==link),...link?[link]:[]];
-  if(branch&&network){
+  if(area){
+   const chosen=selection.length?selection:link?[link]:[];
+   return [...mapped.quiet,...mapped.individual.filter(e=>!chosen.includes(e)),...mapped.individual.filter(e=>chosen.includes(e))];
+  }
+  if(field&&network){
    const ids=new Set(concepts.map(c=>c.id));
    return edges.filter(e=>ids.has(e.source)&&ids.has(e.target));
   }
   return [];
- },[area,network,mapped,link,branch,concepts,edges]);
+ },[area,network,mapped,link,selection,field,concepts,edges]);
+
  function open(id:string){
-  if(id===idea?.id){change({article:id});return}
-  const joined=direct.find(e=>e.source===id||e.target===id);
-  setEdgeId(joined?.id??'');setBrowse(null);select(id);
+  if(!multi&&id===idea?.id){change({article:id});return}
+  select(id);
  }
  function pick(e:Relationship){
-  setReadingLink(true);
-  if(!direct.includes(e))open(e.target);
-  else if(e===link){setGroup(undefined);setInspect(true)}
-  else setEdgeId(e.id);
+  const concept=idea&&(e.source===idea.id||e.target===idea.id)?idea.id:e.source;
+  if(selection.length===1&&selection[0]===e&&framing==='auto')reset();
+  setFraming('auto');
+  change({concept,screen:'map',selectedLinks:[e.id]});
  }
- const cycle=(d:number)=>setEdgeId(direct[(direct.indexOf(link)+d+direct.length)%direct.length].id);
- const home=()=>{setInspect(false);setBrowse({})};
+ function pickGroup(rows:Relationship[]){
+  if(rows.length===1){pick(rows[0]);return}
+  setFraming('auto');
+  change({selectedLinks:rows.map(e=>e.id)});
+ }
+ function browse(d:Discipline|'',b=''){
+  change({concept:'',screen:'map',mapField:d,mapBranch:b,selectedLinks:[]});
+ }
+ const toggleFit=()=>{setFraming(fitted?'focus':'fit');setShowAll(false)};
+ const home=()=>browse('');
  const named=(id:Discipline)=>disciplines[id].label;
+ const mapLabel=multi?(zh?'所选连接':'Selected connections'):branch?groupLabel(branch):field?named(field):idea?named(idea.discipline)+' / '+groupLabel(idea.branchId):zh?'所有学科':'All fields';
+ const countShown=field?concepts.length:matching.size;
+ const fieldPreview=field&&!branch;
+ const browseBranch=(id:string)=>{if(field)browse(field,id)};
+ // Mirror the directory on the map. Keyboard focus and pointer hover reveal
+ // the same paths without changing the selected idea or the share URL.
+ const previewEvents=(id:string)=>{
+  const show=()=>setPreview(id),clear=()=>setPreview('');
+  return {onMouseEnter:show,onMouseLeave:clear,onFocus:show,onBlur:clear};
+ };
+ const matchesPreview=(id:string)=>branch?preview===id:preview===index.byId.get(id)?.branchId;
 
- const showEdge=!!link&&!!focus&&!!idea;
- const mapLabel=branch?groupLabel(branch):field?named(field):idea?named(idea.discipline)+' / '+groupLabel(idea.branchId):zh?'所有学科':'All fields';
- const path=(e:Relationship)=>connection(point(e.source),point(e.target),e.source===idea?.id?21:9,e.target===idea?.id?22:10);
- return <div className="strata" data-motion={motion}>
+ const center=(id:Discipline)=>screen(view,site(fieldCenter(id)));
+ const fieldCounts=useMemo(()=>{
+  const counts=new Map<Discipline,number>();
+  for(const c of concepts)counts.set(c.discipline,(counts.get(c.discipline)??0)+1);
+  return counts;
+ },[concepts]);
+ const tiny=size.x<510||size.y<240;
+ const coords=useMemo(()=>{
+  const ids=new Set<string>();
+  if(idea&&!grouped){
+   ids.add(idea.id);
+   if(focus&&!mapped.rails.has(focus.discipline))ids.add(focus.id);
+   for(const e of [...selection,...connecting]){
+    ids.add(e.source);ids.add(e.target);
+   }
+  }
+  if(field)for(const c of concepts)ids.add(c.id);
+  const anchors=new Map([...ids].map(id=>[id,screen(view,address(id))]));
+  return fieldPreview?anchors:placePins(anchors,size,inspecting&&!bundle);
+ },[idea,field,branch,concepts,focus,selection,connecting,view,grouped,inspecting,bundle,size,fieldPreview]);
+ const point=(id:string)=>coords.get(id)!;
+ const measure=useMemo(()=>{
+  const ctx=document.createElement('canvas').getContext('2d')!;
+  ctx.font='750 '+(tiny?11:13)+'px "DM Sans Variable","Microsoft YaHei",sans-serif';
+  return ctx;
+ },[tiny]);
+ const single=inspecting&&!bundle;
+ const pins=useMemo(()=>{
+  if(fieldPreview||!size.x||!size.y)return [];
+  const entries=[...coords].filter(([,p])=>onScreen(p,size,2));
+  const blocked:Box[]=entries.map(([id,p])=>around(p,!multi&&id===idea?.id?14:9));
+  if(single&&entries.length===2){
+   const [[,a],[,b]]=entries;
+   blocked.push(around({x:(a.x+b.x)/2,y:(a.y+b.y)/2},14));
+  }
+  return entries.map(([id,p])=>{
+   const c=index.byId.get(id)!,chosen=c===idea&&!multi,near=chosen||area?.adjacent.has(id)||!!branch;
+   const text=single?c.title:label(c,zh),important=chosen||c===focus;
+   const measured=measure.measureText(text).width;
+   const width=Math.min(Math.max(56,Math.ceil(measured)+20),single?routeLabelWidth(size):tiny?144:208);
+   const lines=single?textRows(text,measure,width-14,zh):measured>width-15?2:1;
+   const h=Math.max(26,10+lines*(tiny?13:15));
+   const below=p.y>size.y*.5;
+   const date=!tiny&&(important||branch)&&placeLabel(p,width,h+14,size,blocked,below,important);
+   const box=date||pinLabel(p,width,h,size,blocked,important);
+   return {c,p,text,box,chosen,near,dated:!!date};
+  });
+ },[fieldPreview,size,coords,index,zh,idea,focus,area,branch,tiny,multi,single,measure]);
+
+ // At local scale, group distant routes at the edge they lead towards.
+ // The field stays in place. Its offscreen indicator is only a shortcut
+ // to the same links that are available in the reading panel.
+ const local=!!idea&&!multi&&!inspecting&&!fitted;
+ const occupied:Box[]=pins.flatMap(pin=>pin.box?[around(pin.p,12),pin.box]:[around(pin.p,12)]);
+ const fieldTags=fields.flatMap(id=>{
+  const here=grouped&&id===active;
+  let p=center(id),rows=mapped.rails.get(id);
+  let edge=false;
+  if(local&&id!==active&&groups.has(id)&&!onScreen(p,size,-32)){
+   if(pins.some(pin=>pin.c.discipline===id))return [];
+   const indicator=edgeIndicator(point(idea.id),p,size,occupied);
+   if(!indicator)return [];
+   p=indicator;
+   rows=groups.get(id);
+   edge=true;
+  }
+  if(!overview&&!rows&&!here||!onScreen(p,size))return [];
+  const n=fieldCounts.get(id)??0;
+  const description=here&&!rows?named(id)+' · '+(zh?'聚焦概念':'Focus idea'):
+   named(id)+' · '+(rows?rows.length+' '+msg('Connections'):msg('{count} ideas',{count:n}));
+  const spacing=view.sx/(1-(fieldCenter(id).y-view.cy)*view.sy*view.sin/view.focal);
+  const width=edge?120:Math.max(48,Math.min(spacing*.96,270,2*Math.min(p.x,size.x-p.x)-4));
+  const flat=edge||view.sy*view.cos<70;
+  const small=flat||width<(rows||count?224:193)||tiny;
+  const full=zh?named(id):compactField[id]??named(id);
+  const budget=width-(flat?8:14)-(rows||count?flat?14:21:0);
+  const name=small&&budget<measure.measureText(full).width?(zh?compactChinese:tinyField)[id]??full:full;
+  return [{id,p,n,name,rows,description,here,width,flat,small,edge}];
+ });
+ const routes=useMemo(()=>{
+  const labels=pins.flatMap(pin=>pin.box?[pin.box]:[]);
+  const obstacles=pins.map(({p,c})=>({...around(p,10),id:c.id}));
+  return connecting.flatMap(e=>{
+   const a=point(e.source),b=point(e.target);
+   if(!a||!b||(!onScreen(a,size)&&!onScreen(b,size)))return [];
+   if(local&&(!onScreen(a,size)||!onScreen(b,size)))return [];
+   const route=routeGeometry(a,b,fieldPreview?[]:[...labels,...obstacles.filter(o=>o.id!==e.source&&o.id!==e.target)],size,true);
+   return [{e,route}];
+  });
+ },[coords,pins,connecting,size,fieldPreview,local]);
+
+ return <div className="strata" data-motion={motion} data-overview={overview}>
   <div className="st-bar">
-   <button onClick={home} className="st-world" aria-label={zh?'所有学科':'All fields'}><Globe2 size={16}/><span>{zh?'全图':'Atlas'}</span></button>
-   <span className="st-grid" aria-hidden="true">{fields.map(d=><i key={d} data-here={active===d}/>)}</span><span className="st-locator">{mapLabel}</span>
-   {current&&browse&&<button onClick={()=>setBrowse(null)} aria-label={zh?'返回所选概念':'Return to selection'}><LocateFixed size={17}/></button>}
-   <span className="st-count">{msg('{count} ideas',{count:matching.size})}</span>
-   <div className="st-modes"><button aria-pressed={!network} onClick={()=>change({network:'direct'})}>{zh?'直接':'Direct'}</button><button aria-pressed={network} onClick={()=>change({network:'network'})}>{zh?'网络':'Network'}</button></div>
-   <button className="st-filter" data-active={!!count} onClick={filters} aria-label={zh?'地图筛选':'Map filters'}><SlidersHorizontal size={16}/><span>{zh?'筛选':'Filters'}</span>{!!count&&<b>{count}</b>}</button>
+   {!overview&&<button onClick={home} className="st-world" aria-label={zh?'所有学科':'All fields'}><Globe2 size={17}/><span>{zh?'全图':'Atlas'}</span></button>}
+   <span className="st-badge" aria-hidden="true">{active&&!multi?<FieldEmblem field={active}/>:multi?selection.length:fields.length}</span>
+   <strong className="st-locator" title={mapLabel}>{active&&idea&&size.x<510?(zh?compactChinese:compactField)[active]??named(active):mapLabel}</strong>
+   <span className="st-count">{msg('{count} ideas',{count:countShown})}</span>
+   {!overview&&<div className="st-modes">
+    <button aria-pressed={!network} onClick={()=>change({network:'direct'})}>{zh?'直接':'Direct'}</button>
+    <button aria-pressed={network} onClick={()=>change({network:'network'})}>{zh?'网络':'Network'}</button>
+   </div>}
+   <button className="st-filter" data-active={!!count} onClick={filters} aria-label={zh?'地图筛选':'Map filters'}>
+    <SlidersHorizontal size={16}/><span>{zh?'筛选':'Filters'}</span>{!!count&&<b>{count}</b>}
+   </button>
   </div>
-  <div className="st-main" data-directory={!!field}>
-   <div className="st-stage" ref={surface} role="group" aria-label={mapLabel}>
-    <canvas ref={canvas} aria-hidden="true" key={groundKey}/>
+  <div className="st-main">
+   <div className="st-stage" ref={surface} role="group" tabIndex={0} aria-label={mapLabel} data-tight={tiny} data-inspecting={single}
+    aria-description={zh?'方向键平移，加减键缩放，Home 键复位':'Pan with arrow keys, zoom with plus or minus, reset with Home'}>
+    <canvas ref={canvas} aria-hidden="true"/>
     <svg className="st-routes" aria-hidden="true" width="100%" height="100%">
-     <defs>{['#171a1b','#ffad21','#506267'].map((color,i)=><marker key={i} id={'st-tip'+i} markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill={color} stroke={i===1?'#191c20':'white'} strokeWidth=".7"/></marker>)}</defs>
-     {connecting.map(e=>{
-      const chosen=e===link,near=chosen||direct.includes(e)||branch;
-      const d=path(e);
-      return <g key={e.id} className={chosen?'route-lit':near?'route-direct':'route-muted'} onClick={()=>pick(e)}>
-       <path d={d} stroke="transparent" strokeWidth="14"/>
-       <path d={d} className="st-case" strokeWidth={chosen?6:near?5:3} stroke="white"/>
-       <path d={d} stroke={near?'#171a1b':'#435358'} strokeWidth={chosen?4:near?2.4:1.6} strokeDasharray={e.evidence==='conceptual'?'6 4':e.evidence==='contested'?'2 4':undefined} markerEnd={'url(#st-tip'+(chosen?1:near?0:2)+')'}/>
-       {chosen&&<path d={d} stroke="#ffac24" strokeWidth="2.5" strokeDasharray={e.evidence==='conceptual'?'6 4':e.evidence==='contested'?'2 4':undefined}/>}
-       {chosen&&motion&&<path key={idea!.id} className="st-flash" d={d} pathLength="1" stroke="#ffbe40" strokeWidth="5"/>}
+     {idea&&fieldTags.map(({id,p,rows})=>{
+      if(!rows||id===idea.discipline||!onScreen(p,size,20))return null;
+      const from=grouped?center(idea.discipline):point(idea.id);
+      const path=routeGeometry(from,p,fieldTags.filter(r=>r.id!==id&&r.id!==idea.discipline).map(r=>around(r.p,28)),size,true);
+      return <g key={id} className="st-rail" onClick={()=>pickGroup(rows)}>
+       <path d={path.d} stroke="transparent" strokeWidth="17"/>
+       <path d={path.d} stroke="#10181b" strokeWidth="6"/>
+       <path d={path.d} stroke={rows.some(row=>selection.includes(row))?'#ffe329':'#eff5ef'} strokeWidth="3.5"/>
+       <path d={path.d} stroke="#142124" strokeWidth="1.5"/>
       </g>
      })}
+     {routes.map(({e,route})=>{
+      const accent=preview&&(matchesPreview(e.source)||matchesPreview(e.target));
+      if(fieldPreview)return <path key={e.id} className="st-ghost" data-accent={!!accent} d={route.d}/>;
+      const chosen=e===link||selection.includes(e)||accent,near=chosen||direct.includes(e)||branch;
+      const width=chosen&&!bundle?3.5:near&&!branch&&!bundle?2.2:1.6;
+      const color=chosen?'#ffe329':near?'#f8faf4':'#a8ced7';
+      const dash=e.evidence==='conceptual'?'6 4':e.evidence==='contested'?'2 4':undefined;
+      return <g key={e.id} data-link={e.id} data-dim={!!branch&&!!preview&&!accent} className={chosen?'route-lit':near?'route-direct':'route-muted'} onClick={()=>pick(e)}>
+       <path d={route.d} stroke="transparent" strokeWidth="14"/>
+       <path d={route.d} className="st-case" strokeWidth={width+2.7} stroke="#142027"/>
+       <path d={route.d} stroke={color} strokeWidth={width} strokeDasharray={dash}/>
+       {route.length>30&&<polygon points={chosen&&!bundle?'-8,-7 9,0 -8,7 -5,0':'-5,-4 6,0 -5,4'} fill={color} stroke="#172026" strokeWidth="1.4" transform={route.transform}/>}
+      </g>;
+     })}
+     {fieldPreview&&concepts.map(c=>{
+      const {x,y}=point(c.id),lit=matchesPreview(c.id);
+      return <circle key={c.id} cx={x} cy={y} r={lit?4:2.6} fill={lit?'#ffe329':'#15232b'} stroke={lit?'#142127':'#fff'} strokeWidth="1"/>;
+     })}
     </svg>
-    {bounds.regions.map(r=>{
-     const count=concepts.filter(c=>c.discipline===r.id).length;
-     const overview=!idea&&!field;
-     const compressed=size.x/bounds.across<100||size.y/bounds.down<76;
-     const name=compressed&&!overview?disciplines[r.id].symbol:!zh&&(compact||!overview||sideLabels)?compactField[r.id]??named(r.id):named(r.id);
-     const total=crowded?groups.get(r.id)?.length:0;
-     const description=total?named(r.id)+' · '+total+' '+msg('Connections'):named(r.id)+' · '+count;
-     return <button key={r.id} className={'st-field '+(r.here?'st-here ':'')+(overview?'st-overview':'')} disabled={!count} aria-label={description} title={description}
-      style={{left:percent(fieldX(r.x)),top:percent(r.y-(overview?0:37/bounds.down)),maxWidth:percent(sideLabels?33:96/bounds.across)}} onClick={()=>{if(total){setGroup(r.id);setInspect(true)}else setBrowse({field:r.id})}}>
-      {name}{!!total&&<b>{total}</b>}{overview&&<small>{msg('{count} ideas',{count})}</small>}
-     </button>
+    {fieldTags.map(({id,p,n,rows,description,name,here,width,flat,small,edge})=>{
+     return <button key={id} className={overview?'st-overview':'st-field'} data-field={id} data-here={here}
+      disabled={!n&&!rows&&!here} aria-label={description} title={description} data-small={small} data-flat={flat} data-edge={edge}
+      style={{left:p.x,top:p.y,width,height:flat?32:Math.min(110,Math.max(36,view.sy*view.cos*.63))}}
+      onClick={()=>rows?pickGroup(rows):here?toggleFit():browse(id)}>
+      <span className="st-flag"><FieldEmblem field={id} className="st-emblem"/><small>{number(id)}</small>
+       <strong>{name}</strong>{rows?<b>{rows.length}</b>:!!count&&<b>{n}</b>}
+      </span>
+      <i aria-hidden="true"/>
+     </button>;
     })}
-    {field&&!branch&&branches.filter(b=>b.discipline===field).map(b=>{
-     const c=concepts.filter(c=>c.branchId===b.id);
-     if(!c.length)return null;
-     const p=bounds.project(geo.centers.get(b.id)!);
-     return <button key={b.id} className="st-branch" style={{left:p.x,top:p.y}} onClick={()=>setBrowse({field,branch:b.id})}>{b.label}<small>{c.length}</small></button>
+    {fieldPreview&&branches.filter(b=>b.discipline===field).map((b,i)=>{
+     const n=concepts.filter(c=>c.branchId===b.id).length;
+     if(!n)return null;
+     const p=screen(view,site(geo.centers.get(b.id)!));
+     if(!onScreen(p,size))return null;
+     const compact=view.sx<570||size.y<260;
+     return <button key={b.id} className="st-branch" aria-label={b.label+' · '+n} title={b.label} data-compact={compact}
+       style={{left:p.x,top:p.y,maxWidth:Math.max(42,view.sx*.23)}} onClick={()=>browseBranch(b.id)} data-highlight={preview===b.id} {...previewEvents(b.id)}>
+       {compact?String(i+1).padStart(2,'0'):<>{b.label}<small>{n}</small></>}
+     </button>;
     })}
     {pins.map(({c,p,text,box,chosen,near,dated})=>
-     <button key={c.id} className={'st-pin '+(chosen?'st-current':near?'st-near':'st-far')} data-focus={c===focus} aria-label={c.title+' · '+c.date.label} aria-pressed={chosen} title={c.title} style={{left:p.x,top:p.y}} onClick={()=>open(c.id)}>
+     <button key={c.id} className={'st-pin '+(chosen?'st-current':near?'st-near':'st-far')} data-focus={c===focus||preview===c.id} aria-label={c.title+' · '+c.date.label} aria-pressed={chosen} title={c.title} style={{left:p.x,top:p.y}} onClick={()=>open(c.id)} {...branch&&previewEvents(c.id)}>
       <i/>{box?<span style={{left:box.x-p.x,top:box.y-p.y,width:box.width}}><strong>{text}</strong>{dated&&<small>{c.date.label}</small>}</span>:
         <span className="st-peek" style={{left:Math.max(-p.x+3,Math.min(-68,size.x-p.x-139)),top:p.y>80?-65:26,width:136}}><strong>{text}</strong><small>{c.date.label}</small></span>}
      </button>)}
-    {!matching.size&&!idea&&<button className="st-empty" onClick={()=>{change({era:'',branches:[],disciplines:[],standing:''});home()}}>{msg('No ideas match these filters.')} · {msg('Clear filters')}</button>}
+    {!concepts.length&&!idea&&<button className="st-empty" onClick={()=>change({era:'',branches:[],disciplines:[],standing:'',relations:defaultState.relations,mapField:'',mapBranch:''})}>{msg('No ideas match these filters.')} · {msg('Clear filters')}</button>}
+
+    <div className="st-calibration" aria-hidden="true"><i/><i/><i/><i/></div>
    </div>
    {field&&<div className="st-directory">
-    <button onClick={branch?()=>setBrowse({field}):home}><ArrowLeft size={15}/>{branch?named(field):(zh?'所有学科':'All fields')}</button>
+    <button onClick={branch?()=>browse(field):home}><ArrowLeft size={15}/>{branch?named(field):(zh?'所有学科':'All fields')}</button>
     <div key={field+branch} className="st-scroll">
-    {branch?concepts.map(c=><button key={c.id} onClick={()=>open(c.id)}><small>{c.date.label}</small>{c.title}<ArrowUpRight size={14}/></button>):
-     branches.filter(b=>b.discipline===field).map(b=><button key={b.id} disabled={!concepts.some(c=>c.branchId===b.id)} onClick={()=>setBrowse({field,branch:b.id})}>{b.label}<span>{concepts.filter(c=>c.branchId===b.id).length}</span></button>)}
+    {branch?concepts.map(c=><button key={c.id} onClick={()=>open(c.id)} data-highlight={preview===c.id} {...previewEvents(c.id)}><small>{c.date.label}</small>{c.title}<ArrowUpRight size={14}/></button>):
+     branches.filter(b=>b.discipline===field).map((b,i)=><button key={b.id} disabled={!concepts.some(c=>c.branchId===b.id)} onClick={()=>browseBranch(b.id)} data-highlight={preview===b.id} {...previewEvents(b.id)}>
+      {(view.sx<570||size.y<260)&&<small>{String(i+1).padStart(2,'0')}</small>}{b.label}<span>{concepts.filter(c=>c.branchId===b.id).length}</span>
+     </button>)}
     </div>
    </div>}
+
+   {idea&&<StrataReadout key={idea.id} {...{idea,direct,selection,groups,multi,link,pickGroup,change,open,pick,fitted,toggleFit}}/>}
   </div>
   <div className="st-key">
-   {idea?<><span><i/>{zh?'文献依据':'Documented'}</span><span><i/>{zh?'概念联系':'Conceptual'}</span>{connecting.some(e=>e.evidence==='contested')&&<span><i/>{zh?'有争议':'Contested'}</span>}</>:<span>{branch?(zh?'选择概念':'Select an idea'):field?(zh?'选择分支':'Choose a branch'):(zh?'选择学科以放大':'Choose a field to zoom in')}</span>}
-   {idea&&<button onClick={()=>setBrowse({field:idea.discipline,branch:idea.branchId})}>{zh?'查看分支':'Browse branch'} <ArrowUpRight size={13}/></button>}
-   {!idea&&!field&&!current&&visible.has('telescope')&&<button onClick={()=>open('telescope')}>{zh?'从望远镜出发':'Explore the telescope'} <ArrowUpRight size={14}/></button>}
+   <div className="st-zoom" data-camera-controls="">
+    <button aria-label={zh?'缩小':'Zoom out'} title={zh?'缩小':'Zoom out'} onClick={()=>zoom(1/1.3)}><Minus size={17}/></button>
+    <output>{Math.round(scale*100)}%</output>
+    <button aria-label={zh?'放大':'Zoom in'} title={zh?'放大':'Zoom in'} onClick={()=>zoom(1.3)}><Plus size={17}/></button>
+    <button aria-label={zh?'重置视角':'Reset camera'} title={zh?'重置视角':'Reset camera'} onClick={reset}><Scan size={17}/></button>
+   </div>
+   {overview?<span className="st-hint"><Move size={14}/>{zh?'拖动平移 · 滚动或双指缩放':'Drag to pan · Scroll or pinch to zoom'}</span>:
+    idea||branch&&network?<div className="st-legend"><span><i/>{zh?'文献依据':'Documented'}</span><span><i className="st-dash"/>{zh?'概念联系':'Conceptual'}</span>
+     {connecting.some(e=>e.evidence==='contested')&&<span><i className="st-contested"/>{zh?'有争议':'Contested'}</span>}
+     {!!fieldTags.length&&<span><i className="st-double"/>{zh?'分组':'Group'}</span>}</div>:
+    <span className="st-hint">{branch?(zh?'选择概念':'Select an idea'):(zh?'选择分支':'Choose a branch')}</span>}
+   {(mapped.crowded||showAll)&&<button className="st-expand" aria-pressed={showAll} onClick={()=>{setShowAll(!showAll);setFraming('fit')}}>
+    {showAll?(zh?'合并远处连接':'Group distant links'):(zh?'显示全部连线':'Show all lines')}
+   </button>}
+   {idea&&!multi&&<button className="st-browse" aria-label={zh?'查看分支':'Browse branch'} onClick={()=>browse(idea.discipline,idea.branchId)}><span>{zh?'查看分支':'Browse branch'}</span><ArrowUpRight size={15}/></button>}
+   {overview&&visible.has('telescope')&&<button className="st-example" onClick={()=>open('telescope')}>{zh?'从望远镜出发':'Explore the telescope'} <ArrowUpRight size={15}/></button>}
    <Credits/>
   </div>
-  {idea&&<div key={idea.id} className="st-readout" data-link={readingLink} aria-live="polite">
-   <div className="st-tabs">
-    <button aria-pressed={!readingLink} onClick={()=>setReadingLink(false)}>{zh?'概念':'Idea'}</button>
-    <button aria-pressed={readingLink} onClick={()=>setReadingLink(true)}>{msg('Connections')} · {direct.length}</button>
-   </div>
-   <div className="st-about">
-    <small><b>{String(fields.indexOf(idea.discipline)+1).padStart(2,'0')}</b> {named(idea.discipline)} / {groupLabel(idea.branchId)}</small>
-    <h2>{idea.title} <time>{idea.date.label}</time></h2>
-    <p>{idea.summary}</p>
-    <div><button onClick={()=>change({article:idea.id})}><BookOpen size={15}/>{zh?'阅读全文':'Full article'}</button>
-    {model&&<button onClick={()=>change(startExperiment(model))}><FlaskConical size={15}/>{zh?'试一试':'Experiment'}</button>}</div>
-   </div>
-   {showEdge?<div className="st-meaning">
-    <div className="st-control">
-     <button className="st-inspect" onClick={()=>{setGroup(undefined);setInspect(!inspect)}} aria-expanded={inspect}>{zh?'连接':'Connections'} {direct.indexOf(link)+1} / {direct.length}<ChevronDown size={15}/></button>
-     <button aria-label={zh?'上一条连接':'Previous connection'} disabled={direct.length===1} onClick={()=>cycle(-1)}><ArrowLeft size={16}/></button>
-     <button aria-label={zh?'下一条连接':'Next connection'} disabled={direct.length===1} onClick={()=>cycle(1)}><ArrowRight size={16}/></button>
-    </div>
-    <small>{evidenceLabel(link.evidence)} · {relations[link.type].label}</small>
-    <button className="st-follow" onClick={()=>open(focus.id)}>{link.source===idea.id?'→':'←'} {focus.title}<ArrowUpRight size={16}/></button>
-    <p key={link.id}>{link.explanation}</p>
-   </div>:<div className="st-meaning"><p>{msg('No connections match these filters.')}</p></div>}
-  </div>}
-  {inspect&&showEdge&&<div className="st-drawer" ref={drawer} role="region" aria-label={msg('Connections')}>
-   <div className="st-control"><strong>{idea.title} · {direct.length}</strong><button onClick={()=>setInspect(false)} aria-label={zh?'关闭':'Close connections'}><X size={16}/></button></div>
-   <div className="st-scroll">
-   {group&&<button onClick={()=>setGroup(undefined)}><ArrowLeft size={15}/>{zh?'全部连接':'All connections'}</button>}
-   {[...groups].filter(([d])=>!group||d===group).map(([d,links])=><section key={d}><h3>{named(d)} · {links.length}</h3>{links.map(e=><button key={e.id} onClick={()=>{setEdgeId(e.id);setReadingLink(true);setInspect(false)}} aria-pressed={link===e}>
-    {e.source===idea.id?'→':'←'}<span>{other(e).title}<small>{relations[e.type].label} · {evidenceLabel(e.evidence)}</small></span></button>)}</section>)}
-   </div>
-  </div>}
  </div>
 }

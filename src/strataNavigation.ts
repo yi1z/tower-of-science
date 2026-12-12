@@ -31,18 +31,27 @@ export function lab(state:ViewState,id:ExperimentId,tours:Tour[],fromTour?:strin
   concept:model.concept,experiment:id,settings:normalizeSettings(id,[])};
 }
 export function returnToParent(state:ViewState,tour?:Tour):Partial<ViewState>{
- const origin=tour&&!state.screen?{concept:tour.steps[state.step].conceptId}:{};
+ const origin=tour&&!state.screen?{concept:tour.steps[Math.min(state.step,tour.steps.length-1)].conceptId}:{};
  switch(destination(state)){
   case 'experiment':return {experiment:'',settings:[],...origin};
   case 'article':return {article:'',...origin};
   case 'story':return {library:true};
   case 'library':return {library:false,...origin};
-  default:return section('map');
+  default:return section(state.view==='list'?'index':'map');
  }
 }
+// Tower's index uses the list renderer. Other screens share their destination
+// with STRATA. The active experiment and paused journey have distinct origins.
 export function tower(state:ViewState,tour?:Tour):Partial<ViewState>{
- const concept=tour?.steps[state.step].conceptId??state.concept;
- // A lab opened while exploring away from a stop needs its own matching concept.
- const independent=state.experiment&&concept!==state.concept;
- return {view:'tower',screen:'',...(independent?{tour:'',step:0}:{concept})};
+ const view=state.screen==='index'?'list':'tower';
+ if(tour&&!state.screen&&!state.experiment){
+  const concept=tour.steps[Math.min(state.step,tour.steps.length-1)].conceptId;
+  if(concept!==state.concept)return {view,concept};
+ }
+ return {view};
+}
+
+export function strata(state:ViewState):Partial<ViewState>{
+ const screen=state.view==='list'&&(!state.screen||state.screen==='map')?'index':state.screen;
+ return {view:'strata',screen};
 }

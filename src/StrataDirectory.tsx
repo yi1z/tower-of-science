@@ -25,7 +25,7 @@ function Influence({idea,showMap}:{idea:Concept;showMap:(id:string)=>void}){
  return <div className="si-impact">
   <div className="si-metrics"><div><b>{index.direct(idea.id)}</b>{zh?'直接后继':'Direct descendants'}</div><div><b>{connected.size}</b>{zh?'全部后继':'All descendants'}</div></div>
   <h3>{zh?'各学科后继概念数量':'Descendants by field'}</h3>
-  {totals.map(({id,total})=><div key={id} className="si-bar"><span>{disciplines[id].label}</span><i><i style={{width:total/max*100+'%'}}/></i><b>{total}</b></div>)}
+  {totals.map(({id,total},i)=><div key={id} className="si-bar"><span>{disciplines[id].label}</span><i><i style={{width:total/max*100+'%',animationDelay:i*14+'ms'}}/></i><b>{total}</b></div>)}
   <h3>{zh?'直接连接':'Direct connections'}</h3>
   {index.outgoing.get(idea.id)?.map(e=><button key={e.id} className="si-related" onClick={()=>showMap(e.target)}>
     <ArrowRight size={15}/>{index.byId.get(e.target)?.title}<ArrowUpRight size={15}/></button>)}
@@ -67,10 +67,10 @@ export function Directory({state,change,matching,filters,clear,pillars,query,sea
    </>}
   </div>
  }
- return <section className="si-directory">
+ return <section className="si-directory" data-searching={!!query.trim()&&idea?.id!==state.concept}>
   <div className="si-list">
    <div className="si-heading">
-    <div><h1>{header}</h1><b>{results.length}</b></div>
+    <div><h1>{header}</h1><b key={results.length}>{results.length}</b></div>
     {pillars&&<p>{msg('Five or more supported direct descendants make a pillar in this edition.')}</p>}
     <div className="si-controls">
      <label><Search size={17}/><input type="search" aria-label={msg('Search concepts or contributors')} placeholder={zh?'搜索概念或人物':'Search ideas'} value={query}
@@ -122,10 +122,12 @@ export function FieldGuide({back,showMap}:{back:()=>void;showMap:(id:string)=>vo
   </header>
   <div>
    <section><h2>{zh?'找到一个概念':'Locate an idea'}</h2>
-    <p>{zh?'全图中的每块地形代表一个学科。选择学科和分支可逐步放大。菱形标记概念，琥珀色表示当前选择。小方格显示该学科在全图中的位置。地形的高度不表示重要性。':'Each territory represents a field. Choose Atlas, then a field and branch to zoom in. Diamonds mark ideas. Amber marks your selection. The small grid locates its field in the atlas. Elevation carries no ranking.'}</p>
-    <p>{zh?'直接模式显示与所选概念相连的路径。网络模式保留周围的一些连接。在拥挤的区域，点击学科旁的数字可打开完整列表。':'Direct shows links to the selected idea. Network keeps nearby connections in sight. Where a field is crowded, choose its count to see every connection.'}</p>
+    <p>{zh?'每个学科在全图中都有固定的位置。依次选择学科、分支和概念，地图会聚焦到所选概念，黄色菱形标出它的位置。地形的高度不表示重要性。':'Each field has a fixed place on the map. Choose a field, a branch, then an idea. The map centers on your idea and marks it with a yellow diamond. Elevation carries no ranking.'}</p>
+    <p>{zh?'拖动地图可平移，滚动滚轮或双指捏合可缩放。视角会随缩放自动倾斜。地图获得焦点后，按方向键平移，按 + 或 − 缩放，按 Home 重置视角。':'Drag to pan. Scroll or pinch to zoom. The tilt adjusts automatically as you zoom. With the map focused, use the arrow keys to pan, + or − to zoom, and Home to reset the camera.'}</p>
+    <p>{zh?'“直接”显示与所选概念相连的路径。“网络”还会显示附近的连接。选择“查看全部连接”可一览相关学科，选择“聚焦概念”可回到当前概念。':'Direct shows links to your idea. Network adds nearby connections. Choose “Fit connections” to see all the linked fields, then “Focus idea” to return to your idea.'}</p>
    </section>
    <section><h2>{zh?'沿箭头阅读':'Follow the arrows'}</h2>
+    <p>{zh?'选择一条连线或从“全部连接”中选择一项，地图会同时显示两端的概念。查看连接的依据后，选择“前往”即可探索另一端的概念。':'Select a line on the map or an entry in “All connections” to see both ends of the route. Read the evidence, then choose “Follow” to explore the idea at the other end.'}</p>
     <p>{zh?'箭头从较早的成果指向以它为基础或对它作出修正的概念。旅程图中的折线没有箭头，表示建议的阅读顺序。':'An arrow points from an earlier idea to one that builds on it or revises it. A journey uses a line without arrows to show the suggested reading order.'}</p>
     <div className="si-legend">{(zh?['文献依据','概念联系','有争议']:['Documented','Conceptual','Contested']).map(item=><span key={item}><i/>{item}</span>)}</div>
     <p>{msg('Documented connections are supported by the cited accounts. Conceptual connections are editorial interpretations of prerequisites, not evidence of historical transmission. Contested links identify uncertainty. The graph represents development without claiming that history was inevitable.')}</p>

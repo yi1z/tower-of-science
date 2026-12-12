@@ -4,6 +4,7 @@ import {ArrowRight,ArrowUpRight,BookOpen,Check,ChevronDown,Columns3,Languages,Li
 import {useLocale} from './i18n/LocaleProvider';
 import {isComposing} from './i18n/language';
 import {searchLocalizedConcepts} from './i18n/content';
+import {useReaderSearch} from './ReaderSession';
 import {fields} from './strataMap';
 import {filterGraph,type Filters} from './graph';
 import {defaultState,type ViewState} from './state';
@@ -41,7 +42,7 @@ export function Tools(props:ToolsProps){
      <button onClick={()=>change({display:state.display==='formal'?'language':'formal'},true)}><Columns3/>{zh?'概念显示':'Concept display'}<b>{state.display==='formal'?(zh?'公式与定义':'Formulas'):(zh?'文字':'Words')}</b></button>
      <button onClick={guide}><BookOpen/>{zh?'地图指南与编写方法':'Field guide and methodology'}<ArrowUpRight/></button>
      <button onClick={()=>{close();share()}}><Link2/>{zh?'复制此页面链接':'Copy link to this screen'}<ArrowUpRight/></button>
-     <button onClick={toTower}><MoveRight/>{zh?'返回科学之塔':'Return to Tower'}<ArrowUpRight/></button>
+     <button onClick={toTower}><MoveRight/>{zh?'切换到科学之塔':'Switch to Tower'}<ArrowUpRight/></button>
    <Credits/>
 
     </div>}
@@ -50,7 +51,9 @@ export function Tools(props:ToolsProps){
 }
 function Finder({state,showMap}:ToolsProps){
  const {msg,disciplines,index,locale}=useLocale(),zh=locale==='zh-CN';
- const [query,setQuery]=useState(''),[active,setActive]=useState(0);
+ const {query,setQuery}=useReaderSearch();
+ const [active,setActive]=useState(0);
+ const choose=(id:string)=>{setQuery('');showMap(id)};
  const results=useMemo(()=>query.trim()?searchLocalizedConcepts(query,state.locale):index.pillars.slice(0,6),[query,index,state.locale]);
  const current=results[active];
  useEffect(()=>{document.getElementById('sx-result-'+active)?.scrollIntoView({block:'nearest'})},[active,query]);
@@ -59,12 +62,12 @@ function Finder({state,showMap}:ToolsProps){
    role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="sx-results" aria-activedescendant={current?'sx-result-'+active:undefined}
    value={query} onChange={e=>{setQuery(e.target.value);setActive(0)}} onKeyDown={e=>{
     if(isComposing(e.nativeEvent)||!results.length)return;
-    if(e.key==='Enter'){e.preventDefault();showMap(current.id)}
+    if(e.key==='Enter'){e.preventDefault();choose(current.id)}
     if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();setActive((active+results.length+(e.key==='ArrowDown'?1:-1))%results.length)}
    }}/></label>
   <div className="sx-result-count" role="status">{query.trim()?msg('{count} ideas found',{count:results.length}):zh?'从支柱概念开始':'Explore a pillar'}</div>
   <div className="sx-results" role="listbox" id="sx-results" aria-label={zh?'概念':'Ideas'}>
-   {results.map((c,i)=><button key={c.id} role="option" tabIndex={-1} aria-selected={i===active} id={'sx-result-'+i} onClick={()=>showMap(c.id)}>
+   {results.map((c,i)=><button key={c.id} role="option" tabIndex={-1} aria-selected={i===active} id={'sx-result-'+i} onClick={()=>choose(c.id)}>
     <b>{disciplines[c.discipline].symbol}</b><span>{c.title}<small>{disciplines[c.discipline].label} / {c.date.label}</small></span><ArrowRight size={18}/></button>)}
   </div>
   {!results.length&&<p className="sx-nohits">{msg('No matching ideas. Try “zero”, “Einstein”, or “evolution”.')}</p>}
@@ -108,7 +111,7 @@ function FilterEditor({state,change,close}:ToolsProps){
   </div>
   <div className="sx-apply">
    <button onClick={()=>set({disciplines:[],branches:[],standing:'',era:'',relations:defaultState.relations})}><RotateCcw size={16}/>{msg('Clear filters')}</button>
-   <button onClick={apply}><Check size={18}/><span aria-live="polite">{zh?'显示 '+filtered.matching.size+' 个概念':'Show '+filtered.matching.size+' ideas'}</span></button>
+   <button onClick={apply}><Check size={18}/><span aria-live="polite"><span key={filtered.matching.size}>{zh?'显示 '+filtered.matching.size+' 个概念':'Show '+filtered.matching.size+' ideas'}</span></span></button>
   </div>
  </>
 }

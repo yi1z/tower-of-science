@@ -119,8 +119,7 @@
   align-content:start;
   gap:5px;
   width:100%;
-  padding:12px 0 16px;
-  transition:padding-inline .17s;
+  padding:12px 10px 16px;
 }
 .sl-name span,.sl-next small {
   grid-column:1/-1;
@@ -138,7 +137,6 @@
 }
 .sl-name svg {stroke-width:2.4}
 .sl-catalog .sl-tile:is(:hover,:focus-visible) {background:var(--amber);border-color:var(--ink)}
-.sl-tile:is(:hover,:focus-visible) .sl-name {padding-inline:11px}
 .sl-tile:is(:hover,:focus-visible) .sl-name span {color:var(--ink)}
 .sl-tile:is(:hover,:focus-visible) .sl-figure svg {transform:scale(1.07)}
 @keyframes sl-appear {from{opacity:0;transform:translateY(10px)}}
@@ -233,10 +231,9 @@
   font:800 clamp(19px,2.4cqw,33px)/1.12 'DM Sans Variable',Arial,sans-serif;
   text-transform:none;
   letter-spacing:-.035em;
-  animation:sl-measure .14s;
+  font-variant-numeric:tabular-nums;
 }
 .sl-space .science-lab .lab-metrics>div:last-child b {color:var(--amber)}
-@keyframes sl-measure {from{transform:translateX(3px);color:var(--amber)}}
 .sl-space .science-lab .lab-inputs {
   align-content:start;
   padding:0 clamp(16px,2.1cqw,30px) 24px;
@@ -353,7 +350,7 @@
   .sl-catalog {gap:15px 10px}
   .sl-figure {height:clamp(116px,29cqw,162px)}
   .sl-figure>span {font-size:12px;padding:3px 12px 3px 5px}
-  .sl-name {position:relative;padding:9px 0 11px}
+  .sl-name {position:relative;padding:9px 6px 11px}
   .sl-name svg {position:absolute;right:0;top:-22px;color:var(--ivory);width:16px;height:16px}
   .sl-figure:after {display:none}
   .sl-name span {font-size:11px;letter-spacing:0}

@@ -1,14 +1,15 @@
 import {journeyCatalog,matchingRoutes} from './journeySearch';
+import {useLibraryPosition} from './readingPosition';
 import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,ArrowUpRight,AudioLines,BookOpen,Camera,Check,ChevronDown,Cpu,Earth,FlaskConical,Heart,MapPinned,Moon,Route,Search,Sigma,Sun,X} from 'lucide-react';
 import {useLocale} from './i18n/LocaleProvider';
-import {presentations} from './i18n/content';
 import {categories,emptyLibrary,experimentAt,labCount,experiments,journeyMeta,levels,type LibraryFilter} from './journeys';
 import type {ExperimentId} from './experiments';
 import type {ViewState} from './state';
 import type {Discipline,Tour} from './types';
-import {frame,makeGeography} from './strataMap';
-import {terrain} from './strataTerrain';
+import {journeyFrame,journeySites} from './strataJourneyMap';
+import {FieldEmblem} from './FieldEmblem';
+import {useRelief} from './useRelief';
 import './strata-journeys.css';
 
 interface JourneyProps {
@@ -22,14 +23,13 @@ interface JourneyProps {
 
 const symbols={earth:Earth,space:Moon,life:Heart,light:Camera,sound:AudioLines,energy:Sun,math:Sigma,computing:Cpu};
 const number=(i:number)=>String(i+1).padStart(2,'0');
-const {points}=makeGeography(presentations.en.atlas.concepts);
 const shortName:Partial<Record<Discipline,string>>={
   earth:'Earth',society:'Society',methods:'Methods',biology:'Life',materials:'Materials',mathematics:'Math'
 };
 
 // The line follows the author's reading order. No arrowheads or scientific evidence
 // styles are used here, since adjacent stops need not be connected in the graph.
-function RouteMap({tour,step}:{tour:Tour;step?:number}){
+function RouteMap({tour,step,scan=true}:{tour:Tour;step?:number;scan?:boolean}){
   const {index,disciplines,locale}=useLocale();
   const canvas=useRef<HTMLCanvasElement>(null);
   const [size,setSize]=useState({w:0,h:0});
@@ -42,35 +42,51 @@ function RouteMap({tour,step}:{tour:Tour;step?:number}){
     return ()=>observer.disconnect();
   },[]);
   const stops=useMemo(()=>tour.steps.map(s=>index.byId.get(s.conceptId)!),[index,tour]);
+  const sites=useMemo(()=>journeySites(stops),[stops]);
   const {w,h}=size;
-  const bounds=useMemo(()=>frame(stops.map(c=>c.discipline),w||1,h||1),[w,h,stops]);
-  useLayoutEffect(()=>{
-    if(w&&h)terrain(canvas.current!,w,h,bounds.regions);
-  },[bounds,w,h]);
-  const positions=stops.map(c=>bounds.project(points.get(c.id)!));
-  const line=positions.map(({x,y})=>x+','+y);
-  const current=step===undefined?undefined:positions[step];
-  const compact=w/bounds.across<162&&locale==='en';
+  const bounds=useMemo(()=>journeyFrame(stops,sites,w||1,h||1),[stops,sites,w,h]);
+  const {regions,points,labels,segments,radius,ring,compact}=bounds;
+  const cue=tour.id+'/'+(step??'');
+  useRelief(canvas,w,h,regions,{kind:step===undefined?'preview':'story',cue,scan});
+  const current=step===undefined?undefined:points[step];
   const fieldNames=Array.from(new Set(stops.map(c=>disciplines[c.discipline].label)));
-  return <div className="sj-terrain" role="img" aria-label={(locale==='zh-CN'?'途经学科：':'Fields visited · ')+fieldNames.join(' · ')}>
+  const route=segments.join('');
+  const diamond='M0 -'+radius+'L'+radius+' 0L0 '+radius+'L-'+radius+' 0Z';
+  const stroke=compact?1.6:2.5;
+  return <div className="sj-terrain" data-compact={compact} role="img" aria-label={(locale==='zh-CN'?'途经学科：':'Fields visited · ')+fieldNames.join(' · ')}>
     <canvas ref={canvas} aria-hidden="true"/>
     {w>0&&h>0&&<>
+      {scan&&<div key={cue} className="sj-sweep"/>}
       <svg width="100%" height="100%" fill="none" aria-hidden="true" strokeLinejoin="round">
-        <polyline points={line.join(' ')} stroke="#101517" strokeWidth="4" opacity=".85"/>
-        <polyline points={line.join(' ')} stroke="white" strokeWidth="1.5" strokeDasharray="3 4"/>
-        <polyline className="sj-trace" key={tour.id+step} points={line.slice(0,step===undefined?line.length:step+1).join(' ')}
-          pathLength="1" stroke="var(--amber)" strokeWidth="2.5"/>
-        {positions.map(({x,y},i)=><path key={i} transform={'translate('+x+' '+y+')'} d="M0 -5L5 0L0 5L-5 0Z"
-          stroke="var(--ink)" strokeWidth="1.6" fill={step===undefined||i<=step?'var(--amber)':'white'}/>)}
-        {current&&<g transform={'translate('+current.x+' '+current.y+')'}>
-          <circle r="12" fill="#171b1e" stroke="#fff" strokeWidth="2"/>
-          <path d="M0 -8L8 0L0 8L-8 0Z" fill="var(--amber)"/>
+        {current&&<path d={'M'+current.x+' 0V'+h+'M0 '+current.y+'H'+w} stroke="#f9ae2a" opacity=".54" strokeDasharray="3 5"/>}
+        <path d={route} stroke="#101517" strokeWidth={stroke+2}/>
+        <path d={route} stroke="white" strokeWidth={stroke*.65} strokeDasharray="3 4"/>
+        {/* Keep the same path for each leg. Only the leg arriving or
+            receding changes when the reader moves from stop to stop. */}
+        {segments.map((d,i)=><path key={i} d={d} pathLength="1" stroke="var(--amber)" strokeWidth={stroke}
+          className={step===undefined?(scan?'sj-preview-leg':undefined):i===step-1||i===step?'sj-changing-leg':undefined}
+          strokeDasharray="1 1" strokeDashoffset={step===undefined||i<step?0:1}
+          style={step===undefined&&scan?{animationDelay:i*360/segments.length+'ms'}:undefined}/>)}
+        {points.map(({x,y},i)=><path key={i} transform={'translate('+x+' '+y+')'} d={diamond}
+          stroke="var(--ink)" strokeWidth={compact?1.1:1.6} fill={step===undefined||i<=step?'var(--amber)':'white'}/>)}
+        {current&&<g key={step} transform={'translate('+current.x+' '+current.y+')'}>
+          <circle className="sj-pulse" r={ring} stroke="var(--amber)" strokeWidth="1.5"/>
+          <g className="sj-target">
+            <circle r={ring} stroke="#14181b" strokeWidth="3"/>
+            <circle r={ring} stroke="var(--amber)" strokeWidth="1.3"/>
+            <path d={diamond} stroke="var(--ink)" strokeWidth="1.5" fill="var(--amber)"/>
+            {ring>10&&<path d="M-9 -17H-17V-9M9 -17H17V-9M17 9V17H9M-17 9V17H-9" stroke="var(--amber)" strokeWidth="1.5"/>}
+          </g>
         </g>}
       </svg>
-      {bounds.regions.map(r=><span key={r.id} data-here={step!==undefined&&stops[step].discipline===r.id}
-        style={{left:r.x+'%',top:Math.max(10,h*(r.y-r.ry*.94)/100),maxWidth:96/bounds.across+'%'}}>
-        {compact?shortName[r.id]??disciplines[r.id].label:disciplines[r.id].label}
-      </span>)}
+      {labels.map(label=>{
+        const field=label.id;
+        const name=label.width<190&&locale==='en'?shortName[field]:undefined;
+        return <span key={field} data-here={step!==undefined&&stops[step].discipline===field}
+          style={{left:label.x+label.width/2,top:label.y+label.height/2,maxWidth:label.width,height:label.height}}>
+          <FieldEmblem field={field}/><b>{name??disciplines[field].label}</b>
+        </span>;
+      })}
     </>}
   </div>;
 }
@@ -79,27 +95,30 @@ export function StrataLibrary({state,change,start,openLab,back}:JourneyProps){
   const {locale,atlas,msg}=useLocale(),zh=locale==='zh-CN',l=zh?1:0;
   const routes=useMemo(()=>journeyCatalog(atlas.tours,zh),[atlas,zh]);
   const filters=state.filters;
-  const [selected,setSelected]=useState(state.tour);
-  const [preview,setPreview]=useState(false);
+  const selected=state.previewTour||state.tour;
   const list=useRef<HTMLDivElement>(null);
   const returnButton=useRef<HTMLButtonElement>(null);
   const results=matchingRoutes(routes,filters);
   const chosen=results.find(r=>r.tour.id===selected)??results[0];
+  const preview=!!state.previewTour&&state.previewTour===chosen?.tour.id;
   const filter=(patch:Partial<LibraryFilter>)=>{
-    setPreview(false);
     list.current?.scrollTo(0,0);
-    change({filters:{...filters,...patch}},true);
+    change({filters:{...filters,...patch},previewTour:''},true);
   };
   const begin=(tour:Tour)=>start(tour.id,tour.id===state.tour?state.step:0);
   const startText=(tour:Tour)=>tour.id===state.tour?(zh?'继续旅程':'Resume journey'):(zh?'开始旅程':'Start journey');
   const Icon=chosen&&symbols[chosen.category];
   const returnToList=()=>{
-    setPreview(false);
-    requestAnimationFrame(()=>list.current?.querySelector<HTMLButtonElement>('[aria-pressed=true]')?.focus());
+    const button=list.current?.querySelector<HTMLButtonElement>('[aria-pressed=true]');
+    change({previewTour:''},true);
+    requestAnimationFrame(()=>button?.focus());
   };
   useLayoutEffect(()=>{
-    if(preview&&returnButton.current?.offsetWidth)returnButton.current.focus();
-  },[preview]);
+    if(!preview)return;
+    if(returnButton.current?.offsetWidth)returnButton.current.focus();
+    list.current?.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'});
+  },[preview,state.previewTour]);
+  useLibraryPosition(list,'strata');
 
   return <section className="sj" aria-label={zh?'探索学习旅程':'Guided journeys'}>
     <div className="sj-library" data-preview={preview&&!!chosen}>
@@ -145,8 +164,8 @@ export function StrataLibrary({state,change,start,openLab,back}:JourneyProps){
         <div className="sj-results" data-sx-scroll ref={list}>
           {results.map(r=>{
             const Symbol=symbols[r.category];
-            return <div className="sj-item" key={r.tour.id} data-selected={r===chosen}>
-              <button className="sj-choose" aria-pressed={r===chosen} onClick={()=>{setSelected(r.tour.id);setPreview(true)}}>
+            return <div className="sj-item" key={r.tour.id} data-selected={r===chosen} data-journey={r.tour.id}>
+              <button className="sj-choose" aria-pressed={r===chosen} onClick={()=>change({previewTour:r.tour.id},true)}>
                 <b>{number(routes.indexOf(r))}</b><Symbol size={27} strokeWidth={1.6}/>
                 <span>
                   <strong>{r.tour.title}</strong>
@@ -177,7 +196,7 @@ export function StrataLibrary({state,change,start,openLab,back}:JourneyProps){
             <p>{chosen.tour.subtitle}</p>
           </div>
           <div className="sj-caption"><Route size={15}/>{zh?'学习路线':'Reading route'}</div>
-          <RouteMap tour={chosen.tour}/>
+          <RouteMap tour={chosen.tour} scan={preview}/>
           <div className="sj-start">
             {chosen.labs.map(({id,step})=><button key={id} className="sj-model" onClick={()=>openLab(id,chosen.tour.id)}>
               <FlaskConical size={17}/>{zh?'第 '+(step+1)+' 站':'Stop '+(step+1)} · {experiments[id].title[l]}<ArrowUpRight size={16}/>
@@ -250,7 +269,7 @@ export function StrataStory({state,change,start,openLab,showMap}:JourneyProps){
           </div>
         </div>
         <div className="sj-next">
-          <div className="sj-progress" style={{width:(n+1)*100/stops.length+'%'}}/>
+          <div className="sj-progress" style={{transform:'scaleX('+(n+1)/stops.length+')'}}/>
           <button disabled={!n} onClick={()=>start(tour.id,n-1)} aria-label={msg('Previous tour stop')}><ArrowLeft size={20}/>{zh?'上一站':'Previous'}</button>
           <span>{number(n)} / {stops.length}</span>
           <button className="sj-primary" onClick={()=>last?change({tour:'',step:0,library:true}):start(tour.id,n+1)}

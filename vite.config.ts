@@ -7,6 +7,8 @@ export default defineConfig({
   rollupOptions: {
    output: {
     manualChunks(id) {
+     // The first visit and Tower should never preload the optional relief renderer.
+     if (id.includes('/node_modules/three/')) return 'strata-three';
      if (id.includes('/node_modules/')) return 'vendor';
      if (id.includes('/learning-guides/')) return 'guides-' + id.split('/').at(-1)!.replace('.json', '');
      if (id.includes('/src/data/') && id.endsWith('.json')) {

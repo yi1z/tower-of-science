@@ -44,8 +44,6 @@
 .sx-body,.sx-view{min-width:0;min-height:0;position:relative;overflow:hidden;outline:none}
 .sx-body{display:flex;flex-direction:column}
 .sx-view{flex:1;background:var(--ivory);isolation:isolate}
-.sx-shell[data-motion=true] .sx-view:after{content:"";position:absolute;top:0;bottom:0;left:-100px;width:100px;background:linear-gradient(105deg,transparent 48%,var(--amber) 48% 51%,transparent 51%);pointer-events:none;animation:sx-scan .25s ease-out}
-.sx-shell:not([data-screen=map]) .sx-view{animation:sx-in .21s cubic-bezier(.2,.8,.25,1)}
 .sx-alert{position:absolute;right:15px;top:calc(var(--bar) + 14px);max-width:calc(100vw - 30px);background:var(--amber);color:var(--ink);padding:12px 15px;display:flex;align-items:center;gap:14px;font-weight:700;z-index:30;box-shadow:0 4px 24px #0003}
 .sx-alert input{min-width:55px;padding:8px}
 .sx-resume{display:flex;background:var(--amber);min-height:36px}
@@ -54,7 +52,6 @@
 .sx-resume span{overflow:hidden;text-overflow:ellipsis}
 .sx-resume button:hover{color:white;background:#363a3c}
 @keyframes sx-in{from{opacity:.45;transform:translateX(12px)}}
-@keyframes sx-scan{from{left:-100px}to{left:100%}}
 @media(max-width:1024px){
  .sx-shell{--rail:71px;--bar:56px}
  .sx-head .sx-logo{min-width:auto;padding-right:28px}

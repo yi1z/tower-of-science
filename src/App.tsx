@@ -5,15 +5,21 @@ import {experimentAt,experiments} from './journeys';
 import {FlaskConical} from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, memo } from 'react';
 import { ReactFlow, ReactFlowProvider, Handle, Position, useReactFlow, useStore, BaseEdge, EdgeLabelRenderer, ViewportPortal, type NodeProps, type Node, type Edge } from '@xyflow/react';
-import { Search, ArrowUpRight, ArrowUp, ArrowDown, ArrowLeft, ArrowRight, X, Plus, Minus, Maximize, Compass, BookOpen, Columns3, GitBranch, List, Map as MapIcon, SlidersHorizontal, RotateCcw, Link2, Check, ChevronRight, ExternalLink, Info } from 'lucide-react';
+import { Search, ArrowUpRight, ArrowUp, ArrowDown, ArrowLeft, ArrowRight, ArrowRightLeft, X, Plus, Minus, Maximize, Compass, BookOpen, Columns3, GitBranch, List, Map as MapIcon, SlidersHorizontal, RotateCcw, Link2, Check, ChevronRight, ExternalLink, Info } from 'lucide-react';
 import type {MessageKey} from './i18n/messages';
 import {LocaleProvider,useLocale} from './i18n/LocaleProvider';
-import {readPreferredLocale,savePreferredLocale,isComposing,type Locale} from './i18n/language';
+import {savePreferredLocale,isComposing,type Locale} from './i18n/language';
 import {englishConceptTitle,searchLocalizedConcepts} from './i18n/content';
 import { atlas } from './data/atlas';
 import { disciplines, eras, eraFor } from './config';
 import { indexGraph,layoutGraph,filterGraph,NODE_WIDTH,NODE_HEIGHT,routeRelationships,buildBundles,visibleBundles,eraBandAt,type Bundle,type Route,type Region } from './graph';
-import { defaultState,parseState,serializeState,type ViewState } from './state';
+import { defaultState, type ViewState } from './state';
+import {useAtlasNavigation} from './useAtlasNavigation';
+import {strata,stop,returnToParent,type Change} from './strataNavigation';
+import {ReaderSession,useReaderSearch} from './ReaderSession';
+import {useArticlePosition} from './readingPosition';
+import {ViewChoice} from './ViewChoice';
+import './view-switch.css';
 import type { Concept,Discipline,Relationship,RelationType,Standing } from './types';
 import {MotionConnections,visibleRouteSelector} from './MotionConnections';
 import {MotionBenchmark,benchmarkEnabled,recordRender} from './benchmark';
@@ -183,23 +189,17 @@ function TowerOverview({visible,selected}:{visible:Set<string>;selected:string})
  </svg><div><small>{msg("Past")}</small><small>{msg("↑ Present")}</small></div></div>;
 }
 
-function useUrlState(){
- const [state,setState]=useState<ViewState>(()=>parseState(window.location.hash,readPreferredLocale()));
- const stateRef=useRef(state);
- useEffect(()=>{const url=window.location.pathname+window.location.search+serializeState(stateRef.current);window.history.replaceState(null,'',url);},[]);
- useEffect(()=>{const update=()=>{const next=parseState(window.location.hash,readPreferredLocale());stateRef.current=next;setState(next);};window.addEventListener('hashchange',update);window.addEventListener('popstate',update);return()=>{window.removeEventListener('hashchange',update);window.removeEventListener('popstate',update);};},[]);
- const change=useCallback((patch:Partial<ViewState>,replace=false)=>{const next={...stateRef.current,...patch};const url=window.location.pathname+window.location.search+serializeState(next);if(replace)window.history.replaceState(null,'',url);else window.history.pushState(null,'',url);stateRef.current=next;setState(next);},[]);
- return [state,change] as const;
-}
 function Logo(){return <svg width="37" height="43" viewBox="0 0 44 48" fill="none" aria-hidden="true"><g stroke="currentColor" strokeWidth="1.4"><path d="M3 44h38M8 38h28M12 31h20M16 24h12M20 17h4M22 3v14M8 38V24L22 6l14 18v14M12 31V22M32 31V22"/><path d="M3 44l5-6M41 44l-5-6"/></g></svg>}
 function App(){
- const [state,change]=useUrlState();
+ const {state,choosing,language,change,switchView}=useAtlasNavigation();
  return <LocaleProvider locale={state.locale}>
-  {state.view==='strata'?
+  <ReaderSession lab={state.experiment}>
+  {choosing?<ViewChoice choose={switchView} language={language}/>:state.view==='strata'?
    <Suspense fallback={<div className="strata-loading" role="status">STRATA &nbsp; / &nbsp; {state.locale==='zh-CN'?'加载中…':'Loading…'}</div>}>
-    <StrataShell state={state} change={change}/>
+    <StrataShell state={state} change={change} switchView={patch=>switchView('tower',patch)}/>
    </Suspense>:
-   <ReactFlowProvider><AtlasApp state={state} change={change}/></ReactFlowProvider>}
+   <ReactFlowProvider><AtlasApp state={state} change={change} openStrata={article=>switchView('strata',{...strata(state),article})}/></ReactFlowProvider>}
+  </ReaderSession>
  </LocaleProvider>;
 }
 function DisplaySwitch({value,onChange,label}:{value:ViewState['display'];onChange:(display:ViewState['display'])=>void;label:string}){
@@ -211,31 +211,50 @@ function RepresentationDetail({concept:c}:{concept:Concept}){
  const r=c.representation;if(!r)return null;
  return <figure className={`equation representation-detail ${r.kind}`}><span className="eyebrow">{msg("Representative {kind}",{kind:kindLabel(r.kind)})}</span><div><Expression text={r.expression}/></div><figcaption>{r.explanation}<Citations ids={r.sourceIds}/></figcaption><small>{msg("Modern notation or a compact definition; not necessarily its original historical form.")}</small></figure>;
 }
-function AtlasApp({state,change}:{state:ViewState;change:(patch:Partial<ViewState>,replace?:boolean)=>void}){
+function AtlasApp({state,change,openStrata}:{state:ViewState;change:Change;openStrata:(article:string)=>void}){
  const {msg,locale,atlas,index,edgeIndex,disciplines,relations,standings,eras,branches,branchIndex,groupLabel,evidenceLabel,ariaLabelConfig}=useLocale();
  recordRender('app');
  const zh=locale==='zh-CN';
  const article=index.byId.get(state.article);
- const changeView=(view:ViewState['view'])=>{
-  setEdgeId('');setBrowseBundles(false);setSettings(false);
+ const changeView=(view:'tower'|'list')=>{
+  setBrowseBundles(false);setSettings(false);
   if(phone)setDetailCollapsed(true);
-  const first=view==='strata'&&!current&&!state.tour&&filtered.matching.has('telescope');
-  change(first?{view,concept:'telescope'}:{view});
+  change({view,screen:view==='list'?'index':state.tour?'map':''});
  };
  const showLibrary=()=>{setMobileNav(false);change({library:true})};
+ const showGuide=()=>{setMobileNav(false);change({screen:'about'})};
+ const closeGuide=()=>change({screen:state.view==='list'?'index':state.tour?'map':''});
+ const activeTab=state.screen==='pillars'?'pillars':'explore';
+ const methodology=state.screen==='about';
+ const guided=!!state.tour&&!state.screen;
+ const selectedLinks=state.selectedLinks;
+ const edgeId=selectedLinks.length===1?selectedLinks[0]:'';
+ const hasSelection=selectedLinks.length>0;
+ const clearSelection=useCallback(()=>{if(hasSelection)change({selectedLinks:[]})},[change,hasSelection]);
 
- const [query,setQuery]=useState(''),[searchOpen,setSearchOpen]=useState(false),[activeTab,setActiveTab]=useState<'explore'|'journeys'|'pillars'>('explore');
- const [methodology,setMethodology]=useState(false),[mobileNav,setMobileNav]=useState(false),[edgeId,setEdgeId]=useState(''),[copied,setCopied]=useState(false),[initialized,setInitialized]=useState(false),[linkError,setLinkError]=useState<MessageKey|''>('');
- const [detailCollapsed,setDetailCollapsed]=useState(false),[expanded,setExpanded]=useState<Set<string>>(new Set()),[browseBundles,setBrowseBundles]=useState(false),[selectedMembers,setSelectedMembers]=useState<string[]|null>(null);
+ const {query,setQuery}=useReaderSearch();
+ const [searchOpen,setSearchOpen]=useState(false);
+ const [mobileNav,setMobileNav]=useState(false),[copied,setCopied]=useState(false),[initialized,setInitialized]=useState(false),[linkError,setLinkError]=useState<MessageKey|''>('');
+ const [detailCollapsed,setDetailCollapsed]=useState(false),[expanded,setExpanded]=useState<Set<string>>(new Set()),[browseBundles,setBrowseBundles]=useState(false);
 
  const currentEra=useStore(s=>{const cy=(s.height/2-s.transform[1])/s.transform[2];return eraBandAt(layout,cy).id;});
  const {setCenter,fitView,zoomIn,zoomOut,getViewport,setViewport}=useReactFlow();
  const mode=useLayoutMode(),phone=mode==='phone',shell=useRef<HTMLDivElement>(null);
  const [settings,setSettings]=useState(false),[minimap,setMinimap]=useState(false);
  const [previewId,setPreviewId]=useState(''),[reading,setReading]=useState(false);
- const inPreview=phone&&!!previewId&&state.concept===previewId&&state.view==='tower'&&!state.tour&&!edgeId&&!browseBundles;
+ const inPreview=phone&&!!previewId&&state.concept===previewId&&state.view==='tower'&&!guided&&!hasSelection&&!browseBundles;
  const previewOpen=inPreview&&!reading&&!detailCollapsed;
- usePhoneInsets(shell,phone,previewOpen,!!state.tour);
+ // A selected map pin and a full article share the same Tower side panel.
+ // Only hand off to the reader after the visitor opens or scrolls the article.
+ const detailPanel=useRef<HTMLElement>(null);
+ const panelArticle=!guided&&!hasSelection&&!browseBundles&&!previewOpen&&!detailCollapsed&&!state.article&&
+  !state.library&&!state.experiment&&!methodology&&state.screen!=='labs'?state.concept:'';
+ useArticlePosition(detailPanel,'tower',panelArticle);
+ const switchView=()=>{
+  const readingPanel=reading||!!detailPanel.current?.querySelector('.detail-scroll')?.scrollTop;
+  openStrata((readingPanel&&panelArticle)||state.article);
+ };
+ usePhoneInsets(shell,phone,previewOpen,guided);
  useEffect(()=>{
   if(!inPreview){setPreviewId('');setReading(false);}
  },[inPreview]);
@@ -245,41 +264,82 @@ function AtlasApp({state,change}:{state:ViewState;change:(patch:Partial<ViewStat
  const graphSurface=useEdgePan(),{level:detailLevel,labels}=useViewportPresentation(graphSurface);
  const sidebar=useSidebarVisibility(graphSurface);
  // With a reader open, a third column would leave as little as 205px for the map.
- const tabletDrawer=mode==='tablet'&&!state.tour&&!detailCollapsed&&!!(state.concept||edgeId||browseBundles);
+ const tabletDrawer=mode==='tablet'&&!guided&&!detailCollapsed&&!!(state.concept||hasSelection||browseBundles);
  const sidebarHidden=tabletDrawer?!mobileNav:sidebar.hidden;
  const sidebarLabel=msg(sidebarHidden?'Show sidebar':'Hide sidebar');
  useEffect(()=>{if(!phone&&!tabletDrawer)setMobileNav(false);},[phone,tabletDrawer]);
+ useEffect(()=>{
+  if(activeTab==='pillars'){
+   if(phone||tabletDrawer)setMobileNav(true);
+   else if(sidebar.hidden)sidebar.toggle();
+  }
+ },[activeTab,phone,tabletDrawer]);
  // Refresh once after the document language and all pillar text have updated.
  useEffect(()=>labels.refreshFonts(),[labels,locale]);
  const bundleLevel=detailLevel==='section'?'section':'branch';
  const cameraPrevious=useRef<CameraState|null>(null),pendingCamera=useRef<CameraIntent|{kind:'preview';id:string;locate:boolean}|null>(null);
+ const previousSelection=useRef('');
  const [cameraRequest,setCameraRequest]=useState(0);
  const queueCamera=useCallback((intent:NonNullable<typeof pendingCamera.current>)=>{pendingCamera.current=intent;setCameraRequest(n=>n+1);},[]);
  const viewportWidth=useStore(s=>s.width),viewportHeight=useStore(s=>s.height);
  const rootXs=layout.rows[0].ids.map(id=>layout.positions.get(id)!.x),homeX=(Math.min(...rootXs)+Math.max(...rootXs)+NODE_WIDTH)/2,homeZoom=Math.min(.72,Math.max(.2,(viewportWidth-50)/(Math.max(...rootXs)-Math.min(...rootXs)+NODE_WIDTH+70))),homeY=NODE_HEIGHT/2-viewportHeight/homeZoom*.18;
  const showCaption=useStore(s=>-s.transform[1]/s.transform[2]>-2500&&s.transform[2]>.3);
  const searchRef=useRef<HTMLInputElement>(null),navigationTarget=useRef<{x:number;y:number;zoom:number}|null>(null);
- const current=index.byId.get(state.concept),currentTour=atlas.tours.find(t=>t.id===state.tour),step=currentTour?.steps[Math.min(state.step,currentTour.steps.length-1)];
- const filtered=useMemo(()=>filterGraph(atlas.concepts,atlas.relationships,state.tour?defaultState:state,state.concept,state.trace,index),
-  [atlas,index,state.tour,state.concept,state.trace,state.era,state.branches,state.disciplines,state.standing,state.relations]);
+ const current=index.byId.get(state.concept),journey=atlas.tours.find(t=>t.id===state.tour);
+ const currentTour=guided?journey:undefined,step=currentTour?.steps[Math.min(state.step,currentTour.steps.length-1)];
+ const directoryQuery=activeTab==='pillars'?state.pillarSearch:state.indexSearch;
+ const directoryHits=useMemo(()=>directoryQuery.trim()?new Set(searchLocalizedConcepts(directoryQuery,locale).map(c=>c.id)):null,[directoryQuery,locale]);
+ useLayoutEffect(()=>{
+  if(state.concept&&(activeTab==='pillars'||state.view==='list')){
+   shell.current?.querySelector<HTMLElement>('.pillar-row[aria-current],.index-item.active')?.scrollIntoView({block:'nearest'});
+  }
+ },[activeTab,state.view,state.concept]);
+ const directoryInput=(pillars:boolean)=><label className="tower-directory-search"><Search size={16}/><input type="search"
+  placeholder={zh?'搜索概念或人物':'Find an idea or person'} aria-label={pillars?(zh?'搜索支柱概念':'Search pillars'):(zh?'搜索概念索引':'Search index')}
+  value={pillars?state.pillarSearch:state.indexSearch} onChange={e=>change(pillars?{pillarSearch:e.target.value}:{indexSearch:e.target.value},true)}/></label>;
+ const filtered=useMemo(()=>filterGraph(atlas.concepts,atlas.relationships,guided?defaultState:state,state.concept,state.trace,index),
+  [atlas,index,guided,state.concept,state.trace,state.era,state.branches,state.disciplines,state.standing,state.relations]);
  const results=useMemo(()=>searchLocalizedConcepts(query,locale),[query,locale]);
- const selectConnection=useCallback((id:string,members?:string[])=>{setSelectedMembers(members??null);setEdgeId(id);setDetailCollapsed(false);setBrowseBundles(false);},[]);
+ const matchingPillars=activeTab==='pillars'?index.pillars.filter(c=>filtered.matching.has(c.id)&&(!directoryHits||directoryHits.has(c.id))):[];
+ const selectConnection=useCallback((id:string,members?:string[])=>{
+  change({selectedLinks:members??[id],...(guided?{screen:'map'}:{})});
+  setDetailCollapsed(false);setBrowseBundles(false);
+ },[change,guided]);
  const goTo=useCallback((id:string,source:'article'|'card'|'search'='article')=>{
-  if(state.tour&&source!=='search'){change({article:id});return;}
+  if(guided&&source!=='search'){change({article:id});return;}
   const preview=phone&&source!=='article'&&state.view==='tower';
-  setEdgeId('');setBrowseBundles(false);setDetailCollapsed(false);navigationTarget.current=null;
+  setBrowseBundles(false);setDetailCollapsed(false);navigationTarget.current=null;
   setPreviewId(preview?id:'');setReading(false);
   queueCamera(preview?{kind:'preview',id,locate:source==='search'}:{kind:'concept',id});
-  change({concept:id,trace:'neighbors',tour:'',step:0});
+  change({concept:id,trace:'neighbors',...(guided||source==='card'?{screen:'map'}:{})});
   searchRef.current?.blur();setQuery('');setSearchOpen(false);setMobileNav(false);setMinimap(false);setSettings(false);
- },[change,queueCamera,phone,state.view,state.tour]);
+ },[change,queueCamera,phone,state.view,guided,setQuery]);
  const selectCard=useCallback((id:string)=>goTo(id,'card'),[goTo]);
- useEffect(()=>setDetailCollapsed(false),[state.concept,edgeId,state.tour,state.step]);
+ useEffect(()=>setDetailCollapsed(false),[state.concept,selectedLinks,state.tour,state.step]);
  const centerConcept=useCallback((id:string,duration=550)=>{const p=layout.positions.get(id);if(p)setCenter(p.x+NODE_WIDTH/2,p.y+NODE_HEIGHT/2,{zoom:.95,duration:motionDuration(duration)});},[setCenter]);
  useEffect(()=>{
   if(!initialized||state.view!=='tower'||!viewportWidth||!viewportHeight)return;
   const next={concept:state.concept,era:state.era,view:state.view};
-  const intent=cameraIntent(cameraPrevious.current,next);cameraPrevious.current=next;
+  const previous=cameraPrevious.current;
+  let intent=cameraIntent(previous,next);
+  cameraPrevious.current=next;
+  // Resolve the same content in Tower coordinates when entering from the atlas.
+  const selectionKey=selectedLinks.join(',');
+  if(!previous||previous.view==='list'||(selectionKey&&selectionKey!==previousSelection.current)){
+   const ids=selectedLinks.flatMap(id=>{const e=edgeIndex.get(id);return e?[e.source,e.target]:[]});
+   const scope=state.mapBranch||state.mapField;
+   if(!ids.length&&scope&&!state.concept){
+    const region=atlas.concepts.filter(c=>(state.mapBranch?c.branchId:c.discipline)===scope&&filtered.visible.has(c.id));
+    if(region.length)ids.push(region[0].id);
+   }
+   const points=ids.flatMap(id=>layout.positions.get(id)??[]);
+   if(points.length){
+    const left=Math.min(...points.map(p=>p.x)),right=Math.max(...points.map(p=>p.x))+NODE_WIDTH;
+    const top=Math.min(...points.map(p=>p.y)),bottom=Math.max(...points.map(p=>p.y))+NODE_HEIGHT;
+    intent={kind:'point',x:(left+right)/2,y:(top+bottom)/2,zoom:Math.max(.02,Math.min(.88,(viewportWidth-74)/(right-left),(viewportHeight-116)/(bottom-top)))};
+   }
+  }
+  previousSelection.current=selectionKey;
   // A phone card tap already selected a visible point on the map. Do not
   // let the URL change queue the normal navigation to 95% zoom as well.
   const request=pendingCamera.current;
@@ -314,22 +374,29 @@ function AtlasApp({state,change}:{state:ViewState;change:(patch:Partial<ViewStat
    else if(action?.kind==='home')setCenter(homeX,homeY,{zoom:homeZoom,duration:0});
   });});
   return()=>cancelAnimationFrame(frame);
- },[initialized,state.concept,state.era,state.view,viewportWidth,viewportHeight,homeX,homeY,homeZoom,centerConcept,setCenter,fitView,cameraRequest,phone,graphSurface,getViewport,setViewport]);
- useEffect(()=>{if(currentTour&&step&&state.concept!==step.conceptId)change({concept:step.conceptId},true);},[currentTour,step,state.concept,change]);
- useEffect(()=>{if(state.concept&&!current){setLinkError('This concept is not in this edition. Search the atlas to find another idea.');change({concept:''},true);}else if(state.tour&&!currentTour){setLinkError('That journey could not be found. Choose an available journey.');change({tour:'',step:0},true);}else if(currentTour&&state.step>=currentTour.steps.length){change({step:currentTour.steps.length-1,concept:currentTour.steps.at(-1)!.conceptId},true);}},[state.concept,state.tour,state.step,current,currentTour,change]);
+ },[initialized,state.concept,state.era,state.view,selectedLinks,state.mapField,state.mapBranch,viewportWidth,viewportHeight,homeX,homeY,homeZoom,centerConcept,setCenter,fitView,cameraRequest,phone,graphSurface,getViewport,setViewport]);
+ useEffect(()=>{if(currentTour&&!state.experiment&&step&&state.concept!==step.conceptId)change({concept:step.conceptId},true);},[currentTour,state.experiment,step,state.concept,change]);
+ useEffect(()=>{
+  if(state.concept&&!current||state.article&&!article){
+   setLinkError('This concept is not in this edition. Search the atlas to find another idea.');
+   change({...(current?{}:{concept:''}),...(article?{}:{article:''})},true);
+  }else if(state.tour&&!journey){
+   setLinkError('That journey could not be found. Choose an available journey.');change({tour:'',step:0},true);
+  }else if(journey&&state.step>=journey.steps.length)change({step:journey.steps.length-1},true);
+ },[state.concept,state.article,state.tour,state.step,current,article,journey,change]);
  useSearchViewport(searchRef,phone&&searchOpen);
  useEffect(()=>{
   const key=(e:KeyboardEvent)=>{
    if(isComposing(e)||document.querySelector('dialog[open]'))return;
    if(e.key==='Escape'){
     if(searchOpen)setSearchOpen(false);
-    else if(methodology)setMethodology(false);
+    else if(methodology)closeGuide();
     else if(mobileNav)setMobileNav(false);
     else if(settings)setSettings(false);
     else if(minimap)setMinimap(false);
     else if(inPreview&&reading)setReading(false);
     else if(previewOpen)setDetailCollapsed(true);
-    else setEdgeId('');
+    else clearSelection();
    }
    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){
     e.preventDefault();setMobileNav(false);setSettings(false);setSearchOpen(true);searchRef.current?.focus();
@@ -344,12 +411,12 @@ function AtlasApp({state,change}:{state:ViewState;change:(patch:Partial<ViewStat
   window.addEventListener('keydown',key);
   if(phone&&(settings||searchOpen||minimap))document.addEventListener('pointerdown',away,true);
   return()=>{window.removeEventListener('keydown',key);document.removeEventListener('pointerdown',away,true);};
- },[phone,settings,searchOpen,mobileNav,methodology,minimap,inPreview,reading,previewOpen]);
+ },[phone,settings,searchOpen,mobileNav,methodology,minimap,inPreview,reading,previewOpen,clearSelection,state.tour,state.view]);
  const inspectionActive=useMemo(()=>{
   const active=new Set(filtered.highlight);
-  for(const e of filtered.edges)if(expanded.has(e.id)||e.id===edgeId){active.add(e.source);active.add(e.target);}
+  for(const e of filtered.edges)if(expanded.has(e.id)||selectedLinks.includes(e.id)){active.add(e.source);active.add(e.target);}
   return active;
- },[filtered,expanded,edgeId]);
+ },[filtered,expanded,selectedLinks]);
  const summaryView=useMemo(()=>{recordRender('summary');return buildSummaryView(atlas.concepts,layout,filtered.visible,inspectionActive,detailLevel);},[filtered.visible,inspectionActive,detailLevel]);
  const revealSummary=useCallback((summary:BranchSummary)=>{
   const ps=summary.memberIds.map(id=>layout.positions.get(id)!);
@@ -359,10 +426,9 @@ function AtlasApp({state,change}:{state:ViewState;change:(patch:Partial<ViewStat
   navigationTarget.current=target;queueCamera({kind:'point',...target});
  },[viewportWidth,viewportHeight,queueCamera]);
  const overviewBundles=useMemo(()=>summaryBundles(filtered.edges,summaryView,index.byId,bundleLevel),[filtered.edges,summaryView,bundleLevel]);
- const selectedBundleRef=useRef<Bundle|undefined>(undefined);
  const displayEdges=useMemo(()=>{
   recordRender('routes');
-  const individual=new Set(filtered.edges.filter(e=>state.connections==='all'||(filtered.highlight.has(e.source)&&filtered.highlight.has(e.target))||expanded.has(e.id)||e.source===state.concept||e.target===state.concept||e.id===edgeId).map(e=>e.id));
+  const individual=new Set(filtered.edges.filter(e=>state.connections==='all'||(filtered.highlight.has(e.source)&&filtered.highlight.has(e.target))||expanded.has(e.id)||e.source===state.concept||e.target===state.concept||selectedLinks.includes(e.id)).map(e=>e.id));
   const ordinary=filtered.edges.filter(e=>!summaryView.endpoints.has(e.source)&&!summaryView.endpoints.has(e.target));
   const bundles=state.connections==='bundled'?visibleBundles(bundleCatalog,ordinary,bundleLevel,individual):[];
   const all=filtered.edges.filter(e=>individual.has(e.id)).map(e=>{const source=summaryView.endpoints.get(e.source)??e.source,target=summaryView.endpoints.get(e.target)??e.target;return {id:e.id,source,target,type:e.type,route:source!==e.source||target!==e.target?summaryRoute(source,target,summaryView,layout,routeTrack(e.id)):routes.get(e.id)!,members:[e.id],bundle:false};});
@@ -372,8 +438,8 @@ function AtlasApp({state,change}:{state:ViewState;change:(patch:Partial<ViewStat
    return {id:b.id,source,target,type:b.type,route:summaryRoute(source,target,summaryView,layout,routeTrack(b.id)),members,bundle:true};
   }).filter((b):b is NonNullable<typeof b>=>!!b):[];
   return [...all,...bundles.map(b=>({id:b.id,source:edgeIndex.get(b.routeId)!.source,target:edgeIndex.get(b.routeId)!.target,type:b.type,route:routes.get(b.routeId)!,members:b.memberIds,bundle:true})),...overview];
- },[filtered,state.connections,state.concept,expanded,bundleLevel,summaryView,overviewBundles,edgeId]);
- const edges=useMemo<Edge[]>(()=>displayEdges.map(e=>{const active=e.members.some(id=>{if(expanded.has(id))return true;const r=edgeIndex.get(id)!;return filtered.highlight.has(r.source)&&filtered.highlight.has(r.target);});return {id:e.id,source:e.source,target:e.target,selected:e.id===edgeId,type:'atlas',data:{route:e.route,count:e.bundle?e.members.length:0,members:e.members,onSelect:(id:string)=>selectConnection(id,e.members)},style:{stroke:active?'#386454':e.bundle?'#849488':'#a5aea4',vectorEffect:'non-scaling-stroke',strokeWidth:active?1.7:e.bundle?Math.min(2,.55+Math.log2(e.members.length)*.25):.7,strokeDasharray:relations[e.type].dash,opacity:current?(active?.85:.045):e.bundle?.32:.45},markerEnd:{type:'arrowclosed' as const,color:active?'#386454':'#849488',width:12,height:12},ariaLabel:e.bundle?msg("{count} {relation} relationships. Press Enter to inspect bundle.",{count:e.members.length,relation:relations[e.type].label}):msg("{source}: {relation} for {target}",{source:index.byId.get(edgeIndex.get(e.members[0])!.source)?.title??'',relation:relations[e.type].label,target:index.byId.get(edgeIndex.get(e.members[0])!.target)?.title??''}),focusable:true,zIndex:active?1:0};}),[displayEdges,filtered,current,edgeId,selectConnection,expanded,locale,index,edgeIndex,relations,msg]);
+ },[filtered,state.connections,state.concept,expanded,bundleLevel,summaryView,overviewBundles,selectedLinks]);
+ const edges=useMemo<Edge[]>(()=>displayEdges.map(e=>{const active=e.members.some(id=>{if(expanded.has(id)||selectedLinks.includes(id))return true;const r=edgeIndex.get(id)!;return filtered.highlight.has(r.source)&&filtered.highlight.has(r.target);});return {id:e.id,source:e.source,target:e.target,selected:selectedLinks.includes(e.id),type:'atlas',data:{route:e.route,count:e.bundle?e.members.length:0,members:e.members,onSelect:(id:string)=>selectConnection(id,e.members)},style:{stroke:active?'#386454':e.bundle?'#849488':'#a5aea4',vectorEffect:'non-scaling-stroke',strokeWidth:active?1.7:e.bundle?Math.min(2,.55+Math.log2(e.members.length)*.25):.7,strokeDasharray:relations[e.type].dash,opacity:current?(active?.85:.045):e.bundle?.32:.45},markerEnd:{type:'arrowclosed' as const,color:active?'#386454':'#849488',width:12,height:12},ariaLabel:e.bundle?msg("{count} {relation} relationships. Press Enter to inspect bundle.",{count:e.members.length,relation:relations[e.type].label}):msg("{source}: {relation} for {target}",{source:index.byId.get(edgeIndex.get(e.members[0])!.source)?.title??'',relation:relations[e.type].label,target:index.byId.get(edgeIndex.get(e.members[0])!.target)?.title??''}),focusable:true,zIndex:active?1:0};}),[displayEdges,filtered,current,selectedLinks,selectConnection,expanded,locale,index,edgeIndex,relations,msg]);
  const nodes=useMemo<Node[]>(()=>{
   recordRender('nodes');
   return [
@@ -382,18 +448,26 @@ function AtlasApp({state,change}:{state:ViewState;change:(patch:Partial<ViewStat
     const id=regionId(level,region.eraId,region.id),summary=summaryView.byId.get(id),hidden=level==='branch'&&summaryView.byId.has(regionId('section',region.eraId,region.discipline));
     return {id,type:'region',position:{x:region.left,y:region.top},hidden,data:{region,level,summary,labels,onReveal:revealSummary},...fixedSize(region.width,region.bottom-region.top),style:{width:region.width,height:region.bottom-region.top,pointerEvents:summary?'auto' as const:'none' as const},zIndex:level==='section'?-8:-7,draggable:false,selectable:false,focusable:false};
    })),
-   ...atlas.concepts.map(c=>({id:c.id,type:'concept',zIndex:2,position:layout.positions.get(c.id)!,hidden:!filtered.visible.has(c.id)||summaryView.endpoints.has(c.id),data:{concept:c,dim:!!current&&!filtered.highlight.has(c.id),context:!filtered.matching.has(c.id),selected:c.id===state.concept,display:state.display,onSelect:selectCard},...cardSize,draggable:false,connectable:false,focusable:false,style:{width:NODE_WIDTH,height:NODE_HEIGHT}}))
+   ...atlas.concepts.map(c=>({id:c.id,type:'concept',zIndex:2,position:layout.positions.get(c.id)!,hidden:!filtered.visible.has(c.id)||summaryView.endpoints.has(c.id),data:{concept:c,dim:!!current&&!inspectionActive.has(c.id),context:!filtered.matching.has(c.id),selected:c.id===state.concept,display:state.display,onSelect:selectCard},...cardSize,draggable:false,connectable:false,focusable:false,style:{width:NODE_WIDTH,height:NODE_HEIGHT}}))
   ];
- },[summaryView,labels,revealSummary,filtered,current,state.concept,state.display,selectCard,atlas]);
- const selectedEdge=edgeIndex.get(edgeId),liveBundle=[...overviewBundles,...bundleCatalog].find(b=>b.id===edgeId);
- if(liveBundle)selectedBundleRef.current=liveBundle;
- const selectedBundle=liveBundle??(selectedBundleRef.current?.id===edgeId?selectedBundleRef.current:undefined);
- const matchingBundleEdges=selectedBundle?filtered.edges.filter(e=>(selectedMembers??selectedBundle.memberIds).includes(e.id)):[];
- const expandBundle=()=>{const ids=[...new Set(matchingBundleEdges.flatMap(e=>[e.source,e.target]))],ps=ids.map(id=>layout.positions.get(id)!),left=Math.min(...ps.map(p=>p.x)),right=Math.max(...ps.map(p=>p.x))+NODE_WIDTH,top=Math.min(...ps.map(p=>p.y)),bottom=Math.max(...ps.map(p=>p.y))+NODE_HEIGHT;navigationTarget.current={x:(left+right)/2,y:(top+bottom)/2,zoom:Math.max(.02,Math.min(.85,(viewportWidth-80)/(right-left),(viewportHeight-100)/(bottom-top)))};setExpanded(previous=>new Set([...previous,...matchingBundleEdges.map(e=>e.id)]));setEdgeId('');setBrowseBundles(false);change({concept:'',tour:''});const p=navigationTarget.current;queueCamera({kind:'point',...p});};
- const navigateBranch=(id:string)=>{const navEra=state.era||currentEra;const regions=branchIndex.has(id)?layout.regions:layout.sections;const region=regions.find(r=>r.id===id&&r.eraId===navEra)??regions.filter(r=>r.id===id).sort((a,b)=>Math.abs(eras.findIndex(e=>e.id===a.eraId)-eras.findIndex(e=>e.id===navEra))-Math.abs(eras.findIndex(e=>e.id===b.eraId)-eras.findIndex(e=>e.id===navEra)))[0];if(region){const v=getViewport(),cy=(viewportHeight/2-v.y)/v.zoom,nearby=atlas.concepts.filter(c=>(branchIndex.has(id)?c.branchId===id:c.discipline===id)&&eraFor(c.date.year).id===region.eraId).map(c=>layout.positions.get(c.id)!).sort((a,b)=>Math.abs(a.y+NODE_HEIGHT/2-cy)-Math.abs(b.y+NODE_HEIGHT/2-cy));navigationTarget.current={x:region.left+region.width/2,y:nearby.length?nearby[0].y+NODE_HEIGHT/2:(region.top+region.bottom)/2,zoom:Math.min(.85,viewportWidth/(region.width+80))};change({concept:'',tour:'',view:'tower',...(state.era&&region.eraId!==state.era?{era:region.eraId}:{})});const p=navigationTarget.current;queueCamera({kind:'point',...p});setMobileNav(false);}};
- const chooseEra=(id:string)=>{navigationTarget.current=null;change({era:id,concept:'',tour:'',trace:'neighbors'});setMobileNav(false);queueCamera({kind:'era',id});};
- const tourStep=(tourId:string,stepIndex:number)=>{setBrowseBundles(false);setPreviewId('');setDetailCollapsed(false);const t=atlas.tours.find(t=>t.id===tourId)!;const s=Math.max(0,Math.min(stepIndex,t.steps.length-1));queueCamera({kind:'concept',id:t.steps[s].conceptId});change({view:'tower',article:'',library:false,experiment:'',settings:[],trace:'neighbors',tour:tourId,step:s,concept:t.steps[s].conceptId});setMobileNav(false);setEdgeId('');};
- const reset=()=>{navigationTarget.current=null;change({...defaultState,locale:state.locale,display:state.display});setQuery('');setEdgeId('');setLinkError('');setExpanded(new Set());setBrowseBundles(false);queueCamera({kind:'home'});};
+ },[inspectionActive,summaryView,labels,revealSummary,filtered,current,state.concept,state.display,selectCard,atlas]);
+ const selectedEdge=edgeIndex.get(edgeId);
+ const selectedBundle=selectedLinks.length>1;
+ const matchingBundleEdges=useMemo(()=>selectedLinks.flatMap(id=>edgeIndex.get(id)??[]),[edgeIndex,selectedLinks]);
+ // A selection can span several Tower bundles, e.g. when carried over from a continent.
+ const bundleInfo=useMemo(()=>selectedBundle?bundleCatalog.find(b=>selectedLinks.every(id=>b.memberIds.includes(id))):undefined,[selectedBundle,selectedLinks]);
+ const expandBundle=()=>{const ids=[...new Set(matchingBundleEdges.flatMap(e=>[e.source,e.target]))],ps=ids.map(id=>layout.positions.get(id)!),left=Math.min(...ps.map(p=>p.x)),right=Math.max(...ps.map(p=>p.x))+NODE_WIDTH,top=Math.min(...ps.map(p=>p.y)),bottom=Math.max(...ps.map(p=>p.y))+NODE_HEIGHT;navigationTarget.current={x:(left+right)/2,y:(top+bottom)/2,zoom:Math.max(.02,Math.min(.85,(viewportWidth-80)/(right-left),(viewportHeight-100)/(bottom-top)))};setExpanded(previous=>new Set([...previous,...matchingBundleEdges.map(e=>e.id)]));setBrowseBundles(false);change({concept:''});const p=navigationTarget.current;queueCamera({kind:'point',...p});};
+ const navigateBranch=(id:string)=>{const navEra=state.era||currentEra;const regions=branchIndex.has(id)?layout.regions:layout.sections;const region=regions.find(r=>r.id===id&&r.eraId===navEra)??regions.filter(r=>r.id===id).sort((a,b)=>Math.abs(eras.findIndex(e=>e.id===a.eraId)-eras.findIndex(e=>e.id===navEra))-Math.abs(eras.findIndex(e=>e.id===b.eraId)-eras.findIndex(e=>e.id===navEra)))[0];if(region){const v=getViewport(),cy=(viewportHeight/2-v.y)/v.zoom,nearby=atlas.concepts.filter(c=>(branchIndex.has(id)?c.branchId===id:c.discipline===id)&&eraFor(c.date.year).id===region.eraId).map(c=>layout.positions.get(c.id)!).sort((a,b)=>Math.abs(a.y+NODE_HEIGHT/2-cy)-Math.abs(b.y+NODE_HEIGHT/2-cy));navigationTarget.current={x:region.left+region.width/2,y:nearby.length?nearby[0].y+NODE_HEIGHT/2:(region.top+region.bottom)/2,zoom:Math.min(.85,viewportWidth/(region.width+80))};change({concept:'',view:'tower',screen:'map',mapField:region.discipline,mapBranch:branchIndex.has(id)?id:'',...(state.era&&region.eraId!==state.era?{era:region.eraId}:{})});const p=navigationTarget.current;queueCamera({kind:'point',...p});setMobileNav(false);}};
+ const chooseEra=(id:string)=>{navigationTarget.current=null;change({era:id,concept:'',view:'tower',screen:'map',trace:'neighbors'});setMobileNav(false);queueCamera({kind:'era',id});};
+ const tourStep=(tourId:string,stepIndex:number)=>{
+  const t=atlas.tours.find(t=>t.id===tourId);
+  if(!t)return;
+  setBrowseBundles(false);setPreviewId('');setDetailCollapsed(false);setMobileNav(false);
+  const target=stop(t,stepIndex);
+  queueCamera({kind:'concept',id:target.concept!});
+  change({...target,view:'tower'});
+ };
+ const reset=()=>{navigationTarget.current=null;change({...defaultState,locale:state.locale,display:state.display});setQuery('');setLinkError('');setExpanded(new Set());setBrowseBundles(false);queueCamera({kind:'home'});};
  const copyLink=async()=>{try{await navigator.clipboard.writeText(window.location.href);setCopied(true);window.setTimeout(()=>setCopied(false),2000);}catch{setLinkError('Copy the address from your browser to share this view.');}};
  const fitPath=()=>fitView({includeHiddenNodes:true,nodes:[...filtered.highlight].map(id=>({id})),padding:.15,duration:motionDuration(300)});
  const showReader=(open:boolean)=>{
@@ -415,33 +489,36 @@ function AtlasApp({state,change}:{state:ViewState;change:(patch:Partial<ViewStat
    <div className="search-wrap"><Search size={17}/><input ref={searchRef} aria-label={msg("Search concepts or contributors")} placeholder={msg("Find an idea, a discovery, a mind…")} value={query} onChange={e=>{setQuery(e.target.value);setSearchOpen(true);}} onFocus={()=>setSearchOpen(true)} onKeyDown={e=>{if(!isComposing(e.nativeEvent)&&e.key==='Enter'&&results[0])goTo(results[0].id,'search');}}/><kbd>{msg("⌘ K")}</kbd>
     {phone&&<button className="search-dismiss" aria-label={msg('Close search')} onClick={()=>{setSearchOpen(false);setQuery('');}}><X size={18}/></button>}
     {searchOpen&&query.trim()&&<div className="search-results"><div className="search-heading">{msg("{count} ideas found",{count:results.length})}{!phone&&<button onClick={()=>setSearchOpen(false)} aria-label={msg("Close search")}><X size={14}/></button>}</div>{results.length?results.slice(0,15).map(c=><button key={c.id} onClick={()=>goTo(c.id,'search')}><span className="result-symbol" style={{color:disciplines[c.discipline].color}}>{disciplines[c.discipline].symbol}</span><span><strong>{c.title}</strong><small>{c.date.label} · {disciplines[c.discipline].label}</small></span><ArrowUpRight size={15}/></button>):<p>{msg("No matching ideas. Try “zero”, “Einstein”, or “evolution”.")}</p>}</div>}
-   </div><label className="language-picker">{phone&&<Languages size={20} aria-hidden="true"/>}<span className="sr-only">Language / 语言</span><select aria-label="Language / 语言" value={locale} onChange={event=>{const locale=event.target.value as Locale;savePreferredLocale(locale);change({locale});}}><option value="en" lang="en">English</option><option value="zh-CN" lang="zh-CN">简体中文</option></select></label><button className="method-button" onClick={()=>setMethodology(true)}><BookOpen size={16}/><span>{msg("About the atlas")}</span></button><button className="mobile-toggle icon-button" aria-label={mobileNav?msg('Close navigation'):msg("Open navigation and filters")} aria-controls="atlas-navigation" aria-expanded={mobileNav} onClick={()=>setMobileNav(!mobileNav)}>{mobileNav?<X size={21}/>:<SlidersHorizontal size={20}/>} </button>
+   </div><label className="language-picker">{phone&&<Languages size={20} aria-hidden="true"/>}<span className="sr-only">Language / 语言</span><select aria-label="Language / 语言" value={locale} onChange={event=>{const locale=event.target.value as Locale;savePreferredLocale(locale);change({locale});}}><option value="en" lang="en">English</option><option value="zh-CN" lang="zh-CN">简体中文</option></select></label><button className="method-button" onClick={showGuide}><BookOpen size={16}/><span>{msg("About the atlas")}</span></button><button className="mobile-toggle icon-button" aria-label={mobileNav?msg('Close navigation'):msg("Open navigation and filters")} aria-controls="atlas-navigation" aria-expanded={mobileNav} onClick={()=>setMobileNav(!mobileNav)}>{mobileNav?<X size={21}/>:<SlidersHorizontal size={20}/>} </button>
   </header>
   <div className="workspace" data-drawer={tabletDrawer}>
   {mobileNav&&<button className="nav-backdrop" aria-label={msg("Close navigation")} onClick={()=>setMobileNav(false)}/>}
   <aside id="atlas-navigation" inert={phone&&!mobileNav} className={`sidebar ${mobileNav?'mobile-open':''}`} data-desktop-hidden={sidebarHidden} aria-label={msg("Atlas navigation")}>
+   <button className="tower-mobile-switch" onClick={switchView}><i className="strata-mark"/>{zh?'切换到 STRATA':'Switch to STRATA'}</button>
    <div className="sidebar-intro"><span className="eyebrow">{msg("THE HUMAN PURSUIT OF KNOWLEDGE")}</span><h1>{msg("No idea")}<br/>{msg("stands alone.")}</h1><p>{msg("Discover the foundations.")}<br/>{msg("Follow the connections.")}</p></div>
-   <div className="navigation-tabs" role="tablist" aria-label={msg("Browse atlas")}>{(['explore','journeys','pillars'] as const).map(t=><button key={t} role="tab" aria-selected={activeTab===t} className={activeTab===t?'active':''} onClick={()=>t==='journeys'?showLibrary():setActiveTab(t)}>{t==='explore'?<Compass size={14}/>:t==='journeys'?<GitBranch size={14}/>:<Columns3 size={14}/>}<span>{t==='explore'?msg("Explore"):t==='journeys'?msg("Journeys"):msg("Pillars")}</span></button>)}</div>
+   <div className="navigation-tabs" role="tablist" aria-label={msg("Browse atlas")}>{(['explore','journeys','pillars'] as const).map(t=><button key={t} role="tab" aria-selected={activeTab===t} className={activeTab===t?'active':''} onClick={()=>t==='journeys'?showLibrary():change({view:'tower',screen:t==='pillars'?'pillars':state.tour?'map':''})}>{t==='explore'?<Compass size={14}/>:t==='journeys'?<GitBranch size={14}/>:<Columns3 size={14}/>}<span>{t==='explore'?msg("Explore"):t==='journeys'?msg("Journeys"):msg("Pillars")}</span></button>)}</div>
    <div className="sidebar-scroll">
    {activeTab==='explore'&&<><div className="section-label">{msg("CLIMB THROUGH TIME")}<ArrowUp size={13}/></div><nav className="era-nav" aria-label={msg("Historical eras")}>{[...eras].reverse().map((e,i)=><button key={e.id} className={state.era===e.id?'active':''} onClick={()=>chooseEra(e.id)}><span className="era-dot"/><span><strong>{e.short}</strong><small>{e.range}</small></span><span className="era-number">{String(eras.length-i).padStart(2,'0')}</span></button>)}</nav>
     <div className="filter-heading"><span className="section-label">{msg("SCIENCE SECTIONS")}</span>{(state.disciplines.length>0||state.branches.length>0)&&<button onClick={()=>change({disciplines:[],branches:[]})}>{msg("All")}</button>}</div><p className="sidebar-help">{msg("Tick to filter. Use an arrow to visit a branch in this era.")}</p><div className="branch-navigation">{sectionOrder.map(id=>{const d=disciplines[id];return <details key={id}><summary><label onClick={e=>e.stopPropagation()}><input type="checkbox" aria-label={msg("Filter {v0}",{v0:d.label})} checked={state.disciplines.includes(id)} onChange={()=>change({disciplines:state.disciplines.includes(id)?state.disciplines.filter(v=>v!==id):[...state.disciplines,id]})}/><span className="color-dot" style={{background:d.color}}/>{d.label}</label><small>{atlas.concepts.filter(c=>c.discipline===id).length}</small></summary>{branches.filter(b=>b.discipline===id).map(b=><div className="branch-nav-row" key={b.id}><label><input type="checkbox" checked={state.branches.includes(b.id)} onChange={()=>change({branches:state.branches.includes(b.id)?state.branches.filter(v=>v!==b.id):[...state.branches,b.id]})}/>{b.label}</label><button aria-label={msg("Visit {v0}",{v0:b.label})} onClick={()=>navigateBranch(b.id)}><ArrowUpRight size={15}/></button></div>)}</details>;})}</div>
     <details className="more-filters"><summary>{msg("Refine the connections")}<SlidersHorizontal size={13}/></summary><label className="standing-label">{msg("Current standing")}<select aria-label={msg("Filter by current standing")} value={state.standing} onChange={e=>change({standing:e.target.value as Standing|''})}><option value="">{msg("All standings")}</option>{Object.entries(standings).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label><div className="relation-filters">{Object.entries(relations).map(([id,r])=><label key={id}><input type="checkbox" checked={state.relations.includes(id as RelationType)} onChange={()=>change({relations:state.relations.includes(id as RelationType)?state.relations.filter(v=>v!==id):[...state.relations,id as RelationType]})}/>{r.label}</label>)}</div></details>
    </>}
 
-   {activeTab==='pillars'&&<><div className="section-label">{msg("IDEAS THAT SUPPORT OTHERS")}</div><p className="sidebar-help">{msg("Five or more supported direct descendants make a pillar in this edition.")}</p>{index.pillars.map((c,i)=><button className="pillar-row" key={c.id} onClick={()=>goTo(c.id,'search')}><span>{String(i+1).padStart(2,'0')}</span><div><strong>{c.title}</strong><small>{msg("{direct} direct · {total} total descendants",{direct:index.direct(c.id),total:index.walk(c.id,'outgoing').size})}</small></div><ChevronRight size={14}/></button>)}</>}
-   </div><button className="sidebar-about" onClick={()=>{setMobileNav(false);setMethodology(true);}}><BookOpen size={16}/> {msg("About the atlas & methodology")}</button><div className="sidebar-footer"><span className="edition-dot"/><span>{msg("EDITION 02")}</span><span>{msg("{ideas} ideas · {connections} connections",{ideas:atlas.concepts.length,connections:atlas.relationships.length})}</span></div>
+   {activeTab==='pillars'&&<><div className="section-label">{msg("IDEAS THAT SUPPORT OTHERS")}</div><p className="sidebar-help">{msg("Five or more supported direct descendants make a pillar in this edition.")}</p>{directoryInput(true)}{!matchingPillars.length?<p className="sidebar-help">{msg("No ideas match these filters.")}</p>:matchingPillars.map((c,i)=><button className="pillar-row" aria-current={c.id===state.concept?'true':undefined} key={c.id} onClick={()=>goTo(c.id,'search')}><span>{String(i+1).padStart(2,'0')}</span><div><strong>{c.title}</strong><small>{msg("{direct} direct · {total} total descendants",{direct:index.direct(c.id),total:index.walk(c.id,'outgoing').size})}</small></div><ChevronRight size={14}/></button>)}</>}
+   </div><button className="sidebar-about" onClick={showGuide}><BookOpen size={16}/> {msg("About the atlas & methodology")}</button><div className="sidebar-footer"><span className="edition-dot"/><span>{msg("EDITION 02")}</span><span>{msg("{ideas} ideas · {connections} connections",{ideas:atlas.concepts.length,connections:atlas.relationships.length})}</span></div>
    <Credits/>
 
   </aside>
   <main id="main-content" className={`atlas-main ${(current||selectedEdge||selectedBundle||browseBundles)&&!detailCollapsed?'has-panel':''}`} tabIndex={-1}>
-   <div className="canvas-toolbar"><div><span className="live-dot"/>{state.era?eras.find(e=>e.id===state.era)?.label:msg("The connected history of science")}<small>{msg("{count} ideas",{count:filtered.matching.size})}{filtered.visible.size>filtered.matching.size?msg(" + {v0} in context",{v0:filtered.visible.size-filtered.matching.size}):''}</small></div><div className="view-switch"><button title={msg("Tower view")} aria-label={msg("Tower view")} aria-pressed={state.view==='tower'} className={state.view==='tower'?'active':''} onClick={()=>changeView('tower')}><MapIcon size={15}/><span>{msg("Tower")}</span></button><button title={zh?'STRATA 知识地图':'STRATA knowledge map'} aria-label="STRATA" aria-pressed={false} className="strata-choice" onClick={()=>changeView('strata')}><i className="strata-mark"/>STRATA</button><button title={msg("Chronological list")} aria-label={msg("Chronological list")} aria-pressed={state.view==='list'} className={state.view==='list'?'active':''} onClick={()=>changeView('list')}><List size={15}/><span>{msg("Index")}</span></button></div>
+   <div className="canvas-toolbar"><div><span className="live-dot"/>{state.mapField?groupLabel(state.mapBranch||state.mapField):state.era?eras.find(e=>e.id===state.era)?.label:msg("The connected history of science")}<small>{msg("{count} ideas",{count:filtered.matching.size})}{filtered.visible.size>filtered.matching.size?msg(" + {v0} in context",{v0:filtered.visible.size-filtered.matching.size}):''}</small></div><div className="view-switch"><button title={msg("Tower view")} aria-label={msg("Tower view")} aria-pressed={state.view==='tower'} className={state.view==='tower'?'active':''} onClick={()=>changeView('tower')}><MapIcon size={15}/><span>{msg("Tower")}</span></button><button title={msg("Chronological list")} aria-label={msg("Chronological list")} aria-pressed={state.view==='list'} className={state.view==='list'?'active':''} onClick={()=>changeView('list')}><List size={15}/><span>{msg("Index")}</span></button>
+    <button title={zh?'切换到 STRATA':'Switch to STRATA'} aria-label={zh?'切换到 STRATA':'Switch to STRATA'} className="strata-choice" onClick={switchView}><ArrowRightLeft size={14} aria-hidden="true"/>STRATA</button>
+   </div>
     {phone&&<button className="settings-trigger" aria-expanded={settings} aria-controls="map-options" onClick={()=>setSettings(!settings)}><Layers size={16}/>{msg('Display')}<ChevronDown size={15}/></button>}
    </div>
-   <div className="canvas-display" id="map-options" data-open={settings}><label className="connection-mode"><span>{msg("Connections")}</span><select aria-label={msg("Connection display")} value={state.connections} onChange={e=>change({connections:e.target.value as ViewState['connections']})}><option value="bundled">{msg("Bundled")}</option><option value="focus">{msg("Focus only")}</option><option value="all">{msg("All connections")}</option></select></label><button className="browse-bundles" title={msg("Browse connection bundles")} aria-label={msg("Browse connection bundles")} onClick={()=>{setSettings(false);setBrowseBundles(true);setEdgeId('');setDetailCollapsed(false);}}><GitBranch size={15}/></button><DisplaySwitch value={state.display} onChange={display=>change({display})} label={msg("Atlas content display")}/></div>
+   <div className="canvas-display" id="map-options" data-open={settings}><label className="connection-mode"><span>{msg("Connections")}</span><select aria-label={msg("Connection display")} value={state.connections} onChange={e=>change({connections:e.target.value as ViewState['connections']})}><option value="bundled">{msg("Bundled")}</option><option value="focus">{msg("Focus only")}</option><option value="all">{msg("All connections")}</option></select></label><button className="browse-bundles" title={msg("Browse connection bundles")} aria-label={msg("Browse connection bundles")} onClick={()=>{setSettings(false);setBrowseBundles(true);clearSelection();setDetailCollapsed(false);}}><GitBranch size={15}/></button><DisplaySwitch value={state.display} onChange={display=>change({display})} label={msg("Atlas content display")}/></div>
    {linkError&&<div className="notice" role="status">{msg(linkError)}<button aria-label={msg("Dismiss message")} onClick={()=>setLinkError('')}><X size={14}/></button></div>}
    <div ref={graphSurface} className={`canvas-content ${state.view==='list'?'show-list':''}`}>
     {detailCollapsed&&!currentTour&&state.view==='tower'&&(current||selectedEdge||selectedBundle||browseBundles)&&<button className="reopen-detail" aria-label={msg("Read selected idea")} onClick={()=>setDetailCollapsed(false)}><BookOpen size={17}/><span>{msg("Read selected idea")}</span></button>}
-    <div className={`tower-surface overview-${detailLevel}`} hidden={state.view!=='tower'}><ReactFlow nodes={nodes} edges={noEdges} nodeTypes={nodeTypes} onInit={()=>setInitialized(true)} onPaneClick={()=>{setSearchOpen(false);setEdgeId('');}} minZoom={.02} maxZoom={1.5} onlyRenderVisibleElements nodesDraggable={false} nodesConnectable={false} edgesReconnectable={false} deleteKeyCode={null} selectionKeyCode={null} paneClickDistance={6} panOnScroll zoomOnDoubleClick={false} proOptions={{hideAttribution:false}} ariaLabelConfig={ariaLabelConfig}>
+    <div className={`tower-surface overview-${detailLevel}`} hidden={state.view!=='tower'}><ReactFlow nodes={nodes} edges={noEdges} nodeTypes={nodeTypes} onInit={()=>setInitialized(true)} onPaneClick={()=>{setSearchOpen(false);clearSelection();}} minZoom={.02} maxZoom={1.5} onlyRenderVisibleElements nodesDraggable={false} nodesConnectable={false} edgesReconnectable={false} deleteKeyCode={null} selectionKeyCode={null} paneClickDistance={6} panOnScroll zoomOnDoubleClick={false} proOptions={{hideAttribution:false}} ariaLabelConfig={ariaLabelConfig}>
     <ConnectionsLayer edges={edges}/>
     </ReactFlow>
     <BranchRuler onNavigate={navigateBranch} level={detailLevel}/><EraRuler layout={layout} onNavigate={chooseEra}/>
@@ -450,28 +527,34 @@ function AtlasApp({state,change}:{state:ViewState;change:(patch:Partial<ViewStat
     {(!phone||minimap)&&<TowerOverview visible={filtered.visible} selected={state.concept}/>}
     {state.connections==='focus'&&!current&&<div className="focus-hint">{msg("Select an idea to reveal its connections.")}</div>}
     {current&&!previewOpen&&<button className="trace-summary" onClick={fitPath}><GitBranch size={14}/>{state.trace==='ancestors'?msg("{count} origins highlighted",{count:filtered.highlight.size-1}):state.trace==='descendants'?msg("{count} descendants highlighted",{count:filtered.highlight.size-1}):msg("{count} connected ideas highlighted",{count:filtered.highlight.size-1})}<Maximize size={13}/><span>{msg("Fit path")}</span></button>}
-    {!current&&!state.era&&showCaption&&!navigationTarget.current&&!phone&&<div className="canvas-caption"><span className="eyebrow">{msg("EVERY DISCOVERY HAS A HISTORY")}</span><h2>{msg("Begin at the roots.")}<br/><em>{msg("See how ideas rise.")}</em></h2><p>{msg("Select an idea to uncover what came before")}<br/>{msg("and everything it made possible.")}</p><button onClick={showLibrary}>{msg("Take a guided journey")}<ArrowRight size={15}/></button></div>}
-    {phone&&!current&&!selectedEdge&&!selectedBundle&&!browseBundles&&!state.era&&<button className="journey-shortcut" aria-label={msg('Take a guided journey')} onClick={showLibrary}><GitBranch size={17}/><span>{msg('Journeys')}</span></button>}
+    {!current&&!hasSelection&&!state.mapField&&!state.era&&showCaption&&!navigationTarget.current&&!phone&&<div className="canvas-caption"><span className="eyebrow">{msg("EVERY DISCOVERY HAS A HISTORY")}</span><h2>{msg("Begin at the roots.")}<br/><em>{msg("See how ideas rise.")}</em></h2><p>{msg("Select an idea to uncover what came before")}<br/>{msg("and everything it made possible.")}</p><button onClick={showLibrary}>{msg("Take a guided journey")}<ArrowRight size={15}/></button></div>}
+    {phone&&!journey&&!current&&!selectedEdge&&!selectedBundle&&!browseBundles&&!state.era&&<button className="journey-shortcut" aria-label={msg('Take a guided journey')} onClick={showLibrary}><GitBranch size={17}/><span>{msg('Journeys')}</span></button>}
     <div className="canvas-controls" role="group" aria-label={msg("Tower view")}><button onClick={()=>zoomIn({duration:motionDuration(200)})} aria-label={msg("Zoom in")}><Plus size={17}/></button><button onClick={()=>zoomOut({duration:motionDuration(200)})} aria-label={msg("Zoom out")}><Minus size={17}/></button><span/><button onClick={()=>fitView({includeHiddenNodes:true,nodes:atlas.concepts.filter(c=>filtered.visible.has(c.id)).map(c=>({id:c.id})),padding:.12,duration:motionDuration(500)})} aria-label={msg("View entire tower")} title={msg("View entire tower")}><Maximize size={16}/></button><button onClick={reset} aria-label={msg("Return to foundations and reset filters")} title={msg("Return to foundations")}><RotateCcw size={16}/></button>
      {phone&&<button className="minimap-trigger" aria-label={msg('Toggle minimap')} aria-pressed={minimap} onClick={()=>setMinimap(!minimap)}><MapPinned size={18}/></button>}
     </div>
     <div className="map-note"><ArrowUp size={12}/><span>{msg("Later ideas rise upward")}</span><i/>{msg("Time is compressed")}</div>
     {filtered.matching.size===0&&<div className="empty-state"><Compass size={28}/><h3>{msg("No ideas match these filters.")}</h3><p>{msg("Try a different era or clear your filters.")}</p><button onClick={()=>change({disciplines:[],branches:[],era:'',standing:''})}>{msg("Clear filters")}</button></div>}
-    </div>{state.view==='list'&&<div className="concept-index"><div className="index-heading"><span className="eyebrow">{msg("THE CHRONOLOGICAL INDEX")}</span><h2>{msg("A history, one idea at a time.")}</h2><p>{msg("Every concept and connection, in an accessible reading view.")}</p></div>{eras.map(era=>{const items=atlas.concepts.filter(c=>filtered.visible.has(c.id)&&eraFor(c.date.year).id===era.id).sort((a,b)=>a.date.year-b.date.year||a.title.localeCompare(b.title));return items.length?<section key={era.id}><h3>{era.label}<small>{era.range}</small></h3>{items.map(c=><button className={`index-item ${current?.id===c.id?'active':''}`} key={c.id} onClick={()=>goTo(c.id)}><time>{c.date.label}</time><span className="color-dot" style={{background:disciplines[c.discipline].color}}/><div><strong>{c.title}{pillarIds.has(c.id)&&<Columns3 size={13}/>}</strong><p className={state.display==='formal'&&c.representation?`index-representation ${c.representation.kind}`:undefined}>{state.display==='formal'&&c.representation?<Expression text={c.representation.expression}/>:c.summary}</p></div><ArrowUpRight size={17}/></button>)}</section>:null;})}{filtered.matching.size===0&&<div className="index-empty"><p>{msg("No ideas match these filters.")}</p><button onClick={()=>change({disciplines:[],branches:[],era:'',standing:''})}>{msg("Clear filters")}</button></div>}</div>}
+    </div>{state.view==='list'&&<div className="concept-index"><div className="index-heading"><span className="eyebrow">{msg("THE CHRONOLOGICAL INDEX")}</span><h2>{msg("A history, one idea at a time.")}</h2><p>{msg("Every concept and connection, in an accessible reading view.")}</p>{directoryInput(false)}</div>{eras.map(era=>{const items=atlas.concepts.filter(c=>filtered.matching.has(c.id)&&(!directoryHits||directoryHits.has(c.id))&&eraFor(c.date.year).id===era.id).sort((a,b)=>a.date.year-b.date.year||a.title.localeCompare(b.title));return items.length?<section key={era.id}><h3>{era.label}<small>{era.range}</small></h3>{items.map(c=><button className={`index-item ${current?.id===c.id?'active':''}`} key={c.id} onClick={()=>goTo(c.id)}><time>{c.date.label}</time><span className="color-dot" style={{background:disciplines[c.discipline].color}}/><div><strong>{c.title}{pillarIds.has(c.id)&&<Columns3 size={13}/>}</strong><p className={state.display==='formal'&&c.representation?`index-representation ${c.representation.kind}`:undefined}>{state.display==='formal'&&c.representation?<Expression text={c.representation.expression}/>:c.summary}</p></div><ArrowUpRight size={17}/></button>)}</section>:null;})}{(filtered.matching.size===0||directoryHits&&![...directoryHits].some(id=>filtered.matching.has(id)))&&<div className="index-empty"><p>{msg("No ideas match these filters.")}</p><button onClick={()=>change({disciplines:[],branches:[],era:'',standing:'',indexSearch:''})}>{msg("Clear filters")}</button></div>}</div>}
    </div>
    {previewOpen&&current&&<IdeaPreview concept={current} onExpand={()=>showReader(true)} onClose={closePreview} onFit={fitPath}/>}
-   {currentTour&&step&&index.byId.has(step.conceptId)&&<Story state={state} change={change} tour={currentTour} idea={index.byId.get(step.conceptId)!} start={tourStep}/>}
+   {journey&&!guided&&<div className="tower-resume">
+    <button onClick={()=>tourStep(journey.id,state.step)}><GitBranch size={15}/><strong>{zh?'继续旅程':'Resume journey'}</strong><span>{journey.title}</span>{Math.min(state.step+1,journey.steps.length)} / {journey.steps.length}</button>
+    <button aria-label={msg('Exit guided journey')} onClick={()=>change({tour:'',step:0})}><X size={15}/></button>
+   </div>}
+   {currentTour&&step&&index.byId.has(step.conceptId)&&<Story switchView={switchView} state={state} change={change} tour={currentTour} idea={index.byId.get(step.conceptId)!} start={tourStep}
+    pause={()=>{setDetailCollapsed(true);change({screen:'map'})}}/>}
   </main>
-  {(!currentTour||selectedEdge||selectedBundle||browseBundles)&&(current||selectedEdge||selectedBundle||browseBundles)&&!detailCollapsed&&!previewOpen&&<aside className="detail-panel" aria-label={selectedEdge||selectedBundle||browseBundles?msg("Connection details"):msg("Concept details")}><div className="detail-tools"><span>{selectedBundle||browseBundles?msg("CONNECTION BUNDLES"):selectedEdge?msg("THE CONNECTION"):msg("THE IDEA & ITS ORIGINS")}</span>{inPreview&&<button onClick={()=>showReader(false)} aria-label={msg('Back to preview')}><ChevronDown size={20}/></button>}<button onClick={copyLink} aria-label={msg("Copy link to current view")}>{copied?<Check size={16}/>:<Link2 size={16}/>}</button><button onClick={()=>{if(phone){if(inPreview)setReading(false);closePreview();return;}setEdgeId('');setBrowseBundles(false);if(!selectedEdge&&!selectedBundle&&!browseBundles)change({concept:'',tour:'',trace:'neighbors'});}} aria-label={msg("Close detail panel")}><X size={18}/></button></div>{browseBundles?<div className="detail-scroll"><span className="eyebrow">{msg("GROUPS, NOT NEW RELATIONSHIPS")}</span><h2>{msg("Connections across the tower")}</h2><p>{msg("Counts reflect your filters. Open a group to read every cited relationship.")}</p>{visibleBundles(bundleCatalog,filtered.edges,bundleLevel).map(b=><button className="bundle-list-button" key={b.id} onClick={()=>selectConnection(b.id,b.memberIds)}><strong>{groupLabel(b.sourceGroup)} → {groupLabel(b.targetGroup)}</strong><small>{eras.find(e=>e.id===b.sourceEra)?.short} → {eras.find(e=>e.id===b.targetEra)?.short} · {relations[b.type].label} · {evidenceLabel(b.evidence)}</small><span>{b.memberIds.length}</span></button>)}{!filtered.edges.length&&<p>{msg("No connections match these filters.")}</p>}</div>:selectedBundle?<BundleDetail bundle={selectedBundle} edges={matchingBundleEdges} onSelect={goTo} onExpand={expandBundle}/>:selectedEdge?<EdgeDetail edge={selectedEdge} onSelect={goTo}/>:current&&<ConceptDetail concept={current} state={state} change={patch=>{change(patch);if(patch.trace&&phone){setReading(false);setDetailCollapsed(true);}}} onSelect={goTo}/>}</aside>}
+  {(!currentTour||selectedEdge||selectedBundle||browseBundles)&&(current||selectedEdge||selectedBundle||browseBundles)&&!detailCollapsed&&!previewOpen&&<aside ref={detailPanel} className="detail-panel" aria-label={selectedEdge||selectedBundle||browseBundles?msg("Connection details"):msg("Concept details")}><div className="detail-tools"><span>{selectedBundle||browseBundles?msg("CONNECTION BUNDLES"):selectedEdge?msg("THE CONNECTION"):msg("THE IDEA & ITS ORIGINS")}</span>{inPreview&&<button onClick={()=>showReader(false)} aria-label={msg('Back to preview')}><ChevronDown size={20}/></button>}{phone&&<button onClick={switchView} aria-label={zh?'切换到 STRATA':'Switch to STRATA'}><i className="strata-mark"/></button>}<button onClick={copyLink} aria-label={msg("Copy link to current view")}>{copied?<Check size={16}/>:<Link2 size={16}/>}</button><button onClick={()=>{if(phone){if(inPreview)setReading(false);closePreview();return;}clearSelection();setBrowseBundles(false);if(!selectedEdge&&!selectedBundle&&!browseBundles)change({concept:'',trace:'neighbors'});}} aria-label={msg("Close detail panel")}><X size={18}/></button></div>{browseBundles?<div className="detail-scroll"><span className="eyebrow">{msg("GROUPS, NOT NEW RELATIONSHIPS")}</span><h2>{msg("Connections across the tower")}</h2><p>{msg("Counts reflect your filters. Open a group to read every cited relationship.")}</p>{visibleBundles(bundleCatalog,filtered.edges,bundleLevel).map(b=><button className="bundle-list-button" key={b.id} onClick={()=>selectConnection(b.id,b.memberIds)}><strong>{groupLabel(b.sourceGroup)} → {groupLabel(b.targetGroup)}</strong><small>{eras.find(e=>e.id===b.sourceEra)?.short} → {eras.find(e=>e.id===b.targetEra)?.short} · {relations[b.type].label} · {evidenceLabel(b.evidence)}</small><span>{b.memberIds.length}</span></button>)}{!filtered.edges.length&&<p>{msg("No connections match these filters.")}</p>}</div>:selectedBundle?<BundleDetail bundle={bundleInfo} edges={matchingBundleEdges} onSelect={goTo} onExpand={expandBundle}/>:selectedEdge?<EdgeDetail edge={selectedEdge} onSelect={goTo}/>:current&&<ConceptDetail concept={current} state={state} change={patch=>{change(patch);if(patch.trace&&phone){setReading(false);setDetailCollapsed(true);}}} onSelect={goTo}/>}</aside>}
 
   </div>
-  {state.library?<Library state={state} change={change} start={tourStep}/>:state.experiment&&experiments[state.experiment].concept===state.concept?
-   <Lab state={state} change={change} id={state.experiment}/>:article?
-   <ReaderDialog title={article.title} kind="article-dialog" closeLabel={msg('Close detail panel')} onClose={()=>change({article:''})}
-    actions={<button className="lab-share" onClick={()=>change({article:''})}><ArrowLeft size={16}/>{currentTour?(zh?'返回旅程':'Journey'):(zh?'地图':'Map')}</button>}>
+  {state.experiment&&experiments[state.experiment].concept===state.concept?
+   <Lab switchView={switchView} state={state} change={change} id={state.experiment}/>:article?
+   <ReaderDialog articleId={article.id} switchView={switchView} title={article.title} kind="article-dialog" closeLabel={msg('Close detail panel')} onClose={()=>change(returnToParent(state,journey))}
+    actions={<button className="lab-share" onClick={()=>change(returnToParent(state,journey))}><ArrowLeft size={16}/>{currentTour?(zh?'返回旅程':'Journey'):(zh?'返回':'Back')}</button>}>
     <ConceptDetail concept={article} state={{...state,concept:article.id}} change={patch=>change(patch)} onSelect={article=>change({article})}/>
-   </ReaderDialog>:null}
-  {methodology&&<Methodology onClose={()=>setMethodology(false)}/>}
+   </ReaderDialog>:state.library||state.screen==='labs'?
+    <Library switchView={switchView} state={state} change={change} start={tourStep} onClose={()=>change(returnToParent(state,journey))}/>:methodology?
+    <Methodology switchView={switchView} onClose={closeGuide}/>:null}
  </div>;
 }
 function Citations({ids}:{ids:string[]}){
@@ -482,30 +565,30 @@ function ConceptDetail({concept:c,state,change,onSelect}:{concept:Concept;state:
  const model=experimentAt(c.id);
  const d=disciplines[c.discipline],parents=index.incoming.get(c.id)??[],children=index.outgoing.get(c.id)??[];
  const connectionList=(edges:Relationship[],parent:boolean)=><div className="connection-list">{edges.map(e=>{const other=index.byId.get(parent?e.source:e.target)!;return <div key={e.id}><button onClick={()=>onSelect(other.id)}><span className="color-dot" style={{background:disciplines[other.discipline].color}}/><span><strong>{other.title}</strong><small>{relations[e.type].label}</small></span><ArrowUpRight size={14}/></button><details><summary>{msg("Why they connect")}{e.evidence!=='documented'&&<small>{e.evidence==='conceptual'?msg("Conceptual link"):msg("Contested")}</small>}</summary><p>{e.explanation}<Citations ids={e.sourceIds}/></p></details></div>;})}</div>;
- return <div className="detail-scroll" key={c.id}><div className="detail-identity"><span className="discipline-label" style={{color:d.color}}>{d.symbol} {d.label}</span><div className="branch-label">{branchIndex.get(c.branchId)?.label}</div><h2 tabIndex={-1}>{c.title}</h2>{locale==='zh-CN'&&<p className="original-title" lang="en">{englishConceptTitle(c.id)}</p>}{!!c.relatedBranchIds?.length&&<p className="related-branches">{msg("Also connects with {branches}",{branches:c.relatedBranchIds.map(id=>branchIndex.get(id)?.label).join(' · ')})}</p>}<div className="detail-date">{c.date.label}<span>·</span>{kindLabel(c.kind)}</div><span className={`standing standing-${c.standing}`}>{standings[c.standing]}</span>{pillarIds.has(c.id)&&<div className="pillar-banner"><Columns3 size={22}/><div><strong>{msg("A pillar of the tower")}</strong><span>{msg("{direct} direct · {total} total descendants",{direct:index.direct(c.id),total:index.walk(c.id,'outgoing').size})}</span></div></div>}<DisplaySwitch value={state.display} onChange={display=>change({display})} label={msg("Selected idea content display")}/>{state.display==='formal'&&c.representation?<RepresentationDetail concept={c}/>:<><p className="lead">{c.summary}<Citations ids={c.claimSources.summary}/></p>{state.display==='formal'&&<p className="formal-fallback">{msg("This idea is explained in words; no concise formal representation is included.")}</p>}</>}</div>
-  {model&&(!state.article||state.article===state.concept&&!state.tour)&&<button className="article-experiment" onClick={()=>change({...startExperiment(model),concept:c.id})}><FlaskConical size={17}/>{experiments[model].title[locale==='zh-CN'?1:0]}</button>}
+ return <div className="detail-scroll" key={c.id}><div className="detail-identity" data-entry="idea"><span className="discipline-label" style={{color:d.color}}>{d.symbol} {d.label}</span><div className="branch-label">{branchIndex.get(c.branchId)?.label}</div><h2 tabIndex={-1}>{c.title}</h2>{locale==='zh-CN'&&<p className="original-title" lang="en">{englishConceptTitle(c.id)}</p>}{!!c.relatedBranchIds?.length&&<p className="related-branches">{msg("Also connects with {branches}",{branches:c.relatedBranchIds.map(id=>branchIndex.get(id)?.label).join(' · ')})}</p>}<div className="detail-date">{c.date.label}<span>·</span>{kindLabel(c.kind)}</div><span className={`standing standing-${c.standing}`}>{standings[c.standing]}</span>{pillarIds.has(c.id)&&<div className="pillar-banner"><Columns3 size={22}/><div><strong>{msg("A pillar of the tower")}</strong><span>{msg("{direct} direct · {total} total descendants",{direct:index.direct(c.id),total:index.walk(c.id,'outgoing').size})}</span></div></div>}<DisplaySwitch value={state.display} onChange={display=>change({display})} label={msg("Selected idea content display")}/>{state.display==='formal'&&c.representation?<RepresentationDetail concept={c}/>:<><p className="lead">{c.summary}<Citations ids={c.claimSources.summary}/></p>{state.display==='formal'&&<p className="formal-fallback">{msg("This idea is explained in words; no concise formal representation is included.")}</p>}</>}</div>
+  {model&&<button className="article-experiment" onClick={()=>change({...startExperiment(model),concept:c.id})}><FlaskConical size={17}/>{experiments[model].title[locale==='zh-CN'?1:0]}</button>}
   <LearningGuidePanel key={c.id} state={state} onSelect={onSelect} Citations={Citations}/>
   {!state.article&&<div className="trace-actions"><button className={state.trace==='ancestors'?'active':''} onClick={()=>change({trace:state.trace==='ancestors'?'neighbors':'ancestors'})}><ArrowDown size={16}/><span>{msg("Trace origins")}</span></button><button className={state.trace==='descendants'?'active':''} onClick={()=>change({trace:state.trace==='descendants'?'neighbors':'descendants'})}><ArrowUp size={16}/><span>{msg("Follow influence")}</span></button></div>}
-  {c.historicalSetting&&<section><h3>{msg("Historical setting")}</h3><p>{c.historicalSetting}</p></section>}<section><h3>{msg("The question it answered")}</h3><p>{c.problem}</p></section><section><h3>{msg("How the idea took shape")}</h3><p>{c.development}<Citations ids={c.claimSources.history}/></p>{c.date.note&&<div className="date-note"><Info size={13}/><span>{c.date.note}</span></div>}</section>
+  {c.historicalSetting&&<section><h3>{msg("Historical setting")}</h3><p>{c.historicalSetting}</p></section>}<section data-entry="history"><h3>{msg("The question it answered")}</h3><p>{c.problem}</p></section><section><h3>{msg("How the idea took shape")}</h3><p>{c.development}<Citations ids={c.claimSources.history}/></p>{c.date.note&&<div className="date-note"><Info size={13}/><span>{c.date.note}</span></div>}</section>
   <section><h3>{msg("The minds behind it")}</h3><div className="contributors">{c.contributors.map(p=><div key={p.name}><span className="person-mark">{locale==='zh-CN'?p.name.replace(/（.*$/, '').replace(/[·\s]/g,'').slice(0,2):p.name.split(' ').filter(Boolean).map(v=>v[0]).slice(0,2).join('')}</span><span><strong>{p.name}</strong><small>{p.role}</small></span></div>)}</div></section>
   {state.display==='language'&&c.representation&&<details className="notation-reference"><summary>{msg("View representative {kind}",{kind:kindLabel(c.representation.kind)})}</summary><RepresentationDetail concept={c}/></details>}{c.example&&<section className="example"><span className="eyebrow">{msg("MAKE IT CONCRETE")}</span><p>{c.example}</p></section>}
-  <section><h3>{msg("What came before")}<span>{parents.length}</span></h3>{parents.length?connectionList(parents,true):<p className="muted">{msg("A root in this curated atlas. This does not mean it developed without earlier practical knowledge.")}</p>}</section>
+  <section data-entry="links"><h3>{msg("What came before")}<span>{parents.length}</span></h3>{parents.length?connectionList(parents,true):<p className="muted">{msg("A root in this curated atlas. This does not mean it developed without earlier practical knowledge.")}</p>}</section>
   <section><h3>{msg("What it made possible")}<span>{children.length}</span></h3>{children.length?connectionList(children,false):<p className="muted">{msg("No subsequent connections are included in this edition.")}</p>}</section>
-  <section><h3>{msg("Where it stands today")}</h3><p>{c.limitations}<Citations ids={c.sourceIds}/></p></section><section><h3>{msg("Explore the evidence")}</h3><SourceList ids={[...c.sourceIds,...(c.representation?.sourceIds??[])]}/></section><footer className="review-note">{msg("Content reviewed {date} · Edition {version}",{date:atlas.reviewedAt,version:atlas.version})}<br/>{msg("Dates mark selected milestones, not a single moment of invention.")}</footer>
+  <section><h3>{msg("Where it stands today")}</h3><p>{c.limitations}<Citations ids={c.sourceIds}/></p></section><section data-entry="sources"><h3>{msg("Explore the evidence")}</h3><SourceList ids={[...c.sourceIds,...(c.representation?.sourceIds??[])]}/></section><footer className="review-note">{msg("Content reviewed {date} · Edition {version}",{date:atlas.reviewedAt,version:atlas.version})}<br/>{msg("Dates mark selected milestones, not a single moment of invention.")}</footer>
  </div>;
 }
 function EdgeDetail({edge:e,onSelect}:{edge:Relationship;onSelect:(id:string)=>void}){
  const {msg,index,relations}=useLocale();return <div className="detail-scroll edge-detail"><span className="eyebrow">{relations[e.type].label}</span><button className="edge-endpoint" onClick={()=>onSelect(e.source)}>{index.byId.get(e.source)?.title}<ArrowUpRight size={16}/></button><ArrowDown size={24}/><button className="edge-endpoint" onClick={()=>onSelect(e.target)}>{index.byId.get(e.target)?.title}<ArrowUpRight size={16}/></button><span className="standing">{e.evidence==='conceptual'?msg("Editorial conceptual connection"):e.evidence==='contested'?msg("Contested connection"):msg("Documented connection")}</span><p>{e.explanation}</p>{e.evidence==='conceptual'&&<p className="date-note">{msg("This link explains an intellectual dependency. It is not a claim that one contributor directly learned from another.")}</p>}<h3>{msg("Supporting evidence")}</h3><SourceList ids={e.sourceIds}/></div>}
-function BundleDetail({bundle:b,edges,onSelect,onExpand}:{bundle:Bundle;edges:Relationship[];onSelect:(id:string)=>void;onExpand:()=>void}){
- const {msg,index,relations,eras,groupLabel,evidenceLabel}=useLocale();
- return <div className="detail-scroll bundle-detail"><span className="eyebrow">{msg("{count} cited relationships",{count:edges.length})}</span><h2>{groupLabel(b.sourceGroup)} → {groupLabel(b.targetGroup)}</h2><p>{eras.find(e=>e.id===b.sourceEra)?.label} → {eras.find(e=>e.id===b.targetEra)?.label}</p><span className="standing">{relations[b.type].label} · {evidenceLabel(b.evidence)}</span><p>{msg("A display group of distinct connections. Its path represents the group; it is not an additional claim of derivation.")}</p><button className="expand-bundle" disabled={!edges.length} onClick={onExpand}><GitBranch size={16}/> {msg("Expand these connections")}</button>{edges.map(e=><article key={e.id}><button onClick={()=>onSelect(e.source)}>{index.byId.get(e.source)?.title} <ArrowUpRight size={13}/></button><ArrowDown size={15}/><button onClick={()=>onSelect(e.target)}>{index.byId.get(e.target)?.title} <ArrowUpRight size={13}/></button><p>{e.explanation}<Citations ids={e.sourceIds}/></p><SourceList ids={e.sourceIds}/></article>)}{!edges.length&&<p>{msg("This group has no visible relationships under the current filters.")}</p>}</div>;
+function BundleDetail({bundle:b,edges,onSelect,onExpand}:{bundle?:Bundle;edges:Relationship[];onSelect:(id:string)=>void;onExpand:()=>void}){
+ const {msg,locale,index,relations,eras,groupLabel,evidenceLabel}=useLocale();
+ return <div className="detail-scroll bundle-detail"><span className="eyebrow">{msg("{count} cited relationships",{count:edges.length})}</span>{b?<><h2>{groupLabel(b.sourceGroup)} → {groupLabel(b.targetGroup)}</h2><p>{eras.find(e=>e.id===b.sourceEra)?.label} → {eras.find(e=>e.id===b.targetEra)?.label}</p><span className="standing">{relations[b.type].label} · {evidenceLabel(b.evidence)}</span></>:<h2>{locale==='zh-CN'?'所选连接':'Selected connections'}</h2>}<p>{msg("A display group of distinct connections. Its path represents the group; it is not an additional claim of derivation.")}</p><button className="expand-bundle" disabled={!edges.length} onClick={onExpand}><GitBranch size={16}/> {msg("Expand these connections")}</button>{edges.map(e=><article key={e.id}><button onClick={()=>onSelect(e.source)}>{index.byId.get(e.source)?.title} <ArrowUpRight size={13}/></button><ArrowDown size={15}/><button onClick={()=>onSelect(e.target)}>{index.byId.get(e.target)?.title} <ArrowUpRight size={13}/></button><small>{relations[e.type].label} · {evidenceLabel(e.evidence)}</small><p>{e.explanation}<Citations ids={e.sourceIds}/></p><SourceList ids={e.sourceIds}/></article>)}{!edges.length&&<p>{msg("This group has no visible relationships under the current filters.")}</p>}</div>;
 }
-function Methodology({onClose}:{onClose:()=>void}){
- const {msg,atlas,relations}=useLocale();
+function Methodology({onClose,switchView}:{onClose:()=>void;switchView:()=>void}){
+ const {msg,locale,atlas,relations}=useLocale();
  const closeRef=useRef<HTMLButtonElement>(null),dialogRef=useRef<HTMLDivElement>(null);
  useEffect(()=>{const previous=document.activeElement as HTMLElement;closeRef.current?.focus();return()=>previous?.focus();},[]);
  const trap=(e:React.KeyboardEvent)=>{if(e.key!=='Tab')return;const items=dialogRef.current?.querySelectorAll<HTMLElement>('button,a[href]');if(!items?.length)return;const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}};
- return <div className="modal-backdrop" onClick={onClose}><div className="methodology-modal" role="dialog" aria-modal="true" aria-labelledby="method-title" ref={dialogRef} onKeyDown={trap} onClick={e=>e.stopPropagation()}><button className="modal-close icon-button" ref={closeRef} onClick={onClose} aria-label={msg("Close about the atlas")}><X size={21}/></button><Logo/><span className="eyebrow">{msg("A NOTE FROM THE ATLAS")}</span><h2 id="method-title">{msg("Knowledge is a conversation")}<br/><em>{msg("across centuries.")}</em></h2><p className="lead">{msg("The Tower of Science maps how ideas build on, challenge, and transform one another. It is a curated guide to scientific development, not a complete family tree of human knowledge.")}</p><div className="method-stats"><span><strong>{atlas.concepts.length}</strong>{msg("Ideas")}</span><span><strong>{atlas.relationships.length}</strong>{msg("Connections")}</span><span><strong>{atlas.tours.length}</strong>{msg("Journeys")}</span></div>
+ return <div className="modal-backdrop" onClick={onClose}><div className="methodology-modal" role="dialog" aria-modal="true" aria-labelledby="method-title" ref={dialogRef} onKeyDown={trap} onClick={e=>e.stopPropagation()}><button className="modal-close icon-button" ref={closeRef} onClick={onClose} aria-label={msg("Close about the atlas")}><X size={21}/></button><Logo/><button className="guide-switch" onClick={switchView}>{locale==='zh-CN'?'切换到 STRATA':'Switch to STRATA'}</button><span className="eyebrow">{msg("A NOTE FROM THE ATLAS")}</span><h2 id="method-title">{msg("Knowledge is a conversation")}<br/><em>{msg("across centuries.")}</em></h2><p className="lead">{msg("The Tower of Science maps how ideas build on, challenge, and transform one another. It is a curated guide to scientific development, not a complete family tree of human knowledge.")}</p><div className="method-stats"><span><strong>{atlas.concepts.length}</strong>{msg("Ideas")}</span><span><strong>{atlas.relationships.length}</strong>{msg("Connections")}</span><span><strong>{atlas.tours.length}</strong>{msg("Journeys")}</span></div>
   <section><h3>{msg("Reading the tower")}</h3><p>{msg("Earlier milestones sit lower; later ones sit higher. Approximate contemporaries share period floors, with exact dates preserved in the index. Cards are centered within their subbranch cells. Science sections reserve separate horizontal regions within each era and expand to accommodate their busiest floor. The shape stays fixed when filtering. At far zoom, inactive branches become named summaries within their eras. Labels retain a readable size and may shift to avoid collisions; the underlying concept positions do not move. Selecting a branch name reveals its concepts while keeping your current selection and filters. Summary connections group the same cited relationships and do not create new historical claims. Time is compressed, and spacing is not a measure of importance or difficulty. Multiple roots acknowledge that counting, observation, craft, and practical knowledge arose in many communities. Unrecorded contributions cannot be reconstructed with certainty.")}</p></section>
   <section><h3>{msg("Four kinds of connection")}</h3><div className="method-relations">{Object.entries(relations).map(([id,r])=><div key={id}><svg width="40" height="16"><path d="M1 8h34" stroke="#386454" strokeWidth="2" strokeDasharray={r.dash}/><path d="m30 4 5 4-5 4" fill="none" stroke="#386454"/></svg><span><strong>{r.label}</strong><small>{r.definition}</small></span></div>)}</div><p>{msg("Documented connections are supported by the cited accounts. Conceptual connections are editorial interpretations of prerequisites, not evidence of historical transmission. Contested links identify uncertainty. The graph represents development without claiming that history was inevitable.")}</p></section>
   <section><h3>{msg("Sections, floors, and connection bundles")}</h3><p>{msg("Modern branches are navigational categories applied retrospectively, not claims about how historical communities divided knowledge. Each idea has one primary location; related branches identify interdisciplinary associations. Empty periods are omitted. Floors span prehistory, 500 years from 5000–500 BCE, 100 years to 1500, 25 years to 1850, 10 years to 1900, and five years afterward, split at era boundaries.")}</p><p>{msg("Bundled mode groups existing connections by section (or subbranch at closer zoom), era pair, relationship type, and evidence classification. Counts include distinct relationships after filters. Selected ideas show their immediate connections individually. Open a bundle to inspect its complete evidence or expand its members. Focus only hides background links; All connections draws each relationship. Bundles do not affect ancestry, pillar counts, or scientific standing.")}</p></section>

@@ -245,7 +245,7 @@ export function StrataLabs({state, openLab}: Props) {
         <p>{zh?'选择一个模型。改变一个条件，观察结果。':'Choose a model. Change one setting and see what happens.'}</p>
       </header>
       <div className="sl-catalog">
-        {experimentIds.map((id,i)=><button className="sl-tile" type="button" key={id} style={{animationDelay:i*23+'ms'}} onClick={()=>openLab(id)}>
+        {experimentIds.map((id,i)=><button className="sl-tile" type="button" key={id} style={{animationDelay:Math.min(i,8)*20+'ms'}} onClick={()=>openLab(id)}>
           <span className="sl-figure" aria-hidden="true">
             <span>{number(id)}</span>
             <svg viewBox="0 0 220 120" fill="none" stroke={paper} strokeWidth="1.25" focusable="false"><Schematic id={id}/></svg>
